@@ -1,0 +1,1611 @@
+{
+  "theme_id": "el_dorado_temple",
+  "label": "El Dorado Golden Sanctuary & Treasure Chamber",
+  "category": "Adventure & Period",
+  "rating": "NSFW",
+  "camera_bias": {
+    "framing_ratios": {
+      "aspect_16_9": 1.8,
+      "aspect_3_4": 1.9,
+      "aspect_2_3": 1.5
+    },
+    "shot_framing": {
+      "shot_waist_up_medium": 1.7,
+      "shot_cowboy_thighs_up": 1.9,
+      "shot_full_body": 1.9,
+      "shot_wide_establishing": 1.6
+    },
+    "vantage_composition": {
+      "vantage_eye_level": 1.7,
+      "vantage_low_angle": 1.8,
+      "vantage_high_angle": 1.2
+    },
+    "lens_aperture": {
+      "lens_24mm_f8": 1.3,
+      "lens_35mm_f4": 2.0,
+      "lens_50mm_f2": 1.7,
+      "lens_85mm_f1_4": 1.2
+    }
+  },
+  "environments": [
+    {
+      "id": "coin_vault",
+      "label": "Gold Coin Treasure Vault",
+      "booru": "gold coin vault, treasure mounds, stone temple, warm torchlight",
+      "prose": "A lost temple vault overflowing with gleaming gold coins, piled in dunes against carved stone walls.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "hot",
+        "fantasy",
+        "nsfw",
+        "open",
+        "fixture:gold_glow_zone",
+        "fixture:coin_zone",
+        "fixture:coin_vault",
+        "fixture:coin_coin_zone",
+        "fixture:treasure_hall"
+      ]
+    },
+    {
+      "id": "jade_sanctum",
+      "label": "Jade Idol Sanctum",
+      "booru": "jade idols, gold inlay, temple sanctum, emerald light",
+      "prose": "A sanctum of jade idols set in gold inlay, emerald light sliding over polished stone.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "fantasy",
+        "nsfw",
+        "open",
+        "fixture:emerald_zone",
+        "fixture:jade_sanctum"
+      ]
+    },
+    {
+      "id": "falls_pool",
+      "label": "Turquoise Waterfall Pool",
+      "booru": "subterranean waterfall, turquoise pool, wet stone, gold offerings",
+      "prose": "A subterranean waterfall spilling into a turquoise pool, gold offerings glinting on the wet stone lip.",
+      "env_tags": [
+        "water",
+        "fog",
+        "artificial",
+        "mild",
+        "fantasy",
+        "nsfw",
+        "open",
+        "fixture:falls_moon_zone"
+      ]
+    },
+    {
+      "id": "sun_altar",
+      "label": "Sun-Shaft Altar",
+      "booru": "sun shaft, stone altar, gold dust, jungle temple interior",
+      "prose": "A stone altar under a shaft of jungle sun, gold dust hanging in the warm beam.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "day",
+        "hot",
+        "fantasy",
+        "nsfw",
+        "open"
+      ]
+    },
+    {
+      "id": "torch_corridor",
+      "label": "Torchlit Gold Corridor",
+      "booru": "torchlit corridor, gold reliefs, stone floor, temple passage",
+      "prose": "A torchlit corridor of gold reliefs, flames painting the carved walls amber.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "hot",
+        "fantasy",
+        "nsfw",
+        "tight",
+        "fixture:torch_corridor"
+      ]
+    },
+    {
+      "id": "coin_alcove",
+      "label": "Coin-Strewn Daybed Alcove",
+      "booru": "coin strewn daybed, silk cushions, treasure alcove, warm light",
+      "prose": "A treasure alcove with a silk daybed half buried in coins and emerald cushions.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "hot",
+        "fantasy",
+        "nsfw",
+        "tight",
+        "fixture:gold_glow_zone",
+        "fixture:coin_zone",
+        "fixture:coin_coin_zone",
+        "fixture:coin_alcove"
+      ]
+    },
+    {
+      "id": "emerald_chamber",
+      "label": "Emerald Silk Chamber",
+      "booru": "emerald silk drapes, gold floor, intimate temple chamber",
+      "prose": "An intimate chamber hung with emerald silk, the floor a scatter of gold and soft rugs.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "fantasy",
+        "nsfw",
+        "tight",
+        "fixture:gold_glow_zone",
+        "fixture:emerald_zone",
+        "fixture:emerald_chamber"
+      ]
+    },
+    {
+      "id": "moon_court",
+      "label": "Moonlit Courtyard Pool",
+      "booru": "moonlit temple courtyard, still pool, gold columns, night",
+      "prose": "A moonlit temple courtyard with a still pool, gold columns, and night air over the water.",
+      "env_tags": [
+        "outdoor",
+        "clear",
+        "night",
+        "mild",
+        "fantasy",
+        "nsfw",
+        "open",
+        "fixture:falls_moon_zone"
+      ]
+    },
+    {
+      "id": "treasure_dais",
+      "label": "Raised Treasure Dais",
+      "booru": "raised stone dais, gold coins, jade bowls, torch brackets",
+      "prose": "A raised stone dais heaped with coins and jade bowls, torch brackets ringing the platform.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "hot",
+        "fantasy",
+        "nsfw",
+        "open",
+        "fixture:gold_glow_zone",
+        "fixture:treasure_dais",
+        "fixture:coin_zone",
+        "fixture:treasure_hall"
+      ]
+    }
+  ],
+  "thematic_lighting": [
+    {
+      "id": "sun_shaft_gold",
+      "label": "Sun-Shaft Gold",
+      "booru": "warm sun shaft, gold highlights, soft haze",
+      "prose": "A warm sun shaft striking gold, laying bright highlights through soft temple haze.",
+      "requires": [
+        "day"
+      ]
+    },
+    {
+      "id": "torch_amber",
+      "label": "Torch Amber Flicker",
+      "booru": "amber torchlight, flickering shadows, warm stone",
+      "prose": "Amber torchlight flickering across stone and skin with rich moving shadows."
+    },
+    {
+      "id": "falls_aqua",
+      "label": "Waterfall Aqua Glow",
+      "booru": "turquoise reflected light, wet highlights, cool shadows",
+      "prose": "Turquoise light reflected off the waterfall pool, cool shadows beside warm gold.",
+      "requires": [
+        "fog"
+      ]
+    },
+    {
+      "id": "coin_glint",
+      "label": "Coin Glint Scatter",
+      "booru": "scattered gold glints, warm specular light, rich shadows",
+      "prose": "Scattered glints off coin piles, warm specular light dancing over bare skin.",
+      "requires": [
+        "fixture:gold_glow_zone"
+      ]
+    },
+    {
+      "id": "emerald_filter",
+      "label": "Emerald Silk Filter",
+      "booru": "emerald filtered light, soft green glow, gold accents",
+      "prose": "Light filtered through emerald silk, a soft green glow with gold accents.",
+      "requires": [
+        "fixture:emerald_zone"
+      ]
+    },
+    {
+      "id": "dusk_rim",
+      "label": "Dusk Temple Rim",
+      "booru": "dusk rim light, copper highlights, deep temple shadows",
+      "prose": "Dusk rim light in copper tones, outlining bodies against deep temple shadows."
+    },
+    {
+      "id": "altar_warm",
+      "label": "Altar Warm Spill",
+      "booru": "warm altar light, low contrast, honey skin tones",
+      "prose": "A low warm spill from the altar, honey skin tones and gentle contrast.",
+      "requires": [
+        "day"
+      ]
+    }
+  ],
+  "wardrobe_female": [
+    {
+      "id": "gold_body_chain",
+      "label": "Gold Body Chain Wrap",
+      "booru": "gold body chain, sheer wrap, hip jewels",
+      "prose": "A gold body chain over a sheer wrap, hip jewels catching torchlight on warm skin."
+    },
+    {
+      "id": "emerald_silk_wrap",
+      "label": "Emerald Silk Wrap",
+      "booru": "emerald silk wrap, gold collar, bare thigh",
+      "prose": "An emerald silk wrap, a gold collar, and one bare thigh, the cloth barely closed."
+    },
+    {
+      "id": "jeweled_bandeau",
+      "label": "Jeweled Bandeau and Loin",
+      "booru": "jeweled bandeau, silk loincloth, arm cuffs",
+      "prose": "A jeweled bandeau, a short silk loincloth, and gold arm cuffs, ceremonial and barely there."
+    },
+    {
+      "id": "gold_hip_chain",
+      "label": "Gold Hip Chain Skirt",
+      "booru": "gold hip chain, sheer skirt, bare midriff",
+      "prose": "A gold hip chain over a sheer skirt, bare midriff, coins chiming at every step."
+    },
+    {
+      "id": "coin_necklace_loin",
+      "label": "Coin Necklace and Loin",
+      "booru": "coin necklace, silk loin, bare shoulders",
+      "prose": "A heavy coin necklace, a silk loin cloth, and bare shoulders in the sun shaft."
+    },
+    {
+      "id": "open_gold_robe",
+      "label": "Open Gold Robe",
+      "booru": "open gold robe, body chain, bare chest",
+      "prose": "An open gold robe over a body chain, bare chest, the robe more frame than cover."
+    },
+    {
+      "id": "wet_silk_wrap",
+      "label": "Wet Waterfall Silk",
+      "booru": "wet silk wrap, gold cuff, damp skin",
+      "prose": "A wet silk wrap clinging after the pool, one gold cuff, damp skin shining.",
+      "requires": [
+        "fog"
+      ]
+    },
+    {
+      "id": "ceremonial_top",
+      "label": "Minimal Ceremonial Top",
+      "booru": "ceremonial top, jeweled belt, bare legs",
+      "prose": "A minimal ceremonial top, a jeweled belt, and long bare legs against the treasure."
+    },
+    {
+      "id": "nude_coin_necklace",
+      "label": "Nude Coin Necklace",
+      "booru": "nude, coin necklace, bare skin",
+      "prose": "Completely nude on the coins, only a heavy coin necklace left on bare skin."
+    },
+    {
+      "id": "nude_arm_cuffs",
+      "label": "Nude Gold Arm Cuffs",
+      "booru": "nude, gold arm cuffs, bare skin",
+      "prose": "Nude with gold arm cuffs only, reclining where the treasure mound rises."
+    },
+    {
+      "id": "nude_jeweled_collar",
+      "label": "Nude Jeweled Collar",
+      "booru": "nude, jeweled collar, gold coins",
+      "prose": "Nude with a jeweled collar, gold coins shifting under bare hips and thighs."
+    },
+    {
+      "id": "nude_hip_chain",
+      "label": "Nude Hip Chain Only",
+      "booru": "nude, hip chain, bare feet",
+      "prose": "Nude with only a hip chain and bare feet on the warm temple stone."
+    },
+    {
+      "id": "topless_loin",
+      "label": "Topless Silk Loincloth",
+      "booru": "topless, silk loincloth, gold collar",
+      "prose": "Topless in a silk loincloth and gold collar, the ceremonial top left on the dais.",
+      "requires": [
+        "fixture:treasure_dais"
+      ]
+    },
+    {
+      "id": "bottomless_collar",
+      "label": "Bottomless Gold Collar",
+      "booru": "bottomless, gold collar, arm cuffs",
+      "prose": "Bottomless with a gold collar and arm cuffs, nothing covering hips or thighs."
+    },
+    {
+      "id": "nude_anklets",
+      "label": "Nude Gold Anklets",
+      "booru": "nude, gold anklets, bare skin",
+      "prose": "Nude except for gold anklets, skin warmed by torchlight and sun."
+    },
+    {
+      "id": "nude_emerald_drape",
+      "label": "Nude Emerald Drape Open",
+      "booru": "nude, emerald drape open, cuffs",
+      "prose": "Nude under an emerald drape worn fully open, cuffs the only hard gleam on skin."
+    }
+  ],
+  "wardrobe_male": [
+    {
+      "id": "open_gold_wrap",
+      "label": "Open Gold Wrap",
+      "booru": "open gold wrap, bare chest, hip cloth",
+      "prose": "An open gold wrap over a bare chest and a short hip cloth, temple gold on skin."
+    },
+    {
+      "id": "linen_kilt_collar",
+      "label": "Linen Kilt and Collar",
+      "booru": "loose linen kilt, gold collar, bare chest",
+      "prose": "A loose linen kilt, a gold collar, and a bare chest in the sun-shaft altar light.",
+      "requires": [
+        "day"
+      ]
+    },
+    {
+      "id": "wet_wrap_male",
+      "label": "Wet Silk Wrap",
+      "booru": "wet silk wrap, damp skin, gold cuff",
+      "prose": "A wet silk wrap at the hips, damp skin, and one gold cuff after the waterfall pool.",
+      "requires": [
+        "fog"
+      ]
+    },
+    {
+      "id": "half_robe_belt",
+      "label": "Half Robe and Jeweled Belt",
+      "booru": "half robe, jeweled belt, bare legs",
+      "prose": "A half-fallen robe, a jeweled belt, and bare legs on the coin-strewn rugs."
+    },
+    {
+      "id": "ceremonial_loin",
+      "label": "Ceremonial Loin and Torque",
+      "booru": "ceremonial loin, gold torque, bare chest",
+      "prose": "A ceremonial loin cloth, a gold torque, and a bare chest before the jade idols."
+    },
+    {
+      "id": "shirtless_cuffs",
+      "label": "Shirtless Gold Cuffs",
+      "booru": "shirtless, gold collar, arm cuffs",
+      "prose": "Shirtless with a gold collar and arm cuffs, the wrap discarded on the dais.",
+      "requires": [
+        "fixture:treasure_dais"
+      ]
+    },
+    {
+      "id": "bottomless_wrap",
+      "label": "Bottomless Open Wrap",
+      "booru": "bottomless, open wrap, gold belt",
+      "prose": "Bottomless in an open wrap and a gold belt, hips bare in the treasure vault."
+    },
+    {
+      "id": "nude_torque",
+      "label": "Nude Gold Torque",
+      "booru": "nude, gold torque, bare skin",
+      "prose": "Nude with a gold torque only, bare skin against mounds of coins."
+    },
+    {
+      "id": "nude_cuffs_feet",
+      "label": "Nude Cuffs and Bare Feet",
+      "booru": "nude, arm cuffs, bare feet",
+      "prose": "Nude in arm cuffs and bare feet, standing in the turquoise pool light."
+    },
+    {
+      "id": "nude_chain_collar",
+      "label": "Nude Hip Chain and Collar",
+      "booru": "nude, hip chain, gold collar",
+      "prose": "Nude with a hip chain and gold collar, nothing else between skin and gold."
+    }
+  ],
+  "wardrobe_unisex": [
+    {
+      "id": "open_temple_robe",
+      "label": "Open Temple Robe",
+      "booru": "open temple robe, bare chest, gold sash",
+      "prose": "An open temple robe with a gold sash, bare chest and legs, worn as a loose frame."
+    },
+    {
+      "id": "sheer_gold_wrap",
+      "label": "Sheer Gold Wrap",
+      "booru": "sheer gold wrap, bare legs, collar",
+      "prose": "A sheer gold wrap, bare legs, and a collar, the cloth translucent in the sun shaft."
+    },
+    {
+      "id": "half_tied_silk",
+      "label": "Half-Tied Pool Silk",
+      "booru": "half-tied silk, damp skin, bare shoulders",
+      "prose": "Half-tied silk over damp skin and bare shoulders at the waterfall lip.",
+      "requires": [
+        "fog"
+      ]
+    },
+    {
+      "id": "nude_collar_cuffs",
+      "label": "Nude Collar and Cuffs",
+      "booru": "nude, gold collar, arm cuffs",
+      "prose": "Nude with a gold collar and arm cuffs, treasure light on every curve."
+    },
+    {
+      "id": "nude_anklets_uni",
+      "label": "Nude Jeweled Anklets",
+      "booru": "nude, jeweled anklets, bare skin",
+      "prose": "Nude with jeweled anklets only, bare skin warm against stone and coin."
+    },
+    {
+      "id": "nude_chain_cuffs",
+      "label": "Nude Hip Chain and Cuffs",
+      "booru": "nude, hip chain, wrist cuffs",
+      "prose": "Nude with a hip chain and wrist cuffs, accessories and nothing more."
+    }
+  ],
+  "props_held_items": [
+    {
+      "id": "held_coin",
+      "label": "Heavy Gold Coin",
+      "booru": "holding gold coin, treasure",
+      "prose": "holding a heavy gold coin between two fingers",
+      "requires": [
+        "fixture:coin_zone"
+      ]
+    },
+    {
+      "id": "held_idol",
+      "label": "Small Jade Idol",
+      "booru": "holding jade idol, small",
+      "prose": "holding a small jade idol in one palm",
+      "requires": [
+        "fixture:jade_sanctum"
+      ]
+    },
+    {
+      "id": "held_goblet",
+      "label": "Gold Goblet",
+      "booru": "holding gold goblet, wine",
+      "prose": "holding a gold goblet of dark wine"
+    },
+    {
+      "id": "held_silk",
+      "label": "Folded Emerald Silk",
+      "booru": "holding emerald silk, folded",
+      "prose": "holding a folded length of emerald silk"
+    },
+    {
+      "id": "held_oil",
+      "label": "Scented Body Oil",
+      "booru": "holding body oil, vial",
+      "prose": "holding a small vial of scented body oil"
+    },
+    {
+      "id": "held_grapes",
+      "label": "Grape Cluster",
+      "booru": "holding grape cluster, fruit",
+      "prose": "holding a ripe grape cluster in one hand"
+    },
+    {
+      "id": "held_cuff",
+      "label": "Jeweled Gold Cuff",
+      "booru": "holding gold cuff, jeweled",
+      "prose": "holding a jeweled gold cuff loosely"
+    },
+    {
+      "id": "held_incense",
+      "label": "Incense Stick",
+      "booru": "holding incense stick, smoke",
+      "prose": "holding a slim incense stick with a thin thread of smoke"
+    },
+    {
+      "id": "held_chain",
+      "label": "Gold Body Chain",
+      "booru": "holding gold chain, jewelry",
+      "prose": "holding a gold body chain draped over the fingers"
+    }
+  ],
+  "scenarios": {
+    "solo": [
+      {
+        "id": "solo_coin_recline",
+        "label": "Coin Mound Recline",
+        "roles": [
+          {
+            "boxes": [
+              0.12,
+              0.34,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, reclining, jewelry, seductive smile, bare shoulders",
+            "prose": "A consenting adult reclines on a mound of gold coins in body jewelry, one knee raised, smiling with slow heat."
+          }
+        ],
+        "requires": [
+          "fixture:coin_vault"
+        ]
+      },
+      {
+        "id": "solo_falls_slip",
+        "label": "Waterfall Silk Slip",
+        "roles": [
+          {
+            "boxes": [
+              0.22,
+              0.08,
+              0.76,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, wet silk, looking back, seductive",
+            "prose": "A consenting adult stands at the turquoise pool, wet silk slipping off one shoulder, looking back through the spray."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      },
+      {
+        "id": "solo_sun_pose",
+        "label": "Sun-Shaft Gold Pose",
+        "roles": [
+          {
+            "boxes": [
+              0.24,
+              0.06,
+              0.76,
+              0.96
+            ],
+            "allow_prop": true,
+            "booru": "1person, standing, silk wrap, sunlit, seductive",
+            "prose": "A consenting adult stands in the sun shaft, a sheer wrap barely closed, gold light on bare skin."
+          }
+        ],
+        "requires": [
+          "day"
+        ]
+      },
+      {
+        "id": "solo_dais_lounge",
+        "label": "Treasure Dais Lounge",
+        "roles": [
+          {
+            "boxes": [
+              0.14,
+              0.32,
+              0.86,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, reclining, loincloth, seductive, eye contact",
+            "prose": "A consenting adult lounges on the treasure dais in a minimal loincloth, holding eye contact with a hungry smile."
+          }
+        ],
+        "requires": [
+          "fixture:treasure_dais"
+        ]
+      },
+      {
+        "id": "solo_altar_adjust",
+        "label": "Altar Jewelry Tease",
+        "roles": [
+          {
+            "boxes": [
+              0.2,
+              0.08,
+              0.78,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, jewelry, adjusting, seductive",
+            "prose": "A consenting adult stands by the altar, slowly settling a gold collar, wrap falling open as they smile."
+          }
+        ],
+        "requires": [
+          "day"
+        ]
+      },
+      {
+        "id": "solo_pool_edge",
+        "label": "Pool Edge Glance",
+        "roles": [
+          {
+            "boxes": [
+              0.18,
+              0.22,
+              0.8,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, wet skin, looking back, seductive",
+            "prose": "A consenting adult sits on the wet stone lip of the pool, glancing back, silk clinging and half undone."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      },
+      {
+        "id": "solo_coin_touch",
+        "label": "Coin Mound Masturbation",
+        "roles": [
+          {
+            "boxes": [
+              0.12,
+              0.34,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, masturbation, lying, spread legs",
+            "prose": "A consenting adult lies on the gold coins, thighs open, rubbing in an explicit rhythm among the treasure."
+          }
+        ],
+        "requires": [
+          "fixture:coin_coin_zone"
+        ]
+      },
+      {
+        "id": "solo_pool_finger",
+        "label": "Waterfall Pool Fingering",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.28,
+              0.84,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, fingering, sitting, spread legs",
+            "prose": "A consenting adult sits in the turquoise pool, legs apart, fingers working in explicit self-pleasure."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      },
+      {
+        "id": "solo_dais_climax",
+        "label": "Dais Explicit Climax",
+        "roles": [
+          {
+            "boxes": [
+              0.14,
+              0.32,
+              0.86,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, masturbation, orgasm, reclining",
+            "prose": "A consenting adult reclines on the dais, jeweled cuffs still on, climaxing from their own explicit touch."
+          }
+        ],
+        "requires": [
+          "fixture:treasure_dais"
+        ]
+      },
+      {
+        "id": "solo_corridor_stand",
+        "label": "Torch Corridor Standing Touch",
+        "roles": [
+          {
+            "boxes": [
+              0.24,
+              0.08,
+              0.76,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, masturbation, standing, moaning",
+            "prose": "A consenting adult stands against the torchlit gold reliefs, one hand between their thighs, moaning through explicit masturbation."
+          }
+        ],
+        "requires": [
+          "fixture:torch_corridor"
+        ]
+      },
+      {
+        "id": "solo_alcove_sit",
+        "label": "Silk Alcove Fingering",
+        "roles": [
+          {
+            "boxes": [
+              0.18,
+              0.24,
+              0.82,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, fingering, sitting, moaning",
+            "prose": "A consenting adult sits on the silk daybed, knees wide, fingering themselves with a flushed moan."
+          }
+        ],
+        "requires": [
+          "fixture:coin_alcove"
+        ]
+      },
+      {
+        "id": "solo_coin_after",
+        "label": "Treasure Afterglow",
+        "roles": [
+          {
+            "boxes": [
+              0.12,
+              0.36,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, after_sex, cum, lying",
+            "prose": "A consenting adult lies across the coins in afterglow, skin flushed, a visible sheen of cum on the stomach."
+          }
+        ],
+        "requires": [
+          "fixture:coin_zone"
+        ]
+      }
+    ],
+    "duo": [
+      {
+        "id": "duo_coin_embrace",
+        "label": "Coin Mound Embrace",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.28,
+              0.58,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, reclining, embrace, jewelry, seductive",
+            "prose": "A consenting adult reclines on the coins, drawing a partner down into a slow jeweled embrace."
+          },
+          {
+            "boxes": [
+              0.36,
+              0.14,
+              0.9,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, kneeling, embrace, kiss, seductive",
+            "prose": "A consenting adult kneels over their partner on the treasure, kissing with unhurried heat."
+          }
+        ],
+        "requires": [
+          "fixture:coin_coin_zone"
+        ]
+      },
+      {
+        "id": "duo_falls_kiss",
+        "label": "Waterfall Pool Kiss",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.12,
+              0.52,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, kiss, wet skin, seductive",
+            "prose": "A consenting adult stands in the waterfall pool, wet silk open, kissing deeply."
+          },
+          {
+            "boxes": [
+              0.42,
+              0.1,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, kiss, pinning, seductive",
+            "prose": "A consenting adult presses a partner to the wet stone, kissing with hungry temple-night heat."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      },
+      {
+        "id": "duo_jewel_help",
+        "label": "Jewelry Unwrap Assist",
+        "roles": [
+          {
+            "boxes": [
+              0.06,
+              0.08,
+              0.5,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, undressing, assisted, seductive",
+            "prose": "A consenting adult stands in the sanctum while a partner loosens a gold body chain."
+          },
+          {
+            "boxes": [
+              0.46,
+              0.1,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, undressing partner, smirk, close",
+            "prose": "A consenting adult stands close, slipping silk and chain aside with a knowing smirk."
+          }
+        ],
+        "requires": [
+          "fixture:jade_sanctum"
+        ]
+      },
+      {
+        "id": "duo_silk_share",
+        "label": "Shared Emerald Silk",
+        "roles": [
+          {
+            "boxes": [
+              0.1,
+              0.08,
+              0.55,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, shared silk, embrace, seductive",
+            "prose": "A consenting adult wraps shared emerald silk around a partner in the draped chamber."
+          },
+          {
+            "boxes": [
+              0.42,
+              0.1,
+              0.9,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, shared silk, kiss, seductive",
+            "prose": "A consenting adult nestles in the shared silk, kissing along a partner's jaw."
+          }
+        ],
+        "requires": [
+          "fixture:emerald_chamber"
+        ]
+      },
+      {
+        "id": "duo_altar_lean",
+        "label": "Altar Close Lean",
+        "roles": [
+          {
+            "boxes": [
+              0.06,
+              0.14,
+              0.5,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, leaning forward, close, seductive, eye contact",
+            "prose": "A consenting adult leans on the sunlit altar, wrap open, holding a partner's gaze."
+          },
+          {
+            "boxes": [
+              0.48,
+              0.12,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, close, hand on waist, seductive",
+            "prose": "A consenting adult stands at the altar, one hand at a bare waist, smiling with intent."
+          }
+        ],
+        "requires": [
+          "day"
+        ]
+      },
+      {
+        "id": "duo_pool_caress",
+        "label": "Pool Edge Caress",
+        "roles": [
+          {
+            "boxes": [
+              0.1,
+              0.32,
+              0.62,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, caress, wet, seductive",
+            "prose": "A consenting adult sits on the pool edge, topless, while a partner's hands wander slowly."
+          },
+          {
+            "boxes": [
+              0.4,
+              0.16,
+              0.92,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, kneeling, caress, wet skin, seductive",
+            "prose": "A consenting adult kneels in the shallows, caressing wet skin with teasing strokes."
+          }
+        ],
+        "requires": [
+          "fixture:falls_moon_zone"
+        ]
+      },
+      {
+        "id": "duo_coin_oral",
+        "label": "Treasure Vault Oral",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.28,
+              0.82,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lying, receiving oral, moaning",
+            "prose": "A consenting adult lies on the gold coins, thighs open, moaning through explicit oral sex."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.46,
+              0.74,
+              0.98
+            ],
+            "allow_prop": false,
+            "booru": "1person, oral, cunnilingus, kneeling",
+            "prose": "A consenting adult kneels between a partner's thighs, mouth busy in explicit cunnilingus on the coins."
+          }
+        ],
+        "requires": [
+          "fixture:coin_zone"
+        ]
+      },
+      {
+        "id": "duo_cowgirl_treasure",
+        "label": "Treasure Dais Cowgirl",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.42,
+              0.84,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lying, vaginal, cowgirl_position",
+            "prose": "A consenting adult lies on the treasure dais, taking a partner in explicit vaginal sex."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.12,
+              0.74,
+              0.78
+            ],
+            "allow_prop": false,
+            "booru": "1person, cowgirl_position, vaginal, straddling",
+            "prose": "A consenting adult straddles their partner in gold cuffs, riding in explicit cowgirl."
+          }
+        ],
+        "requires": [
+          "fixture:treasure_dais"
+        ]
+      },
+      {
+        "id": "duo_doggy_dais",
+        "label": "Dais Edge Doggystyle",
+        "roles": [
+          {
+            "boxes": [
+              0.06,
+              0.28,
+              0.62,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, bent over, vaginal",
+            "prose": "A consenting adult bends over the dais edge, back arched, taking explicit vaginal sex from behind."
+          },
+          {
+            "boxes": [
+              0.4,
+              0.18,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, standing, vaginal",
+            "prose": "A consenting adult stands behind their partner, gripping hips and thrusting in explicit doggystyle."
+          }
+        ],
+        "requires": [
+          "fixture:treasure_dais"
+        ]
+      },
+      {
+        "id": "duo_missionary_silk",
+        "label": "Silk Daybed Missionary",
+        "roles": [
+          {
+            "boxes": [
+              0.12,
+              0.38,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, missionary, lying, vaginal",
+            "prose": "A consenting adult lies on the silk daybed, legs wrapped around a partner during explicit missionary sex."
+          },
+          {
+            "boxes": [
+              0.2,
+              0.14,
+              0.8,
+              0.78
+            ],
+            "allow_prop": false,
+            "booru": "1person, missionary, vaginal, thrusting",
+            "prose": "A consenting adult braces over their partner, driving into them in a deep explicit missionary rhythm."
+          }
+        ],
+        "requires": [
+          "fixture:coin_alcove"
+        ]
+      },
+      {
+        "id": "duo_falls_stand",
+        "label": "Waterfall Standing Sex",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.1,
+              0.62,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing sex, against stone, vaginal",
+            "prose": "A consenting adult is held against wet stone under the waterfall, taking explicit standing vaginal sex."
+          },
+          {
+            "boxes": [
+              0.36,
+              0.08,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing sex, vaginal, thrusting",
+            "prose": "A consenting adult stands in the spray, thrusting up into a partner in explicit standing sex."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      },
+      {
+        "id": "duo_anal_coins",
+        "label": "Coin Vault Anal",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.3,
+              0.64,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, anal, doggystyle, bent over",
+            "prose": "A consenting adult bends over a coin mound, moaning as a partner takes them in explicit anal sex."
+          },
+          {
+            "boxes": [
+              0.42,
+              0.16,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, anal, doggystyle, thrusting",
+            "prose": "A consenting adult grips their partner's hips and thrusts in a steady explicit anal rhythm among the gold."
+          }
+        ],
+        "requires": [
+          "fixture:coin_vault"
+        ]
+      }
+    ],
+    "trio": [
+      {
+        "id": "trio_vault_tease",
+        "label": "Vault Three-Way Tease",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.08,
+              0.34,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, undressing, seductive, smile",
+            "prose": "A consenting adult lets a silk wrap fall in the coin vault, smiling at the other two."
+          },
+          {
+            "boxes": [
+              0.33,
+              0.08,
+              0.67,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, jewelry, seductive, looking aside",
+            "prose": "A consenting adult stands in gold body jewelry, glancing aside with teasing heat."
+          },
+          {
+            "boxes": [
+              0.66,
+              0.08,
+              0.98,
+              0.96
+            ],
+            "allow_prop": true,
+            "booru": "1person, standing, silk wrap, torchlit, seductive",
+            "prose": "A consenting adult stands in a sheer wrap in the torchlight, enjoying the temple tension."
+          }
+        ],
+        "requires": [
+          "fixture:coin_vault"
+        ]
+      },
+      {
+        "id": "trio_falls_close",
+        "label": "Waterfall Three Close",
+        "roles": [
+          {
+            "boxes": [
+              0.04,
+              0.12,
+              0.4,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, embrace, kiss, seductive",
+            "prose": "A consenting adult kisses one partner under the waterfall while a third presses close."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.1,
+              0.7,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, embrace, caress, wet",
+            "prose": "A consenting adult stands between two partners in the pool, hands wandering in a slow tease."
+          },
+          {
+            "boxes": [
+              0.58,
+              0.12,
+              0.96,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, close, hand on waist, seductive",
+            "prose": "A consenting adult leans in from the spray, hand at a bare waist, sharing the pool heat."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      },
+      {
+        "id": "trio_dais_lap",
+        "label": "Dais Lap Tease",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.36,
+              0.62,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, lap, caress, seductive",
+            "prose": "A consenting adult sits on the treasure dais with a partner in their lap, silk half open."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.12,
+              0.66,
+              0.7
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, straddling, kiss, seductive",
+            "prose": "A consenting adult straddles a partner's lap, kissing, jeweled belt the only thing left low."
+          },
+          {
+            "boxes": [
+              0.58,
+              0.1,
+              0.96,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, caress, topless, seductive",
+            "prose": "A consenting adult stands close, topless in gold cuffs, stroking the pair with teasing hands."
+          }
+        ],
+        "requires": [
+          "fixture:treasure_dais"
+        ]
+      },
+      {
+        "id": "trio_coin_oral",
+        "label": "Coin Vault Oral Threesome",
+        "roles": [
+          {
+            "boxes": [
+              0.18,
+              0.26,
+              0.64,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, receiving oral, moaning",
+            "prose": "A consenting adult sits on a coin pile, moaning while receiving explicit oral sex."
+          },
+          {
+            "boxes": [
+              0.1,
+              0.48,
+              0.55,
+              0.98
+            ],
+            "allow_prop": false,
+            "booru": "1person, oral, fellatio, kneeling",
+            "prose": "A consenting adult kneels on the coins, mouth busy in explicit fellatio, one hand on a third partner."
+          },
+          {
+            "boxes": [
+              0.52,
+              0.08,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, kiss, handjob",
+            "prose": "A consenting adult stands beside the pile, kissing the seated partner while receiving an explicit handjob."
+          }
+        ],
+        "requires": [
+          "fixture:coin_vault"
+        ]
+      },
+      {
+        "id": "trio_ride_falls",
+        "label": "Pool Edge Ride and Oral",
+        "roles": [
+          {
+            "boxes": [
+              0.05,
+              0.42,
+              0.72,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lying, vaginal, group_sex",
+            "prose": "A consenting adult lies at the pool edge, taking explicit vaginal sex while the others press close."
+          },
+          {
+            "boxes": [
+              0.22,
+              0.14,
+              0.62,
+              0.7
+            ],
+            "allow_prop": false,
+            "booru": "1person, cowgirl_position, vaginal, oral",
+            "prose": "A consenting adult rides in explicit cowgirl, leaning aside to give oral to the third partner."
+          },
+          {
+            "boxes": [
+              0.55,
+              0.08,
+              0.96,
+              0.78
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, receiving oral, group_sex",
+            "prose": "A consenting adult stands at the pool lip, receiving explicit oral while the pair keeps moving."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      },
+      {
+        "id": "trio_dais_doggy",
+        "label": "Dais Doggy and Oral",
+        "roles": [
+          {
+            "boxes": [
+              0.04,
+              0.32,
+              0.58,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, oral, bent over",
+            "prose": "A consenting adult bends over the treasure dais, taking sex from behind while giving explicit oral."
+          },
+          {
+            "boxes": [
+              0.36,
+              0.18,
+              0.78,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, vaginal, thrusting",
+            "prose": "A consenting adult thrusts in explicit doggystyle, hands firm on a partner's hips among the coins."
+          },
+          {
+            "boxes": [
+              0.5,
+              0.06,
+              0.96,
+              0.64
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, receiving oral, group_sex",
+            "prose": "A consenting adult stands at the dais end, receiving explicit oral from the partner bent over."
+          }
+        ],
+        "requires": [
+          "fixture:treasure_dais"
+        ]
+      }
+    ],
+    "quad": [
+      {
+        "id": "quad_vault_undress",
+        "label": "Treasure Circle Undress",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.08,
+              0.26,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, undressing, seductive, smile",
+            "prose": "A consenting adult lets a silk wrap fall in a treasure-circle tease, smiling at the others."
+          },
+          {
+            "boxes": [
+              0.26,
+              0.08,
+              0.5,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, jewelry, seductive, looking aside",
+            "prose": "A consenting adult stands in gold body jewelry, glancing aside with flushed heat."
+          },
+          {
+            "boxes": [
+              0.5,
+              0.08,
+              0.74,
+              0.96
+            ],
+            "allow_prop": true,
+            "booru": "1person, standing, silk wrap, torchlit, seductive",
+            "prose": "A consenting adult stands torchlit in a sheer wrap, enjoying the temple celebration."
+          },
+          {
+            "boxes": [
+              0.74,
+              0.08,
+              0.98,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, loincloth, seductive, eye contact",
+            "prose": "A consenting adult holds a partner's gaze, loincloth low, sharing the group tease."
+          }
+        ],
+        "requires": [
+          "fixture:coin_vault"
+        ]
+      },
+      {
+        "id": "quad_pool_lounge",
+        "label": "Courtyard Pool Lounge",
+        "roles": [
+          {
+            "boxes": [
+              0.04,
+              0.4,
+              0.4,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, reclining, topless, seductive, smile",
+            "prose": "A consenting adult reclines topless at the moonlit pool, smiling at the gathered lovers."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.16,
+              0.62,
+              0.72
+            ],
+            "allow_prop": false,
+            "booru": "1person, kneeling, caress, topless, seductive",
+            "prose": "A consenting adult kneels close, topless in gold cuffs, trailing a slow caress."
+          },
+          {
+            "boxes": [
+              0.48,
+              0.38,
+              0.82,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, lap, kiss, seductive",
+            "prose": "A consenting adult sits at the pool edge, kissing a partner with silk peeled low."
+          },
+          {
+            "boxes": [
+              0.7,
+              0.08,
+              0.98,
+              0.96
+            ],
+            "allow_prop": true,
+            "booru": "1person, standing, jewelry, watching, seductive",
+            "prose": "A consenting adult stands in body jewelry, watching the pool lounge with a hungry smile."
+          }
+        ],
+        "requires": [
+          "clear"
+        ]
+      },
+      {
+        "id": "quad_vault_orgy",
+        "label": "Treasure Vault Orgy",
+        "roles": [
+          {
+            "boxes": [
+              0.06,
+              0.42,
+              0.52,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lying, vaginal, group_sex",
+            "prose": "A consenting adult lies on the coins, taking explicit vaginal sex in the temple group."
+          },
+          {
+            "boxes": [
+              0.22,
+              0.14,
+              0.58,
+              0.68
+            ],
+            "allow_prop": false,
+            "booru": "1person, cowgirl_position, vaginal, group_sex",
+            "prose": "A consenting adult rides in explicit cowgirl, gold cuffs on, hips working in the foursome."
+          },
+          {
+            "boxes": [
+              0.48,
+              0.36,
+              0.86,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, oral, fellatio, kneeling",
+            "prose": "A consenting adult kneels on the coins, giving explicit fellatio while the others keep moving."
+          },
+          {
+            "boxes": [
+              0.6,
+              0.06,
+              0.96,
+              0.62
+            ],
+            "allow_prop": false,
+            "booru": "1person, standing, receiving oral, group_sex",
+            "prose": "A consenting adult stands in the vault, receiving explicit oral in the celebration foursome."
+          }
+        ],
+        "requires": [
+          "fixture:treasure_hall"
+        ]
+      },
+      {
+        "id": "quad_falls_foursome",
+        "label": "Waterfall Foursome",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.32,
+              0.42,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, bent over, group_sex",
+            "prose": "A consenting adult bends over the pool lip, taking explicit sex in the waterfall foursome."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.16,
+              0.58,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, anal, thrusting",
+            "prose": "A consenting adult thrusts in explicit anal doggystyle, spray shining on bare skin."
+          },
+          {
+            "boxes": [
+              0.5,
+              0.4,
+              0.86,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lying, receiving oral, group_sex",
+            "prose": "A consenting adult lies on wet stone, legs open, receiving explicit oral."
+          },
+          {
+            "boxes": [
+              0.62,
+              0.18,
+              0.98,
+              0.74
+            ],
+            "allow_prop": false,
+            "booru": "1person, cunnilingus, kneeling, group_sex",
+            "prose": "A consenting adult kneels between open thighs, mouth busy in explicit cunnilingus."
+          }
+        ],
+        "requires": [
+          "fog"
+        ]
+      }
+    ]
+  }
+}

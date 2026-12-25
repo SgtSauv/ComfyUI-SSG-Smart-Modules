@@ -1,0 +1,86 @@
+[
+  {
+    "id": "model_omnibus_monolithic_split_none_default",
+    "module": "model_omnibus",
+    "title": "Monolithic vs. Split CLIP/VAE Slots & 'None' Default Behavior",
+    "keywords": [
+      "model omnibus",
+      "monolithic",
+      "split",
+      "clip",
+      "vae",
+      "audio vae",
+      "none",
+      "default",
+      "pathway a",
+      "auto-pairing",
+      "clip type",
+      "fp32",
+      "cpu offload",
+      "gguf",
+      "noclip"
+    ],
+    "symptoms": [
+      "Some of the 6 slots (CLIP 1-3, VAE, AUDIO) are dimmed or set to 'None'.",
+      "Split DiT / diffusion model or GGUF fails to load or outputs washed-out/broken colors.",
+      "Heavy text encoders (T5-XXL, Mistral, Gemma) exhaust VRAM.",
+      "Partial (_noCLIP / PixArt) checkpoint appears to lack text encoder or VAE."
+    ],
+    "checks": [
+      "Check which of the 6 slots light up (MODEL, CLIP 1, CLIP 2, CLIP 3, VAE, AUDIO) — unused slots dim automatically to prevent double-loading.",
+      "Check Model Weight Dtype (Default, fp8_e4m3fn, fp8_e5m2, fp16, bf16) and CLIP Type Override (leave AUTO unless an unusual merge needs one of the 25 loaders).",
+      "Look for MATCH and AUDIO VAE compatibility badges inside the Unified Split-Pane Tree Explorer."
+    ],
+    "recommended_settings": {
+      "slot_defaults": "All file selector slots (model_name, clip_name1, clip_name2, clip_name3, vae_name, audio_vae_name) default to 'None' (pick [None / Clear Slot] to clear any slot).",
+      "low_vram_encoders": "Set Text Encoder Device to 'CPU (Offload / Low VRAM)' for heavy encoders like T5-XXL, Mistral, or Gemma.",
+      "clip_type": "AUTO (recommended)."
+    },
+    "gotchas": [
+      "Pathway A auto-pairing automatically detects missing embedded CLIP/VAE inside partial checkpoints (such as _noCLIP or PixArt) and pairs external encoders/VAEs.",
+      "SSG Model Omnibus automatically forces FP32 on VAEs that artifact in FP16 (such as FLUX.2 and MOSS-Image VAEs).",
+      "Personal CLIP/VAE/Audio VAE pairings save automatically to model_pairings.json per checkpoint; click ↺ MATRIX or ? Hub Saved Overrides to reset."
+    ]
+  },
+  {
+    "id": "model_omnibus_family_detection_variants",
+    "module": "model_omnibus",
+    "title": "3-Tier Family Detection, Variant Badges & Sampling Guardrails",
+    "keywords": [
+      "model omnibus",
+      "family detection",
+      "architecture",
+      "wrong family",
+      "sidecar",
+      "safetensors",
+      "header",
+      "variant",
+      "lightning",
+      "turbo",
+      "distilled",
+      "fast",
+      "base",
+      "raw",
+      "sdxl_lightning",
+      "black screen"
+    ],
+    "symptoms": [
+      "Wrong model family detected, causing wrong dialect or LoRA compatibility filtering.",
+      "First-load Steps/CFG/Sampler seem clamped or different from a Civitai page.",
+      "Unsure what L / T / F / D / B / R badges mean in the folder tree."
+    ],
+    "checks": [
+      "Inspect the dedicated loaded-asset inspector tab in Advanced Settings to view detected architecture specs, full-word variant pill, and sidecar metadata.",
+      "Check whether a sibling .metadata.json or .civitai.info sidecar exists next to the model file (LoRA-Manager-first).",
+      "Check variant badges in the tree: L = Lightning, T = Turbo, F = Fast, D = Distilled, B = Base, R = Raw."
+    ],
+    "recommended_settings": {
+      "detection_priority": "Tier 1: .safetensors binary JSON header -> Tier 2: sibling .metadata.json / .civitai.info sidecar -> Tier 3: unified filename/folder-path fallback (then explicit hint or sdxl_base).",
+      "sdxl_lightning_guardrail": "Unstable SDE samplers automatically fall back to euler + sgm_uniform with CFG 1.0 to prevent Solo black screens."
+    },
+    "gotchas": [
+      "Variant-aware sidecar seeding keeps Turbo/Lightning/Distilled sampler hints separate from Base/Raw sections and never overwrites personal saved overrides.",
+      "Switching checkpoints or A-E banks broadcasts family_key and updates LoRA Toolbox, Lip Service, Copycat, Puppeteer, Hold My Beer, and Catfishin' automatically."
+    ]
+  }
+]

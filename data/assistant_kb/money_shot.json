@@ -1,0 +1,85 @@
+[
+  {
+    "id": "money_shot_disk_vs_preview_saving",
+    "module": "money_shot",
+    "title": "'disk' vs. 'preview' Mode, Dynamic Tokens & Export Settings",
+    "keywords": [
+      "money shot",
+      "money_shot",
+      "save_mode",
+      "disk",
+      "preview",
+      "save to disk",
+      "preview only",
+      "not saving",
+      "subfolder",
+      "filename_prefix",
+      "tokens",
+      "png",
+      "jpeg",
+      "webp",
+      "lossless",
+      "metadata",
+      "sanitize",
+      "scrubbed"
+    ],
+    "symptoms": [
+      "Images show on the node preview but are not saved to ComfyUI/output/ or have no .txt sidecar.",
+      "Saved files are missing workflow metadata or accidentally expose prompt data when shared.",
+      "Nested folders are not created as expected."
+    ],
+    "checks": [
+      "Check save_mode / HUD pill: SAVE ('disk') writes permanently to ComfyUI/output/<subfolder>/<prefix_subdirs>/; PREV ('preview') writes only to ComfyUI's temporary directory and skips disk saves and .txt sidecar writes.",
+      "Check filename_prefix (default SSG_%model%_%date:yyyyMMdd%) and subfolder — nested paths work in both fields and stray '..' segments are stripped safely.",
+      "Check Embed Metadata: YES (default ON; trims bulky preview/sidecar blobs and inactive bank slots) vs Sanitize: SCRUBBED (writes zero prompt/workflow metadata)."
+    ],
+    "recommended_settings": {
+      "save_mode": "'disk' (SAVE TO DISK) for archiving + sidecars; 'preview' (PREVIEW ONLY) for draft tests without filling disk.",
+      "formats": "PNG (Compression 0-9, default 4); WEBP (Quality 10-100, default 90, optional Lossless); JPEG (Quality 10-100, default 90).",
+      "tokens": "%model%, %counter% (or %counter:3%), %date:yyyy-MM-dd%, %date:yyyyMMdd%, %date:yyyyMMdd_HHmmss%, %date:yyyy-MM%, %date:dd%, %date:HHmmss%."
+    },
+    "gotchas": [
+      "When bypassed, Money Shot skips saving and passes the input image through unchanged with an empty filename string.",
+      "If %counter% is omitted from filename_prefix, Money Shot auto-appends _00001 sequence counters.",
+      "Fast Draft Mode targets the last active disk-save Money Shot while preserving preview-only checkpoints."
+    ]
+  },
+  {
+    "id": "money_shot_sidecar_chime_cleanup",
+    "module": "money_shot",
+    "title": ".txt Sidecar Report, Completion Chime & Post-Save Memory Cleanup",
+    "keywords": [
+      "money shot",
+      "money_shot",
+      "sidecar",
+      "txt",
+      "report",
+      "chime",
+      "mute",
+      "ram clean",
+      "vram clean",
+      "gc.collect",
+      "slow renders",
+      "assistant audit",
+      "video"
+    ],
+    "symptoms": [
+      "No .txt recipe file appears next to saved images.",
+      "Back-to-back renders suddenly reload models and feel much slower after saving.",
+      "Completion audio chime is too loud or unwanted."
+    ],
+    "checks": [
+      "Verify Sidecar .txt is toggled ON in Tab 2 (Format & Advanced) — it defaults OFF, and never writes when save_mode is 'preview'.",
+      "Check RAM Clean (gc.collect after save) and VRAM Clean (unload models & empty cache after save) checkboxes in Tab 2.",
+      "Check Chime toggle (default ON at 50% volume, 0%-100% in 5% steps)."
+    ],
+    "recommended_settings": {
+      "memory_cleanup": "Keep both RAM Clean and VRAM Clean OFF for normal daily runs so models stay warm in VRAM; enable only when troubleshooting, benchmarking, or on tight hardware.",
+      "sidecar_txt": "Enable when you want a human-readable recipe (model, solver, Hi-Res, FlowMatch/PAG/NAG, prompts, 3-tier LoRAs, Copycat/Puppeteer, HMB V8, Catfishin' 7-pass, Spit Shine, and up to 20 Smart Assistant audit lines)."
+    },
+    "gotchas": [
+      "On single-conditioning checkpoints, auto-zeroed negatives log specifically as 'Single-Cond Distilled UNet' vs 'Single-Cond DiT'.",
+      "Accepts both 4D still batches and 5D video frame batches, writing each frame cleanly while passing the original tensor through unmodified."
+    ]
+  }
+]

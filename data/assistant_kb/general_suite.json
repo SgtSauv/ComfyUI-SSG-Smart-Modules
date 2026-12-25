@@ -1,0 +1,84 @@
+[
+  {
+    "id": "general_suite_hard_vs_soft_bypass_bus",
+    "module": "general_suite",
+    "title": "Hard Bypass vs. Soft Bypass & 5-Lane Bus Network (B1-B5 / B0)",
+    "keywords": [
+      "bypass",
+      "hard bypass",
+      "soft bypass",
+      "mode 4",
+      "mute",
+      "smart socket",
+      "bus lane",
+      "b0",
+      "b1",
+      "b5",
+      "parked",
+      "smart hud",
+      "gate",
+      "scalar loop",
+      "vault",
+      "playback"
+    ],
+    "symptoms": [
+      "A module still seems active or disconnected after bypassing.",
+      "Upstream changes don't show up in a downstream render.",
+      "Two pipelines interfere with each other on the same workflow.",
+      "A bypassed SSGSmartGate loop still triggers an upstream branch."
+    ],
+    "checks": [
+      "Distinguish hard bypass vs soft bypass: Hard bypass sets LiteGraph node.mode === 4 (or disables/bypasses the paired SSGSmartSocket, detected by isSocketHardBypassed). Soft bypass toggles the module's internal bypass flag/HUD ACTIVE-BYPASS pill so the node executes cleanly as a passthrough while suppressing previews/side effects.",
+      "Check bus lane assignment (B1-B5 active radio channels, B0 Parked completely off the air).",
+      "Check if SSGSmartVault is locked in PLAYBACK (Mint Green), which serves cached latents and skips upstream edits."
+    ],
+    "recommended_settings": {
+      "separate_pipelines": "Put independent pipelines (e.g. image vs video or A/B comparison) on separate lanes (B1 vs B2) so signals never cross.",
+      "in_lane_variants": "Use each module's built-in A-E preset banks for variations inside one lane.",
+      "gate_scalars": "Always route loop INT/FLOAT scalars through SSGSmartGate TX/RX tracks — never wire an external scalar straight into a bypassed loop."
+    },
+    "gotchas": [
+      "On Mugshot, soft-bypass returns passthrough tensors and a zero mask while suppressing preview output; on Money Shot, soft-bypass skips saving and returns (image, '').",
+      "HUD border colors: Clean/Normal (paired & ready), Yellow (waiting for target_socket or lock), Orange (missing target / refresh / bus conflict), Red (missing file or dependency)."
+    ]
+  },
+  {
+    "id": "general_suite_matrix_reset_master_reset",
+    "module": "general_suite",
+    "title": "↺ MATRIX Per-Module Reset vs. Ctrl+Alt+Shift MASTER RESET & Model Matrix",
+    "keywords": [
+      "reset",
+      "matrix",
+      "master reset",
+      "ctrl+alt+shift",
+      "ctrl alt shift",
+      "model matrix",
+      "ssot",
+      "model_pairings.json",
+      "module_defaults.json",
+      "overrides",
+      "civitai",
+      "saved overrides",
+      "purge"
+    ],
+    "symptoms": [
+      "Want to undo saved checkpoint pairings or module defaults without deleting workflow nodes.",
+      "Unsure of the difference between ↺ RESET, ↺ MATRIX, and MASTER RESET.",
+      "New workflow remembers old settings from a previous session."
+    ],
+    "checks": [
+      "Use '↺ RESET' (top-right modal title bar) to reset ONLY the active bank/modal controls back to neutral defaults without touching saved telemetry overrides.",
+      "Use bold red '↺ MATRIX' (top-left modal header) to confirm and clear ONLY that module's saved per-checkpoint pairings or telemetry overrides back to its Central Model Matrix baseline.",
+      "Use 'Ctrl + Alt + Shift' while SSG Smart HUD is open: transforms the PURGE cluster into a pulsing red 'MASTER RESET' button."
+    ],
+    "recommended_settings": {
+      "inspect_overrides_ui": "Open ? Hub Document Viewer -> Saved Overrides -> Complete Reset to inspect or safely wipe overrides.",
+      "persistent_files": "ComfyUI/user/ssg_suite/telemetry/model_pairings.json (per-checkpoint pairings & sampler/detailer memory) and module_defaults.json (global/per-family defaults)."
+    },
+    "gotchas": [
+      "MASTER RESET wipes BOTH model_pairings.json and module_defaults.json, reloads the Central Model Matrix, and resets every SSG Pack 2 module in the active workflow back to fresh drop-in / Matrix defaults — without deleting nodes from your graph.",
+      "Resets do NOT delete saved A-E banks (stacks/), Build-a-Bae DNA characters (dna_chars/), custom themes (themes/), poses (poses/), or Choreographer video caches.",
+      "The Central Model Matrix provides baseline architecture defaults; Civitai metadata/sidecar fine-tune safeguards refine unseen checkpoints without overriding values you manually locked."
+    ]
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "description": "Hard-coded 6-angle character reference sheet presets across 4 prompt dialect families.",
+  "angle_order": [
+    "01_front_full",
+    "02_three_quarter_full",
+    "03_side_full",
+    "04_rear_full",
+    "05_waist_up_happy",
+    "06_face_closeup_stern"
+  ],
+  "dialects": {
+    "danbooru_tags": {
+      "label": "Danbooru Tags (Illustrious / NoobAI / Pony)",
+      "default_negative": "worst quality, low quality, blurry, jpeg artifacts, multiple people, 2girls, 2boys, crowd, cluttered background, cropped head, cut off feet, text, watermark, signature, extra limbs, bad anatomy",
+      "angles": [
+        {
+          "angle_id": "01_front_full",
+          "label": "Front Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body, straight-on, standing, facing viewer, neutral expression, resting face, arms at sides, relaxed posture, simple neutral gray studio backdrop, seamless studio background, even softbox studio lighting, crisp focus, character reference sheet",
+          "negative": "worst quality, low quality, blurry, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs, bad anatomy"
+        },
+        {
+          "angle_id": "02_three_quarter_full",
+          "label": "Three-Quarter 45° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body, three-quarter view, 45 degree angle, standing, relaxed stance, neutral expression, resting face, looking forward, clear outfit details, simple neutral gray studio backdrop, seamless studio background, soft directional studio lighting, crisp focus",
+          "negative": "worst quality, low quality, blurry, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs, bad anatomy"
+        },
+        {
+          "angle_id": "03_side_full",
+          "label": "Side Profile 90° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body, profile, 90 degree side view, standing straight, clean lit side profile, clear facial profile, relaxed arms, neutral expression, simple neutral gray studio backdrop, seamless studio background, even studio lighting, sharp focus",
+          "negative": "worst quality, low quality, blurry, backlit dark figure, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs, bad anatomy"
+        },
+        {
+          "angle_id": "04_rear_full",
+          "label": "Rear Back Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body, from behind, back view, standing naturally, clear hairstyle from behind, shoulders, full back outfit details, wings and back accessories visible, simple neutral gray studio backdrop, seamless studio background, balanced even studio lighting, sharp focus",
+          "negative": "worst quality, low quality, blurry, looking back, front view, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs, bad anatomy"
+        },
+        {
+          "angle_id": "05_waist_up_happy",
+          "label": "Waist-Up Happy Portrait",
+          "copycat_mode": "Face",
+          "prompt": "solo, upper body, waist up, editorial portrait, looking at viewer, happy expression, warm genuine smile, bright eyes, relaxed shoulders, clear upper wardrobe detail, simple neutral gray studio backdrop, seamless studio background, clean beauty studio lighting, sharp focus",
+          "negative": "worst quality, low quality, blurry, sad, angry, frown, multiple people, cluttered background, text, watermark, extra limbs, bad anatomy"
+        },
+        {
+          "angle_id": "06_face_closeup_stern",
+          "label": "Face Close-Up Stern",
+          "copycat_mode": "Face",
+          "prompt": "solo, portrait, close-up, tight cropped head and face, looking at viewer, stern expression, annoyed expression, slightly angry, subtle furrowed brow, narrowed eyes, slight mouth tension, crisp facial features, simple neutral gray studio backdrop, clean studio key lighting, sharp focus",
+          "negative": "worst quality, low quality, blurry, smiling, laughing, happy, multiple people, cluttered background, cropped chin, text, watermark, bad anatomy"
+        }
+      ]
+    },
+    "sdxl_prose": {
+      "label": "SDXL Prose (SDXL / Juggernaut / Photoreal)",
+      "default_negative": "lowres, blurry, worst quality, low quality, multiple people, cluttered background, cropped head, cut off feet, text, watermark, signature, deformed hands, extra limbs, bad anatomy",
+      "angles": [
+        {
+          "angle_id": "01_front_full",
+          "label": "Front Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "single subject, full body forward character reference photograph standing straight facing camera directly, neutral resting facial expression, relaxed natural arms, head to toe fully visible, clean neutral gray studio seamless backdrop, even softbox studio lighting, sharp natural detail",
+          "negative": "lowres, blurry, worst quality, multiple people, cluttered background, cropped head, cut off feet, text, watermark, deformed hands, extra limbs"
+        },
+        {
+          "angle_id": "02_three_quarter_full",
+          "label": "Three-Quarter 45° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "single subject, full body three-quarter 45-degree angle character reference photograph, neutral resting facial expression, relaxed natural stance showing full outfit proportions head to toe, clean neutral gray studio seamless backdrop, soft directional studio lighting, crisp focus",
+          "negative": "lowres, blurry, worst quality, multiple people, cluttered background, cropped head, cut off feet, text, watermark, deformed hands, extra limbs"
+        },
+        {
+          "angle_id": "03_side_full",
+          "label": "Side Profile 90° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "single subject, full body crisp 90-degree side profile reference photograph, clean brightly lit profile view showing clear facial nose and jaw profile and full side wardrobe head to toe, neutral resting expression, neutral gray studio seamless backdrop, even studio lighting, sharp focus",
+          "negative": "lowres, blurry, worst quality, dark shadow figure, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs"
+        },
+        {
+          "angle_id": "04_rear_full",
+          "label": "Rear Back Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "single subject, full body rear back view reference photograph from head to toe, clearly displaying hairstyle from behind, shoulders, and full back outfit details including any wings or back gear, clean neutral gray studio seamless backdrop, balanced studio lighting, sharp detail",
+          "negative": "lowres, blurry, worst quality, facing front, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs"
+        },
+        {
+          "angle_id": "05_waist_up_happy",
+          "label": "Waist-Up Happy Portrait",
+          "copycat_mode": "Face",
+          "prompt": "single subject, waist-up editorial studio portrait facing camera, happy warm smiling expression with relaxed eyes and natural warmth, clear upper wardrobe texture, neutral gray studio seamless backdrop, clean studio beauty key lighting, crisp skin and hair detail",
+          "negative": "lowres, blurry, worst quality, frown, angry, sad, multiple people, cluttered background, text, watermark, deformed hands"
+        },
+        {
+          "angle_id": "06_face_closeup_stern",
+          "label": "Face Close-Up Stern",
+          "copycat_mode": "Face",
+          "prompt": "single subject, tight cropped head-and-face close-up studio portrait facing camera, stern annoyed slightly angry expression with subtle furrowed brow, narrowed eyes, and firm mouth tension, crisp facial texture and eyes, neutral gray studio seamless backdrop, clean directional studio lighting",
+          "negative": "lowres, blurry, worst quality, smiling, happy, cheerful, multiple people, cluttered background, text, watermark, distorted eyes"
+        }
+      ]
+    },
+    "dit_prose": {
+      "label": "DiT Natural Prose (Flux / Krea / Chroma / Qwen / SD3)",
+      "default_negative": "",
+      "angles": [
+        {
+          "angle_id": "01_front_full",
+          "label": "Front Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "A clean full-body studio character reference photograph of the single subject standing upright facing straight forward toward the camera from head to toe, with a calm neutral resting facial expression and relaxed posture. Neutral seamless matte gray studio backdrop with even, shadow-balanced softbox studio lighting and sharp focus across the entire figure.",
+          "negative": ""
+        },
+        {
+          "angle_id": "02_three_quarter_full",
+          "label": "Three-Quarter 45° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "A clean full-body studio character reference photograph of the single subject turned at a three-quarter 45-degree angle in a relaxed, natural standing stance from head to toe, keeping a neutral resting facial expression and clear view of costume structure. Neutral seamless matte gray studio backdrop with soft directional studio lighting and crisp optical detail.",
+          "negative": ""
+        },
+        {
+          "angle_id": "03_side_full",
+          "label": "Side Profile 90° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "A clean full-body studio character reference photograph captured in a crisp 90-degree side profile from head to toe, brightly and evenly lit so the facial profile, hair, and side outfit details are completely clear with a neutral resting expression. Neutral seamless matte gray studio backdrop with even studio lighting and sharp focus.",
+          "negative": ""
+        },
+        {
+          "angle_id": "04_rear_full",
+          "label": "Rear Back Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "A clean full-body studio character reference photograph captured directly from behind from head to toe, clearly showing the back of the hairstyle, shoulders, posture, and full rear outfit details including any wings or back accessories. Neutral seamless matte gray studio backdrop with balanced even studio lighting and crisp detail.",
+          "negative": ""
+        },
+        {
+          "angle_id": "05_waist_up_happy",
+          "label": "Waist-Up Happy Portrait",
+          "copycat_mode": "Face",
+          "prompt": "A crisp waist-up editorial studio portrait of the single subject facing the camera with a genuinely happy, warm smiling expression, bright relaxed eyes, and clear upper wardrobe detail. Neutral seamless matte gray studio backdrop with flattering softbox key lighting and sharp focus on the face.",
+          "negative": ""
+        },
+        {
+          "angle_id": "06_face_closeup_stern",
+          "label": "Face Close-Up Stern",
+          "copycat_mode": "Face",
+          "prompt": "A tight cropped head-and-face close-up studio portrait of the single subject looking directly at the camera with a stern, annoyed, slightly angry expression marked by a subtle furrowed brow, narrowed eyes, and subtle mouth tension. Neutral seamless matte gray studio backdrop with crisp studio key lighting and fine facial detail.",
+          "negative": ""
+        }
+      ]
+    },
+    "dual_clip": {
+      "label": "Dual-CLIP Hybrid (Hybrid / Dual Conditioning)",
+      "default_negative": "worst quality, low quality, blurry, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs, bad anatomy",
+      "angles": [
+        {
+          "angle_id": "01_front_full",
+          "label": "Front Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body front reference view, standing straight facing camera directly, neutral resting face, head to toe in frame, neutral seamless gray studio backdrop, even softbox studio lighting, crisp natural detail",
+          "negative": "worst quality, low quality, blurry, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs"
+        },
+        {
+          "angle_id": "02_three_quarter_full",
+          "label": "Three-Quarter 45° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body three-quarter 45-degree angle reference view, relaxed natural standing stance, neutral resting face, clear outfit proportions head to toe, neutral seamless gray studio backdrop, soft directional studio lighting, crisp focus",
+          "negative": "worst quality, low quality, blurry, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs"
+        },
+        {
+          "angle_id": "03_side_full",
+          "label": "Side Profile 90° Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body crisp 90-degree side profile view, clean brightly lit profile showing facial profile and side wardrobe details head to toe, neutral resting expression, neutral seamless gray studio backdrop, even studio lighting, sharp focus",
+          "negative": "worst quality, low quality, blurry, dark shadow figure, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs"
+        },
+        {
+          "angle_id": "04_rear_full",
+          "label": "Rear Back Full Body",
+          "copycat_mode": "Full Frame",
+          "prompt": "solo, full body rear back view from behind, showing hairstyle, shoulders, and full back outfit details including wings or back gear, neutral seamless gray studio backdrop, balanced even studio lighting, sharp detail",
+          "negative": "worst quality, low quality, blurry, front view, multiple people, cluttered background, cropped head, cut off feet, text, watermark, extra limbs"
+        },
+        {
+          "angle_id": "05_waist_up_happy",
+          "label": "Waist-Up Happy Portrait",
+          "copycat_mode": "Face",
+          "prompt": "solo, waist-up editorial studio portrait facing camera, happy warm smiling expression with genuine warmth and bright eyes, clear upper wardrobe detail, neutral seamless gray studio backdrop, clean beauty studio key lighting, sharp focus",
+          "negative": "worst quality, low quality, blurry, frown, angry, sad, multiple people, cluttered background, text, watermark, extra limbs"
+        },
+        {
+          "angle_id": "06_face_closeup_stern",
+          "label": "Face Close-Up Stern",
+          "copycat_mode": "Face",
+          "prompt": "solo, tight cropped head-and-face close-up studio portrait facing camera, stern annoyed slightly angry expression, subtle furrowed brow, narrowed eyes, firm mouth tension, crisp facial detail, neutral seamless gray studio backdrop, clean studio key lighting",
+          "negative": "worst quality, low quality, blurry, smiling, happy, cheerful, multiple people, cluttered background, text, watermark, bad anatomy"
+        }
+      ]
+    }
+  }
+}

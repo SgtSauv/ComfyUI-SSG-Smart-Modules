@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "stt_typos": {
+    "bokeh": ["boca", "boka", "bocha", "boke", "bo-keh"],
+    "ComfyUI": ["comfy ui", "company y", "comfy you i", "comfee ui"],
+    "Spit Shine": ["spitshine", "spit sign"],
+    "Catfishin'": ["cat fishing", "catfish in", "cat fishin"],
+    "Hold My Beer": ["hold my dear", "hold my ear"],
+    "Lip Service": ["lipservice"],
+    "Puppeteer": ["puppet ear", "puppet tear"]
+  },
+  "stt_context_typos": [
+    {
+      "pattern": "\\b(load|find|search|add|use|remove|swap|pick|check|show|my|the|a|an|this|that)\\s+(laura|lorra|lora's)\\b",
+      "replacement": "\\1 LoRA",
+      "label": "lora"
+    },
+    {
+      "pattern": "\\b(laura|lorra)\\s+(stack|weight|strength|slot|toolbox|trigger|model|node)\\b",
+      "replacement": "LoRA \\2",
+      "label": "lora"
+    }
+  ],
+  "intent_hints": {
+    "16:9": ["widescreen", "wide screen", "horizontal", "landscape", "wide ratio", "cinema wide"],
+    "9:16": ["tall", "vertical", "phone", "phone screen", "portrait ratio", "story size"],
+    "1:1": ["square", "instagram square", "one by one"],
+    "high-angle": ["from above", "looking down", "bird's eye", "birds eye", "overhead shot", "top down"],
+    "low-angle": ["from below", "looking up", "worm's eye", "worms eye", "hero angle"],
+    "close-up": ["close up", "tight shot", "headshot", "head shot", "face shot"],
+    "bokeh": ["blurry background", "soft background", "shallow depth", "blurred background", "out of focus background", "bokeh"],
+    "medium:Photorealistic": ["real photo", "realistic", "life-like", "lifelike", "live action", "photoreal", "like a photo", "real life"],
+    "medium:Anime / Illustrated": ["cartoon", "drawn", "2d", "manga", "anime", "cel shaded", "illustrated"],
+    "medium:Semi-Realistic / 3D": ["3d", "cgi", "3d render", "2.5d", "unreal engine", "blender style"],
+    "medium:Painterly / Graphic": ["painted", "oil painting", "watercolor", "water color", "gouache", "acrylic"],
+    "replace prompt (not append)": ["start over", "wipe it", "fresh prompt", "new scene", "scratch that", "clear the prompt", "from scratch"],
+    "Catfishin' face detailer": ["crisp up", "sharper face", "fix the face", "fix face", "clean up face", "better face", "face detail"],
+    "Spit Shine upscale": ["make it bigger", "blow it up", "higher res", "hi res", "upscale", "sharpen up", "boost resolution"],
+    "regional box position": ["put her on the left", "put him on the left", "put her on the right", "put him on the right", "move her left", "move him left", "move her right", "move him right", "on the left side", "on the right side"],
+    "undo last edit": ["undo", "take that back", "go back", "revert last", "undo that"]
+  }
+}

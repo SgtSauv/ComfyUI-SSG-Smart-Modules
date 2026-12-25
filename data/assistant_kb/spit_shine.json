@@ -1,0 +1,86 @@
+[
+  {
+    "id": "spit_shine_baseline_chips_stages",
+    "module": "spit_shine",
+    "title": "Neutral Baseline vs. Quick Preset Chips & Finishing Stages",
+    "keywords": [
+      "spit shine",
+      "neutral",
+      "baseline",
+      "chips",
+      "quick chips",
+      "preset",
+      "finishing_stage",
+      "raw",
+      "color",
+      "finish",
+      "color anchor",
+      "washed out",
+      "lut",
+      "blend",
+      "manual override"
+    ],
+    "symptoms": [
+      "Upscaled image looks washed out or color-shifted compared to the base render.",
+      "Unsure which finishing_stage to choose for clean upscaling without color grading.",
+      "Status bar shows ▲ Manual Override instead of ○ Baseline or ● Profile."
+    ],
+    "checks": [
+      "Check the node-face status bar: ○ Baseline (neutral no-chip baseline), ● Profile (active quick chip), or ▲ Manual Override (tweaked sliders).",
+      "Check finishing_stage: RAW (upscale only), COLOR (upscale + tone/color/LUTs), or FINISH (full pipeline including optics/halation/grain/letterbox).",
+      "Check Color Anchor Strength in Color controls — it locks original color tone while preserving sharp upscaled detail.",
+      "Check blend (0.00-1.00) and LUT Intensity if a .cube LUT or film chip is too strong."
+    ],
+    "recommended_settings": {
+      "clean_upscale_baseline": "Select 'Normal / Neutral' chip (or click title-bar '↺ RESET') and set finishing_stage to RAW for pure upscaling.",
+      "quick_chips": "20 Quick Chips (e.g. Normal / Neutral, True Color Clean, Portra 400 Soft, Bleach Bypass, Cinematic Teal/Orange, Cyber Neon Night) give instant starting grades before tweaking Tone/Color/Optics.",
+      "asset_paths": "Upscalers go in models/upscale_models/; .cube 3D LUTs go in models/luts/."
+    },
+    "gotchas": [
+      "Use per-section resets ('↺ Reset Tone', '↺ Reset Color', '↺ Reset Optics') or title-bar '↺ RESET' to return to Normal / Neutral inside the active bank.",
+      "Optional mask input limits color and film finishing strictly to the masked area while keeping the upscaled base outside.",
+      "Choosing a preferred upscaler or finishing default saves automatically into module_defaults.json across future nodes."
+    ]
+  },
+  {
+    "id": "spit_shine_upscale_tiling_example_override",
+    "module": "spit_shine",
+    "title": "Upscale Scale Caps, Tiling & Custom example.png Wipe Override",
+    "keywords": [
+      "spit shine",
+      "upscale",
+      "target_scale",
+      "2k",
+      "4k",
+      "8k",
+      "tile",
+      "overlap",
+      "seam",
+      "oom",
+      "vram",
+      "example.png",
+      "wipe preview",
+      "ssg_example.png",
+      "video",
+      "5d"
+    ],
+    "symptoms": [
+      "Tile seams appear on large 4K/8K upscales or GPU hits OOM.",
+      "Want to replace the default split-wipe preview image in Darkroom Studio with a custom photo."
+    ],
+    "checks": [
+      "Check target_scale long-edge caps: OFF, 2K (2560px), 4K (3840px), 8K (7680px).",
+      "Check Tile Dim (512px / 768px / 1024px) and Overlap (32px-128px) in the Right Column Engine Dock.",
+      "Check ComfyUI/user/ssg_suite/example/example.png to see if a custom calibration image overrides the factory preview."
+    ],
+    "recommended_settings": {
+      "tile_dim": "512px for lower VRAM; 768px or 1024px for faster processing on higher VRAM.",
+      "overlap": "Increase within 32px-128px if faint tile seams appear.",
+      "custom_preview_override": "Place a custom PNG at ComfyUI/user/ssg_suite/example/example.png (served by /ssg/example_image); remove it to fall back to data/assets/SSG_example.png."
+    },
+    "gotchas": [
+      "5D video frame batches (B, F, H, W, C) are unpacked and processed automatically frame-by-frame.",
+      "Lock SSG Smart Vault after Hold My Beer before pushing to 4K/8K so you don't re-sample the base latent while tuning Spit Shine."
+    ]
+  }
+]

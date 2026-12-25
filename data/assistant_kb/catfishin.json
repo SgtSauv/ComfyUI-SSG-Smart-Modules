@@ -1,0 +1,87 @@
+[
+  {
+    "id": "catfishin_passes_denoise_ranges",
+    "module": "catfishin",
+    "title": "7-Pass Detailer Pipeline, Factory Denoise, Crop & Feather Defaults",
+    "keywords": [
+      "catfishin",
+      "detailer",
+      "face",
+      "eyes",
+      "hands",
+      "feet",
+      "hair",
+      "clothing",
+      "anatomy",
+      "denoise",
+      "crop_factor",
+      "feather",
+      "guide_size",
+      "eye_mode",
+      "preserve",
+      "refine",
+      "over-fried",
+      "blurry face"
+    ],
+    "symptoms": [
+      "Detailed face looks over-fried, plastic, or mismatched from the base render.",
+      "Eyes lose their original iris color or look mushy.",
+      "Wrong detector runs on anime vs photorealistic checkpoints."
+    ],
+    "checks": [
+      "Verify the 7 direct pass switches on the node face (Face, Eyes, Hands, Feet, Hair, Clothing, Anatomy) and HUD badge D:0-D:7.",
+      "Check Tab 5 (Detailers) for each pass's denoise, crop_factor, feather, min_drop_size, and active detector.",
+      "Verify Face detector is on ⚡ Auto (Anime / Realism Sniffer) unless you intentionally locked a manual detector (model_explicit: true).",
+      "Check the active checkpoint's Model Matrix baseline in Tab 1 (Overview) — Catfishin' inherits sampler steps/CFG from the active checkpoint/Matrix rather than exposing separate detailer step sliders."
+    ],
+    "recommended_settings": {
+      "face_factory_defaults": "guide_size 1024, bbox_crop_factor 2.8, feather 24, denoise 0.22 (Model Matrix calibrates face_denoise across 0.17-0.30 and face_feather across 24-28px).",
+      "eyes_factory_defaults": "Anzhc Eyes -seg-hd.pt, denoise 0.30, crop_factor 2.5, feather 5, min_drop_size 12, eye_mode 'both' (options: preserve, refine, both).",
+      "missing_detectors": "Click '⬇ Download All Best Winners (Missing)' in Tab 5; -seg models store in models/ultralytics/segm/ and bbox models in models/ultralytics/bbox/."
+    },
+    "gotchas": [
+      "Manually picking a detector sets model_explicit: true and saves to module_defaults.json, persisting across reloads and model switches.",
+      "Use eye_mode 'preserve' if you want the Face pass to protect original irises without running a refinement pass.",
+      "Over-fried faces usually mean face_denoise or face_cfg is too high — check Tab 1 Overview and run diagnose_generation or lookup_model_matrix."
+    ]
+  },
+  {
+    "id": "catfishin_mask_bleed_double_cook_symbiosis",
+    "module": "catfishin",
+    "title": "Mask Bleed, Double-Cook Guard, Detailer LoRAs & Lip Service Symbiosis",
+    "keywords": [
+      "catfishin",
+      "mask bleed",
+      "feather",
+      "double cook",
+      "dit_head_refiner_completed",
+      "symbiosis",
+      "micro expressions",
+      "detailer lora",
+      "salon",
+      "heterochromia",
+      "reset",
+      "matrix"
+    ],
+    "symptoms": [
+      "Visible hard edge or halo around patched faces, eyes, or clothing.",
+      "Micro Expressions tab appears locked and uneditable.",
+      "Face pass seems skipped even though Face switch is enabled.",
+      "Detailer changes affect the wrong character in multi-person shots."
+    ],
+    "checks": [
+      "Inspect feather on the affected pass (Face 24-28px typical; Eyes 5px) and ensure -seg detectors live in models/ultralytics/segm/ to keep native polygon masks.",
+      "Check whether Lip Service Symbiosis is ON — when ON, Lip Service drives micro-expressions automatically and locks Catfishin's manual Micro Expressions tab.",
+      "Check whether upstream dit_head_refiner_completed is set (automatically skips redundant full face/hair rebuilds unless an explicit face override is active)."
+    ],
+    "recommended_settings": {
+      "lora_isolation": "Put detailer LoRAs in SSG LoRA Toolbox's Detailer stack so they apply only inside detailer crops.",
+      "reset_options": "Title-bar '↺ RESET' clears salon chips & pass toggles in the active bank; '↺ Master Reset to Matrix Defaults' on Tab 1 clears per-checkpoint catfishin_memory in model_pairings.json."
+    },
+    "gotchas": [
+      "Moving a -seg detector out of models/ultralytics/segm/ into bbox/ can degrade mask shape precision.",
+      "In multi-person scenes paired with Lip Service, Catfishin' isolates each character's regional Character LoRA per matching region.",
+      "Title-bar RESET does not erase saved per-checkpoint catfishin_memory."
+    ]
+  }
+]

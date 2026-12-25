@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     SSG SMART MODULES ECOSYSTEM (V4 ARCHITECTURE)
+     Designation: SgtSauv & Gemini (Joint Architecture)
+     File: data/web_apps/studio/index.html
+     Status: Zero-Canvas SSG Studio (/ssg/studio) Desktop Control Deck Workstation Markup
+     ========================================================================== -->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSG STUDIO · Zero-Canvas Control Deck</title>
+  <link rel="stylesheet" href="/ssg/studio/assets/studio.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- TOP COMMAND BAR (52px) -->
+    <header class="top-bar">
+      <div class="top-left">
+        <div class="brand-badge">
+          <span class="ws-dot" id="wsDot" title="WebSocket Status"></span>
+          <span class="brand-title">SSG STUDIO</span>
+          <span class="brand-ver">V4</span>
+        </div>
+        <div class="rig-switcher" role="group" aria-label="Active Model Rig">
+          <button type="button" class="rig-btn active" id="rigBtnA" data-rig="A">RIG A</button>
+          <button type="button" class="rig-btn" id="rigBtnB" data-rig="B">RIG B</button>
+        </div>
+        <div class="active-model-pill" id="topModelPill" title="Active Model">No Model</div>
+      </div>
+
+      <div class="top-center">
+        <div class="hud-meters" id="hudMeters">
+          <button type="button" class="hud-box" data-meter="cpu" title="Click to toggle % / Proc GB">
+            <span class="hud-lbl">CPU</span>
+            <span class="hud-val" id="hudCpuVal">--</span>
+            <span class="hud-bar"><i id="hudCpuBar"></i></span>
+          </button>
+          <button type="button" class="hud-box" data-meter="ram" title="Click to toggle % / GB">
+            <span class="hud-lbl">RAM</span>
+            <span class="hud-val" id="hudRamVal">--</span>
+            <span class="hud-bar"><i id="hudRamBar"></i></span>
+          </button>
+          <button type="button" class="hud-box" data-meter="gpu" title="Click to toggle % / Watts">
+            <span class="hud-lbl">GPU</span>
+            <span class="hud-val" id="hudGpuVal">--</span>
+            <span class="hud-bar"><i id="hudGpuBar"></i></span>
+          </button>
+          <button type="button" class="hud-box" data-meter="vram" title="Click to toggle % / GB">
+            <span class="hud-lbl">VRAM</span>
+            <span class="hud-val" id="hudVramVal">--</span>
+            <span class="hud-bar"><i id="hudVramBar"></i></span>
+          </button>
+          <button type="button" class="hud-box" data-meter="temp" title="Click to toggle °C / °F">
+            <span class="hud-lbl">TEMP</span>
+            <span class="hud-val" id="hudTempVal">--</span>
+            <span class="hud-bar"><i id="hudTempBar"></i></span>
+          </button>
+          <button type="button" class="hud-pct-toggle active" id="hudPctToggle" title="Toggle numeric readouts">%</button>
+        </div>
+
+        <div class="purge-cluster" role="group" aria-label="Memory Purge">
+          <button type="button" class="purge-btn" id="purgeRamBtn" title="Purge System RAM">RAM</button>
+          <button type="button" class="purge-btn purge-both" id="purgeBothBtn" title="Purge RAM + VRAM">+</button>
+          <button type="button" class="purge-btn" id="purgeVramBtn" title="Purge GPU VRAM">VRAM</button>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="crt-timer" id="crtTimerBox" title="Execution Timer & Model Family">
+          <span class="crt-clock" id="crtClock">00:00.00</span>
+          <span class="crt-family" id="crtFamily">SDXL</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="docsBtn" title="Offline Manuals & Build Log">?</button>
+        <button type="button" class="icon-btn" id="galleryBtn" title="Studio Output Gallery">Gallery</button>
+
+        <div class="batch-stepper" title="Batch Queue Count (1–50)">
+          <button type="button" id="batchDecBtn">−</button>
+          <input type="number" id="batchInput" min="1" max="50" value="1">
+          <button type="button" id="batchIncBtn">+</button>
+        </div>
+
+        <button type="button" class="btn-generate" id="generateBtn">GENERATE</button>
+        <button type="button" class="btn-cancel" id="cancelBtn">CANCEL</button>
+      </div>
+    </header>
+
+    <!-- 3-COLUMN STUDIO BODY -->
+    <div class="studio-body">
+      <!-- LEFT NAVIGATION RAIL (230px) -->
+      <nav class="nav-rail" id="navRail" aria-label="Studio Modules"></nav>
+
+      <!-- CENTER STUDIO WORKSPACE -->
+      <main class="workspace-pane" id="workspacePane">
+        <div class="workspace-loading">Initializing SSG Studio Control Deck…</div>
+      </main>
+
+      <!-- RIGHT MONITOR & 3-STAGE OUTPUT DOCK (360px) -->
+      <aside class="monitor-dock">
+        <div class="monitor-head">
+          <div class="progress-meta">
+            <span class="progress-node" id="progressNode">IDLE · READY</span>
+            <span class="progress-step" id="progressStep">0 / 0</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="monitor-controls">
+            <div class="seg-mini">
+              <button type="button" class="seg-mini-btn active" id="viewStackBtn" data-view="stack">3-Tap</button>
+              <button type="button" class="seg-mini-btn" id="viewCompareBtn" data-view="compare">Compare</button>
+            </div>
+            <button type="button" class="btn-vault-rerun" id="vaultRerunBtn" title="Re-run Catfishin' & Spit Shine on cached Tap A image" disabled>▶ Re-Run Post</button>
+          </div>
+        </div>
+
+        <div class="monitor-stage" id="monitorStage">
+          <div class="tap-card" data-tap="A">
+            <div class="tap-hdr">
+              <span class="tap-title">TAP A · RAW</span>
+              <span class="tap-badge" id="tapABadge">Node 8</span>
+            </div>
+            <div class="tap-frame" id="tapAFrame"><div class="tap-empty">Awaiting Pre-Detailer Pass</div></div>
+          </div>
+
+          <div class="tap-card" data-tap="B">
+            <div class="tap-hdr">
+              <span class="tap-title">TAP B · DETAILED</span>
+              <span class="tap-badge" id="tapBBadge">Node 10</span>
+            </div>
+            <div class="tap-frame" id="tapBFrame"><div class="tap-empty">Awaiting Catfishin' Pass</div></div>
+          </div>
+
+          <div class="tap-card" data-tap="C">
+            <div class="tap-hdr">
+              <span class="tap-title">TAP C · FINISHED</span>
+              <div class="tap-actions">
+                <button type="button" class="tap-act-btn" id="tapCReportBtn" hidden>TXT</button>
+                <span class="tap-badge" id="tapCBadge">Node 12</span>
+              </div>
+            </div>
+            <div class="tap-frame" id="tapCFrame"><div class="tap-empty">Awaiting Spit Shine Pass</div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER STUDIO GALLERY DRAWER -->
+  <div class="drawer-backdrop" id="galleryDrawer" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>STUDIO OUTPUT GALLERY</h3>
+        <div class="drawer-head-actions">
+          <button type="button" class="btn-sm" id="galleryRefreshBtn">↻ Refresh</button>
+          <button type="button" class="btn-sm" id="galleryCloseBtn">✕</button>
+        </div>
+      </div>
+      <div class="gallery-folders" id="galleryFolders"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <!-- ZOOM / PAN LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" hidden>
+    <div class="lightbox-shell">
+      <div class="lightbox-top">
+        <div class="lb-meta">
+          <strong id="lbFilename">image.png</strong>
+          <span id="lbSubfolder">studio</span>
+        </div>
+        <div class="lb-actions">
+          <button type="button" class="btn-sm" id="lbResetZoomBtn">1:1 Reset</button>
+          <button type="button" class="btn-sm btn-cyan" id="lbReportBtn" hidden>Executive Report (.txt)</button>
+          <button type="button" class="btn-sm" id="lbCloseBtn">✕ Close</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage">
+        <button type="button" class="lb-nav lb-prev" id="lbPrevBtn">‹</button>
+        <img id="lbImage" alt="Preview">
+        <button type="button" class="lb-nav lb-next" id="lbNextBtn">›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE REPORT (.TXT) MODAL -->
+  <div class="modal-overlay" id="reportModal" hidden>
+    <div class="modal-card report-card">
+      <div class="modal-head">
+        <h3 id="reportTitle">Executive Report</h3>
+        <div class="modal-head-actions">
+          <button type="button" class="btn-sm" id="reportCopyBtn">Copy</button>
+          <button type="button" class="btn-sm" id="reportCloseBtn">✕</button>
+        </div>
+      </div>
+      <pre class="report-body" id="reportContent"></pre>
+    </div>
+  </div>
+
+  <!-- OFFLINE MANUALS & COMPLETE BUILD LOG MODAL (?) -->
+  <div class="modal-overlay" id="docsModal" hidden>
+    <div class="modal-card docs-card">
+      <div class="modal-head">
+        <h3>SSG OFFLINE DOCUMENTATION &amp; BUILD LOG</h3>
+        <div class="modal-head-actions">
+          <input type="search" id="docsSearchInput" class="docs-search" placeholder="Filter manuals…">
+          <button type="button" class="btn-sm" id="docsCloseBtn">✕</button>
+        </div>
+      </div>
+      <div class="docs-body">
+        <aside class="docs-sidebar" id="docsSidebar"></aside>
+        <article class="docs-content" id="docsContent">Loading documentation…</article>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <script src="/ssg/studio/assets/studio.js" defer></script>
+</body>
+</html>

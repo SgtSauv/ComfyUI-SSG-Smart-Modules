@@ -1,0 +1,95 @@
+[
+  {
+    "id": "copycat_slots_crop_isolate_bg",
+    "module": "copycat",
+    "title": "Slot 0 Full Frame vs. Slots 1-6 Face Haar Crop & Isolate BG",
+    "keywords": [
+      "copycat",
+      "slot 0",
+      "global",
+      "slots 1-6",
+      "face",
+      "haar",
+      "crop",
+      "full frame",
+      "style",
+      "isolate bg",
+      "background bleed",
+      "k+v",
+      "v only",
+      "embeds_scaling",
+      "start_step",
+      "end_step",
+      "master_strength"
+    ],
+    "symptoms": [
+      "Cluttered room or photo background bleeds into generated image.",
+      "Reference face likeness is weak or framing/pose is copied too stiffly.",
+      "Portrait references get cut awkwardly when targeting Face mode."
+    ],
+    "checks": [
+      "Confirm Slot 0 (Global) is set for the intended role (defaults to Full Frame) and Slots 1-6 are set to Face for character identity.",
+      "Check whether the slot's checkbox is enabled and verify its weight and start_step/end_step window.",
+      "Check if Isolate BG is checked when a reference image has a busy background."
+    ],
+    "recommended_settings": {
+      "slot_0_default": "Full Frame (enabled by default; uses V only scaling on Category 1).",
+      "slots_1_to_6_default": "Face (disabled until armed; CPU Haar frontal-face square crop at 2.2x largest face with headroom offset and upper-center fallback; uses K+V scaling on Category 1).",
+      "master_strength": "1.00 default (0.00-2.00 range). Lower to 0.70-0.85 if pose/framing feels too stiffly copied.",
+      "step_clamp": "start_step 0.00 / end_step 0.75 default.",
+      "isolate_bg": "Default OFF; turn ON to composite subject onto neutral 50% gray before encoding."
+    },
+    "gotchas": [
+      "Isolate BG uses locally installed rembg first, then Mugshot's local BiRefNet ONNX backend — zero automatic weight downloads, and safely keeps the original image if neither is installed.",
+      "Per-slot weight and Mode B fusion strategy are locked on Categories 2 and 3 because native DiT reference latents are unweighted.",
+      "Uploaded references are SHA-256 deduplicated into ComfyUI/input/ssg_suite/copycat/raw/."
+    ]
+  },
+  {
+    "id": "copycat_mode_a_vs_mode_b_routing",
+    "module": "copycat",
+    "title": "Mode A (Regional) vs. Mode B (Turnaround), 4-Category Routing & Banks",
+    "keywords": [
+      "copycat",
+      "mode a",
+      "mode b",
+      "turnaround",
+      "regional",
+      "weighted concatenation",
+      "normalized average",
+      "lsa",
+      "lsf",
+      "cc1",
+      "cc6",
+      "banks",
+      "auto-bypass",
+      "vae missing",
+      "pack missing",
+      "weights missing",
+      "krea 2",
+      "ip-adapter",
+      "native edit"
+    ],
+    "symptoms": [
+      "Multiple different people blend together instead of staying in separate regions.",
+      "Copycat banner shows VAE MISSING, PACK MISSING, WEIGHTS MISSING, or AUTO-BYPASS.",
+      "Unsure whether to pick Mode A or Mode B, or Weighted Concatenation vs Normalized Average."
+    ],
+    "checks": [
+      "Open Advanced Settings -> Tab 2 (Diagnostics & Setup) to check CLIP-Vision / IP-Adapter discovery (Cat 1) or VAE Reference Encoder Link status (Cat 2 & 3).",
+      "Confirm Architecture Routing is on AUTO (Bus Lane / Model Wire Sniff) unless manually testing another family.",
+      "On Category 1, verify ComfyUI_IPAdapter_plus is installed and weights exist in models/clip_vision/ and models/ipadapter/ (nested subfolders are scanned recursively)."
+    ],
+    "recommended_settings": {
+      "mode_b_turnaround": "Default. Use when all photos are the SAME character (front/side/3-quarter). Weighted Concatenation for strongest likeness; Normalized Average to save VRAM on Category 1.",
+      "mode_a_regional": "Use for DIFFERENT characters. Arm Slots 1-6 (auto-links LSA-LSF to Lip Service Boxes A-F / CC1-CC6) and reserve Slot 0 for shared scene/style.",
+      "banks": "Use A-E preset banks to compare Mode A vs Mode B or Isolate BG / end_step tweaks without losing a baseline."
+    },
+    "gotchas": [
+      "Category 2 (FLUX.1 Kontext Dev, FLUX.2, FLUX.3 Klein, Qwen-Image 2.1/Edit, MOSS-Image) needs VAE wired — NO IP-Adapter or CLIP-Vision weights needed.",
+      "Category 3 (Krea 2 Raw/Turbo) is STYLE-REF EXPERIMENTAL (lighting, palette, style — not 1:1 face cloning).",
+      "Category 4 (Z-Image, SD 3.5, Sana, Lumina 2, PixArt, AuraFlow, HunyuanDiT, ERNIE-Image, Anima, Ideogram 4.0, NewBie-Image, non-AnimateDiff video DiTs) cleanly auto-bypasses without error.",
+      "In Mode A, only active regional slots (1-6) are subtracted from Slot 0 so unused boxes never punch empty holes."
+    ]
+  }
+]

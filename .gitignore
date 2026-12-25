@@ -1,0 +1,65 @@
+# ==========================================================================
+# SSG Smart Modules — Repository .gitignore
+# ==========================================================================
+
+# --- Private Dev Tooling, Rules & Build Logs ---
+.clinerules/
+SSG_V4_COMPLETE_BUILD_LOG.md
+audit_themes.py
+
+# --- Google Drive Desktop Sync Staging ---
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# --- Accidental Local User/Runtime Data Folders ---
+ssg_suite/
+user/
+*.sqlite
+*.db
+
+# --- Python Bytecode & Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Testing, Caches & Temp Files ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+*.log
+
+# --- IDE & Editor Configs ---
+.vscode/
+.idea/
+*.code-workspace
+
+# --- OS & Archive Artifacts ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.zip
+*.7z
+*.tar.gz
+
+# --- Secrets & Local Overrides ---
+.env
+.env.*

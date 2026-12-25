@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     SSG SMART MODULES ECOSYSTEM (V4 ARCHITECTURE)
+     Designation: SgtSauv & Gemini (Joint Architecture)
+     File: data/web_apps/mobile/index.html
+     Status: Zero-Canvas SSG Mobile Companion (/ssg/mobile) 7-Module PWA Control Deck Layout
+     ========================================================================== -->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#00E5FF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SSG Mobile">
+  <link rel="manifest" href="/ssg/mobile/manifest_mobile.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/ssg/mobile/icons/mobile-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/ssg/mobile/icons/mobile-icon-192.png">
+  <title>SSG Mobile Companion</title>
+  <link rel="stylesheet" href="/ssg/mobile/assets/mobile.css">
+</head>
+<body>
+  <div class="ssg-app">
+    <header class="ssg-topbar">
+      <div class="ssg-brand">
+        <span class="ssg-status-dot" id="wsStatusDot" aria-label="Connection status"></span>
+        <div>
+          <div class="ssg-brand-title">SSG MOBILE</div>
+          <div class="ssg-brand-sub" id="activeModelSummary">Loading studio…</div>
+        </div>
+      </div>
+      <div class="ssg-topbar-right">
+        <button type="button" class="ssg-docs-top-btn" id="mobileDocsBtn" aria-label="Open Documentation &amp; Saved Overrides" title="Documentation &amp; Saved Overrides">? Docs</button>
+        <span class="ssg-pill ssg-pill-cyan" id="familyBadge">LANE 98</span>
+      </div>
+    </header>
+
+    <nav class="ssg-tabs" id="moduleTabs" role="tablist" aria-label="SSG Modules">
+      <button type="button" class="ssg-tab active" data-tab="omnibus">Omnibus</button>
+      <button type="button" class="ssg-tab" data-tab="lora">LoRAs</button>
+      <button type="button" class="ssg-tab" data-tab="lip_service">Director</button>
+      <button type="button" class="ssg-tab" data-tab="hold_my_beer">Sampler</button>
+      <button type="button" class="ssg-tab" data-tab="catfishin">Detailer</button>
+      <button type="button" class="ssg-tab" data-tab="spit_shine">Finish</button>
+      <button type="button" class="ssg-tab" data-tab="money_shot">Output</button>
+      <button type="button" class="ssg-tab" data-tab="gallery">Gallery</button>
+    </nav>
+
+    <main class="ssg-main" id="mainViewport">
+      <div class="ssg-loading" id="bootstrapLoader">Connecting to ComfyUI SSG backend…</div>
+      <section class="ssg-panel" id="panel-omnibus" data-panel="omnibus" hidden></section>
+      <section class="ssg-panel" id="panel-lora" data-panel="lora" hidden></section>
+      <section class="ssg-panel" id="panel-lip_service" data-panel="lip_service" hidden></section>
+      <section class="ssg-panel" id="panel-hold_my_beer" data-panel="hold_my_beer" hidden></section>
+      <section class="ssg-panel" id="panel-catfishin" data-panel="catfishin" hidden></section>
+      <section class="ssg-panel" id="panel-spit_shine" data-panel="spit_shine" hidden></section>
+      <section class="ssg-panel" id="panel-money_shot" data-panel="money_shot" hidden></section>
+      <section class="ssg-panel" id="panel-gallery" data-panel="gallery" hidden></section>
+    </main>
+
+    <footer class="ssg-actionbar">
+      <div class="ssg-progress-wrap" id="progressWrap" hidden>
+        <div class="ssg-progress-meta">
+          <span id="progressLabel">Queued…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="ssg-progress-track">
+          <div class="ssg-progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="ssg-action-row">
+        <div class="ssg-stepper" aria-label="Queue Batch">
+          <button type="button" class="ssg-step-btn" id="batchDecBtn" aria-label="Decrease batch">−</button>
+          <div class="ssg-step-val">
+            <span class="ssg-step-lbl">BATCH</span>
+            <span id="batchCountVal">1</span>
+          </div>
+          <button type="button" class="ssg-step-btn" id="batchIncBtn" aria-label="Increase batch">+</button>
+        </div>
+
+        <button type="button" class="ssg-btn-generate" id="generateBtn">Generate</button>
+        <button type="button" class="ssg-btn-cancel" id="cancelBtn" aria-label="Cancel queue">Cancel</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Full-Screen Touch Lightbox -->
+  <div class="ssg-lightbox" id="lightboxModal" hidden>
+    <div class="ssg-lightbox-bar">
+      <div class="ssg-lightbox-meta">
+        <div class="ssg-lightbox-name" id="lbFilename"></div>
+        <div class="ssg-lightbox-sub" id="lbSubfolder"></div>
+      </div>
+      <div class="ssg-lightbox-actions">
+        <button type="button" class="ssg-btn-cyan" id="lbReportBtn" hidden>Read Report</button>
+        <button type="button" class="ssg-btn-ghost" id="lbCloseBtn" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="ssg-lightbox-stage" id="lbStage">
+      <button type="button" class="ssg-lb-nav prev" id="lbPrevBtn" aria-label="Previous">‹</button>
+      <img id="lbImage" src="" alt="">
+      <button type="button" class="ssg-lb-nav next" id="lbNextBtn" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <!-- Executive Report Drawer / Modal -->
+  <div class="ssg-report-overlay" id="reportModal" hidden>
+    <div class="ssg-report-card">
+      <div class="ssg-report-head">
+        <span id="reportTitle">Executive Report</span>
+        <button type="button" class="ssg-btn-ghost" id="reportCloseBtn" aria-label="Close report">✕</button>
+      </div>
+      <pre class="ssg-report-body" id="reportContent"></pre>
+    </div>
+  </div>
+
+  <!-- Full-Screen Mobile Document Viewer Drawer -->
+  <div class="ssg-mdocs-overlay" id="mobileDocsDrawer" hidden></div>
+
+  <div class="ssg-toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="/ssg/mobile/assets/mobile.js"></script>
+</body>
+</html>

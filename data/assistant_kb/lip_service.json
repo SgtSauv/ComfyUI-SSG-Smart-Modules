@@ -1,0 +1,87 @@
+[
+  {
+    "id": "lip_service_conditioning_nag_dialect",
+    "module": "lip_service",
+    "title": "Dual vs. Single Conditioning, NAG Handshake & Dialect/Auto Quality",
+    "keywords": [
+      "lip service",
+      "dual conditioning",
+      "single conditioning",
+      "negative prompt",
+      "hidden",
+      "nag",
+      "dialect",
+      "auto quality",
+      "dit loaded",
+      "weights",
+      "token meter",
+      "truncation"
+    ],
+    "symptoms": [
+      "Negative prompt box disappears on Flux/Z-Image/Klein/Turbo models.",
+      "Negative tags have no effect on a distilled CFG=1.0 DiT checkpoint.",
+      "Prompt gets silently truncated on crowded multi-character scenes.",
+      "Auto Quality shows 🚫DiT Loaded or won't stay enabled."
+    ],
+    "checks": [
+      "Check Cond (AUTO, DUAL, SINGLE) in Engine Controls. On AUTO, single-conditioning DiT models hide the negative prompt box by default.",
+      "Check if NAG is enabled in Hold My Beer Tab 4 (Guidance Boosters) — enabling NAG automatically reveals Lip Service's negative prompt box on that lane.",
+      "Check the COMBINED SEQUENCE token meter in the stage footer (UNet/CLIP: 75t chunks, 225t safe / 300t dilution; DiT: 256t native / 512t extended)."
+    ],
+    "recommended_settings": {
+      "dialect": "Leave on AUTO (options: AUTO, Standard, Natural, Booru, Pony) so syntax matches the loaded checkpoint.",
+      "cond": "AUTO (or set DUAL manually if forcing dual conditioning).",
+      "auto_quality": "ON for UNet checkpoints; automatically disabled on Natural-Prose DiTs and distilled/turbo/lightning/schnell/fast/hyper checkpoints."
+    },
+    "gotchas": [
+      "Do not manually duplicate active LoRA triggers in Lip Service text boxes — the bus auto-injects enabled triggers from SSG LoRA Toolbox.",
+      "Do not use parenthetical (tag:1.2) weights on DiT models that do not support prompt weighting.",
+      "Past 4 characters, multi-character generation success drops drastically; auto-rolling RND (1-4) caps safely at 4."
+    ]
+  },
+  {
+    "id": "lip_service_regional_sync_inline_toggles",
+    "module": "lip_service",
+    "title": "Regional Sync with Puppeteer/Copycat & Inline Selector/Chip Toggles",
+    "keywords": [
+      "lip service",
+      "regional sync",
+      "puppeteer",
+      "copycat",
+      "cc1",
+      "cc6",
+      "chips",
+      "norm",
+      "gen",
+      "inline",
+      "selector",
+      "lora triggers",
+      "generator armed",
+      "hard generator protection",
+      "symbiosis",
+      "solo lock"
+    ],
+    "symptoms": [
+      "Clicking a chip turns it emerald green instead of cyan.",
+      "Cast Size locks to Solo (1G) and refuses multi-character rolls.",
+      "Smart Assistant refuses to overwrite the prompt during audits.",
+      "Modular Style chip disappears after changing Base Medium."
+    ],
+    "checks": [
+      "Check NORM vs GEN mode: in NORM (idle) chips turn cyan and apply directly; in GEN (Generator: ARMED) chips turn emerald green to build candidate pools for rolling.",
+      "Check SSG LoRA Toolbox Global Stack and Global Box 0 DNA — placing a Character LoRA in Global or DNA in Box 0 intentionally locks Cast Size to Solo (1G) to avoid cloning.",
+      "Verify bus lane matches Puppeteer and Copycat (Mode A shows cyan CC1-CC6 badges on linked boxes A-F)."
+    ],
+    "recommended_settings": {
+      "multi_character_loras": "Move Character LoRAs to the Regional Stack (Boxes 1-6) in SSG LoRA Toolbox for multi-character scenes.",
+      "quick_dropdowns": "aspect_ratio, base_medium, camera_angle, and lens_aperture on the node face stay synced with Global Canvas chips in the Studio.",
+      "live_compile": "Use the [👁] eye toggle beside ⚙ Advanced Settings to pop out the floating Live Prompt Compile window."
+    },
+    "gotchas": [
+      "Hard Generator Protection blocks prompt overwrites while Generator is ARMED; disarming Generator clears auto-rolled chips/themes/boxes while keeping manual edits and LoRA triggers.",
+      "Switching base_medium automatically clears incompatible Modular Style chips so prompts do not contradict themselves.",
+      "Muting a Character LoRA in SSG LoRA Toolbox non-destructively stashes its regional box until unmuted.",
+      "Boxes snap automatically to 8px (UNet) or 16px (DiT) latent grids; hold Alt while dragging to temporarily bypass magnetic Snap."
+    ]
+  }
+]

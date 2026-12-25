@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     SSG SMART MODULES ECOSYSTEM (V4 ARCHITECTURE)
+     Designation: SgtSauv & Gemini (Joint Architecture)
+     File: data/web_apps/mobile/casting_couch.html
+     Status: Standalone Casting Couch (/ssg/casting_couch) Mobile PWA Shell & Multi-Select Folder Tree UI
+     ========================================================================== -->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#00E5FF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Casting Couch">
+  <link rel="manifest" href="/ssg/mobile/manifest_casting_couch.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/ssg/mobile/icons/mobile-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/ssg/mobile/icons/mobile-icon-192.png">
+  <title>SSG Casting Couch</title>
+  <link rel="stylesheet" href="/ssg/mobile/assets/mobile.css">
+</head>
+<body>
+  <div class="ssg-app">
+    <header class="ssg-topbar">
+      <div class="ssg-brand">
+        <span class="ssg-status-dot" id="ccWsDot" aria-label="Connection status"></span>
+        <div>
+          <div class="ssg-brand-title">CASTING COUCH</div>
+          <div class="ssg-brand-sub" id="ccSubStatus">Loading session…</div>
+        </div>
+      </div>
+      <div class="ssg-topbar-right">
+        <button type="button" class="ssg-tab brb-new-session-btn" id="ccNewSessionBtn" title="Start a new session folder">New Session</button>
+        <button type="button" class="ssg-tab brb-gallery-toggle" id="ccGalleryToggleBtn" aria-pressed="false">Gallery</button>
+      </div>
+    </header>
+
+    <main class="ssg-main">
+      <div class="ssg-loading" id="ccLoading">Loading Casting Couch catalog…</div>
+
+      <section id="ccPanelSetup" hidden>
+        <div class="cc-latest-card" id="ccLatestCard" hidden>
+          <img id="ccLatestImg" src="" alt="Latest Casting Couch render">
+          <div class="brb-ready-banner" id="ccReadyBanner" hidden>New render ready!</div>
+        </div>
+
+        <div class="ssg-card">
+          <div class="ssg-card-title">
+            <span>Model Pool</span>
+            <div class="cc-card-head-right">
+              <span class="ssg-pill" id="ccModelCountPill">ALL RANDOM</span>
+              <button type="button" class="cc-clear-pill" id="ccModelClearBtn" hidden>Clear</button>
+            </div>
+          </div>
+          <button type="button" class="ssg-tree-trigger" id="ccModelTreeBtn">
+            <span class="ssg-tree-trigger-text">
+              <span class="ssg-tree-trigger-name" id="ccModelSummaryName">All Compatible Models (Random)</span>
+              <span class="ssg-tree-trigger-path" id="ccModelSummarySub">Tap to filter by folders or checkpoints</span>
+            </span>
+            <span class="ssg-tree-trigger-caret" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="ssg-card">
+          <div class="ssg-card-title">
+            <span>Character LoRA Pool</span>
+            <div class="cc-card-head-right">
+              <span class="ssg-pill" id="ccLoraCountPill">ALL RANDOM</span>
+              <button type="button" class="cc-clear-pill" id="ccLoraClearBtn" hidden>Clear</button>
+            </div>
+          </div>
+          <button type="button" class="ssg-tree-trigger" id="ccLoraTreeBtn">
+            <span class="ssg-tree-trigger-text">
+              <span class="ssg-tree-trigger-name" id="ccLoraSummaryName">All Compatible Character LoRAs (Random)</span>
+              <span class="ssg-tree-trigger-path" id="ccLoraSummarySub">Synced to active model architectures</span>
+            </span>
+            <span class="ssg-tree-trigger-caret" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div class="ssg-card">
+          <div class="ssg-card-title">
+            <span>Scene &amp; Cast Rules</span>
+            <span class="ssg-pill ssg-pill-cyan" id="ccRulesPill">SFW · 1–4</span>
+          </div>
+
+          <div class="ssg-field">
+            <label>
+              <span>Rating &amp; Cast Pairing</span>
+              <span class="cc-cycle-hint">Tap to cycle</span>
+            </label>
+            <div class="cc-cycler-row" id="ccRulesCyclerRow">
+              <button type="button" class="cc-cycle-pill is-rating-sfw" id="ccRatingCycleBtn" aria-label="Cycle content rating">
+                <span class="cc-cycle-kicker">RATING</span>
+                <span class="cc-cycle-val" id="ccRatingCycleVal">SFW Only</span>
+              </button>
+              <button type="button" class="cc-cycle-pill is-pairing-default" id="ccPairingCycleBtn" aria-label="Cycle cast pairing">
+                <span class="cc-cycle-kicker">PAIRING</span>
+                <span class="cc-cycle-val" id="ccPairingCycleVal">Auto/Any</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ssg-field">
+            <label>
+              <span>Cast Count</span>
+              <span id="ccCastHint">Random 1–4</span>
+            </label>
+            <div class="cc-cast-row" id="ccCastRow">
+              <button type="button" class="cc-chip-btn" data-cc-cast="1">1 · Solo</button>
+              <button type="button" class="cc-chip-btn" data-cc-cast="2">2 · Duo</button>
+              <button type="button" class="cc-chip-btn" data-cc-cast="3">3 · Trio</button>
+              <button type="button" class="cc-chip-btn" data-cc-cast="4">4 · Quad</button>
+            </div>
+          </div>
+
+          <div class="ssg-field">
+            <label>
+              <span>Base Medium</span>
+              <span class="cc-inline-label-right">
+                <span id="ccMediumHint">All Random</span>
+                <button type="button" class="cc-clear-pill" id="ccMediumClearBtn" hidden>Clear</button>
+              </span>
+            </label>
+            <div class="cc-chip-grid" id="ccMediumGrid"></div>
+          </div>
+
+          <div class="ssg-field">
+            <label>
+              <span>Themes</span>
+              <span class="cc-inline-label-right">
+                <span id="ccThemeHint">All Random</span>
+                <button type="button" class="cc-clear-pill" id="ccThemeClearBtn" hidden>Clear</button>
+              </span>
+            </label>
+            <button type="button" class="ssg-tree-trigger" id="ccThemeTreeBtn">
+              <span class="ssg-tree-trigger-text">
+                <span class="ssg-tree-trigger-name" id="ccThemeSummaryName">All Themes (Random)</span>
+                <span class="ssg-tree-trigger-path" id="ccThemeSummarySub">Tap to pick theme categories or decks</span>
+              </span>
+              <span class="ssg-tree-trigger-caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ccPanelGallery" hidden></section>
+    </main>
+
+    <footer class="ssg-actionbar">
+      <div class="ssg-progress-wrap" id="ccProgressWrap" hidden>
+        <div class="ssg-progress-meta">
+          <span id="ccProgressLabel">Rolling cast…</span>
+          <span id="ccProgressPct">0%</span>
+        </div>
+        <div class="ssg-progress-track">
+          <div class="ssg-progress-fill" id="ccProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="ssg-action-row">
+        <div class="ssg-stepper" aria-label="Queue Batch">
+          <button type="button" class="ssg-step-btn" id="ccBatchDec" aria-label="Decrease batch">−</button>
+          <div class="ssg-step-val">
+            <span class="ssg-step-lbl">BATCH</span>
+            <span id="ccBatchCount">1</span>
+          </div>
+          <button type="button" class="ssg-step-btn" id="ccBatchInc" aria-label="Increase batch">+</button>
+        </div>
+
+        <button type="button" class="ssg-btn-generate" id="ccLaunchBtn">ROLL CASTING</button>
+
+        <label class="cc-action-chime" for="ccChimeToggle" title="Completion chime">
+          <span class="cc-action-chime-icon" aria-hidden="true">🔔</span>
+          <span class="ssg-switch cc-switch-sm">
+            <input type="checkbox" id="ccChimeToggle">
+            <span class="ssg-slider"></span>
+          </span>
+        </label>
+
+        <button type="button" class="ssg-btn-cancel" id="ccCancelBtn">Cancel</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="ssg-lightbox" id="ccLightbox" hidden>
+    <div class="ssg-lightbox-bar">
+      <div class="ssg-lightbox-meta">
+        <div class="ssg-lightbox-name" id="ccLbName"></div>
+        <div class="ssg-lightbox-sub" id="ccLbSub">output/mobile_apps/Casting_Couch</div>
+      </div>
+      <div class="ssg-lightbox-actions">
+        <button type="button" class="ssg-btn-cyan" id="ccLbReportBtn" hidden>Read Report</button>
+        <button type="button" class="ssg-btn-ghost" id="ccLbCloseBtn" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="ssg-lightbox-stage">
+      <button type="button" class="ssg-lb-nav prev" id="ccLbPrev" aria-label="Previous">‹</button>
+      <img id="ccLbImg" src="" alt="">
+      <button type="button" class="ssg-lb-nav next" id="ccLbNext" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <!-- Executive Report Modal -->
+  <div class="ssg-report-overlay" id="ccReportModal" hidden>
+    <div class="ssg-report-card">
+      <div class="ssg-report-head">
+        <span id="ccReportTitle">Executive Report</span>
+        <button type="button" class="ssg-btn-ghost" id="ccReportClose" aria-label="Close">✕</button>
+      </div>
+      <pre class="ssg-report-body" id="ccReportBody"></pre>
+    </div>
+  </div>
+
+  <div class="ssg-toast-stack" id="ccToasts" aria-live="polite"></div>
+
+  <script type="module" src="/ssg/mobile/assets/casting_couch.js"></script>
+</body>
+</html>
+

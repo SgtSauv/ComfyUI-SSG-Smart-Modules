@@ -1,0 +1,77 @@
+[
+  {
+    "id": "mug_shot_example_upload_mask_clear",
+    "module": "mug_shot",
+    "title": "SSG_example.png Default, Custom Uploads & Mask Clearing on Image Swap",
+    "keywords": [
+      "mugshot",
+      "mug_shot",
+      "ssg_example.png",
+      "default image",
+      "upload",
+      "image swap",
+      "mask clear",
+      "stale mask",
+      "save mask",
+      "none",
+      "directory batch"
+    ],
+    "symptoms": [
+      "SSG_example.png appears automatically in the input image dropdown on first run.",
+      "Painted mask disappeared after switching to a different image.",
+      "Headless auto-segmentation overwrites a hand-painted mask."
+    ],
+    "checks": [
+      "Check the image dropdown on the node face: on startup SSG seeds data/assets/SSG_example.png -> ComfyUI/input/SSG_example.png once if missing (never overwrites an existing file). The widget defaults to the first sorted image in input/ (or 'None' if empty).",
+      "Confirm whether you switched images — swapping to a different file automatically clears any leftover mask so old selections never bleed onto the next image.",
+      "Check whether '💾 Save Mask' was clicked in Mask Studio to lock a manual mask against headless auto-segmentation."
+    ],
+    "recommended_settings": {
+      "upload_and_mask": "Select or upload your target image first, then paint or run auto-segmentation in Tab 1 (Mask Studio).",
+      "geometry_defaults": "Max Resolution defaults to 2048px; Mask Grow Pixels 0-64px; Mask Feather Radius 0-32px; Tiled VAE Encode default 512px."
+    },
+    "gotchas": [
+      "Deleting ComfyUI/input/SSG_example.png will cause it to be re-seeded on next ComfyUI startup unless another file replaces it.",
+      "Without a connected vae, Mugshot emits a shape-matched placeholder zero-latent (5D video batches unpack and align noise_mask shapes automatically).",
+      "Title-bar '↺ RESET' clears the active mask and resets framing/mask/VAE controls to defaults."
+    ]
+  },
+  {
+    "id": "mug_shot_segmentation_and_ingest_ownership",
+    "module": "mug_shot",
+    "title": "Mask Studio Auto-Segmentation Fallback & Hold My Beer INGEST Ownership",
+    "keywords": [
+      "mugshot",
+      "mug_shot",
+      "mask studio",
+      "birefnet",
+      "sam3",
+      "sam2",
+      "atr",
+      "point-snap",
+      "garment parsing",
+      "ingest",
+      "vae armed",
+      "puppeteer",
+      "mask owner",
+      "birefnet-general.onnx"
+    ],
+    "symptoms": [
+      "Point-Snap or garment parsing falls back or warns about missing SAM weights.",
+      "HUD pill shows VAE: ARMED or mask behaves differently when Puppeteer and Hold My Beer share the lane."
+    ],
+    "checks": [
+      "Verify BiRefNet ONNX (birefnet-general.onnx) in models/onnx/, models/background_removal/, or models/birefnet/ for Person/Subject cutouts.",
+      "Verify SAM weights in models/sam3/, models/sam2/, or models/sams/ — fallback order is sam3.safetensors -> sam2.1_hiera_base_plus.pt -> pure ATR.",
+      "Check bus mask ownership: HMB_INGEST (Hold My Beer in INGEST) takes priority over PUPPETEER_CUTOUT (Puppeteer Char Mask), which takes priority over MANUAL."
+    ],
+    "recommended_settings": {
+      "point_snap": "Left-Click adds areas; Right-Click or Shift+Click subtracts areas.",
+      "garment_parsing": "One-click Upper Body, Lower Body, Full Outfit, and Face & Skin masks via ATR + SAM 3 / SAM 2.1."
+    },
+    "gotchas": [
+      "Switching Hold My Beer to INGEST automatically signals Mugshot (VAE: ARMED) to encode image + mask and report mask state (DETECTED vs NONE (FULL FRAME)).",
+      "Framing, mask grow/feather, and VAE defaults persist in module_defaults.json."
+    ]
+  }
+]

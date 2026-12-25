@@ -1,0 +1,107 @@
+# SSG Smart Modules V4.0 for ComfyUI
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-orange?style=flat-square&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/sgtsauv)
+
+**SSG Smart Modules** is a modular control-panel pack for ComfyUI that turns sprawling node graphs into clean, compact workspaces. Every pipeline module keeps its controls separate from the wires, puts everyday toggles on a slim node face, opens deeper tools inside full-screen panels, and lets modules share model and prompt knowledge automatically over five isolated lanes.
+
+> **Required Dependency:** Install **ComfyUI-SSG-Smart-Suite (Pack 1)** (`SgtSauv/ComfyUI-SSG-Smart-Suite`) alongside this pack. Pack 1 provides the **SSG Smart Socket**, **SSG Smart Router**, and **SSG Smart HUD**.
+
+---
+
+> **A Note from SgtSauv**
+>
+> This pack started with the exact same goal as **SSG Smart Suite**: getting rid of the wires.
+>
+> I hit a wall of friction with how ComfyUI workflows are normally put together. Watching people share massive, all-in-one graphs, I couldn't understand why you had to fight through a wall of spaghetti and scroll for miles just to tweak a single setting, or drop five separate nodes just to load one model with its CLIPs, VAE, and Audio VAE. And with Nodes 2.0 breaking older folder-tree add-ons, hunting through 7,000+ models in flat directories was a nightmare.
+>
+> My goal is purpose-built modules that group what actually belongs together, keeping node faces slim with just the quick controls you need, pushing heavy-duty dials into clean DOM modals, condensing wiring onto Smart Sockets, and putting quick-access controls right in the **SSG Smart HUD**. I wanted my canvas to look like the picture in my head: a fine-tuned machine, not a pile of spaghetti and Legos.
+>
+> Along the way, **BeMyHero**'s random prompt generator on Civitai sparked a simple question: *why can't the generator roll everything for you?* That idea sits right at the heart of this pack, built 100% native for ComfyUI (Nodes 2.0 ready while keeping Classic compatibility) so things stay fast, intuitive, and genuinely fun to use.
+
+> **Help Shape the Next Few Weeks**
+>
+> V4.0 is a ground-up rethink of how ComfyUI workflows come together—built to run as a complete daily-driver suite, with a lot of ideas you won't find in a typical custom node pack. I'll be actively refining and tightening edge cases across the ecosystem over the next few weeks as more real-world rigs and workflows hit it.
+>
+> Whether you're running the wireless multi-pass engines and built-in regional stage, pushing tools like **Puppeteer**, **Choreographer**, and **Copycat**, pairing **Smart Assistant** with Ollama, or controlling runs from the **Mobile Companion** (`/ssg/mobile`), feedback and bug reports on **Civitai** or **GitHub** go a long way in keeping everything sharp.
+
+---
+
+## Core Ideas at a Glance
+
+* **Clean Canvas Wiring:** Standard pipeline modules pair with an **SSG Smart Socket** (`target_socket`) that grows the exact pins each module needs—keeping your workflow tidy whether you drop one module into a standard ComfyUI graph or build an entire SSG pipeline.
+* **5-Lane Bus (`B1`–`B5` & `B0` Parked):** Run multiple independent pipelines in one graph without settings colliding.
+* **A–E User Save Banks:** For modules with savable settings, create **as many save profiles (JSONs) as you want** per module and load **up to 5 separate profiles at once** into the top-center **`A`–`E`** user save banks inside the DOM modal for instant hot-swapping.
+* **Standalone-Only & SSG-Only Wireless Tools:** **Model Audition** and **LoRA Audition** run completely standalone with zero sockets required; **Smart Assistant** runs wirelessly inside SSG workflows from the **`A`** button on the **SSG Smart HUD**.
+* **Mobile Ready:** Open **`/ssg/mobile`** on your phone (with ComfyUI listening remotely) to control a full 7-step image pipeline, queue batches, browse renders with `.txt` recipe reports, and read documentation via **`/ssg/docs`**.
+
+---
+
+## Module Lineup
+
+[![SSG Smart Modules Full Pipeline Overview](web/assets/module_images/readme_hero_1s.png)](web/assets/module_images/readme_hero_1.png)
+
+### Core Pipeline Modules (Smart Socket; Standalone or Bus)
+* **SSG Model Omnibus** — Universal 6-slot loader (`MODEL`, `CLIP 1–3`, `VAE`, `AUDIO`) with Split-Pane Tree Explorer, variant badges, sidecar seeding, guardrails, and pairing memory. *(Video-Ready)*
+* **SSG Lip Service** — Prompt desk, 6-box regional stage, Build-a-Bae Lab, randomized generator, floating **Live Prompt Compile** panel, token meters, and live LoRA trigger mirroring. *(Image-Only)*
+* **SSG LoRA Toolbox** — 3-tier LoRA stacker (`Global`, `Regional`, `Detailer`) with 3-tier picker, node-face `(i)` Quick-HUD, drag-and-drop transfers, trigger mirroring, and LTX multi-track sliders. *(Video-Ready)*
+* **SSG Mugshot** — Image/folder-batch loader with Mask Studio (brush/eraser, BiRefNet, ATR + SAM 3 / SAM 2.1, Point-Snap) and tiled VAE latent packing. *(Video-Ready)*
+* **SSG Copycat** — 4-category multi-reference deck (`Global` + `Regional 1–6`) with Mode B turnaround default and Mode A regional sync badges. *(Image-Only)*
+* **SSG Puppeteer** — Multi-slot ControlNet stacker and 6-box pose-blocking canvas with Union top-pinning, pose library, and Lip Service box mirroring. *(Image-Only)*
+* **SSG Choreographer** — Standalone-first video ControlNet preprocessor, smart scene/motion chunker (`4n+1`/`8n+1`), VRAM meter, synced WAV slicing, and permanent disk cache. *(Video-First)*
+* **SSG Hold My Beer** — All-in-one image sampler & VAE decoder with Matrix defaults, FlowMatch/PAG/NAG controls, Multi-Pass Silhouette inpainting, Hi-Res pass, and VRAM cleanup. *(Image-Only)*
+* **SSG Catfishin'** — 7-pass automatic YOLO detailer (`Face` + `Eyes`, `Hands`, `Feet`, `Hair & Head`, `Clothing`, `Anatomy`) with Beauty Salon deck and anime/realism auto-sniffers. *(Video-Ready)*
+* **SSG Spit Shine** — Tiled upscaler (`OFF`/`2K`/`4K`/`8K`), darkroom color grader, 20 Quick Chips, `.cube` LUTs, halation, grain, letterbox, and live wipe preview. *(Video-Ready)*
+* **SSG Money Shot** — Image/video saver & preview vault with nested tokens, metadata scrubbing, optional post-save RAM/VRAM cleanup toggles, and `.txt` sidecar reports. *(Video-Ready)*
+
+[![SSG Smart Modules Companion & Standalone Modules](web/assets/module_images/readme_hero_2s.png)](web/assets/module_images/readme_hero_2.png)
+
+### Wireless Decks & Companion Tools
+* **SSG Model Audition** *(Standalone-Only)* — Side-by-side checkpoint bake-off and safe `_Quarantine/` culling deck (`Lane 98`).
+* **SSG LoRA Audition** *(Standalone-Only)* — Duplicate Character LoRA cluster tester against a single reference checkpoint with safe `_Quarantine/` sweeps (`Lane 97`).
+* **SSG Smart Assistant** *(SSG-Only)* — Wireless CPU-only Ollama supervisor with 3-stage QC, Co-Pilot floating Live Chat panel, voice support, and Date/Hour Markdown logs.
+* **SSG Build-a-Bae (DNA Lab)** — Parametric character designer built into **Lip Service** compiling clean positive-only descriptions across 4 dialects.
+* **SSG Mobile Companion (`/ssg/mobile`)** — Touch-friendly 7-tab phone web app with read-only desktop bank loading, isolated `Lane 98` execution, and integrated **`? Docs`** viewer.
+
+---
+
+## Model Matrix, Pairings & Memory Persistence
+
+* **Model Matrix (Single Source of Truth):** A central **Model Matrix** compiled across all supported model families keeps every module aligned on architecture defaults tuned for accuracy—covering dialects, resolutions, conditioning modes, sampler recipes, and ControlNet/LoRA compatibility.
+* **Global vs. Regional Profiles:** Non-distilled DiT families include separate **Regional Profiles** alongside global baselines; **Hold My Beer** auto-detects regional canvases and remembers global vs. regional defaults separately (`sampler_memory` vs. `regional_sampler_memory` in `model_pairings.json`), and **Model Omnibus** shows both side-by-side.
+* **Native Scheduler Registration:** Pack 2 automatically registers the native **`"SSG Ideogram 4.6"`** scheduler at startup so it appears directly in scheduler dropdowns.
+* **Civitai Fine-Tune Safeguard:** Individual fine-tunes can occasionally go beyond base family defaults. Built-in safeguards actively sniff out creator-defined settings from Civitai for fine-tunes as a backup check without overwriting your manually tuned settings.
+* **Persistent Settings & File Locations:** Modules remember your last known good settings across sessions:
+  * **`user/ssg_suite/telemetry/model_pairings.json`** — Per-checkpoint pairings and remembered selections.
+  * **`user/ssg_suite/telemetry/module_defaults.json`** — Global and per-family module defaults.
+* **What Persists vs. What Stays Per-Workflow:** Stable model and architecture pairings persist across new workflows, while high-variable per-shot settings (such as **Puppeteer**'s strength, end-step, and per-slot curves) stay inside the workflow JSON only and reset to safe defaults on new workflows.
+
+---
+
+## Documentation & Wiring Reference
+
+For full explanations of **Smart Sockets**, **`SSG_BUS_SCHEMA`**, the **5-Lane Bus**, **ComfyUI Settings (`Settings → SSG Suite`)**, persistent storage under `ComfyUI/user/ssg_suite/`, and **Saved Overrides / Complete Reset**, open **`data/manuals/manual.md`** (or tap **`?`** in the **SSG Smart HUD** / **`/ssg/docs`** on mobile). Individual module manuals live under `data/manuals/<module>/manual.md`.
+
+---
+
+## Installation
+
+Place both repositories inside your `ComfyUI/custom_nodes/` folder and restart ComfyUI:
+
+1. `SgtSauv/ComfyUI-SSG-Smart-Suite` (Required prerequisite — Pack 1)
+2. `SgtSauv/ComfyUI-SSG-Smart-Modules` (Pack 2)
+
+Zero extra Python packages required (`requirements.txt` is intentionally empty).
+
+### Optional Add-Ons & Extra Downloads
+
+Pack 2 runs **100% native on ComfyUI** with zero extra Python requirements—only **Pack 1 (`ComfyUI-SSG-Smart-Suite`)** is required. Every extra download below is strictly optional; skipping any of them simply leaves that specific feature inactive without breaking the rest of the pack:
+
+* **SSG Smart Assistant** — Local or external **Ollama** server + an **8B–9B class model** (stays completely idle if unused).
+* **SSG Mugshot (Mask Studio)** — Optional cutout/segmentation models (**BiRefNet**, **ATR**, **SAM 3 / SAM 2.1**).
+* **SSG Puppeteer / Choreographer** — Optional **ControlNet** checkpoints (Union or discrete **DWPose** / **Depth** / **Canny** / **LineArt**).
+* **SSG Catfishin' & Spit Shine** — Optional **YOLO** detector models (Face/Eyes/Hands/etc.), **upscaler** models, and **`.cube` LUTs**.
+
+---
+
+**License:** MIT License  
+Designed and engineered by **SgtSauv**.

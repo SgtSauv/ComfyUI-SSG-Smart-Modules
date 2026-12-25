@@ -1,0 +1,342 @@
+{
+  "$schema_version": "1.0",
+  "deck_id": "deck_global_canvas",
+  "tab_label": "Global Canvas",
+  "target_scopes": ["lip_service"],
+  "sections": [
+    {
+      "section_id": "base_mediums",
+      "section_label": "Base Medium",
+      "mutually_exclusive": true,
+      "cards": [
+        {
+          "card_id": "medium_photorealistic",
+          "label": "Photorealistic",
+          "family_tree": "photorealistic",
+          "tokens": {
+            "prose": "raw photograph, analog film still, balanced natural exposure, authentic textures, fine optical grain",
+            "natural": "an authentic analog photograph with natural optical balance, raw textures, and subtle grain"
+          }
+        },
+        {
+          "card_id": "medium_semirealistic_3d",
+          "label": "Semi-Realistic / 3D",
+          "family_tree": "semirealistic_3d",
+          "tokens": {
+            "prose": "3d dimensional render, raytraced ambient occlusion, physically based shading, subsurface scattering",
+            "natural": "a polished 3D render featuring physically based materials, depth, and clean volumetric lighting"
+          }
+        },
+        {
+          "card_id": "medium_anime_illustrated",
+          "label": "Anime / Illustrated",
+          "family_tree": "anime_illustrated",
+          "tokens": {
+            "prose": "anime illustration, vibrant cel shading, bold dynamic linework, illustrated character aesthetic",
+            "natural": "a stylized anime illustration with expressive linework, painted backgrounds, and cel shading"
+          }
+        },
+        {
+          "card_id": "medium_painterly_graphic",
+          "label": "Painterly / Graphic",
+          "family_tree": "painterly_graphic",
+          "tokens": {
+            "prose": "painterly fine art, visible impasto brushwork, textured canvas surface, rich pigment washes",
+            "natural": "a traditional painterly composition characterized by expressive textured brushwork and fine art media"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "framing_ratios",
+      "section_label": "Aspect Ratio",
+      "multi_select": false,
+      "cards": [
+        {
+          "card_id": "aspect_1_1",
+          "label": "1:1 (Square)",
+          "aspect_ratio": "1:1",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_4_5",
+          "label": "4:5 (Portrait)",
+          "aspect_ratio": "4:5",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_3_4",
+          "label": "3:4 (Editorial)",
+          "aspect_ratio": "3:4",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_2_3",
+          "label": "2:3 (Classic Vertical)",
+          "aspect_ratio": "2:3",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_9_16",
+          "label": "9:16 (Tall Vertical)",
+          "aspect_ratio": "9:16",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_4_3",
+          "label": "4:3 (Academy)",
+          "aspect_ratio": "4:3",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_16_9",
+          "label": "16:9 (Widescreen)",
+          "aspect_ratio": "16:9",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_1_85_1",
+          "label": "1.85:1 (Theatrical Flat)",
+          "aspect_ratio": "1.85:1",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_2_39_1",
+          "label": "2.39:1 (Anamorphic Scope)",
+          "aspect_ratio": "2.39:1",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "aspect_21_9",
+          "label": "21:9 (Panoramic)",
+          "aspect_ratio": "21:9",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        }
+      ]
+    },
+    {
+      "section_id": "shot_framing",
+      "section_label": "Shot Framing / Crop",
+      "multi_select": false,
+      "cards": [
+        {
+          "card_id": "shot_auto",
+          "label": "Auto / None",
+          "tokens": { "prose": "", "natural": "", "danbooru": "" }
+        },
+        {
+          "card_id": "shot_extreme_closeup",
+          "label": "Extreme Close-Up",
+          "tokens": {
+            "prose": "extreme close-up, tight detail crop",
+            "natural": "an extreme close-up focusing tightly on fine subject details",
+            "danbooru": "extreme close-up"
+          }
+        },
+        {
+          "card_id": "shot_closeup_portrait",
+          "label": "Close-Up / Portrait",
+          "tokens": {
+            "prose": "close-up portrait, head and shoulders framing",
+            "natural": "a close-up portrait framing the head and shoulders",
+            "danbooru": "close-up, portrait"
+          }
+        },
+        {
+          "card_id": "shot_bust_chest_up",
+          "label": "Bust / Chest-Up",
+          "tokens": {
+            "prose": "bust portrait, chest-up framing",
+            "natural": "a bust shot framing the subject from the chest up",
+            "danbooru": "bust, chest-up"
+          }
+        },
+        {
+          "card_id": "shot_waist_up_medium",
+          "label": "Waist-Up / Medium",
+          "tokens": {
+            "prose": "medium shot, waist-up framing",
+            "natural": "a medium shot framing the subject from the waist up",
+            "danbooru": "upper body, medium shot"
+          }
+        },
+        {
+          "card_id": "shot_cowboy_thighs_up",
+          "label": "Cowboy / Thighs-Up",
+          "tokens": {
+            "prose": "cowboy shot, thighs-up framing",
+            "natural": "a cowboy shot framing the subject from the mid-thighs up",
+            "danbooru": "cowboy shot"
+          }
+        },
+        {
+          "card_id": "shot_full_body",
+          "label": "Full Body",
+          "tokens": {
+            "prose": "full body shot, head-to-toe framing",
+            "natural": "a full body shot capturing the subject from head to toe",
+            "danbooru": "full body"
+          }
+        },
+        {
+          "card_id": "shot_wide_establishing",
+          "label": "Wide / Establishing",
+          "tokens": {
+            "prose": "wide establishing shot, broad environmental framing",
+            "natural": "a wide establishing shot capturing the subject within the surrounding environment",
+            "danbooru": "wide shot, establishing shot"
+          }
+        },
+        {
+          "card_id": "shot_epic_distant_vista",
+          "label": "Epic / Distant Vista",
+          "tokens": {
+            "prose": "epic wide-angle scenic vista, sweeping expansive landscape, distant small figures in vast environment",
+            "natural": "an epic wide-angle scenic vista with a sweeping expansive environment and small distant figures in the landscape",
+            "danbooru": "epic wide shot, expansive scenery, vast landscape, distant figures, small people in background"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "vantage_composition",
+      "section_label": "Camera Angle & Perspective",
+      "multi_select": false,
+      "cards": [
+        {
+          "card_id": "vantage_eye_level",
+          "label": "Eye-Level",
+          "tokens": {
+            "prose": "straight-on eye-level view, direct level perspective",
+            "natural": "captured at neutral eye-level from a direct perspective",
+            "danbooru": "eye-level, straight-on"
+          }
+        },
+        {
+          "card_id": "vantage_top_down",
+          "label": "Top-Down / Overhead",
+          "tokens": {
+            "prose": "top-down overhead view, overhead top-down perspective, high down-angle",
+            "natural": "shot directly from above in an overhead top-down perspective",
+            "danbooru": "from above, overhead shot, high angle"
+          }
+        },
+        {
+          "card_id": "vantage_low_angle",
+          "label": "Low-Angle / Upward",
+          "tokens": {
+            "prose": "low-angle upward shot, ground-level upward view, dramatic looking up perspective",
+            "natural": "shot from a low ground-level upward angle looking up",
+            "danbooru": "from below, low angle, looking up"
+          }
+        },
+        {
+          "card_id": "vantage_high_angle",
+          "label": "High-Angle",
+          "tokens": {
+            "prose": "high-angle perspective, elevated vantage point looking down",
+            "natural": "captured from an elevated high angle looking downward",
+            "danbooru": "high angle, looking down"
+          }
+        },
+        {
+          "card_id": "vantage_dutch_angle",
+          "label": "Dutch Angle / Tilted",
+          "tokens": {
+            "prose": "dutch angle tilt, canted framing, dynamic slanted frame",
+            "natural": "shot from a dynamic tilted Dutch angle emphasizing visual tension",
+            "danbooru": "dutch angle, tilted frame"
+          }
+        },
+        {
+          "card_id": "vantage_wide_head_on",
+          "label": "Wide-Angle / Head-On",
+          "tokens": {
+            "prose": "wide-angle perspective, expansive framing, straight-on eye-level view, deep environmental context",
+            "natural": "captured with a wide-angle perspective from a straight-on eye-level view with expansive environmental depth",
+            "danbooru": "wide-angle, eye-level, expansive background"
+          }
+        },
+        {
+          "card_id": "vantage_wide_above",
+          "label": "Wide-Angle / From Above",
+          "tokens": {
+            "prose": "wide-angle high-angle perspective, looking down from above, expansive downward view",
+            "natural": "shot from above with a wide-angle perspective looking downward across an expansive scene",
+            "danbooru": "wide-angle, from above, high angle"
+          }
+        },
+        {
+          "card_id": "vantage_wide_below",
+          "label": "Wide-Angle / From Below",
+          "tokens": {
+            "prose": "wide-angle low-angle perspective, ground-level upward view, dramatic vertical perspective",
+            "natural": "shot from a low ground-level upward angle with a wide-angle perspective looking upward",
+            "danbooru": "wide-angle, from below, low angle"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "lens_aperture",
+      "section_label": "Lens & Aperture",
+      "multi_select": false,
+      "cards": [
+        {
+          "card_id": "lens_none",
+          "label": "None",
+          "tokens": {
+            "prose": "",
+            "natural": "",
+            "danbooru": ""
+          }
+        },
+        {
+          "card_id": "lens_24mm_f8",
+          "label": "24mm f/8",
+          "tokens": {
+            "prose": "24mm wide-angle focal length, f/8 deep depth of field, crisp foreground-to-background focus",
+            "natural": "shot at a 24mm wide-angle focal length at f/8 with deep front-to-back focus",
+            "danbooru": "wide-angle, 24mm focal length, deep depth of field, sharp focus"
+          }
+        },
+        {
+          "card_id": "lens_35mm_f4",
+          "label": "35mm f/4",
+          "tokens": {
+            "prose": "35mm prime focal length, f/4 balanced depth of field, natural environmental perspective",
+            "natural": "captured at a 35mm prime focal length at f/4 keeping both subject and surroundings clearly defined",
+            "danbooru": "35mm focal length, medium depth of field, environmental focus"
+          }
+        },
+        {
+          "card_id": "lens_50mm_f2",
+          "label": "50mm f/2",
+          "tokens": {
+            "prose": "50mm standard prime focal length, f/2 gentle background separation, natural human-eye perspective",
+            "natural": "photographed at a 50mm standard prime focal length at f/2 with natural perspective and soft background separation",
+            "danbooru": "50mm focal length, natural perspective, soft bokeh"
+          }
+        },
+        {
+          "card_id": "lens_85mm_f1_4",
+          "label": "85mm f/1.4",
+          "tokens": {
+            "prose": "85mm portrait focal length, f/1.4 shallow depth of field, creamy background bokeh, subject isolation",
+            "natural": "shot at an 85mm portrait focal length at f/1.4 with razor-thin focus and creamy blurred background bokeh",
+            "danbooru": "85mm focal length, shallow depth of field, bokeh, blurred background"
+          }
+        },
+        {
+          "card_id": "lens_135mm_f2",
+          "label": "135mm f/2",
+          "tokens": {
+            "prose": "135mm telephoto focal length, f/2 strong telephoto compression, velvety background blur",
+            "natural": "captured at a 135mm telephoto focal length at f/2 with strong background compression and smooth bokeh",
+            "danbooru": "135mm telephoto focal length, telephoto compression, shallow depth of field, heavy bokeh"
+          }
+        }
+      ]
+    }
+  ]
+}

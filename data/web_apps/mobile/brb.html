@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     SSG SMART MODULES ECOSYSTEM (V4 ARCHITECTURE)
+     Designation: SgtSauv & Gemini (Joint Architecture)
+     File: data/web_apps/mobile/brb.html
+     Status: Standalone Big Red Button (/ssg/brb) Mobile PWA Shell & Chaos Generation Trigger Interface
+     ========================================================================== -->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Big Red Button">
+  <link rel="manifest" href="/ssg/mobile/manifest_brb.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="/ssg/mobile/icons/brb-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/ssg/mobile/icons/brb-icon-192.png">
+  <title>The Big Red Button</title>
+  <link rel="stylesheet" href="/ssg/mobile/assets/mobile.css">
+</head>
+<body>
+  <div class="ssg-app">
+    <header class="ssg-topbar">
+      <div class="ssg-brand" id="brbBrandTrigger">
+        <span class="ssg-status-dot" id="brbWsDot" aria-label="Connection status"></span>
+        <div>
+          <div class="ssg-brand-title">THE BIG RED BUTTON</div>
+          <div class="ssg-brand-sub" id="brbSubStatus">Zero-Settings Surprise Generator</div>
+        </div>
+      </div>
+      <div class="ssg-topbar-right">
+        <button type="button" class="ssg-tab brb-gallery-toggle" id="brbGalleryToggleBtn" aria-pressed="false">Surprise Gallery</button>
+      </div>
+    </header>
+
+    <main class="ssg-main">
+      <section id="brbPanelButton">
+        <div class="brb-stage">
+          <div class="brb-bezel" id="brbBezel">
+            <div class="brb-well">
+              <button type="button" class="brb-dome" id="brbDome" aria-label="Press The Big Red Button"></button>
+            </div>
+          </div>
+          <div style="font-weight:800; font-size:16px; letter-spacing:0.03em; color:#E2E8F0;" id="brbDomeLabel">The Big Red Button</div>
+          <button type="button" class="brb-sweep-pref-btn" id="brbSweepPrefBtn" hidden>
+            <span class="brb-sweep-pref-icon" aria-hidden="true">★</span>
+            <span>Character Preference</span>
+            <span class="brb-sweep-pref-badge" id="brbSweepPrefBadge" hidden>0/8</span>
+          </button>
+        </div>
+
+        <div class="brb-latest-card" id="brbLatestCard" hidden>
+          <img id="brbLatestImg" src="" alt="Latest surprise render">
+          <div class="brb-ready-banner" id="brbReadyBanner" hidden>Your surprise is ready!</div>
+        </div>
+      </section>
+
+      <section id="brbPanelGallery" hidden></section>
+      <section id="brbPanelSurgical" hidden></section>
+    </main>
+
+    <footer class="ssg-actionbar" id="brbActionBar">
+      <div class="ssg-progress-wrap" id="brbProgressWrap" hidden>
+        <div class="ssg-progress-meta">
+          <span id="brbProgressLabel">Cooking up a surprise…</span>
+          <span id="brbProgressPct">0%</span>
+        </div>
+        <div class="ssg-progress-track">
+          <div class="ssg-progress-fill" id="brbProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="ssg-action-row">
+        <div class="ssg-stepper" aria-label="Queue Batch">
+          <button type="button" class="ssg-step-btn" id="brbBatchDec" aria-label="Decrease batch">−</button>
+          <div class="ssg-step-val" id="brbBatchVal">
+            <span class="ssg-step-lbl">BATCH</span>
+            <span id="brbBatchCount">1</span>
+          </div>
+          <button type="button" class="ssg-step-btn" id="brbBatchInc" aria-label="Increase batch">+</button>
+        </div>
+        <label class="brb-action-chime" id="brbChimeArea" for="brbChimeToggle">
+          <span class="brb-action-chime-lbl">Chime</span>
+          <span class="ssg-switch">
+            <input type="checkbox" id="brbChimeToggle">
+            <span class="ssg-slider"></span>
+          </span>
+        </label>
+        <button type="button" class="ssg-btn-cancel" id="brbCancelBtn">Cancel</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="ssg-lightbox" id="brbLightbox" hidden>
+    <div class="ssg-lightbox-bar">
+      <div class="ssg-lightbox-meta">
+        <div class="ssg-lightbox-name" id="brbLbName"></div>
+        <div class="ssg-lightbox-sub">output/mobile_apps/BRB</div>
+      </div>
+      <div class="ssg-lightbox-actions">
+        <button type="button" class="ssg-btn-cyan" id="brbLbReportBtn" hidden>Read Report</button>
+        <button type="button" class="ssg-btn-ghost" id="brbLbCloseBtn" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="ssg-lightbox-stage">
+      <button type="button" class="ssg-lb-nav prev" id="brbLbPrev" aria-label="Previous">‹</button>
+      <img id="brbLbImg" src="" alt="">
+      <button type="button" class="ssg-lb-nav next" id="brbLbNext" aria-label="Next">›</button>
+    </div>
+  </div>
+
+  <!-- Executive Report Modal -->
+  <div class="ssg-report-overlay" id="brbReportModal" hidden>
+    <div class="ssg-report-card">
+      <div class="ssg-report-head">
+        <span id="brbReportTitle">Executive Report</span>
+        <button type="button" class="ssg-btn-ghost" id="brbReportClose" aria-label="Close">✕</button>
+      </div>
+      <pre class="ssg-report-body" id="brbReportBody"></pre>
+    </div>
+  </div>
+
+  <div class="ssg-toast-stack" id="brbToasts" aria-live="polite"></div>
+
+  <script type="module" src="/ssg/mobile/assets/brb.js"></script>
+</body>
+</html>

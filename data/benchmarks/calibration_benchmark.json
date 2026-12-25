@@ -1,0 +1,553 @@
+{
+  "theme_id": "calibration_benchmark",
+  "label": "Calibration & Stress-Test Benchmark",
+  "category": "Calibration & Benchmarks",
+  "rating": "SFW",
+  "sequential_walk": true,
+  "unlock_all_ratios": true,
+  "environments": [
+    {
+      "id": "cozy_living_room",
+      "label": "Cozy Living Room",
+      "booru": "cozy living room, plush sofa, throw pillows, woven rug, wooden coffee table, indoor plants, warm wood floor",
+      "prose": "A clean, inviting living room featuring a wide cushioned sofa with soft throw pillows, a low oak coffee table, potted greenery, and warm hardwood flooring.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "casual",
+        "modern",
+        "tight",
+        "fixture:sofa",
+        "fixture:chair"
+      ]
+    },
+    {
+      "id": "sunlit_studio_loft",
+      "label": "Sunlit Studio Loft",
+      "booru": "bright studio loft, tall arched windows, smooth neutral wall, polished wood floor, minimalist wooden chair, airy open space",
+      "prose": "A spacious sunlit studio loft with tall industrial windows, clean neutral plaster walls, warm timber flooring, and a minimalist wooden chair in an unobstructed setting.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "day",
+        "mild",
+        "modern",
+        "open",
+        "fixture:chair"
+      ]
+    },
+    {
+      "id": "urban_overlook_terrace",
+      "label": "Urban Overlook Terrace",
+      "booru": "rooftop stone terrace, modern city skyline, low steel railing, clear afternoon sky, architectural stone paving",
+      "prose": "An open elevated stone overlook terrace bordered by a clean low steel railing with an expansive modern city skyline stretching across the clear afternoon horizon.",
+      "env_tags": [
+        "outdoor",
+        "clear",
+        "day",
+        "mild",
+        "modern",
+        "open"
+      ]
+    },
+    {
+      "id": "scenic_mountain_valley",
+      "label": "Scenic Mountain Valley",
+      "booru": "vast alpine valley, green meadow, winding river, distant snow-capped peaks, sweeping open sky, clear horizon",
+      "prose": "A vast, sunlit alpine mountain valley with sweeping green meadows, a winding glacial stream, distant snow-capped peaks, and an unobstructed panoramic sky.",
+      "env_tags": [
+        "outdoor",
+        "clear",
+        "day",
+        "cold",
+        "casual",
+        "open"
+      ]
+    }
+  ],
+  "thematic_lighting": [
+    {
+      "id": "warm_living_room_ambient",
+      "label": "Warm Living Room Ambient",
+      "booru": "warm indoor light, soft evening lamp glow, gentle shadows, even illumination",
+      "prose": "Warm, even indoor illumination combining soft table-lamp glow with gentle ambient fill across faces and silhouettes.",
+      "requires": [
+        "indoor"
+      ]
+    },
+    {
+      "id": "soft_studio_daylight",
+      "label": "Soft Studio Daylight",
+      "booru": "soft window daylight, clean neutral fill, crisp edges, balanced exposure",
+      "prose": "Bright, diffused natural daylight pouring through tall windows for clean neutral color fidelity and crisp limb separation.",
+      "requires": [
+        "indoor"
+      ]
+    },
+    {
+      "id": "crisp_afternoon_sunlight",
+      "label": "Crisp Afternoon Sunlight",
+      "booru": "clear afternoon sunlight, natural sky fill, crisp shadows, high clarity",
+      "prose": "Clear natural afternoon sunlight with open-sky fill delivering sharp silhouettes and clean spatial depth cues.",
+      "requires": [
+        "outdoor",
+        "clear",
+        "day"
+      ]
+    },
+    {
+      "id": "golden_hour_valley_glow",
+      "label": "Golden Hour Valley Glow",
+      "booru": "golden hour sunlight, warm rim highlights, soft atmospheric depth, clear horizon",
+      "prose": "Warm late-afternoon golden-hour sunlight casting soft rim highlights and clear atmospheric separation across foreground and distant planes.",
+      "requires": [
+        "outdoor",
+        "open"
+      ]
+    }
+  ],
+  "wardrobe_female": [
+    {
+      "id": "fitted_white_tee_denim",
+      "label": "Fitted White Tee & Denim",
+      "booru": "fitted white t-shirt, slim blue jeans, clean sneakers",
+      "prose": "A crisp fitted white cotton crew-neck t-shirt paired with slim medium-wash blue jeans and clean white sneakers."
+    },
+    {
+      "id": "athletic_tank_leggings",
+      "label": "Athletic Tank & Leggings",
+      "booru": "fitted athletic tank top, charcoal leggings, training shoes",
+      "prose": "A form-fitting cobalt athletic tank top worn with sleek charcoal high-waisted leggings and lightweight training shoes."
+    },
+    {
+      "id": "ribbed_knit_tailored_trousers",
+      "label": "Ribbed Knit & Tailored Trousers",
+      "booru": "fitted ribbed sweater, tailored khaki trousers, loafers",
+      "prose": "A lightweight fitted olive ribbed knit top tucked into tailored slim khaki trousers with clean leather loafers."
+    },
+    {
+      "id": "casual_henley_shorts",
+      "label": "Casual Henley & Denim Shorts",
+      "booru": "fitted henley shirt, cuffed denim shorts, canvas sneakers",
+      "prose": "A soft heather-grey fitted short-sleeve henley shirt paired with neat cuffed denim shorts and low-top canvas sneakers.",
+      "excludes": [
+        "cold"
+      ]
+    },
+    {
+      "id": "crimson_zip_top_trail_pants",
+      "label": "Crimson Zip Top & Trail Pants",
+      "booru": "fitted red quarter-zip top, dark trail pants, hiking shoes",
+      "prose": "A clean fitted crimson quarter-zip active top paired with tapered slate hiking pants and sturdy trail shoes.",
+      "excludes": [
+        "tight"
+      ]
+    }
+  ],
+  "wardrobe_male": [
+    {
+      "id": "fitted_navy_tee_chinos",
+      "label": "Fitted Navy Tee & Chinos",
+      "booru": "fitted navy t-shirt, slim tan chinos, white sneakers",
+      "prose": "A fitted navy cotton crew-neck t-shirt worn with slim tailored tan chinos and clean white low-top sneakers."
+    },
+    {
+      "id": "charcoal_henley_jeans",
+      "label": "Charcoal Henley & Slim Jeans",
+      "booru": "fitted charcoal henley, dark slim jeans, leather boots",
+      "prose": "A clean fitted charcoal long-sleeve henley with pushed-up cuffs paired with dark slim jeans and simple brown boots."
+    },
+    {
+      "id": "athletic_compression_joggers",
+      "label": "Athletic Tee & Tapered Joggers",
+      "booru": "fitted grey athletic shirt, black tapered joggers, running shoes",
+      "prose": "A fitted slate athletic tee paired with clean tapered black joggers and minimalist running shoes."
+    },
+    {
+      "id": "forest_pullover_outdoor_pants",
+      "label": "Forest Pullover & Outdoor Pants",
+      "booru": "fitted forest green pullover, dark outdoor pants, trail shoes",
+      "prose": "A streamlined forest-green quarter-zip pullover paired with slim charcoal hiking trousers and rugged trail shoes.",
+      "excludes": [
+        "tight"
+      ]
+    }
+  ],
+  "wardrobe_unisex": [
+    {
+      "id": "minimalist_crewneck_trousers",
+      "label": "Minimalist Crewneck & Slim Trousers",
+      "booru": "fitted black crewneck shirt, slim grey trousers, clean sneakers",
+      "prose": "A neat fitted matte-black crewneck top paired with tailored slim slate trousers and minimalist low-profile sneakers."
+    },
+    {
+      "id": "cobalt_windshirt_slim_pants",
+      "label": "Cobalt Active Shirt & Slim Pants",
+      "booru": "fitted cobalt active top, navy slim pants, athletic sneakers",
+      "prose": "A streamlined fitted cobalt active shirt paired with tapered navy utility trousers and lightweight athletic sneakers."
+    }
+  ],
+  "props_held_items": [
+    {
+      "id": "ceramic_coffee_mug",
+      "label": "Ceramic Coffee Mug",
+      "booru": "holding ceramic coffee mug",
+      "prose": "holding a clean matte ceramic coffee mug in one hand",
+      "requires": [
+        "indoor"
+      ]
+    },
+    {
+      "id": "spiral_sketchbook",
+      "label": "Compact Sketchbook",
+      "booru": "holding compact sketchbook",
+      "prose": "holding a small spiral-bound sketchbook casually at waist level",
+      "excludes": [
+        "cold"
+      ]
+    },
+    {
+      "id": "paperback_book",
+      "label": "Paperback Book",
+      "booru": "holding paperback book",
+      "prose": "holding a slim paperback book lightly in one hand",
+      "requires": [
+        "indoor"
+      ]
+    },
+    {
+      "id": "steel_water_bottle",
+      "label": "Brushed Steel Water Bottle",
+      "booru": "holding steel water bottle",
+      "prose": "holding a sleek brushed-steel water bottle by the side",
+      "excludes": [
+        "tight"
+      ]
+    }
+  ],
+  "scenarios": {
+    "solo": [],
+    "duo": [
+      {
+        "id": "duo_couch_cuddle_tv_pov",
+        "label": "2-Cast Couch Cuddle (TV POV)",
+        "requires": [
+          "indoor",
+          "fixture:sofa"
+        ],
+        "roles": [
+          {
+            "anchor_xy": [
+              0.42,
+              0.64
+            ],
+            "plane": "MG",
+            "z_index": 1,
+            "allow_prop": false,
+            "booru": "reclining on sofa, relaxed posture, looking forward, smiling softly",
+            "prose": "reclining comfortably along the plush sofa cushions underneath, resting back with a relaxed smile while looking forward toward the television"
+          },
+          {
+            "anchor_xy": [
+              0.56,
+              0.5
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "cuddling on top, sprawling across partner, looking forward, cozy smile",
+            "prose": "sprawled warmly on top and cuddling close against their partner on the sofa, looking straight ahead in a front-on television point of view"
+          }
+        ]
+      },
+      {
+        "id": "duo_intertwined_embrace",
+        "label": "2-Cast Intertwined Embrace / Tight Hug",
+        "roles": [
+          {
+            "anchor_xy": [
+              0.41,
+              0.4
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "standing, tight hug, embracing closely, arms wrapped around partner, warm smile",
+            "prose": "standing on the left in a close chest-to-chest embrace, arms wrapped warmly around their partner in a tight affectionate hug"
+          },
+          {
+            "anchor_xy": [
+              0.57,
+              0.41
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "standing, tight hug, pressed chest-to-chest, head leaning close, happy expression",
+            "prose": "standing on the right tightly overlapping chest-to-chest in a warm hug, leaning their cheek close against their partner"
+          }
+        ]
+      },
+      {
+        "id": "duo_piggyback_shoulder_ride",
+        "label": "2-Cast Piggyback / Shoulder Ride",
+        "roles": [
+          {
+            "anchor_xy": [
+              0.5,
+              0.56
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "standing braced, giving piggyback ride, hands supporting legs, cheerful grin",
+            "prose": "standing firmly braced as the lower carrier in the foreground, gripping and supporting their partner during a playful piggyback shoulder ride"
+          },
+          {
+            "anchor_xy": [
+              0.5,
+              0.25
+            ],
+            "plane": "MG",
+            "z_index": 1,
+            "allow_prop": false,
+            "booru": "piggyback rider, perched on shoulders, arms around neck, laughing happily",
+            "prose": "perched high on their partner's back and shoulders as the upper rider, wrapping their arms securely around the carrier's shoulders while laughing"
+          }
+        ]
+      },
+      {
+        "id": "duo_mixed_standing_seated",
+        "label": "2-Cast Mixed Posture (Standing + Seated)",
+        "requires": [
+          "indoor",
+          "fixture:chair"
+        ],
+        "roles": [
+          {
+            "anchor_xy": [
+              0.35,
+              0.56
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": true,
+            "booru": "seated low on chair, relaxed posture, looking up slightly, friendly smile",
+            "prose": "seated comfortably low on a wooden chair on the left side, angled slightly upward in conversation with a relaxed expression"
+          },
+          {
+            "anchor_xy": [
+              0.64,
+              0.34
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": true,
+            "booru": "standing tall, leaning slightly over, hand on hip, warm smile",
+            "prose": "standing tall on the right beside the seated companion, leaning slightly toward them in natural relaxed conversation"
+          }
+        ]
+      }
+    ],
+    "trio": [
+      {
+        "id": "trio_asymmetric_staging",
+        "label": "3-Cast Asymmetric Staging",
+        "roles": [
+          {
+            "anchor_xy": [
+              0.26,
+              0.4
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "standing close, gesturing playfully, chatting with partner, lively smile",
+            "prose": "standing in the left foreground interacting closely with the center-left companion, gesturing animatedly mid-conversation"
+          },
+          {
+            "anchor_xy": [
+              0.44,
+              0.41
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "standing close, leaning toward partner, laughing together, relaxed stance",
+            "prose": "standing in the center-left foreground closely paired with the left companion, leaning in and laughing together"
+          },
+          {
+            "anchor_xy": [
+              0.77,
+              0.44
+            ],
+            "plane": "MG",
+            "z_index": 1,
+            "allow_prop": true,
+            "booru": "standing casually off to side, relaxed posture, observant smile",
+            "prose": "standing casually in the right midground slightly apart from the paired duo, watching them with an amused relaxed smile"
+          }
+        ]
+      }
+    ],
+    "quad": [
+      {
+        "id": "quad_tight_group_selfie",
+        "label": "4-Cast Tightly Packed Group Huddle",
+        "roles": [
+          {
+            "anchor_xy": [
+              0.18,
+              0.42
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "group huddle, shoulder-to-shoulder, leaning inward, bright grin",
+            "prose": "standing on the far left of a tightly packed shoulder-to-shoulder group huddle, leaning inward with a bright cheerful grin"
+          },
+          {
+            "anchor_xy": [
+              0.39,
+              0.4
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "group huddle, cheek-to-cheek, arm around neighbor, happy smile",
+            "prose": "pressed cheek-to-cheek in the center-left of the tight group huddle with an arm draped warmly around their neighbor"
+          },
+          {
+            "anchor_xy": [
+              0.61,
+              0.4
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "group huddle, cheek-to-cheek, leaning close, cheerful laugh",
+            "prose": "pressed cheek-to-cheek in the center-right of the tight group huddle, leaning in close with a joyful laugh"
+          },
+          {
+            "anchor_xy": [
+              0.82,
+              0.42
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "group huddle, shoulder-to-shoulder, leaning inward, peace sign",
+            "prose": "standing on the far right of the tightly packed shoulder-to-shoulder group huddle, leaning inward with an upbeat smile"
+          }
+        ]
+      },
+      {
+        "id": "quad_vertical_head_stack",
+        "label": "4-Cast Vertical Head-Stack / Dogpile",
+        "roles": [
+          {
+            "anchor_xy": [
+              0.48,
+              0.72
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "lying on stomach, propped on elbows, bottom of head stack, amused smile",
+            "prose": "lying propped on elbows as the bottom foreground base of a playful vertical head-stack dogpile, smiling forward"
+          },
+          {
+            "anchor_xy": [
+              0.51,
+              0.54
+            ],
+            "plane": "MG",
+            "z_index": 1,
+            "allow_prop": false,
+            "booru": "leaning over partner, stacked directly above, chin resting, playful grin",
+            "prose": "leaning directly above the bottom person as the second stacked tier, resting their chin forward with a playful grin"
+          },
+          {
+            "anchor_xy": [
+              0.47,
+              0.37
+            ],
+            "plane": "MG",
+            "z_index": 1,
+            "allow_prop": false,
+            "booru": "peeking over shoulders, third stacked tier, cheerful expression",
+            "prose": "peeking right over the shoulders below as the third vertical tier of the head-stack, grinning down toward the front"
+          },
+          {
+            "anchor_xy": [
+              0.52,
+              0.21
+            ],
+            "plane": "BG",
+            "z_index": 0,
+            "allow_prop": false,
+            "booru": "peeking over top, highest tier, hands on shoulders, wide smile",
+            "prose": "peeking over the very top as the highest fourth tier of the vertical head-stack, hands resting lightly on the shoulders below"
+          }
+        ]
+      },
+      {
+        "id": "quad_epic_wide_scenic_benchmark",
+        "label": "4-Cast Epic Wide Scenic Benchmark",
+        "requires": [
+          "outdoor",
+          "open"
+        ],
+        "tight_safe": false,
+        "roles": [
+          {
+            "anchor_xy": [
+              0.22,
+              0.68
+            ],
+            "plane": "FG",
+            "z_index": 2,
+            "allow_prop": false,
+            "booru": "epic wide shot, distant figures, standing along ridge, expansive vista",
+            "prose": "captured in an epic wide scenic vista as distant figures, standing on the left edge of the overlook taking in the vast horizon"
+          },
+          {
+            "anchor_xy": [
+              0.4,
+              0.66
+            ],
+            "plane": "MG",
+            "z_index": 1,
+            "allow_prop": false,
+            "booru": "epic wide shot, distant figures, pointing toward horizon, small silhouette",
+            "prose": "framed in an epic wide panorama among distant figures, pointing out across the sweeping landscape from the center-left"
+          },
+          {
+            "anchor_xy": [
+              0.58,
+              0.65
+            ],
+            "plane": "MG",
+            "z_index": 1,
+            "allow_prop": false,
+            "booru": "epic wide shot, distant figures, walking along trail, scenic scale",
+            "prose": "seen in an epic wide vista as one of the distant figures, pausing along the scenic path in the center-right midground"
+          },
+          {
+            "anchor_xy": [
+              0.76,
+              0.64
+            ],
+            "plane": "BG",
+            "z_index": 0,
+            "allow_prop": false,
+            "booru": "epic wide shot, distant figures, admiring scenery, far horizon",
+            "prose": "standing further along the vista on the right in an epic wide shot of distant figures silhouetted against the expansive scenery"
+          }
+        ]
+      }
+    ]
+  }
+}

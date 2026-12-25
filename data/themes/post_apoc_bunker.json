@@ -1,0 +1,1506 @@
+{
+  "theme_id": "post_apoc_bunker",
+  "label": "Post-Apocalyptic Vault Bunker & Outpost",
+  "category": "Sci-Fi & Cyber",
+  "rating": "NSFW",
+  "environments": [
+    {
+      "id": "bunk_quarters",
+      "label": "Steel Bunk Quarters",
+      "booru": "vault bunk room, steel walls, wool blankets, warm bulbs",
+      "prose": "Reinforced bunk quarters with steel walls, wool blankets over cots, and warm bulbs in wire cages.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "scifi",
+        "nsfw",
+        "tight",
+        "fixture:bunk_quarters",
+        "fixture:sleeping",
+        "fixture:bunker_bed",
+        "fixture:bunker_living",
+        "fixture:bunker_warm",
+        "fixture:vault_quarters"
+      ]
+    },
+    {
+      "id": "blast_nook",
+      "label": "Blast Door Nook",
+      "booru": "blast door, steel nook, amber bulb, scuffed floor",
+      "prose": "A small nook beside a heavy blast door, one amber bulb, and a scuffed steel floor.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "cold",
+        "scifi",
+        "nsfw",
+        "tight",
+        "fixture:blast_nook",
+        "fixture:bunker_warm"
+      ]
+    },
+    {
+      "id": "wool_cot",
+      "label": "Wool Cot Corner",
+      "booru": "bunk cot, wool blanket, low lamp, steel frame",
+      "prose": "A corner cot with a thick wool blanket, a low lamp, and a bolted steel frame.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "scifi",
+        "nsfw",
+        "tight",
+        "fixture:wool_cot",
+        "fixture:sleeping",
+        "fixture:bunker_bed",
+        "fixture:bunker_warm",
+        "fixture:vault_quarters"
+      ]
+    },
+    {
+      "id": "wash_basin",
+      "label": "Wash Basin Room",
+      "booru": "wash basin, metal sink, steam, warm lamp, towels",
+      "prose": "A wash room with a dented metal basin, hanging towels, and warm lamplight on wet skin.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "scifi",
+        "nsfw",
+        "tight",
+        "fixture:wash_basin",
+        "fixture:bunker_warm"
+      ]
+    },
+    {
+      "id": "common_room",
+      "label": "Edison Common Room",
+      "booru": "vault common room, edison bulbs, worn couch, steel walls",
+      "prose": "A vault common room with Edison bulbs, a worn couch, and steel walls patched with cloth.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "scifi",
+        "nsfw",
+        "open",
+        "fixture:common_room",
+        "fixture:bunker_living",
+        "fixture:bunker_warm"
+      ]
+    },
+    {
+      "id": "barrel_outpost",
+      "label": "Barrel-Fire Outpost",
+      "booru": "salvage outpost, barrel fire, warm glow, canvas shade",
+      "prose": "A desert salvage hideout with a barrel fire, warm glow, and a canvas shade over crates.",
+      "env_tags": [
+        "outdoor",
+        "fog",
+        "night",
+        "cold",
+        "scifi",
+        "nsfw",
+        "open",
+        "fixture:barrel_outpost",
+        "fixture:outpost_fire"
+      ]
+    },
+    {
+      "id": "hideout_cot",
+      "label": "Hideout Cot",
+      "booru": "outpost hideout, low cot, firelight, rusted walls",
+      "prose": "A low cot in a rusted hideout, firelight moving across blankets and bare steel.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "night",
+        "mild",
+        "scifi",
+        "nsfw",
+        "tight",
+        "fixture:hideout_cot",
+        "fixture:sleeping",
+        "fixture:outpost_fire"
+      ]
+    },
+    {
+      "id": "supply_alcove",
+      "label": "Supply Alcove",
+      "booru": "supply alcove, shelves, lantern, wool rugs",
+      "prose": "A supply alcove of crowded shelves, a lantern, and layered wool rugs on the floor.",
+      "env_tags": [
+        "indoor",
+        "none",
+        "artificial",
+        "mild",
+        "scifi",
+        "nsfw",
+        "tight",
+        "fixture:supply_alcove",
+        "fixture:bunker_living",
+        "fixture:bunker_warm",
+        "fixture:vault_quarters"
+      ]
+    }
+  ],
+  "thematic_lighting": [
+    {
+      "id": "edison_amber",
+      "label": "Edison Amber",
+      "booru": "warm edison light, soft shadows, amber glow",
+      "prose": "Warm Edison bulbs throwing amber light and soft shadow across steel and skin.",
+      "requires": [
+        "fixture:bunker_warm"
+      ]
+    },
+    {
+      "id": "barrel_glow",
+      "label": "Barrel-Fire Glow",
+      "booru": "firelight, warm orange glow, deep shadows",
+      "prose": "Barrel-fire glow painting orange highlights and deep moving shadows.",
+      "requires": [
+        "fixture:barrel_outpost"
+      ]
+    },
+    {
+      "id": "vault_steel",
+      "label": "Cool Vault Steel",
+      "booru": "cool steel light, soft fill, muted shadows",
+      "prose": "Cool light off steel panels with a soft fill and muted shadows.",
+      "requires": [
+        "indoor"
+      ]
+    },
+    {
+      "id": "lantern_warm",
+      "label": "Lantern Warmth",
+      "booru": "lantern light, intimate glow, warm skin highlights",
+      "prose": "A close lantern glow warming skin and wool with intimate contrast.",
+      "excludes": [
+        "fixture:blast_nook",
+        "fixture:wash_basin"
+      ]
+    },
+    {
+      "id": "door_rim",
+      "label": "Blast Door Rim",
+      "booru": "narrow rim light, steel door, deep shadow",
+      "prose": "A narrow rim of light along the blast door, the rest of the nook in deep shadow.",
+      "requires": [
+        "fixture:blast_nook"
+      ]
+    },
+    {
+      "id": "bunk_lamp",
+      "label": "Low Bunk Lamp",
+      "booru": "low warm lamp, bunk shadows, soft highlights",
+      "prose": "A low bunk lamp catching collarbones, blankets, and bare shoulders.",
+      "requires": [
+        "fixture:sleeping"
+      ]
+    }
+  ],
+  "wardrobe_female": [
+    {
+      "id": "unzipped_jumpsuit",
+      "label": "Unzipped Vault Jumpsuit",
+      "booru": "unzipped jumpsuit, bare chest, boots",
+      "prose": "A vault jumpsuit unzipped and tied at the waist, chest bare, rugged boots still on."
+    },
+    {
+      "id": "cropped_tank",
+      "label": "Distressed Cropped Tank",
+      "booru": "cropped tank, shorts, boots",
+      "prose": "A distressed cropped tank and short bottoms with scuffed boots."
+    },
+    {
+      "id": "leather_harness",
+      "label": "Leather Utility Harness",
+      "booru": "leather harness, crop top, shorts",
+      "prose": "A leather utility harness over a tiny crop top and short bottoms."
+    },
+    {
+      "id": "open_flannel",
+      "label": "Open Flannel Shirt",
+      "booru": "open flannel, lingerie, bare legs",
+      "prose": "An open flannel over lingerie, bare legs in the bunker warmth.",
+      "requires": [
+        "fixture:bunker_warm"
+      ]
+    },
+    {
+      "id": "half_zip_suit",
+      "label": "Half-Zip Shelter Suit",
+      "booru": "half-zip jumpsuit, bare shoulders, boots",
+      "prose": "A shelter suit peeled off the shoulders and knotted at the waist."
+    },
+    {
+      "id": "tank_shorts",
+      "label": "Tank and Cutoff Shorts",
+      "booru": "tank top, cutoff shorts, dog tags",
+      "prose": "A thin tank and cutoff shorts with dog tags resting on the chest."
+    },
+    {
+      "id": "wrap_skirt",
+      "label": "Wool Wrap and Harness",
+      "booru": "wool wrap, harness, bare midriff",
+      "prose": "A short wool wrap and a leather harness, midriff bare in the lamplight."
+    },
+    {
+      "id": "sheer_slip",
+      "label": "Sheer Shelter Slip",
+      "booru": "sheer slip, bare legs, boots",
+      "prose": "A sheer slip barely closed, bare legs and boots in the warm glow."
+    },
+    {
+      "id": "nude_tags",
+      "label": "Nude Dog Tags",
+      "booru": "nude, dog tags",
+      "prose": "Completely nude except for dog tags on bare skin."
+    },
+    {
+      "id": "topless_shorts",
+      "label": "Topless Cutoff Shorts",
+      "booru": "topless, cutoff shorts, boots",
+      "prose": "Topless in cutoff shorts and boots, chest bare."
+    },
+    {
+      "id": "bottomless_shirt",
+      "label": "Bottomless Open Shirt",
+      "booru": "bottomless, open shirt, bare hips",
+      "prose": "Bottomless under an open shirt, hips and thighs fully bare."
+    },
+    {
+      "id": "nude_boots",
+      "label": "Nude Boots Only",
+      "booru": "nude, boots",
+      "prose": "Nude apart from rugged boots."
+    },
+    {
+      "id": "nude_blanket",
+      "label": "Nude Under Wool",
+      "booru": "nude, wool blanket, bare shoulders",
+      "prose": "Nude with a wool blanket barely covering, shoulders and legs bare."
+    },
+    {
+      "id": "topless_harness",
+      "label": "Topless Harness Only",
+      "booru": "topless, leather harness, nude hips",
+      "prose": "Topless with only a leather harness, hips bare."
+    },
+    {
+      "id": "nude_tags_boots",
+      "label": "Nude Tags and Boots",
+      "booru": "nude, dog tags, boots",
+      "prose": "Nude except for dog tags and boots."
+    },
+    {
+      "id": "nude_bare",
+      "label": "Nude Bunk Bare",
+      "booru": "nude, bare skin",
+      "prose": "Fully nude on the wool bunk, nothing but skin and lamplight.",
+      "requires": [
+        "fixture:sleeping"
+      ]
+    }
+  ],
+  "wardrobe_male": [
+    {
+      "id": "unzipped_suit_m",
+      "label": "Unzipped Vault Jumpsuit",
+      "booru": "unzipped jumpsuit, bare chest, boots",
+      "prose": "A vault jumpsuit tied at the waist, chest bare, boots still on."
+    },
+    {
+      "id": "open_shirt_m",
+      "label": "Open Flannel Shirt",
+      "booru": "open flannel, bare chest, jeans",
+      "prose": "An open flannel over a bare chest and worn jeans."
+    },
+    {
+      "id": "harness_m",
+      "label": "Leather Harness",
+      "booru": "leather harness, shorts, boots",
+      "prose": "A leather utility harness over short bottoms and rugged boots."
+    },
+    {
+      "id": "tank_m",
+      "label": "Distressed Tank",
+      "booru": "tank top, shorts, dog tags",
+      "prose": "A distressed tank, short bottoms, and dog tags."
+    },
+    {
+      "id": "towel_m",
+      "label": "Basin Towel Wrap",
+      "booru": "towel wrap, bare chest, damp skin",
+      "prose": "A short towel wrap, chest damp and bare after the basin.",
+      "requires": [
+        "fixture:wash_basin"
+      ]
+    },
+    {
+      "id": "nude_tags_m",
+      "label": "Nude Dog Tags",
+      "booru": "nude, dog tags",
+      "prose": "Fully nude except for dog tags."
+    },
+    {
+      "id": "shirtless_m",
+      "label": "Shirtless Cutoffs",
+      "booru": "shirtless, shorts, boots",
+      "prose": "Shirtless in cutoff shorts and boots."
+    },
+    {
+      "id": "nude_boots_m",
+      "label": "Nude Boots Only",
+      "booru": "nude, boots",
+      "prose": "Nude apart from rugged boots."
+    },
+    {
+      "id": "bottomless_m",
+      "label": "Bottomless Open Shirt",
+      "booru": "bottomless, open shirt, bare hips",
+      "prose": "Bottomless in an open shirt, hips completely bare."
+    },
+    {
+      "id": "nude_blanket_m",
+      "label": "Nude Wool Drape",
+      "booru": "nude, wool blanket",
+      "prose": "Nude with a wool blanket barely across the hips."
+    }
+  ],
+  "wardrobe_unisex": [
+    {
+      "id": "open_coat",
+      "label": "Open Shelter Coat",
+      "booru": "open coat, bare skin, belt",
+      "prose": "An open shelter coat with a loose belt, bare skin from chest to thigh."
+    },
+    {
+      "id": "wool_wrap",
+      "label": "Loose Wool Wrap",
+      "booru": "wool wrap, bare chest, bare legs",
+      "prose": "A loose wool wrap slipping off, chest and legs mostly bare."
+    },
+    {
+      "id": "blanket_drape",
+      "label": "Draped Wool Blanket",
+      "booru": "draped blanket, bare legs, bare shoulders",
+      "prose": "A wool blanket draped loosely, shoulders and legs bare."
+    },
+    {
+      "id": "nude_tags_u",
+      "label": "Nude Dog Tags",
+      "booru": "nude, dog tags",
+      "prose": "Nude except for dog tags."
+    },
+    {
+      "id": "nude_boots_u",
+      "label": "Boots Only",
+      "booru": "nude, boots",
+      "prose": "Nude apart from boots."
+    },
+    {
+      "id": "nude_bare_u",
+      "label": "Nude Shelter Bare",
+      "booru": "nude, bare skin",
+      "prose": "Fully nude, nothing but skin in the warm bunker light.",
+      "requires": [
+        "fixture:bunker_warm"
+      ]
+    }
+  ],
+  "props_held_items": [
+    {
+      "id": "lantern",
+      "label": "Hand Lantern",
+      "booru": "holding lantern, warm light",
+      "prose": "holding a small hand lantern with a warm glow",
+      "excludes": [
+        "fixture:blast_nook",
+        "fixture:wash_basin",
+        "fixture:wool_cot"
+      ]
+    },
+    {
+      "id": "canteen",
+      "label": "Dented Canteen",
+      "booru": "holding canteen, metal flask",
+      "prose": "holding a dented metal canteen"
+    },
+    {
+      "id": "dog_tags",
+      "label": "Spare Dog Tags",
+      "booru": "holding dog tags, metal chain",
+      "prose": "holding a pair of dog tags by the chain"
+    },
+    {
+      "id": "wool_fold",
+      "label": "Folded Wool Blanket",
+      "booru": "holding wool blanket, folded cloth",
+      "prose": "holding a folded wool blanket"
+    },
+    {
+      "id": "vibrator",
+      "label": "Worn Vibrator",
+      "booru": "holding vibrator, small toy",
+      "prose": "holding a small worn vibrator"
+    },
+    {
+      "id": "gel",
+      "label": "Salve Tin",
+      "booru": "holding salve tin, small tin",
+      "prose": "holding a small tin of warm salve"
+    },
+    {
+      "id": "radio",
+      "label": "Hand Radio",
+      "booru": "holding hand radio, battered set",
+      "prose": "holding a battered hand radio"
+    },
+    {
+      "id": "mug",
+      "label": "Tin Mug",
+      "booru": "holding tin mug, warm drink",
+      "prose": "holding a tin mug of a warm drink"
+    }
+  ],
+  "scenarios": {
+    "solo": [
+      {
+        "id": "solo_bunk_lounge",
+        "label": "Wool Bunk Lounge",
+        "roles": [
+          {
+            "boxes": [
+              0.1,
+              0.32,
+              0.9,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lingerie, reclining, seductive_smile, looking_at_viewer",
+            "prose": "A consenting adult reclines on a wool bunk in a half-open jumpsuit, one knee raised, smiling in the lamplight."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_bed"
+        ]
+      },
+      {
+        "id": "solo_basin_undress",
+        "label": "Wash Basin Undress",
+        "roles": [
+          {
+            "boxes": [
+              0.22,
+              0.08,
+              0.78,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, undressing, standing, looking_back, smile",
+            "prose": "A consenting adult stands at the basin, peeling a tank off and looking back with a heated smile."
+          }
+        ],
+        "requires": [
+          "fixture:wash_basin"
+        ]
+      },
+      {
+        "id": "solo_door_lean",
+        "label": "Blast Door Lean",
+        "roles": [
+          {
+            "boxes": [
+              0.22,
+              0.06,
+              0.78,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, jumpsuit, standing, teasing, smile",
+            "prose": "A consenting adult leans on the blast door, jumpsuit tied at the waist, chest bare, smiling."
+          }
+        ],
+        "requires": [
+          "fixture:blast_nook"
+        ]
+      },
+      {
+        "id": "solo_fire_pose",
+        "label": "Firelight Tease",
+        "roles": [
+          {
+            "boxes": [
+              0.2,
+              0.1,
+              0.8,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, harness, standing, teasing, smile",
+            "prose": "A consenting adult stands by the barrel fire in a leather harness, hips cocked, smiling in the warm glow."
+          }
+        ],
+        "requires": [
+          "fixture:barrel_outpost"
+        ]
+      },
+      {
+        "id": "solo_cot_slip",
+        "label": "Cot Blanket Slip",
+        "roles": [
+          {
+            "boxes": [
+              0.12,
+              0.3,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, blanket, reclining, undressing, smile",
+            "prose": "A consenting adult lets a wool blanket slip off one shoulder on the cot, skin bare, smiling softly."
+          }
+        ],
+        "requires": [
+          "fixture:sleeping"
+        ]
+      },
+      {
+        "id": "solo_common_invite",
+        "label": "Common Room Invitation",
+        "roles": [
+          {
+            "boxes": [
+              0.2,
+              0.1,
+              0.8,
+              0.96
+            ],
+            "allow_prop": true,
+            "booru": "1person, shorts, standing, smile, looking_at_viewer",
+            "prose": "A consenting adult stands in the common room in an open shirt, one hand free, smiling an invitation."
+          }
+        ],
+        "requires": [
+          "fixture:common_room"
+        ]
+      },
+      {
+        "id": "solo_bunk_masturbation",
+        "label": "Bunk Cot Masturbation",
+        "roles": [
+          {
+            "boxes": [
+              0.1,
+              0.3,
+              0.9,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, masturbation, reclining, spread_legs",
+            "prose": "A consenting adult lies on the wool cot, thighs spread, fingers stroking a slick sex in the low lamp glow."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_bed"
+        ]
+      },
+      {
+        "id": "solo_basin_fingering",
+        "label": "Basin Fingering",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.12,
+              0.84,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, fingering, standing, orgasm",
+            "prose": "A consenting adult braces at the basin, one leg up, fingers buried and pumping toward a shaking climax."
+          }
+        ],
+        "requires": [
+          "fixture:wash_basin"
+        ]
+      },
+      {
+        "id": "solo_fire_touch",
+        "label": "Firelight Self-Touch",
+        "roles": [
+          {
+            "boxes": [
+              0.18,
+              0.1,
+              0.82,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, masturbation, standing, spread_legs",
+            "prose": "A consenting adult stands by the barrel fire, legs apart, rubbing in explicit circles, skin gold in the glow."
+          }
+        ],
+        "requires": [
+          "fixture:barrel_outpost"
+        ]
+      },
+      {
+        "id": "solo_cot_orgasm",
+        "label": "Cot Climax",
+        "roles": [
+          {
+            "boxes": [
+              0.12,
+              0.28,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, orgasm, reclining, spread_legs",
+            "prose": "A consenting adult comes hard on the bunk, back arched, fingers pressed deep, dog tags swinging."
+          }
+        ],
+        "requires": [
+          "fixture:sleeping"
+        ]
+      },
+      {
+        "id": "solo_door_spread",
+        "label": "Door Nook Masturbation",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.08,
+              0.84,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, masturbation, standing, against_wall",
+            "prose": "A consenting adult presses to the blast door, one hand between the legs, stroking in a shameless rhythm."
+          }
+        ],
+        "requires": [
+          "fixture:blast_nook"
+        ]
+      },
+      {
+        "id": "solo_afterglow",
+        "label": "Wool Afterglow",
+        "roles": [
+          {
+            "boxes": [
+              0.1,
+              0.32,
+              0.9,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, afterglow, reclining, relaxed",
+            "prose": "A consenting adult lounges in the afterglow under a wool blanket, flushed and smiling."
+          }
+        ],
+        "excludes": [
+          "fixture:blast_nook",
+          "fixture:wash_basin",
+          "open"
+        ]
+      }
+    ],
+    "quad": [
+      {
+        "id": "quad_bunk_tease",
+        "label": "Bunk Four-Way Tease",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.16,
+              0.34,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, jumpsuit, undressing, teasing, smile",
+            "prose": "A consenting adult ties a jumpsuit at the waist and laughs in the warm light."
+          },
+          {
+            "boxes": [
+              0.24,
+              0.12,
+              0.56,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, open_shirt, embracing, smile, kiss",
+            "prose": "A consenting adult in an open shirt kisses a partner, bare chest close."
+          },
+          {
+            "boxes": [
+              0.46,
+              0.16,
+              0.76,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, topless, caressing, standing, smile",
+            "prose": "A consenting adult stands topless, palms sliding over a partner's waist."
+          },
+          {
+            "boxes": [
+              0.66,
+              0.14,
+              0.98,
+              0.96
+            ],
+            "allow_prop": true,
+            "booru": "1person, shorts, standing, smile, looking_at_viewer",
+            "prose": "A consenting adult in short bottoms smiles toward the viewer while the others tease."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_living"
+        ]
+      },
+      {
+        "id": "quad_fire_party",
+        "label": "Firelight Undress Circle",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.18,
+              0.34,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, undressing, standing, smile, looking_back",
+            "prose": "A consenting adult slips a shirt off and looks back by the fire."
+          },
+          {
+            "boxes": [
+              0.24,
+              0.22,
+              0.54,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, harness, kneeling, teasing, smile",
+            "prose": "A consenting adult kneels in a harness, tugging a partner closer."
+          },
+          {
+            "boxes": [
+              0.46,
+              0.14,
+              0.74,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, shirtless, standing, embracing, smile",
+            "prose": "A consenting adult stands shirtless, kissing along a bare shoulder."
+          },
+          {
+            "boxes": [
+              0.66,
+              0.18,
+              0.98,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, blanket, undressing, smiling, seductive",
+            "prose": "A consenting adult lets a blanket fall, body nearly bare, smiling."
+          }
+        ],
+        "requires": [
+          "fixture:outpost_fire"
+        ]
+      },
+      {
+        "id": "quad_survivor_orgy",
+        "label": "Survivor Foursome",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.3,
+              0.36,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, group_sex, oral, kneeling",
+            "prose": "A consenting adult kneels, mouth full, sucking while a hand works another partner."
+          },
+          {
+            "boxes": [
+              0.22,
+              0.12,
+              0.56,
+              0.88
+            ],
+            "allow_prop": false,
+            "booru": "1person, group_sex, cowgirl_position, sex",
+            "prose": "A consenting adult rides on the cot, sinking onto a {phallus} and moaning."
+          },
+          {
+            "boxes": [
+              0.42,
+              0.32,
+              0.78,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, group_sex, lying, sex",
+            "prose": "A consenting adult lies beneath the rider, thrusting up and fingering the fourth."
+          },
+          {
+            "boxes": [
+              0.64,
+              0.14,
+              0.98,
+              0.94
+            ],
+            "allow_prop": false,
+            "booru": "1person, group_sex, oral, pleasure",
+            "prose": "A consenting adult kneels at the edge, licked and stroked, hips bucking."
+          }
+        ],
+        "requires": [
+          "fixture:sleeping"
+        ]
+      },
+      {
+        "id": "quad_bunk_climax",
+        "label": "Four-Survivor Climax",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.3,
+              0.38,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, orgasm, group_sex, cum",
+            "prose": "A consenting adult comes in the tangled pile, cum streaking a stomach, thighs shaking."
+          },
+          {
+            "boxes": [
+              0.24,
+              0.16,
+              0.58,
+              0.94
+            ],
+            "allow_prop": false,
+            "booru": "1person, orgasm, kissing, sex",
+            "prose": "A consenting adult kisses through climax, still buried inside a partner."
+          },
+          {
+            "boxes": [
+              0.44,
+              0.28,
+              0.76,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, orgasm, spread_legs, pleasure",
+            "prose": "A consenting adult lies spread wide, coming on fingers and a tongue."
+          },
+          {
+            "boxes": [
+              0.64,
+              0.14,
+              0.98,
+              0.94
+            ],
+            "allow_prop": false,
+            "booru": "1person, afterglow, embracing, relaxed",
+            "prose": "A consenting adult sinks into the afterglow, holding the others under wool."
+          }
+        ],
+        "requires": [
+          "fixture:vault_quarters"
+        ]
+      }
+    ],
+    "duo": [
+      {
+        "id": "duo_bunk_cuddle",
+        "label": "Off-Duty Bunk Cuddle",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.32,
+              0.7,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lingerie, reclining, cuddling, smile",
+            "prose": "A consenting adult reclines on the wool bunk, legs tangled with a partner, smiling between soft kisses."
+          },
+          {
+            "boxes": [
+              0.32,
+              0.26,
+              0.92,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, shorts, reclining, kissing, caressing",
+            "prose": "A consenting adult lies half over a partner, kissing a throat and palming a breast through thin cloth."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_bed"
+        ]
+      },
+      {
+        "id": "duo_basin_help",
+        "label": "Basin Undress Help",
+        "roles": [
+          {
+            "boxes": [
+              0.06,
+              0.08,
+              0.58,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, undressing, standing, smile, looking_back",
+            "prose": "A consenting adult stands at the basin while a partner draws a zipper down, glancing back with a willing smile."
+          },
+          {
+            "boxes": [
+              0.4,
+              0.1,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, unzipping, standing, teasing, smile",
+            "prose": "A consenting adult stands close behind, peeling the suit open and kissing a newly bared shoulder."
+          }
+        ],
+        "requires": [
+          "fixture:wash_basin"
+        ]
+      },
+      {
+        "id": "duo_fire_kiss",
+        "label": "Firelight Kiss",
+        "roles": [
+          {
+            "boxes": [
+              0.06,
+              0.1,
+              0.58,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, harness, kissing, standing, smile",
+            "prose": "A consenting adult kisses by the barrel fire, harness straps loose, bodies close in the warm glow."
+          },
+          {
+            "boxes": [
+              0.4,
+              0.08,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, shirtless, kissing, standing, embrace",
+            "prose": "A consenting adult, shirtless, meets the kiss, one hand at a partner's waist."
+          }
+        ],
+        "requires": [
+          "fixture:barrel_outpost"
+        ]
+      },
+      {
+        "id": "duo_door_embrace",
+        "label": "Blast Door Embrace",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.1,
+              0.62,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, open_shirt, embracing, standing, smile",
+            "prose": "A consenting adult leans on the blast door in an open shirt, arms around a partner."
+          },
+          {
+            "boxes": [
+              0.38,
+              0.08,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, tank, embracing, kissing, smile",
+            "prose": "A consenting adult in a thin tank kisses back, bodies pressed in the narrow nook."
+          }
+        ],
+        "requires": [
+          "fixture:blast_nook"
+        ]
+      },
+      {
+        "id": "duo_cot_lounge",
+        "label": "Hideout Cot Lounge",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.3,
+              0.68,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, blanket, reclining, cuddling, smile",
+            "prose": "A consenting adult reclines under a slipping blanket, pulling a partner down into a slow cuddle."
+          },
+          {
+            "boxes": [
+              0.34,
+              0.22,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, shirtless, kneeling, kissing, smile",
+            "prose": "A consenting adult kneels shirtless over the cot, kissing and sliding a hand along a bare thigh."
+          }
+        ],
+        "requires": [
+          "fixture:sleeping"
+        ],
+        "excludes": [
+          "fixture:bunk_quarters"
+        ]
+      },
+      {
+        "id": "duo_common_sway",
+        "label": "Common Room Sway",
+        "roles": [
+          {
+            "boxes": [
+              0.1,
+              0.1,
+              0.62,
+              0.96
+            ],
+            "allow_prop": true,
+            "booru": "1person, shorts, standing, smile, holding_hands",
+            "prose": "A consenting adult stands hand in hand in the common room, smiling under Edison bulbs."
+          },
+          {
+            "boxes": [
+              0.4,
+              0.08,
+              0.92,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, open_coat, standing, kissing, smile",
+            "prose": "A consenting adult in an open coat kisses knuckles and lets the coat drift off one hip."
+          }
+        ],
+        "requires": [
+          "fixture:common_room"
+        ]
+      },
+      {
+        "id": "duo_bunk_oral",
+        "label": "Bunk Cot Oral",
+        "roles": [
+          {
+            "boxes": [
+              0.16,
+              0.4,
+              0.84,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, oral, kneeling, fellatio",
+            "prose": "A consenting adult kneels beside the cot, mouth wrapped around a partner's {phallus}, sucking in a wet rhythm."
+          },
+          {
+            "boxes": [
+              0.18,
+              0.12,
+              0.82,
+              0.74
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, fellatio, pleasure",
+            "prose": "A consenting adult sits on the bunk edge, hips angled into the mouth, one hand in the partner's hair."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_bed"
+        ]
+      },
+      {
+        "id": "duo_bunk_vaginal",
+        "label": "Bunk Vaginal Sex",
+        "roles": [
+          {
+            "boxes": [
+              0.12,
+              0.34,
+              0.88,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, missionary, lying, sex",
+            "prose": "A consenting adult lies on the wool cot, legs wrapped high, taking a partner deep in a slick rhythm."
+          },
+          {
+            "boxes": [
+              0.2,
+              0.12,
+              0.82,
+              0.86
+            ],
+            "allow_prop": false,
+            "booru": "1person, missionary, on_top, sex",
+            "prose": "A consenting adult braces above, thrusting between spread thighs, blanket kicked aside."
+          }
+        ],
+        "requires": [
+          "fixture:sleeping"
+        ]
+      },
+      {
+        "id": "duo_bunk_anal",
+        "label": "Bunk Anal Sex",
+        "roles": [
+          {
+            "boxes": [
+              0.1,
+              0.28,
+              0.76,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, anal, sex, bent_over",
+            "prose": "A consenting adult bends over the cot, pushing back as a partner's {phallus} slides into a slick ass."
+          },
+          {
+            "boxes": [
+              0.34,
+              0.12,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, anal, kneeling, sex",
+            "prose": "A consenting adult kneels behind, working deeper into the tight heat with steady thrusts."
+          }
+        ],
+        "requires": [
+          "fixture:sleeping"
+        ]
+      },
+      {
+        "id": "duo_fire_doggy",
+        "label": "Firelit Rough Sex",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.26,
+              0.74,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, sex, bent_over",
+            "prose": "A consenting adult bends over a crate by the fire, back arched, taking hard deep thrusts."
+          },
+          {
+            "boxes": [
+              0.34,
+              0.1,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, standing, sex",
+            "prose": "A consenting adult stands behind, hips snapping, {phallus} buried, firelight on sweat."
+          }
+        ],
+        "requires": [
+          "fixture:barrel_outpost"
+        ]
+      },
+      {
+        "id": "duo_cot_cowgirl",
+        "label": "Hideout Cowgirl",
+        "roles": [
+          {
+            "boxes": [
+              0.26,
+              0.14,
+              0.76,
+              0.78
+            ],
+            "allow_prop": false,
+            "booru": "1person, cowgirl_position, straddling, sex",
+            "prose": "A consenting adult straddles on the hideout cot, sinking onto a {phallus} and riding in rough rolls."
+          },
+          {
+            "boxes": [
+              0.14,
+              0.36,
+              0.86,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lying, vaginal, sex",
+            "prose": "A consenting adult lies beneath, gripping the rider's hips and thrusting up into wet heat."
+          }
+        ],
+        "requires": [
+          "fixture:hideout_cot"
+        ]
+      },
+      {
+        "id": "duo_bunk_climax",
+        "label": "Shared Bunk Climax",
+        "roles": [
+          {
+            "boxes": [
+              0.08,
+              0.18,
+              0.64,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, orgasm, embracing, cum",
+            "prose": "A consenting adult climaxes in a close embrace on the bunk, cum streaking a stomach as they kiss."
+          },
+          {
+            "boxes": [
+              0.36,
+              0.12,
+              0.94,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, orgasm, kissing, sex",
+            "prose": "A consenting adult comes while locked against a partner, hips jerking, dog tags swinging."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_bed"
+        ]
+      }
+    ],
+    "trio": [
+      {
+        "id": "trio_bunk_tease",
+        "label": "Bunk Three-Way Tease",
+        "roles": [
+          {
+            "boxes": [
+              0.02,
+              0.14,
+              0.42,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, jumpsuit, standing, kissing, smile",
+            "prose": "A consenting adult in a half-open jumpsuit kisses one partner and tugs another's shirt."
+          },
+          {
+            "boxes": [
+              0.3,
+              0.1,
+              0.7,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, open_shirt, embracing, standing, smile",
+            "prose": "A consenting adult in an open shirt stands between them, bare chest offered, smiling."
+          },
+          {
+            "boxes": [
+              0.56,
+              0.14,
+              0.98,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, topless, caressing, standing, teasing",
+            "prose": "A consenting adult stands topless, teasing a strap down and kissing a shoulder."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_living"
+        ]
+      },
+      {
+        "id": "trio_cot_lounge",
+        "label": "Cot Foreplay Lounge",
+        "roles": [
+          {
+            "boxes": [
+              0.04,
+              0.32,
+              0.48,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, lingerie, reclining, cuddling, smile",
+            "prose": "A consenting adult reclines on the cot, pulling two partners into a heated cuddle."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.18,
+              0.7,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, shirtless, kneeling, kissing, smile",
+            "prose": "A consenting adult kneels shirtless, kissing a throat and palming a thigh."
+          },
+          {
+            "boxes": [
+              0.54,
+              0.28,
+              0.96,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, blanket, reclining, teasing, smile",
+            "prose": "A consenting adult lounges under a slipping blanket, one leg hooked over a partner."
+          }
+        ],
+        "requires": [
+          "fixture:sleeping"
+        ]
+      },
+      {
+        "id": "trio_bunk_oral",
+        "label": "Bunk Oral Threesome",
+        "roles": [
+          {
+            "boxes": [
+              0.04,
+              0.36,
+              0.48,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, oral, kneeling, fellatio",
+            "prose": "A consenting adult kneels by the cot, mouth full, sucking in explicit strokes."
+          },
+          {
+            "boxes": [
+              0.26,
+              0.12,
+              0.7,
+              0.88
+            ],
+            "allow_prop": false,
+            "booru": "1person, sitting, fellatio, pleasure",
+            "prose": "A consenting adult sits on the bunk, hips rolling into the mouth, moaning."
+          },
+          {
+            "boxes": [
+              0.52,
+              0.16,
+              0.98,
+              0.94
+            ],
+            "allow_prop": false,
+            "booru": "1person, cunnilingus, kneeling, oral",
+            "prose": "A consenting adult kneels at the side, licking a spread sex while the others move."
+          }
+        ],
+        "requires": [
+          "fixture:bunker_bed"
+        ]
+      },
+      {
+        "id": "trio_fire_sex",
+        "label": "Firelit Threesome",
+        "roles": [
+          {
+            "boxes": [
+              0.04,
+              0.26,
+              0.52,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, doggystyle, sex, bent_over",
+            "prose": "A consenting adult bends by the fire, taking a {phallus} from behind while kissing."
+          },
+          {
+            "boxes": [
+              0.28,
+              0.1,
+              0.72,
+              0.96
+            ],
+            "allow_prop": false,
+            "booru": "1person, sex, standing, vaginal",
+            "prose": "A consenting adult stands behind, thrusting deep into a wet pussy."
+          },
+          {
+            "boxes": [
+              0.52,
+              0.12,
+              0.98,
+              0.94
+            ],
+            "allow_prop": false,
+            "booru": "1person, oral, kneeling, pleasure",
+            "prose": "A consenting adult kneels at the side, mouth on a {phallus}, firelight on bare skin."
+          }
+        ],
+        "requires": [
+          "fixture:outpost_fire"
+        ]
+      }
+    ]
+  },
+  "camera_bias": {
+    "framing_ratios": {
+      "aspect_2_3": 1.8,
+      "aspect_3_4": 2.0,
+      "aspect_16_9": 1.4
+    },
+    "shot_framing": {
+      "shot_waist_up_medium": 1.8,
+      "shot_cowboy_thighs_up": 2.0,
+      "shot_full_body": 1.7
+    },
+    "vantage_composition": {
+      "vantage_eye_level": 1.8,
+      "vantage_low_angle": 1.5,
+      "vantage_high_angle": 1.3
+    },
+    "lens_aperture": {
+      "lens_35mm_f4": 1.9,
+      "lens_50mm_f2": 2.0,
+      "lens_85mm_f1_4": 1.4
+    }
+  }
+}

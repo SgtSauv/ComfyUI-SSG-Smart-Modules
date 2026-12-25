@@ -1,0 +1,439 @@
+{
+  "$schema_version": "2.0",
+  "deck_id": "catfish_03_micro_exp",
+  "tab_label": "Micro Expressions",
+  "target_scopes": ["catfish"],
+  "chip_type": "face",
+  "default_weight": 1.0,
+  "sections": [
+    {
+      "section_id": "eyebrow_kinematics",
+      "section_label": "Slot A: Brow Kinematics",
+      "mutually_exclusive": true,
+      "cards": [
+        {
+          "card_id": "brow_neutral_arched",
+          "label": "Neutral Arch",
+          "theme": ["brow", "neutral"],
+          "tokens": {
+            "tag": "natural eyebrows",
+            "natural": "relaxed natural eyebrows"
+          }
+        },
+        {
+          "card_id": "brow_raised_questioning",
+          "label": "One Raised Brow",
+          "theme": ["brow", "raised", "inquisitive"],
+          "tokens": {
+            "tag": "one eyebrow raised",
+            "natural": "one eyebrow raised in an inquisitive arch"
+          }
+        },
+        {
+          "card_id": "brow_furrowed_furious",
+          "label": "Furrowed Fury",
+          "theme": ["brow", "furrowed", "furious"],
+          "tokens": {
+            "tag": "furrowed brow",
+            "natural": "furrowed eyebrows drawn down in anger"
+          }
+        },
+        {
+          "card_id": "brow_upturned_pleading",
+          "label": "Upturned Worried",
+          "theme": ["brow", "upturned", "worried"],
+          "tokens": {
+            "tag": "troubled eyebrows",
+            "natural": "inner eyebrows upturned with subtle concern"
+          }
+        },
+        {
+          "card_id": "brow_drawn_taunt",
+          "label": "Predatory Low",
+          "theme": ["brow", "taunt", "predatory"],
+          "tokens": {
+            "tag": "lowered eyebrows",
+            "natural": "eyebrows held low in a predatory glare"
+          }
+        },
+        {
+          "card_id": "brow_relaxed_soft",
+          "label": "Placid Soft",
+          "theme": ["brow", "soft", "serene"],
+          "tokens": {
+            "tag": "relaxed eyebrows",
+            "natural": "completely smooth and relaxed brows"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "eyelid_state",
+      "section_label": "Slot B1: Eyelid Posture",
+      "mutually_exclusive": true,
+      "cards": [
+        {
+          "card_id": "eyelid_relaxed_neutral",
+          "label": "Relaxed Neutral",
+          "theme": ["eyelid", "neutral"],
+          "tokens": {
+            "tag": "open eyes",
+            "natural": "calm relaxed eyelids"
+          }
+        },
+        {
+          "card_id": "eyelid_wide_startled",
+          "label": "Wide Startled",
+          "theme": ["eyelid", "wide", "shock"],
+          "tokens": {
+            "tag": "wide eyes",
+            "natural": "eyes pulled open wide in surprise"
+          }
+        },
+        {
+          "card_id": "eyelid_half_lidded_sultry",
+          "label": "Half-Lidded Sultry",
+          "theme": ["eyelid", "half_lidded", "sultry"],
+          "tokens": {
+            "tag": "half-closed eyes",
+            "natural": "heavy half-lidded sultry eyelids"
+          }
+        },
+        {
+          "card_id": "eyelid_squint_intense",
+          "label": "Narrowed Squint",
+          "theme": ["eyelid", "squint", "focused"],
+          "tokens": {
+            "tag": "squinting",
+            "natural": "eyelids narrowed in a focused squint"
+          }
+        },
+        {
+          "card_id": "eyelid_closed_serene",
+          "label": "Closed Serene",
+          "theme": ["eyelid", "closed", "serene"],
+          "tokens": {
+            "tag": "closed eyes",
+            "natural": "peacefully closed eyelids"
+          }
+        },
+        {
+          "card_id": "eyelid_wink_left",
+          "label": "Left Wink",
+          "theme": ["eyelid", "wink", "playful"],
+          "tokens": {
+            "tag": "winking, one eye closed",
+            "natural": "left eye closed in a playful wink"
+          }
+        },
+        {
+          "card_id": "eyelid_wink_right",
+          "label": "Right Wink",
+          "theme": ["eyelid", "wink", "playful"],
+          "tokens": {
+            "tag": "winking, one eye closed",
+            "natural": "right eye closed in a playful wink"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "gaze_direction",
+      "section_label": "Slot B2: Gaze Vector",
+      "mutually_exclusive": true,
+      "cards": [
+        {
+          "card_id": "gaze_direct_lock",
+          "label": "Direct Lens Lock",
+          "theme": ["gaze", "direct"],
+          "tokens": {
+            "tag": "looking at viewer",
+            "natural": "eyes locked directly on the viewer"
+          }
+        },
+        {
+          "card_id": "gaze_side_cut",
+          "label": "Lateral Side-Eye",
+          "theme": ["gaze", "side_eye"],
+          "tokens": {
+            "tag": "looking to the side",
+            "natural": "casting a sharp sidelong glance"
+          }
+        },
+        {
+          "card_id": "gaze_downward_shy",
+          "label": "Downward Modest",
+          "theme": ["gaze", "downward", "shy"],
+          "tokens": {
+            "tag": "looking down",
+            "natural": "gaze directed bashfully downward"
+          }
+        },
+        {
+          "card_id": "gaze_upward_lashes",
+          "label": "Upward Through Lashes",
+          "theme": ["gaze", "upward", "allure"],
+          "tokens": {
+            "tag": "looking up",
+            "natural": "looking upward from beneath upper eyelashes"
+          }
+        },
+        {
+          "card_id": "gaze_rolled_upward",
+          "label": "Exasperated Eye Roll",
+          "theme": ["gaze", "roll"],
+          "tokens": {
+            "tag": "rolling eyes",
+            "natural": "rolling eyes upward in exasperation"
+          }
+        },
+        {
+          "card_id": "gaze_converged_cross",
+          "label": "Cross-Eyed",
+          "theme": ["gaze", "crossed"],
+          "tokens": {
+            "tag": "cross-eyed",
+            "natural": "stylized converging cross-eyed focus"
+          }
+        },
+        {
+          "card_id": "gaze_vacant_unfocused",
+          "label": "Vacant Stare",
+          "theme": ["gaze", "vacant"],
+          "tokens": {
+            "tag": "empty eyes",
+            "natural": "staring blankly with an unfocused gaze"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "mouth_articulation",
+      "section_label": "Slot C: Mouth & Lip Articulation",
+      "mutually_exclusive": true,
+      "cards": [
+        {
+          "card_id": "mouth_neutral_closed",
+          "label": "Neutral Closed",
+          "theme": ["mouth", "closed", "neutral"],
+          "tokens": {
+            "tag": "closed mouth",
+            "natural": "lips held in a neutral resting posture"
+          }
+        },
+        {
+          "card_id": "mouth_gentle_smile",
+          "label": "Gentle Smile",
+          "theme": ["mouth", "smile", "gentle"],
+          "tokens": {
+            "tag": "smile",
+            "natural": "a gentle closed-lip smile"
+          }
+        },
+        {
+          "card_id": "mouth_sensual_parted",
+          "label": "Parted Lips",
+          "theme": ["mouth", "parted", "sensual"],
+          "tokens": {
+            "tag": "parted lips",
+            "natural": "lips softly parted"
+          }
+        },
+        {
+          "card_id": "mouth_asymmetric_smirk",
+          "label": "Asymmetric Smirk",
+          "theme": ["mouth", "smirk", "cocky"],
+          "tokens": {
+            "tag": "smirk",
+            "natural": "a cocky asymmetrical smirk"
+          }
+        },
+        {
+          "card_id": "mouth_lip_bite_lower",
+          "label": "Lower Lip Bite",
+          "theme": ["mouth", "lip_bite"],
+          "tokens": {
+            "tag": "biting lip",
+            "natural": "gently biting down on the lower lip"
+          }
+        },
+        {
+          "card_id": "mouth_puffed_cheeks",
+          "label": "Puffed Cheeks Pout",
+          "theme": ["mouth", "puffed", "pout"],
+          "tokens": {
+            "tag": "puffed cheeks, pout",
+            "natural": "cheeks visibly puffed in an indignant pout"
+          }
+        },
+        {
+          "card_id": "mouth_jutting_pout",
+          "label": "Sulking Pout",
+          "theme": ["mouth", "pout"],
+          "tokens": {
+            "tag": "pout",
+            "natural": "lower lip pushed forward in a pout"
+          }
+        },
+        {
+          "card_id": "mouth_puckered_kiss",
+          "label": "Puckered Kiss",
+          "theme": ["mouth", "kiss", "pucker"],
+          "tokens": {
+            "tag": "puckered lips",
+            "natural": "lips puckered forward for a kiss"
+          }
+        },
+        {
+          "card_id": "mouth_predatory_grin",
+          "label": "Predatory Grin",
+          "theme": ["mouth", "grin", "predatory"],
+          "tokens": {
+            "tag": "evil smile, grin, bared teeth",
+            "natural": "a wide predatory grin exposing teeth"
+          }
+        },
+        {
+          "card_id": "mouth_curled_sneer",
+          "label": "Contemptuous Sneer",
+          "theme": ["mouth", "sneer", "disgust"],
+          "tokens": {
+            "tag": "sneer",
+            "natural": "an asymmetrical sneer curling the upper lip"
+          }
+        },
+        {
+          "card_id": "mouth_wide_roar",
+          "label": "Battle Shout",
+          "theme": ["mouth", "roar", "shout"],
+          "tokens": {
+            "tag": "screaming, open mouth",
+            "natural": "mouth open wide in a fierce battle shout"
+          }
+        },
+        {
+          "card_id": "mouth_open_laughter",
+          "label": "Open Laughter",
+          "theme": ["mouth", "laugh", "happy"],
+          "tokens": {
+            "tag": "laughing, open mouth",
+            "natural": "laughing openly with parted lips"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "tongue_kinematics",
+      "section_label": "Slot C2: Tongue State",
+      "mutually_exclusive": true,
+      "cards": [
+        {
+          "card_id": "tongue_concealed",
+          "label": "Concealed",
+          "theme": ["tongue", "concealed"],
+          "tokens": {
+            "tag": "",
+            "natural": ""
+          }
+        },
+        {
+          "card_id": "tongue_tip_poke",
+          "label": "Playful Tip Poke",
+          "theme": ["tongue", "poke", "playful"],
+          "tokens": {
+            "tag": "tongue out",
+            "natural": "poking the tip of the tongue forward past the lips"
+          }
+        },
+        {
+          "card_id": "tongue_corner_flick",
+          "label": "Cheeky Corner Flick",
+          "theme": ["tongue", "corner"],
+          "tokens": {
+            "tag": "tongue out",
+            "natural": "tongue peeking out from the lifted corner of a smirk"
+          }
+        },
+        {
+          "card_id": "tongue_lip_trace",
+          "label": "Lip Lick",
+          "theme": ["tongue", "lick", "allure"],
+          "tokens": {
+            "tag": "licking lips",
+            "natural": "tracing the tip of the tongue across the lower lip"
+          }
+        },
+        {
+          "card_id": "tongue_flat_raspberry",
+          "label": "Raspberry Blep",
+          "theme": ["tongue", "raspberry", "silly"],
+          "tokens": {
+            "tag": "blep, sticking out tongue",
+            "natural": "sticking tongue straight out in a silly raspberry blep"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": "physiological_accents",
+      "section_label": "Slot D: Physiological Accents",
+      "mutually_exclusive": false,
+      "cards": [
+        {
+          "card_id": "blush_subtle_flush",
+          "label": "Subtle Flush",
+          "theme": ["blush", "flush", "warmth"],
+          "tokens": {
+            "tag": "light blush, flushed",
+            "natural": "a subtle natural flush warming the cheeks"
+          }
+        },
+        {
+          "card_id": "blush_bashful_bloom",
+          "label": "Bashful Bloom",
+          "theme": ["blush", "bashful", "cheeks"],
+          "tokens": {
+            "tag": "blushing, red cheeks",
+            "natural": "cheeks deeply flushed with bashful warmth"
+          }
+        },
+        {
+          "card_id": "blush_breathless_glow",
+          "label": "Breathless Glow",
+          "theme": ["blush", "breathless", "arousal", "exertion"],
+          "tokens": {
+            "tag": "flushed skin, heavy blush",
+            "natural": "a warm breathless flush across the face and upper chest"
+          }
+        },
+        {
+          "card_id": "blush_anime_hatch",
+          "label": "Anime Blush Slashes",
+          "theme": ["blush", "anime", "stylized"],
+          "tokens": {
+            "tag": "anime blush, facial blush marks",
+            "natural": "stylized anime blush hatch marks across the cheeks"
+          }
+        },
+        {
+          "card_id": "reaction_tear_prick",
+          "label": "Glistening Tear Prick",
+          "theme": ["tears", "emotional", "eyes"],
+          "tokens": {
+            "tag": "tearing up, glossy eyes",
+            "natural": "eyes glistening with threatened tears at the lash line"
+          }
+        },
+        {
+          "card_id": "reaction_perspiration_bead",
+          "label": "Perspiration Bead",
+          "theme": ["sweat", "nervous", "tension"],
+          "tokens": {
+            "tag": "sweat drop, nervous sweat",
+            "natural": "a single bead of nervous perspiration at the temple"
+          }
+        }
+      ]
+    }
+  ]
+}

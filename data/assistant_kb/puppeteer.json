@@ -1,0 +1,91 @@
+[
+  {
+    "id": "puppeteer_drift_end_step_union",
+    "module": "puppeteer",
+    "title": "ControlNet Pose Drift, Strength, End Step & Union vs. Discrete",
+    "keywords": [
+      "puppeteer",
+      "controlnet",
+      "drift",
+      "end_step",
+      "ending_step",
+      "master_strength",
+      "stiff",
+      "hands",
+      "fingers",
+      "union",
+      "discrete",
+      "cap slots at global end"
+    ],
+    "symptoms": [
+      "Generated pose ignores the skeleton or limbs/hands drift in final steps.",
+      "Output looks overly stiff, traced, or unnatural in lighting and skin folds.",
+      "Wrong or missing ControlNet checkpoint for the active model family."
+    ],
+    "checks": [
+      "Verify Target Architecture is set to AUTO so compatible [UNION] ControlNets pin to the top of layer dropdowns.",
+      "Check whether Cap Slots at Global End is enabled; if unchecked, ending_step on the node face dims and each slot uses its own End Step.",
+      "Check if a style or character LoRA is overpowering the skeleton pose.",
+      "Watch for fine hand gestures (such as an OK sign or intertwined fingers) — describe the gesture explicitly in the prompt too.",
+      "Check for the SOLID badge on Depth maps without transparent borders; arrange FG / MG / BG planes carefully or flood-fill."
+    ],
+    "recommended_settings": {
+      "master_strength": "1.00 default (0.00-2.00 range). Lower to 0.65-0.85 if stiff/over-traced; raise to 1.00-1.15 for stubborn poses.",
+      "ending_step": "0.60 default (0.00-1.00 range). Use 0.55-0.65 for natural skin/lighting/folds; bump to 0.65-0.75 when hands or limbs drift.",
+      "controlnet_type": "Prefer [UNION] when the model family supports it (one model handles Pose/Depth/Canny/LineArt/Tile); otherwise use discrete per-task checkpoints."
+    },
+    "gotchas": [
+      "Per-model ControlNet checkpoint pairings persist in model_pairings.json / module_defaults.json, while per-shot strength, end_step, and curves stay in the workflow JSON only.",
+      "Flux.2 Klein / Flux Kontext do not use legacy ControlNet (unsupported in Model Matrix).",
+      "Auto-downloaded ControlNet weights write atomically into models/controlnet/ via a temporary .part file."
+    ]
+  },
+  {
+    "id": "puppeteer_sync_and_pose_prep",
+    "module": "puppeteer",
+    "title": "Standalone vs. Bus-Synced Stage, Map Prep & 1024px Cap",
+    "keywords": [
+      "puppeteer",
+      "standalone",
+      "bus",
+      "lip service",
+      "hold my beer",
+      "ingest",
+      "conflict guard",
+      "mugshot",
+      "dwpose",
+      "canny",
+      "depth",
+      "lineart",
+      "1024",
+      "staging folder",
+      "ssg_pose_staging",
+      "ratio-lock",
+      "char mask",
+      "image_ref",
+      "mask_ref"
+    ],
+    "symptoms": [
+      "Dropping two solid-background poses hides the bottom character behind a black/white box.",
+      "Aspect ratio controls appear locked in both Puppeteer and Lip Service.",
+      "Amber conflict notice appears under Ref Mode when Mugshot is connected.",
+      "Converted pose looks blurry or breaks apart when zoomed."
+    ],
+    "checks": [
+      "Check target_socket: None runs Standalone (manual model/positive/negative/image_ref/mask_ref/vae pins); binding SSGSmartSocket syncs boxes, depth planes (FG/MG/BG), and aspect ratio two-way with Lip Service.",
+      "Confirm Hold My Beer is not in INGEST mode if you expect Puppeteer Char Mask mode to control Mugshot's mask.",
+      "Check raw pose map dimensions before running SSG_Pose_Staging/ conversion."
+    ],
+    "recommended_settings": {
+      "raw_input_resolution": "768px-1536px on the longest side. Avoid maps under 512px.",
+      "converter_output": "RGBA PNGs capped automatically at 1024px max dimension in ComfyUI/user/ssg_suite/poses/<SFW|NSFW>/<type>/.",
+      "ref_mode": "Ratio-Lock crops full-frame to nearest Model Matrix bucket; Char Mask pulls an isolated person cutout from Mugshot onto #000000 black."
+    },
+    "gotchas": [
+      "Puppeteer has NO built-in upscaler — maps under 512px stay low-res and can blur or break skeleton joints.",
+      "LineArt conversion automatically detects and inverts black-on-white sketches to white-on-black; Depth uses border-connected flood fill so dark interior shadows are preserved.",
+      "image_ref and mask_ref are lazy-evaluated: Mugshot is only pulled when at least one enabled, unmuted layer slot uses image_ref.",
+      "When Hold My Beer is in INGEST mode on the same lane, Hold My Beer keeps priority over Mugshot's mask and VAE/latent inpaint pipeline."
+    ]
+  }
+]
