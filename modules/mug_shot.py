@@ -517,15 +517,46 @@ def _init_sam3_predictor(ckpt_path: str, sam3_backend: str, extra_sys_path: str 
         if not os.path.isfile(bpe_path):
             bpe_path = None
 
-        model = build_sam3_image_model(
-            bpe_path=bpe_path,
-            device="cpu",
-            eval_mode=True,
-            checkpoint_path=None,
-            load_from_HF=False,
-            enable_segmentation=True,
-            enable_inst_interactivity=True,
+        prev_autocast_enabled = torch.is_autocast_enabled("cuda")
+        prev_autocast_dtype = (
+            torch.get_autocast_dtype("cuda")
+            if hasattr(torch, "get_autocast_dtype")
+            else torch.get_autocast_gpu_dtype()
         )
+        model = None
+        try:
+            model = build_sam3_image_model(
+                bpe_path=bpe_path,
+                device="cpu",
+                eval_mode=True,
+                checkpoint_path=None,
+                load_from_HF=False,
+                enable_segmentation=True,
+                enable_inst_interactivity=True,
+            )
+        finally:
+            # comfyui-rmbg's Sam3TrackerPredictor.__init__ calls bf16_context.__enter__()
+            # without exiting it, which leaks CUDA bfloat16 autocast onto the worker thread.
+            if model is not None:
+                for _owner in (
+                    getattr(model, "tracker", None),
+                    getattr(getattr(model, "inst_interactive_predictor", None), "model", None),
+                ):
+                    _bf16_ctx = getattr(_owner, "bf16_context", None) if _owner is not None else None
+                    if _bf16_ctx is not None:
+                        try:
+                            _bf16_ctx.__exit__(None, None, None)
+                        except Exception:
+                            pass
+                        _owner.bf16_context = None
+            try:
+                torch.set_autocast_enabled("cuda", prev_autocast_enabled)
+                if hasattr(torch, "set_autocast_dtype"):
+                    torch.set_autocast_dtype("cuda", prev_autocast_dtype)
+                elif hasattr(torch, "set_autocast_gpu_dtype"):
+                    torch.set_autocast_gpu_dtype(prev_autocast_dtype)
+            except Exception:
+                pass
         _load_sam3_checkpoint_into_model(model, ckpt_path)
         if device != "cpu":
             model = model.to(device)

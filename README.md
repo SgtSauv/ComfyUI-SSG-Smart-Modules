@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.0 for ComfyUI
+# SSG Smart Modules V4.0.1 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -26,6 +26,15 @@
 > V4.0 is a ground-up rethink of how ComfyUI workflows come together—built to run as a complete daily-driver suite, with a lot of ideas you won't find in a typical custom node pack. I'll be actively refining and tightening edge cases across the ecosystem over the next few weeks as more real-world rigs and workflows hit it.
 >
 > Whether you're running the wireless multi-pass engines and built-in regional stage, pushing tools like **Puppeteer**, **Choreographer**, and **Copycat**, pairing **Smart Assistant** with Ollama, or controlling runs from the **Mobile Companion** (`/ssg/mobile`), feedback and bug reports on **Civitai** or **GitHub** go a long way in keeping everything sharp.
+
+---
+
+## What's New (v4.0.1 — Hotfix)
+
+**v4.0.1** is a targeted hotfix resolving a global CUDA `bfloat16` autocast leak triggered when SAM3 initializes in multi-cast V8 workflows:
+
+* **Issue found:** `comfyui-rmbg`'s `Sam3TrackerPredictor.__init__` entered a global `torch.autocast("cuda", dtype=torch.bfloat16)` context without ever exiting it. Once any multi-cast V8 job initialized SAM3, `torch.is_autocast_enabled("cuda")` stayed stuck `True` (`bfloat16`) for the rest of the ComfyUI session—causing subsequent `ideogram_4.6_dev_INT8` (and other precision-sensitive) renders to break into shattered static due to `bfloat16` losing precision on large positional indices.
+* **Fix applied:** Wrapped `build_sam3_image_model(...)` inside `_init_sam3_predictor()` in `modules/mug_shot.py` to save the prior CUDA autocast enabled state/dtype, exit and clear any leaked `bf16_context` on `model.tracker` or `model.inst_interactive_predictor.model` in a `finally` block, and restore the prior autocast state/dtype (even if init raises). Keeps `comfyui-rmbg` untouched and verified clean via live smoke test (`qwen_image_2.1` 4c V8 + SAM3 load followed immediately by solo `ideogram_4.6_dev_INT8` job 77).
 
 ---
 
