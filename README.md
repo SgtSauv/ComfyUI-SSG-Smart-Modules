@@ -1,5 +1,8 @@
 # SSG Smart Modules V4.0 for ComfyUI
 
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
+[![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
+[![Civitai Red](https://img.shields.io/badge/Civitai_Red-Model_Page-E53935?logo=civitai)](https://civitai.red/models/3093652/comfyui-ssg-smart-modules)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-orange?style=flat-square&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/sgtsauv)
 
 **SSG Smart Modules** is a modular control-panel pack for ComfyUI that turns sprawling node graphs into clean, compact workspaces. Every pipeline module keeps its controls separate from the wires, puts everyday toggles on a slim node face, opens deeper tools inside full-screen panels, and lets modules share model and prompt knowledge automatically over five isolated lanes.
