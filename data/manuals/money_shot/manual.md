@@ -1,4 +1,4 @@
-![SSG Money Shot](web/assets/module_images/ssg_money_shot.png)
+<p align="center"><img src="web/assets/module_images/ssg_money_shot.png" alt="SSG Money Shot"></p>
 
 # SSG Money Shot — User Manual
 

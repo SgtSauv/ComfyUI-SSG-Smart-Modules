@@ -350,6 +350,8 @@ NON_IDENTITY_PAREN_QUALIFIERS = {
     "framing", "angle", "view", "composition", "sport", "game", "fruit", "flower",
     "wings", "winged", "arms", "legs", "feathers", "feathered", "talons",
     "claws", "horns", "ears", "tail", "harpy", "hands", "feet",
+    "place", "location", "setting", "country", "city", "region",
+    "nationality", "ethnicity", "origin", "demographic",
 }
 
 _WEIGHTED_PAREN_RE = re.compile(r"\([^()]*:\s*\d+(?:\.\d+)?\s*\)")
@@ -537,6 +539,17 @@ _CHAR_NON_IDENTITY_EXACT = {
     "tights", "loafers", "gauntlets", "wrist gauntlets", "wrist cuffs", "cuffs",
     "hair tie", "hair ties", "tube top", "crop top", "tank top", "white tube top",
     "gray tanktop", "grey tanktop", "tanktop", "straps",
+    "miniskirt", "black crown", "crown", "tiara", "veil", "hood", "beret", "beanie",
+    "forehead", "cheek", "cheeks", "chin", "neck", "shoulder", "shoulders", "back",
+    "waist", "hips", "arm", "arms", "elbow", "wrist", "hand", "hands", "finger",
+    "fingers", "palm", "leg", "legs", "knee", "knees", "ankle", "ankles", "foot",
+    "feet", "toe", "toes", "thigh", "lip", "lips", "nose", "ear", "ears", "eye",
+    "eyes", "mouth", "face", "head", "eyebrow", "eyebrows", "eyelash", "eyelashes",
+    "jaw", "jawline", "stomach", "belly", "chest", "collarbone", "nape",
+    "bar", "cafe", "restaurant", "office", "classroom", "bedroom", "kitchen",
+    "bathroom", "hallway", "alley", "park", "library", "shop", "store", "school",
+    "japanese", "chinese", "korean", "american", "british", "french", "german",
+    "russian", "italian", "spanish", "indian", "brazilian", "asian", "european",
 }
 
 _CHAR_NON_IDENTITY_RE = re.compile(
@@ -552,6 +565,8 @@ _CHAR_NON_IDENTITY_RE = re.compile(
     r"|\b(?:large|medium|small|huge|gigantic)\s+breasts\b"
     r"|\b(?:\d+\s*outfits?|outfits?|costumes?|uniform|armor|armour|swimsuit|bikini|lingerie|leotard|bodysuit|kimono|yukata|dress|skirt|jacket|shirt|blouse|hoodie|sweater|pants|shorts|stockings|thighhighs|kneehighs|knee\s*highs|tights|leggings|socks|boots|shoes|heels|loafers|sneakers|sandals|footwear|gloves|gauntlets|cuffs|wristbands?|armbands?|sleeves|choker|collar|ribbon|hairband|hair\s*ties?|hat|cap|helmet|cape|cloak|scarf|apron|crop\s*top|tube\s*top|tank\s*top|tanktop|straps?)\b"
     r"|\b(?:nude|naked|nipples?|areolae?|navel|pussy|penis|genitals?|topless|bottomless|undressed|nsfw|uncensored|instapic|detailed\s+skin|halftone\s+grain|film\s+grain)\b"
+    r"|\b(?:miniskirt|mini\s*skirt|crown|tiara|veil|hood|beret|beanie|necktie|bowtie|waistcoat|pantyhose|swimwear)\b"
+    r"|\b(?:forehead|cheeks?|chin|neck|shoulders?|waist|hips|elbows?|wrists?|hands?|fingers?|palms?|knees?|ankles?|feet|toes?|thighs?|lips?|nose|eyebrows?|eyelashes?|jawline|stomach|belly|collarbone|nape)\b"
     r"|\b(?:holding\s+\w+|wearing\s+\w+|looking\s+at\s+viewer|simple\s+background|white\s+background|solo\s+focus|\d+\s*(?:girls?|boys?|persons?|people))\b"
     r")",
     re.IGNORECASE,
@@ -621,7 +636,9 @@ def _extract_clean_stem_tokens(filename_stem: str) -> list:
         low = clean_tok.lower()
         if not low or len(low) < 2:
             continue
-        if low in _STEM_NOISE_TOKENS or _VERSION_TOKEN_RE.match(low):
+        if _CJK_CHAR_RE.search(clean_tok):
+            continue
+        if low in _STEM_NOISE_TOKENS or _VERSION_TOKEN_RE.match(low) or _ALNUM_NOISE_TOKEN_RE.match(low):
             continue
         if len(low) >= 8 and re.fullmatch(r"[0-9a-f]+", low) and any(c.isdigit() for c in low):
             continue
@@ -808,9 +825,25 @@ _CJK_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaf
 _CJK_PUNCT_RE = re.compile(r"[。，；：！？、】【《》「」『』]")
 
 _ATTIRE_KEYWORD_RE = re.compile(
-    r"\b(?:dress|jacket|skirt|suit|boots|shoes|heels|sandals|loafers?|footwear|socks|stockings|thighhighs|kneehighs?|knee\s*highs?|tights|leggings|pantyhose|fishnets|corset|bikini|swimsuit|lingerie|underwear|panties|bra|leotard|bodysuit|catsuit|kimono|yukata|qipao|cheongsam|uniform|armor|armour|coat|hoodie|sweater|cardigan|shirt|blouse|pants|trousers|jeans|shorts|gloves|gauntlets?|cuffs?|wristbands?|armbands?|sleeves|scarf|cape|cloak|apron|belt|straps?|hat|cap|helmet|headband|hairband|hair\s*ties?|ribbon|bow|collar|choker|earrings?|necklace|bracelet|ring|jewelry|glasses|sunglasses|goggles|mask|crop\s*top|tube\s*top|tank\s*top|tanktop|halterneck|vest)\b",
+    r"\b(?:dress|jacket|mini\s*skirt|skirt|suit|boots|shoes|heels|sandals|loafers?|footwear|socks|stockings|thighhighs|kneehighs?|knee\s*highs?|tights|leggings|pantyhose|fishnets|corset|bikini|swimsuit|swimwear|lingerie|underwear|panties|bra|leotard|bodysuit|catsuit|kimono|yukata|qipao|cheongsam|uniform|armor|armour|coat|hoodie|sweater|cardigan|waistcoat|shirt|blouse|pants|trousers|jeans|shorts|gloves|gauntlets?|cuffs?|wristbands?|armbands?|sleeves|scarf|cape|cloak|apron|belt|straps?|hat|cap|beret|beanie|helmet|crown|tiara|veil|hood|headband|hairband|hair\s*ties?|ribbon|bow|collar|choker|necktie|bowtie|earrings?|necklace|bracelet|ring|jewelry|glasses|sunglasses|goggles|mask|crop\s*top|tube\s*top|tank\s*top|tanktop|halterneck|vest)\b",
     re.IGNORECASE,
 )
+
+_DESTRUCTIVE_OR_LEAKING_TAG_RE = re.compile(
+    r"(?i)(?:"
+    r"\b(?:excluding|without|missing|no|lacking|cropped\s+out|cut\s+off)\s+(?:her|his|their|the|a)?\s*head\b"
+    r"|\b(?:headless|decapitated|no\s+head|head\s+excluded|head\s+not\s+shown|head\s+out\s+of\s+frame)\b"
+    r"|\b(?:plain\s+(?:light\s+|dark\s+|white\s+|grey\s+|gray\s+)?(?:neutral\s+)?backdrop|(?:light\s+|dark\s+|solid\s+|simple\s+|plain\s+)?neutral\s+backdrop|studio\s+backdrop|plain\s+backdrop|solid\s+backdrop|blank\s+backdrop)\b"
+    r"|\b(?:soft\s+even\s+studio[\s-]*style\s+daylight|soft\s+overcast\s+daylight)\b"
+    r")"
+)
+
+
+def _is_destructive_or_leaking_tag(tag_str: str) -> bool:
+    low = re.sub(r"[\s_]+", " ", str(tag_str or "").strip()).lower()
+    if not low:
+        return False
+    return bool(_DESTRUCTIVE_OR_LEAKING_TAG_RE.search(low))
 
 
 def _is_cjk_prose_or_sentence(text: str) -> bool:
@@ -876,7 +909,7 @@ def _is_junk_sentence_or_filler_tag(tag_str: str) -> bool:
     words = [w for w in low.split() if w]
     if len(words) > 5:
         return True
-    if _is_quality_filler_tag(low):
+    if _is_quality_filler_tag(low) or _is_destructive_or_leaking_tag(low):
         return True
     return False
 

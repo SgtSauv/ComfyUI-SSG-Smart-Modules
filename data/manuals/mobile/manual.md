@@ -1,4 +1,4 @@
-![SSG Mobile Companion](web/assets/module_images/ssg_mobile.png)
+<p align="center"><img src="web/assets/module_images/ssg_mobile.png" alt="SSG Mobile Companion"></p>
 
 # SSG Mobile Companion — User Manual
 

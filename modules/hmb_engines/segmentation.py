@@ -819,6 +819,25 @@ def _finalize_segmented_masks_v8(
     return refined_masks, core_tensors, dil_meta
 
 
+def _ensure_3ch_image(img):
+    """Normalizes image tensor/array to contiguous 3-channel (H, W, 3), dropping alpha if RGBA/BGRA."""
+    if img is None:
+        return img
+    arr = img.detach().cpu().numpy() if torch.is_tensor(img) else np.asarray(img)
+    while arr.ndim > 3:
+        arr = arr[0]
+    if arr.ndim == 2:
+        arr = np.repeat(arr[:, :, None], 3, axis=2)
+    elif arr.ndim == 3:
+        if arr.shape[0] in (1, 3, 4) and arr.shape[-1] not in (1, 3, 4):
+            arr = np.transpose(arr, (1, 2, 0))
+        if arr.shape[-1] == 1:
+            arr = np.repeat(arr, 3, axis=2)
+        elif arr.shape[-1] > 3:
+            arr = arr[:, :, :3]
+    return np.ascontiguousarray(arr)
+
+
 def _match_yolo_masks_to_pins(
     yolo_model,
     img_bgr,
@@ -831,7 +850,8 @@ def _match_yolo_masks_to_pins(
 ):
     """Runs YOLO-seg and assigns non-overlapping person masks to target chest pins."""
     raw_core_bool = {}
-    results = yolo_model.predict(img_bgr, classes=[0], conf=0.25, verbose=False)
+    img_bgr_3ch = _ensure_3ch_image(img_bgr)
+    results = yolo_model.predict(img_bgr_3ch, classes=[0], conf=0.25, verbose=False)
     if not results or len(results[0]) == 0 or results[0].masks is None:
         return raw_core_bool, 0, 0
 
@@ -922,10 +942,7 @@ def segment_character_silhouettes(
     with V8 adaptive overlap dilation clamping, upper-bounds sky trim, and depth-ordered
     front-layer core silhouette subtraction.
     """
-    while img_np_h_w_c.ndim > 3:
-        img_np_h_w_c = img_np_h_w_c[0]
-    if img_np_h_w_c.shape[0] == 3 and img_np_h_w_c.shape[-1] != 3:
-        img_np_h_w_c = np.transpose(img_np_h_w_c, (1, 2, 0))
+    img_np_h_w_c = _ensure_3ch_image(img_np_h_w_c)
 
     h, w = img_np_h_w_c.shape[0], img_np_h_w_c.shape[1]
     masks_by_box = {}
@@ -944,7 +961,7 @@ def segment_character_silhouettes(
     seg_meta["seg_ran"] = True
     seg_meta["tier"] = tier
     seg_meta["model_label"] = model_label
-    img_bgr = (img_np_h_w_c * 255.0).clip(0, 255).astype(np.uint8)[:, :, ::-1]
+    img_bgr = np.ascontiguousarray((img_np_h_w_c * 255.0).clip(0, 255).astype(np.uint8)[:, :, ::-1])
     pin_targets = []
     for b_data in target_boxes:
         bid = int(b_data.get("id", 0))

@@ -1,4 +1,4 @@
-![SSG LoRA Toolbox](web/assets/module_images/ssg_lora_toolbox.png)
+<p align="center"><img src="web/assets/module_images/ssg_lora_toolbox.png" alt="SSG LoRA Toolbox"></p>
 
 # SSG LoRA Toolbox — User Manual
 

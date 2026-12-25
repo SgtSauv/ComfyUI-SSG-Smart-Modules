@@ -1,4 +1,4 @@
-![SSG Smart Assistant](web/assets/module_images/ssg_smart_assistant.png)
+<p align="center"><img src="web/assets/module_images/ssg_smart_assistant.png" alt="SSG Smart Assistant"></p>
 
 # SSG Smart Assistant
 

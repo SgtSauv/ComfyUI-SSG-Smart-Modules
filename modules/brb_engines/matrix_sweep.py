@@ -721,6 +721,27 @@ def _find_next_pending_sweep_index(jobs: list, start_idx: int = 0) -> int:
     return len(jobs)
 
 
+_MATRIX_SWEEP_PINNED_FAMILY_POSITIONS = (
+    ("ideogram46", 2),  # 3rd position (0-based index 2)
+)
+
+
+def _order_matrix_sweep_families(family_items: list) -> list:
+    """
+    Preserve SSG_MODEL_MATRIX ordering while moving pinned families to their
+    target 0-based positions when present (clamped safely for short lists).
+    """
+    ordered = list(family_items or [])
+    for target_key, target_idx in _MATRIX_SWEEP_PINNED_FAMILY_POSITIONS:
+        matches = [item for item in ordered if str(item[0] or "").strip().lower() == target_key]
+        if not matches:
+            continue
+        remaining = [item for item in ordered if str(item[0] or "").strip().lower() != target_key]
+        insert_at = max(0, min(int(target_idx), len(remaining)))
+        ordered = remaining[:insert_at] + matches + remaining[insert_at:]
+    return ordered
+
+
 def _build_matrix_sweep_plan(source: str = "canvas", session_subpath: str = None) -> dict:
     brb_mod = _get_brb_module()
     # Scan all compatible image models without the cast_count >= 3 distilled filter or user allowlist
@@ -754,9 +775,12 @@ def _build_matrix_sweep_plan(source: str = "canvas", session_subpath: str = None
     installed_count = 0
     family_idx = 0
 
-    for family_key, spec in SSG_MODEL_MATRIX.items():
-        if _is_sweep_excluded_family(family_key, spec):
-            continue
+    ordered_families = _order_matrix_sweep_families([
+        (fk, sp) for fk, sp in SSG_MODEL_MATRIX.items()
+        if not _is_sweep_excluded_family(fk, sp)
+    ])
+
+    for family_key, spec in ordered_families:
         family_idx += 1
         disp = str(getattr(spec, "display_name", family_key) or family_key)
         fam_cands = grouped.get(family_key, [])

@@ -1,4 +1,4 @@
-![SSG Mugshot](web/assets/module_images/ssg_mug_shot.png)
+<p align="center"><img src="web/assets/module_images/ssg_mug_shot.png" alt="SSG Mugshot"></p>
 
 # SSG Mugshot — User Manual
 

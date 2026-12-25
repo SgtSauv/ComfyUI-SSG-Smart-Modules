@@ -1,4 +1,4 @@
-![SSG Model Audition](web/assets/module_images/ssg_model_audition.png)
+<p align="center"><img src="web/assets/module_images/ssg_model_audition.png" alt="SSG Model Audition"></p>
 
 # SSG Model Audition
 

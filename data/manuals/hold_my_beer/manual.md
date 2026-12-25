@@ -1,4 +1,4 @@
-![SSG Hold My Beer](web/assets/module_images/ssg_hold_my_beer.png)
+<p align="center"><img src="web/assets/module_images/ssg_hold_my_beer.png" alt="SSG Hold My Beer"></p>
 
 # SSG Hold My Beer — User Manual
 

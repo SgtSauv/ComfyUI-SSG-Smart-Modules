@@ -6,7 +6,8 @@
 
 ## 1. Image Runtimes (45 Families)
 
-### SD 1.5 (`sd15`)
+<details class=ssg-docs-details>
+<summary><strong>SD 1.5 (<code>sd15</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `comma_tags`
 * **Text Encoders:** **CLIP 1:** CLIP-L (ViT-L/14) · **CLIP 2/3:** None
@@ -15,9 +16,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.35 / 0.75 · **Face Detail:** 0.22 / 24px / 4.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sd15`, ViT-H) · **ControlNet:** Discrete (Pose / Depth / Canny)
 
+</details>
+
 ---
 
-### SD 2.0 / 2.1 (`sd2`)
+<details class=ssg-docs-details>
+<summary><strong>SD 2.0 / 2.1 (<code>sd2</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `comma_tags`
 * **Text Encoders:** **CLIP 1:** OpenCLIP ViT-H · **CLIP 2/3:** None
@@ -26,9 +30,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.35 / 0.75 · **Face Detail:** 0.22 / 24px / 4.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter_sd2`, ViT-H) · **ControlNet:** Discrete (Pose / Depth / Canny)
 
+</details>
+
 ---
 
-### SDXL 1.0 Base (`sdxl_base`)
+<details class=ssg-docs-details>
+<summary><strong>SDXL 1.0 Base (<code>sdxl_base</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** `hybrid_prose_tags`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP ViT-bigG
@@ -37,9 +44,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.70 · **Face Detail:** 0.22 / 24px / 3.8
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sdxl`, ViT-bigG) · **ControlNet:** **Union (Xinsir ProMax)** + Discrete
 
+</details>
+
 ---
 
-### SDXL Turbo (Distilled) (`sdxl_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>SDXL Turbo (Distilled) (<code>sdxl_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP ViT-bigG
@@ -48,9 +58,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.25 / 0.50 · **Face Detail:** 0.18 / 24px / 1.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sdxl`, ViT-bigG) · **ControlNet:** Discrete Only
 
+</details>
+
 ---
 
-### SDXL Lightning (`sdxl_lightning`)
+<details class=ssg-docs-details>
+<summary><strong>SDXL Lightning (<code>sdxl_lightning</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** `hybrid_prose_tags`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP ViT-bigG
@@ -59,9 +72,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.25 / 0.55 · **Face Detail:** 0.18 / 24px / 1.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sdxl`, ViT-bigG) · **ControlNet:** **Union (Xinsir ProMax)** + Discrete
 
+</details>
+
 ---
 
-### Pony Diffusion V6 XL (`pony_v6`)
+<details class=ssg-docs-details>
+<summary><strong>Pony Diffusion V6 XL (<code>pony_v6</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** `score_syntax`
 * **Text Encoders:** **CLIP 1:** CLIP-L (Skip 2) · **CLIP 2/3:** OpenCLIP ViT-bigG (Skip 2)
@@ -70,9 +86,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.68 · **Face Detail:** 0.19 / 28px / 3.5
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sdxl`, ViT-bigG) · **ControlNet:** **Union (Xinsir ProMax)** + Discrete
 
+</details>
+
 ---
 
-### Illustrious / NoobAI (`illustrious`)
+<details class=ssg-docs-details>
+<summary><strong>Illustrious / NoobAI (<code>illustrious</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** `danbooru_tags`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP ViT-bigG
@@ -81,9 +100,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.65 · **Face Detail:** 0.28 / 28px / 3.2
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sdxl`, ViT-bigG) · **ControlNet:** **Union (Xinsir ProMax)** + Discrete
 
+</details>
+
 ---
 
-### Illustrious Fine-Tune (Anime / Low-CFG) (`illustrious_finetune`)
+<details class=ssg-docs-details>
+<summary><strong>Illustrious Fine-Tune (Anime / Low-CFG) (<code>illustrious_finetune</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** `danbooru_tags`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP ViT-bigG
@@ -92,9 +114,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.62 · **Face Detail:** 0.28 / 28px / 3.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sdxl`, ViT-bigG) · **ControlNet:** **Union (Xinsir ProMax)** + Discrete
 
+</details>
+
 ---
 
-### Illustrious Pie / Dessert (DPM++ 2M Karras) (`illustrious_pie`)
+<details class=ssg-docs-details>
+<summary><strong>Illustrious Pie / Dessert (DPM++ 2M Karras) (<code>illustrious_pie</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** `danbooru_tags`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP ViT-bigG
@@ -103,9 +128,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.64 · **Face Detail:** 0.30 / 28px / 3.5
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`ip-adapter-plus_sdxl`, ViT-bigG) · **ControlNet:** **Union (Xinsir ProMax)** + Discrete
 
+</details>
+
 ---
 
-### Flux.1 [Dev] (`flux_dev`)
+<details class=ssg-docs-details>
+<summary><strong>Flux.1 [Dev] (<code>flux_dev</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** T5-XXL (fp8 / fp16)
@@ -114,9 +142,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.15 (`flux`) / 3.5 · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 1.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`flux_ipadapter`, ViT-L / SigLIP) · **ControlNet:** **Union (InstantX)** + Discrete
 
+</details>
+
 ---
 
-### Flux.1 [Schnell] (`flux_schnell`)
+<details class=ssg-docs-details>
+<summary><strong>Flux.1 [Schnell] (<code>flux_schnell</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** T5-XXL (fp8 / fp16)
@@ -125,9 +156,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.0 (`flux`) / None · **Denoise (Unmask/Mask):** 0.20 / 0.60 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`flux_ipadapter`, ViT-L / SigLIP) · **ControlNet:** Passive repo link (`InstantX/FLUX.1-schnell-Controlnet-Union` HTTP 401 on HF)
 
+</details>
+
 ---
 
-### Flux.1 Fast / Hyper-Dev (`flux_fast`)
+<details class=ssg-docs-details>
+<summary><strong>Flux.1 Fast / Hyper-Dev (<code>flux_fast</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** T5-XXL (fp8 / fp16)
@@ -136,9 +170,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.15 (`flux`) / 3.5 · **Denoise (Unmask/Mask):** 0.22 / 0.65 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`flux_ipadapter`, ViT-L / SigLIP) · **ControlNet:** **Union (InstantX)** + Discrete
 
+</details>
+
 ---
 
-### FLUX.1 Kontext Dev (`flux_kontext`)
+<details class=ssg-docs-details>
+<summary><strong>FLUX.1 Kontext Dev (<code>flux_kontext</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** T5-XXL (fp8 / fp16)
@@ -147,9 +184,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.15 (`flux`) / 2.5 · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (Flux 16-ch VAE Ref Latents) · **ControlNet:** Unsupported (Native Edit Ref)
 
+</details>
+
 ---
 
-### Flux.2 [Klein] 4B (`flux2_klein_4b`)
+<details class=ssg-docs-details>
+<summary><strong>Flux.2 [Klein] 4B (<code>flux2_klein_4b</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM) · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-4B Text Encoder · **CLIP 2/3:** None
@@ -158,9 +198,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 2.02 (`None` native) / None · **Denoise (Unmask/Mask):** 0.22 / 0.68 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported (Native Multi-Ref)
 
+</details>
+
 ---
 
-### Flux.2 [Klein] 9B (`flux2_klein_9b`)
+<details class=ssg-docs-details>
+<summary><strong>Flux.2 [Klein] 9B (<code>flux2_klein_9b</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM) · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-8B Text Encoder · **CLIP 2/3:** None
@@ -169,9 +212,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 2.02 (`None` native) / None · **Denoise (Unmask/Mask):** 0.22 / 0.72 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported (Native Multi-Ref)
 
+</details>
+
 ---
 
-### Flux.2 [Dev] (32B) (`flux2_dev`)
+<details class=ssg-docs-details>
+<summary><strong>Flux.2 [Dev] (32B) (<code>flux2_dev</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM) · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Mistral 3 Small / 3.2 Text Encoder · **CLIP 2/3:** None
@@ -180,9 +226,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 2.02 (`None` native) / 4.0 · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (FLUX.2 VAE Ref Latents) · **ControlNet:** Unsupported (Native Multi-Ref)
 
+</details>
+
 ---
 
-### FLUX.3 Image Klein (5.6B Base) (`flux3_klein`)
+<details class=ssg-docs-details>
+<summary><strong>FLUX.3 Image Klein (5.6B Base) (<code>flux3_klein</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM + VAE) · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-4B Text Encoder · **CLIP 2/3:** None
@@ -191,9 +240,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.94 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 3.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (Up to 10 Ref Latents) · **ControlNet:** Unsupported (Native 0–1000 Box Layout)
 
+</details>
+
 ---
 
-### FLUX.3 Image Klein (5.6B Distilled) (`flux3_klein_distilled`)
+<details class=ssg-docs-details>
+<summary><strong>FLUX.3 Image Klein (5.6B Distilled) (<code>flux3_klein_distilled</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM + VAE) · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-4B Text Encoder · **CLIP 2/3:** None
@@ -202,9 +254,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.94 (`None` native) / None · **Denoise (Unmask/Mask):** 0.22 / 0.68 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (Up to 10 Ref Latents) · **ControlNet:** Unsupported (Native Multi-Ref)
 
+</details>
+
 ---
 
-### Chroma (8.9B) (`chroma`)
+<details class=ssg-docs-details>
+<summary><strong>Chroma (8.9B) (<code>chroma</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -213,9 +268,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.24 / 0.68 · **Face Detail:** 0.20 / 24px / 3.2
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`flux_ipadapter`, ViT-L) · **ControlNet:** **Union (InstantX)** + Discrete
 
+</details>
+
 ---
 
-### Chroma Turbo / Flash (8.9B) (`chroma_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>Chroma Turbo / Flash (8.9B) (<code>chroma_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -224,9 +282,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.22 / 0.58 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`flux_ipadapter`, ViT-L) · **ControlNet:** **Union (InstantX)** + Discrete
 
+</details>
+
 ---
 
-### Krea 2 (Raw) (`krea2_raw`)
+<details class=ssg-docs-details>
+<summary><strong>Krea 2 (Raw) (<code>krea2_raw</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-4B · **CLIP 2/3:** None
@@ -235,9 +296,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.15 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.65 · **Face Detail:** 0.20 / 24px / 3.2
 * **Routing:** **Copycat:** **G3: `experimental_dit_ref`** (Style-Ref VAE Latents) · **ControlNet:** Unsupported (Native Ref)
 
+</details>
+
 ---
 
-### Krea 2 (Turbo) (`krea2_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>Krea 2 (Turbo) (<code>krea2_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-4B · **CLIP 2/3:** None
@@ -246,9 +310,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.20 / 0.52 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G3: `experimental_dit_ref`** (Style-Ref VAE Latents) · **ControlNet:** Unsupported (Native Ref)
 
+</details>
+
 ---
 
-### SD 3.5 Large (8B) (`sd35_large`)
+<details class=ssg-docs-details>
+<summary><strong>SD 3.5 Large (8B) (<code>sd35_large</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Triple · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP-bigG + T5-XXL
@@ -257,9 +324,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`sd3`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.72 · **Face Detail:** 0.20 / 24px / 3.5
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Comfy-Org` SD 3.5 Large: Depth / Canny / Blur)
 
+</details>
+
 ---
 
-### SD 3.5 Large Turbo (`sd35_large_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>SD 3.5 Large Turbo (<code>sd35_large_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Triple · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP-bigG + T5-XXL
@@ -268,9 +338,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`sd3`) / None · **Denoise (Unmask/Mask):** 0.22 / 0.55 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Comfy-Org` SD 3.5 Large: Depth / Canny / Blur)
 
+</details>
+
 ---
 
-### SD 3.5 Medium (2.5B) (`sd35_medium`)
+<details class=ssg-docs-details>
+<summary><strong>SD 3.5 Medium (2.5B) (<code>sd35_medium</code>)</strong></summary>
 
 * **Format / Topology:** Checkpoint / Split · **Encoders:** Triple · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** CLIP-L · **CLIP 2/3:** OpenCLIP-bigG + T5-XXL
@@ -279,9 +352,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`sd3`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.20 / 24px / 3.5
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (Passive SD 3.0 links; no verified SD 3.5M repo)
 
+</details>
+
 ---
 
-### Sana (0.6B / 1.6B) (`sana`)
+<details class=ssg-docs-details>
+<summary><strong>Sana (0.6B / 1.6B) (<code>sana</code>)</strong></summary>
 
 * **Format / Topology:** Split *(Wrapper Node Required — e.g., `SANA`)* · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Gemma-2-2B · **CLIP 2/3:** None
@@ -290,9 +366,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.70 · **Face Detail:** 0.20 / 24px / 3.5
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### Lumina 2 (`lumina2`)
+<details class=ssg-docs-details>
+<summary><strong>Lumina 2 (<code>lumina2</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Gemma-2-2B · **CLIP 2/3:** None
@@ -301,9 +380,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 6.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.20 / 24px / 3.2
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### PixArt (Alpha / Sigma) (`pixart`)
+<details class=ssg-docs-details>
+<summary><strong>PixArt (Alpha / Sigma) (<code>pixart</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -312,9 +394,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.70 · **Face Detail:** 0.20 / 24px / 3.5
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### AuraFlow (`auraflow`)
+<details class=ssg-docs-details>
+<summary><strong>AuraFlow (<code>auraflow</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -323,9 +408,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.73 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.72 · **Face Detail:** 0.20 / 24px / 3.2
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### Kolors (`kolors`)
+<details class=ssg-docs-details>
+<summary><strong>Kolors (<code>kolors</code>)</strong></summary>
 
 * **Format / Topology:** Split *(Wrapper Node Required — e.g., `KwaiKolorsWrapper`)* · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** ChatGLM3-6B · **CLIP 2/3:** None
@@ -334,9 +422,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.70 · **Face Detail:** 0.22 / 24px / 3.8
 * **Routing:** **Copycat:** **G1: `ipadapter`** (`kolors_ipadapter`, ViT-bigG) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### Z-Image Base (6B) (`z_image_base`)
+<details class=ssg-docs-details>
+<summary><strong>Z-Image Base (6B) (<code>z_image_base</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-4B Text Encoder · **CLIP 2/3:** None
@@ -345,9 +436,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.25 / 0.70 · **Face Detail:** 0.18 / 24px / 3.2
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** **Union (`Z-Image-Fun-Union-2.1` Lite / Full)**
 
+</details>
+
 ---
 
-### Z-Image Turbo (6B Distilled) (`z_image_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>Z-Image Turbo (6B Distilled) (<code>z_image_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-4B Text Encoder · **CLIP 2/3:** None
@@ -356,9 +450,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.20 / 0.55 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** **Union (`Z-Image-Turbo-Fun-Union-2.1-lite`)**
 
+</details>
+
 ---
 
-### MOSS-Image Base / SFT (5B) (`moss_image_base`)
+<details class=ssg-docs-details>
+<summary><strong>MOSS-Image Base / SFT (5B) (<code>moss_image_base</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM + VAE) · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3.5-9B Text Encoder · **CLIP 2/3:** None
@@ -367,9 +464,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 3.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported (MoGe-3 / Native Box)
 
+</details>
+
 ---
 
-### MOSS-Image Turbo (Distilled) (`moss_image_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>MOSS-Image Turbo (Distilled) (<code>moss_image_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3.5-9B Text Encoder · **CLIP 2/3:** None
@@ -378,9 +478,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.20 / 0.50 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### Qwen-Image 2.1 (MMDiT) (`qwen_image_21`)
+<details class=ssg-docs-details>
+<summary><strong>Qwen-Image 2.1 (MMDiT) (<code>qwen_image_21</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-8B · **CLIP 2/3:** None
@@ -389,9 +492,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.1 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.20 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** **Union (`Qwen-Image-2.1-Fun-Controlnet-Union`)**
 
+</details>
+
 ---
 
-### Qwen-Image 2.1 Turbo (`qwen_image_21_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>Qwen-Image 2.1 Turbo (<code>qwen_image_21_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-8B · **CLIP 2/3:** None
@@ -400,9 +506,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** **Union (`Qwen-Image-2.1-Fun-Controlnet-Union`)**
 
+</details>
+
 ---
 
-### Qwen-Image-Edit (Base / 2509 / 2511) (`qwen_image_edit`)
+<details class=ssg-docs-details>
+<summary><strong>Qwen-Image-Edit (Base / 2509 / 2511) (<code>qwen_image_edit</code>)</strong></summary>
 
 * **Format / Topology:** Split · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen2.5-VL 7B (`qwen_2.5_vl_7b_fp8_scaled`) · **CLIP 2/3:** None
@@ -411,9 +520,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.25 / 0.70 · **Face Detail:** 0.20 / 24px / 2.5
 * **Routing:** **Copycat:** **G2: `native_dit_ref`** (16-ch VAE, `index_timestep_zero`) · **ControlNet:** Unsupported (Native Multi-Ref Edit)
 
+</details>
+
 ---
 
-### Tencent HunyuanDiT (`hunyuan_dit`)
+<details class=ssg-docs-details>
+<summary><strong>Tencent HunyuanDiT (<code>hunyuan_dit</code>)</strong></summary>
 
 * **Format / Topology:** Split / Checkpoint · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** mT5-XXL · **CLIP 2/3:** CLIP-L
@@ -422,9 +534,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.70 · **Face Detail:** 0.20 / 24px / 3.5
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (v1.2 Pose / Canny / Depth)
 
+</details>
+
 ---
 
-### ERNIE-Image (8B Base) (`ernie_image`)
+<details class=ssg-docs-details>
+<summary><strong>ERNIE-Image (8B Base) (<code>ernie_image</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM + VAE) · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Ministral-3-3B Text Encoder · **CLIP 2/3:** None
@@ -433,9 +548,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 3.2
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### ERNIE-Image Turbo (8B) (`ernie_image_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>ERNIE-Image Turbo (8B) (<code>ernie_image_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM + VAE) · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Ministral-3-3B Text Encoder · **CLIP 2/3:** None
@@ -444,9 +562,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.22 / 0.55 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
 
+</details>
+
 ---
 
-### Anima (2B Base / Aesthetic) (`anima`)
+<details class=ssg-docs-details>
+<summary><strong>Anima (2B Base / Aesthetic) (<code>anima</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM + VAE) · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** `hybrid_tag_prose`
 * **Text Encoders:** **CLIP 1:** Qwen-3 0.6B Text Encoder · **CLIP 2/3:** None
@@ -455,9 +576,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.18 / 24px / 3.2
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Anima-LLLite`: Pose/Depth/LineArt/Scribble)
 
+</details>
+
 ---
 
-### Anima Turbo (2B) (`anima_turbo`)
+<details class=ssg-docs-details>
+<summary><strong>Anima Turbo (2B) (<code>anima_turbo</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + LLM + VAE) · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `hybrid_tag_prose`
 * **Text Encoders:** **CLIP 1:** Qwen-3 0.6B Text Encoder · **CLIP 2/3:** None
@@ -466,9 +590,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.22 / 0.55 · **Face Detail:** 0.17 / 24px / 1.0
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Anima-LLLite`: Pose/Depth/LineArt/Scribble)
 
+</details>
+
 ---
 
-### Ideogram 4.0 (9.3B) (`ideogram4`)
+<details class=ssg-docs-details>
+<summary><strong>Ideogram 4.0 (9.3B) (<code>ideogram4</code>)</strong></summary>
 
 * **Format / Topology:** Split *(Unsupported in SSG — Dual-Model Loader: `DualModelGuider` + paired `unconditional` checkpoint)* · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-8B · **CLIP 2/3:** None
@@ -477,9 +604,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.70 · **Face Detail:** 0.20 / 24px / 1.0
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported (JSON Layout Prompts)
 
+</details>
+
 ---
 
-### Ideogram 4.6 DEV (9.3B) (`ideogram46`)
+<details class=ssg-docs-details>
+<summary><strong>Ideogram 4.6 DEV (9.3B) (<code>ideogram46</code>)</strong></summary>
 
 * **Format / Topology:** Split *(Active / Supported — Single-Checkpoint CFG-Free)* · **Encoders:** Single · **Conditioning:** Single · **Dialect:** `natural_prose`
 * **Text Encoders:** **CLIP 1:** Qwen3-VL-8B · **CLIP 2/3:** None
@@ -488,9 +618,12 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 1.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.70 · **Face Detail:** 0.20 / 24px / 1.0
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported (JSON Layout Prompts)
 
+</details>
+
 ---
 
-### NewBie-Image-Exp0.1 (3.5B) (`newbie_image`)
+<details class=ssg-docs-details>
+<summary><strong>NewBie-Image-Exp0.1 (3.5B) (<code>newbie_image</code>)</strong></summary>
 
 * **Format / Topology:** Split (Diffusion + Dual LLM/CLIP + VAE) · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** `hybrid_tag_prose`
 * **Text Encoders:** **CLIP 1:** Gemma3-4B-it · **CLIP 2/3:** Jina CLIP v2
@@ -499,13 +632,16 @@
 * **Patcher & Detail:** **Shift / Emb. Guid:** 6.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.18 / 24px / 3.5
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported (Native XML Layout Tags)
 
+</details>
+
 ---
 
 ## 2. Video Runtimes (19 Families)
 
 This registry provides the Single Source of Truth for the **SSG Model Omnibus** and **SSG LoRA Toolbox**, enabling architecture-aware CLIP/VAE/Audio VAE loading, dynamic layer splitting (`VID`, `CLIP`, `V2A`, `AUD`, `A2V`, `OTH`), and bus telemetry dispatch.
 
-### Wan 2.1 (T2V 1.3B / 14B) (`wan_21_t2v`)
+<details class=ssg-docs-details>
+<summary><strong>Wan 2.1 (T2V 1.3B / 14B) (<code>wan_21_t2v</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** UMT5-XXL (fp8_e4m3fn) · **CLIP 2/3:** None
@@ -514,9 +650,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 8.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Character, Style, Lightx2v, Fun-Control / VACE
 
+</details>
+
 ---
 
-### Wan 2.1 (I2V 14B) (`wan_21_i2v`)
+<details class=ssg-docs-details>
+<summary><strong>Wan 2.1 (I2V 14B) (<code>wan_21_i2v</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** UMT5-XXL (fp8_e4m3fn) · **CLIP 2/3:** None
@@ -525,9 +664,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 8.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** High Noise, Low Noise, Lightx2v, Fun-Control / VACE
 
+</details>
+
 ---
 
-### Wan 2.2 (14B Experts / Animate 2) (`wan_22`)
+<details class=ssg-docs-details>
+<summary><strong>Wan 2.2 (14B Experts / Animate 2) (<code>wan_22</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** UMT5-XXL (fp8_e4m3fn) · **CLIP 2/3:** None
@@ -536,9 +678,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 8.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** High/Low Experts, Animate 2, SkyReels V2–V3, Fun-A14B
 
+</details>
+
 ---
 
-### Wan 2.2 (TI2V-5B) (`wan_22_ti2v_5b`)
+<details class=ssg-docs-details>
+<summary><strong>Wan 2.2 (TI2V-5B) (<code>wan_22_ti2v_5b</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** UMT5-XXL (fp8_e4m3fn) · **CLIP 2/3:** None
@@ -547,9 +692,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 8.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Unified 5B TI2V, Fun-5B-Control (Dedicated `wan2.2_vae`)
 
+</details>
+
 ---
 
-### HunyuanVideo 1.0 (13B) (`hunyuan_video`)
+<details class=ssg-docs-details>
+<summary><strong>HunyuanVideo 1.0 (13B) (<code>hunyuan_video</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `CLIP-L` · **CLIP 2/3:** `LLaVA-LLaMA-3-8B`
@@ -558,9 +706,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 7.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** SkyReels V1, FastVideo (8-step distill), Camera Motion, Style
 
+</details>
+
 ---
 
-### HunyuanVideo 1.5 (8.3B) (`hunyuan_video_15`)
+<details class=ssg-docs-details>
+<summary><strong>HunyuanVideo 1.5 (8.3B) (<code>hunyuan_video_15</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `Qwen2.5-VL 7B` · **CLIP 2/3:** `ByT5`
@@ -569,9 +720,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 7.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** SSTA, Glyph-Aware Text, 1080p Super-Res
 
+</details>
+
 ---
 
-### LTX-Video 0.9.x (`ltx_video_1`)
+<details class=ssg-docs-details>
+<summary><strong>LTX-Video 0.9.x (<code>ltx_video_1</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -580,9 +734,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 2.05 (`None`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Stage LoRAs, Spatial Upscale, IC-LoRA
 
+</details>
+
 ---
 
-### LTX-Video 2.0 (`ltx_video_2`)
+<details class=ssg-docs-details>
+<summary><strong>LTX-Video 2.0 (<code>ltx_video_2</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -591,9 +748,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 2.05 (`None`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Stage LoRAs, Spatial Upscale, IC-LoRA
 
+</details>
+
 ---
 
-### LTX-2.3 (22B Audio-Visual) (`ltx_video_23`)
+<details class=ssg-docs-details>
+<summary><strong>LTX-2.3 (22B Audio-Visual) (<code>ltx_video_23</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `Gemma-3-12B` · **CLIP 2/3:** `LTX-2.3 Text Projection`
@@ -602,9 +762,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 2.05 (`None`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Multi-Modal (`VID`/`CLIP`/`V2A`/`AUD`/`A2V`/`OTH`), IC-LoRA
 
+</details>
+
 ---
 
-### LTX-2.5 (Multishot / DFR Audio-Visual) (`ltx_video_25`)
+<details class=ssg-docs-details>
+<summary><strong>LTX-2.5 (Multishot / DFR Audio-Visual) (<code>ltx_video_25</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `Gemma-4-12B` · **CLIP 2/3:** `LTX-2.5 Text Projection`
@@ -613,9 +776,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 2.05 (`None`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Multi-Modal (`VID`/`CLIP`/`V2A`/`AUD`/`A2V`/`OTH`), DFR, IC-LoRA
 
+</details>
+
 ---
 
-### CogVideoX (2B / 5B / 1.5) (`cogvideox`)
+<details class=ssg-docs-details>
+<summary><strong>CogVideoX (2B / 5B / 1.5) (<code>cogvideox</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -624,9 +790,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Motion, Character, Video-to-Video Transfer
 
+</details>
+
 ---
 
-### Mochi 1 (`mochi`)
+<details class=ssg-docs-details>
+<summary><strong>Mochi 1 (<code>mochi</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -635,9 +804,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** High-Motion Dynamic LoRAs
 
+</details>
+
 ---
 
-### MiniMax H3 (33B Audio-Visual) (`minimax_h3`)
+<details class=ssg-docs-details>
+<summary><strong>MiniMax H3 (33B Audio-Visual) (<code>minimax_h3</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `Qwen3-VL` · **CLIP 2/3:** None
@@ -646,9 +818,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Native Video + Stereo Audio LoRAs
 
+</details>
+
 ---
 
-### Kandinsky 5.0 Video (`kandinsky_5`)
+<details class=ssg-docs-details>
+<summary><strong>Kandinsky 5.0 Video (<code>kandinsky_5</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `Qwen2.5-VL` · **CLIP 2/3:** `CLIP`
@@ -657,9 +832,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Video Lite (2B) / Pro
 
+</details>
+
 ---
 
-### Kandinsky 6.0 Video (Audio-Visual) (`kandinsky_6`)
+<details class=ssg-docs-details>
+<summary><strong>Kandinsky 6.0 Video (Audio-Visual) (<code>kandinsky_6</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Dual · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `Qwen2.5-VL` · **CLIP 2/3:** `CLIP`
@@ -668,9 +846,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Synchronized 44.1 kHz Audio-Visual
 
+</details>
+
 ---
 
-### Cosmos Video (7B) (`cosmos_7b`)
+<details class=ssg-docs-details>
+<summary><strong>Cosmos Video (7B) (<code>cosmos_7b</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -679,9 +860,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Camera Control, Transfer LoRAs
 
+</details>
+
 ---
 
-### Cosmos Video (14B) (`cosmos_14b`)
+<details class=ssg-docs-details>
+<summary><strong>Cosmos Video (14B) (<code>cosmos_14b</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Single · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** T5-XXL · **CLIP 2/3:** None
@@ -690,9 +874,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`sd3`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G4: `bypass` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Flagship Camera Control, Transfer LoRAs
 
+</details>
+
 ---
 
-### AnimateDiff (SD 1.5) (`animatediff_sd15`)
+<details class=ssg-docs-details>
+<summary><strong>AnimateDiff (SD 1.5) (<code>animatediff_sd15</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Single · **Conditioning:** Dual · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** CLIP-L (ViT-L/14) · **CLIP 2/3:** None
@@ -701,9 +888,12 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G1: `ipadapter` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Motion Modules (v1, v2, v3), Camera Motion LoRAs (Dual Cond, G1 IP-Adapter)
 
+</details>
+
 ---
 
-### AnimateDiff (SDXL) (`animatediff_sdxl`)
+<details class=ssg-docs-details>
+<summary><strong>AnimateDiff (SDXL) (<code>animatediff_sdxl</code>)</strong></summary>
 
 * **Format / Topology:** Video Runtime · **Encoders:** Dual · **Conditioning:** Dual · **Dialect:** N/A
 * **Text Encoders:** **CLIP 1:** `CLIP-L` · **CLIP 2/3:** `OpenCLIP ViT-bigG`
@@ -711,6 +901,8 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 * **Sampling Defaults:** **Resolutions:** 1024x1024 · **Sampler / Sched:** `euler_ancestral` / `normal` · **CFG:** 6.5 (5.0–7.5) · **Steps:** 25 (20–30)
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) · **Denoise (Unmask/Mask):** N/A · **Face Detail:** N/A
 * **Routing:** **Copycat:** G1: `ipadapter` · **ControlNet:** N/A · **LoRA Categories & Hooks:** Motion Modules (Hotshot/XL), Camera Motion LoRAs (Dual Cond, G1 IP-Adapter)
+
+</details>
 
 ---
 
@@ -747,12 +939,15 @@ This registry provides the Single Source of Truth for the **SSG Model Omnibus** 
 6. **Slot 6: Audio VAE / Vocoder (`AUDIO`)**
    - Active strictly for audio-visual architectures (`ltx_video_23`, `ltx_video_25`, `minimax_h3`, `kandinsky_6`). Routes LTX audio VAEs through `LTXVAudioVAELoader` and outputs `audio_vae` on pin 4.
 
-### FlowMatch Shift Patcher Tiers (`sampling_patcher`)
+<details class=ssg-docs-details>
+<summary><strong>FlowMatch Shift Patcher Tiers (<code>sampling_patcher</code>)</strong></summary>
 
 1. **`"auraflow"` (`1.0x` timestep multiplier — 9 families):** `sana`, `lumina2`, `auraflow`, `z_image_base`, `z_image_turbo`, `qwen_image_21`, `qwen_image_21_turbo`, `qwen_image_edit`, `newbie_image`.
 2. **`"sd3"` (`1000.0x` timestep multiplier — 16 families):** `sd35_large`, `sd35_large_turbo`, `sd35_medium`, `wan_21_t2v`, `wan_21_i2v`, `wan_22`, `wan_22_ti2v_5b`, `hunyuan_video`, `hunyuan_video_15`, `cogvideox`, `mochi`, `minimax_h3`, `kandinsky_5`, `kandinsky_6`, `cosmos_7b`, `cosmos_14b`.
 3. **`"flux"` (resolution-dependent Flux shift — 4 families):** `flux_dev`, `flux_schnell`, `flux_fast`, `flux_kontext`.
 4. **`None` (native ComfyUI model schedule or non-FlowMatch — 35 families):** `sd15`, `sd2`, `sdxl_base`, `sdxl_turbo`, `sdxl_lightning`, `pony_v6`, `illustrious`, `illustrious_finetune`, `illustrious_pie`, `flux2_klein_4b`, `flux2_klein_9b`, `flux2_dev`, `flux3_klein`, `flux3_klein_distilled`, `chroma`, `chroma_turbo`, `krea2_raw`, `krea2_turbo`, `pixart`, `kolors`, `moss_image_base`, `moss_image_turbo`, `hunyuan_dit`, `ernie_image`, `ernie_image_turbo`, `anima`, `anima_turbo`, `ideogram4`, `ideogram46`, `ltx_video_1`, `ltx_video_2`, `ltx_video_23`, `ltx_video_25`, `animatediff_sd15`, `animatediff_sdxl`.
+
+</details>
 
 ### Downstream Conditioning Bus (Lip Service Engine)
 

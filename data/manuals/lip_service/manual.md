@@ -1,4 +1,4 @@
-![SSG Lip Service](web/assets/module_images/ssg_lip_service.png)
+<p align="center"><img src="web/assets/module_images/ssg_lip_service.png" alt="SSG Lip Service"></p>
 
 # SSG Lip Service — User Manual
 

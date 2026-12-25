@@ -1,4 +1,4 @@
-![SSG Choreographer](web/assets/module_images/ssg_choreographer.png)
+<p align="center"><img src="web/assets/module_images/ssg_choreographer.png" alt="SSG Choreographer"></p>
 
 # SSG Choreographer — User Manual
 

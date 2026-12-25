@@ -1,4 +1,4 @@
-![SSG Copycat](web/assets/module_images/ssg_copycat.png)
+<p align="center"><img src="web/assets/module_images/ssg_copycat.png" alt="SSG Copycat"></p>
 
 # SSG Copycat — User Manual
 

@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.0.1 for ComfyUI
+# SSG Smart Modules V4.0.2 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -26,6 +26,16 @@
 > V4.0 is a ground-up rethink of how ComfyUI workflows come together—built to run as a complete daily-driver suite, with a lot of ideas you won't find in a typical custom node pack. I'll be actively refining and tightening edge cases across the ecosystem over the next few weeks as more real-world rigs and workflows hit it.
 >
 > Whether you're running the wireless multi-pass engines and built-in regional stage, pushing tools like **Puppeteer**, **Choreographer**, and **Copycat**, pairing **Smart Assistant** with Ollama, or controlling runs from the **Mobile Companion** (`/ssg/mobile`), feedback and bug reports on **Civitai** or **GitHub** go a long way in keeping everything sharp.
+
+---
+
+## What's New (v4.0.2 — Hotfix)
+
+**v4.0.2** is a targeted hotfix tightening LoRA tag hygiene, RGBA image handling for YOLO fallbacks, and `dit_head_refiner` face mask guards:
+
+* **LoRA anchor & tag hygiene:** Filtered generic body parts, clothing, place, and nationality tags from auto-picked anchors; stripped destructive/leaking backdrop and missing-head phrases; cleaned CJK/version-noise filename fallbacks (`modules/lora_toolbox.py`, `modules/model_audition_engines/lora_parser.py`). *(Left explicit/weird filename triggers untouched in `lora_parser.py`.)*
+* **RGBA → YOLO 3-channel guard:** Added `_ensure_3ch_image()` to normalize 4-channel RGBA frames/tensors to contiguous 3-channel RGB before YOLO fallback inference (`modules/hmb_engines/segmentation.py`).
+* **Bucket 4 `dit_head_refiner` mask guard:** Preserved YOLO face confidence scores, sliced 4-channel inputs to 3ch, and added confidence (`0.35`, `0.45` without LoRAs), aspect-ratio, finite-value, and mask area guards before inpainting head regions (`data/core/ssg_dit_head_refiner.py`).
 
 ---
 

@@ -55,6 +55,13 @@ DEFAULT_FACE_DETECTOR = "face_yolov8m.pt"
 FALLBACK_FACE_DETECTORS = ("face_yolov8m.pt", "face_yolov8n_v2.pt", "face_yolov8n.pt")
 DEFAULT_HEADHAIR_DETECTOR = "Anzhc HeadHair seg y8m.pt"
 
+MIN_FACE_CONF = 0.35
+MIN_FACE_CONF_NO_LORA = 0.45
+MIN_FACE_ASPECT_RATIO = 0.40
+MAX_FACE_ASPECT_RATIO = 2.20
+MIN_HEAD_MASK_AREA_PX = 24 * 24
+MAX_HEAD_MASK_AREA_RATIO = 0.25
+
 _VIDEO_FAMILY_TOKENS = (
     "video", "wan_", "wan2", "ltx", "mochi", "cogvideo",
     "animatediff", "svd", "hunyuan_video", "cosmos", "seedance",
@@ -335,7 +342,11 @@ def _load_yolo_detector(model_filename: str):
         return None
 
 
-def _detect_faces_rgb(img_rgb_u8: np.ndarray, min_face_size: int = 24) -> list:
+def _detect_faces_with_conf_rgb(
+    img_rgb_u8: np.ndarray,
+    min_face_size: int = 24,
+    min_conf: float = MIN_FACE_CONF,
+) -> list:
     det = None
     for cand in FALLBACK_FACE_DETECTORS:
         det = _load_yolo_detector(cand)
@@ -343,27 +354,78 @@ def _detect_faces_rgb(img_rgb_u8: np.ndarray, min_face_size: int = 24) -> list:
             break
     if det is None:
         return []
+    if img_rgb_u8.ndim == 3 and img_rgb_u8.shape[-1] > 3:
+        img_rgb_u8 = np.ascontiguousarray(img_rgb_u8[:, :, :3])
     h, w = img_rgb_u8.shape[:2]
     img_bgr = cv2.cvtColor(img_rgb_u8, cv2.COLOR_RGB2BGR)
     faces = []
     try:
-        results = det.predict(img_bgr, conf=0.30, verbose=False)
+        results = det.predict(img_bgr, conf=max(0.10, float(min_conf)), verbose=False)
         for res in results or []:
             boxes = getattr(res, "boxes", None)
             if boxes is None or len(boxes) == 0:
                 continue
             xyxy_arr = boxes.xyxy.cpu().numpy() if hasattr(boxes.xyxy, "cpu") else np.asarray(boxes.xyxy)
-            for row in xyxy_arr:
+            raw_conf = getattr(boxes, "conf", None)
+            conf_arr = (
+                raw_conf.cpu().numpy() if (raw_conf is not None and hasattr(raw_conf, "cpu"))
+                else (np.asarray(raw_conf) if raw_conf is not None else None)
+            )
+            for idx, row in enumerate(xyxy_arr):
+                conf_val = float(conf_arr[idx]) if (conf_arr is not None and idx < len(conf_arr)) else 1.0
+                if conf_val < float(min_conf):
+                    continue
                 x1 = max(0, min(w - 1, int(round(float(row[0])))))
                 y1 = max(0, min(h - 1, int(round(float(row[1])))))
                 x2 = max(x1 + 1, min(w, int(round(float(row[2])))))
                 y2 = max(y1 + 1, min(h, int(round(float(row[3])))))
-                if (x2 - x1) >= min_face_size and (y2 - y1) >= min_face_size:
-                    faces.append((x1, y1, x2, y2))
+                fw, fh = (x2 - x1), (y2 - y1)
+                if fw < min_face_size or fh < min_face_size:
+                    continue
+                aspect = float(fw) / float(max(1, fh))
+                if aspect < MIN_FACE_ASPECT_RATIO or aspect > MAX_FACE_ASPECT_RATIO:
+                    continue
+                faces.append({"bbox": (x1, y1, x2, y2), "conf": conf_val})
     except Exception:
         return []
-    faces.sort(key=lambda b: ((b[0] + b[2]) * 0.5, b[1]))
+    faces.sort(key=lambda item: ((item["bbox"][0] + item["bbox"][2]) * 0.5, item["bbox"][1]))
     return faces
+
+
+def _detect_faces_rgb(img_rgb_u8: np.ndarray, min_face_size: int = 24) -> list:
+    return [item["bbox"] for item in _detect_faces_with_conf_rgb(img_rgb_u8, min_face_size=min_face_size)]
+
+
+def _validate_head_mask(head_info: dict, img_h: int, img_w: int, has_lora: bool = True) -> tuple[bool, str]:
+    """Safety guard before inpainting a head region to prevent false-positive head erasure."""
+    if not isinstance(head_info, dict):
+        return False, "invalid_head_info"
+    bbox = head_info.get("face_bbox")
+    if not isinstance(bbox, (tuple, list)) or len(bbox) != 4:
+        return False, "missing_face_bbox"
+    fx1, fy1, fx2, fy2 = bbox
+    fw, fh = int(fx2) - int(fx1), int(fy2) - int(fy1)
+    if fw < 24 or fh < 24:
+        return False, f"face_too_small({fw}x{fh})"
+    aspect = float(fw) / float(max(1, fh))
+    if aspect < MIN_FACE_ASPECT_RATIO or aspect > MAX_FACE_ASPECT_RATIO:
+        return False, f"implausible_aspect({aspect:.2f})"
+    min_req_conf = MIN_FACE_CONF if has_lora else MIN_FACE_CONF_NO_LORA
+    conf_val = head_info.get("face_conf")
+    if conf_val is not None and float(conf_val) < min_req_conf:
+        return False, f"low_conf({float(conf_val):.2f}<{min_req_conf:.2f})"
+    mask_px = head_info.get("mask_px")
+    if mask_px is None or not isinstance(mask_px, np.ndarray) or mask_px.shape[:2] != (img_h, img_w):
+        return False, "invalid_mask_shape"
+    if not np.isfinite(mask_px).all():
+        return False, "non_finite_mask"
+    active_px = float((mask_px > 0.25).sum())
+    canvas_area = float(max(1, img_h * img_w))
+    if active_px < float(MIN_HEAD_MASK_AREA_PX):
+        return False, f"mask_too_small({int(active_px)}px)"
+    if (active_px / canvas_area) > MAX_HEAD_MASK_AREA_RATIO:
+        return False, f"mask_too_large({active_px / canvas_area:.2%})"
+    return True, "ok"
 
 
 def _detect_headhair_masks_rgb(img_rgb_u8: np.ndarray) -> list:
@@ -421,7 +483,13 @@ def build_head_hair_union_masks(face_bboxes: list, hair_entries: list, img_h: in
     Applies smooth Gaussian feathering in pixel space.
     """
     results = []
-    for face_idx, (fx1, fy1, fx2, fy2) in enumerate(face_bboxes):
+    for face_idx, face_item in enumerate(face_bboxes):
+        if isinstance(face_item, dict):
+            fx1, fy1, fx2, fy2 = face_item["bbox"]
+            face_conf = face_item.get("conf")
+        else:
+            fx1, fy1, fx2, fy2 = face_item
+            face_conf = None
         fw = max(1, fx2 - fx1)
         fh = max(1, fy2 - fy1)
         fcx = 0.5 * (fx1 + fx2)
@@ -480,6 +548,7 @@ def build_head_hair_union_masks(face_bboxes: list, hair_entries: list, img_h: in
         results.append({
             "face_idx": face_idx,
             "face_bbox": (fx1, fy1, fx2, fy2),
+            "face_conf": face_conf,
             "union_bbox": union_bbox,
             "face_center_norm": (fcx / float(max(1, img_w)), fcy / float(max(1, img_h))),
             "mask_px": feathered.astype(np.float32),
@@ -921,13 +990,13 @@ def refine_dit_multi_cast_heads(
         return base_result
 
     img_h, img_w = img_rgb_u8.shape[:2]
-    face_bboxes = _detect_faces_rgb(img_rgb_u8)
-    if not face_bboxes:
-        print(f"{AW_BLUE}{log_prefix}{AW_RESET} No faces detected on {family_key} multi-cast canvas; skipping Head+Hair refine.")
+    face_detections = _detect_faces_with_conf_rgb(img_rgb_u8, min_conf=MIN_FACE_CONF)
+    if not face_detections:
+        print(f"{AW_BLUE}{log_prefix}{AW_RESET} No faces detected above conf>={MIN_FACE_CONF:.2f} on {family_key} multi-cast canvas; skipping Head+Hair refine.")
         return base_result
 
     hair_entries = _detect_headhair_masks_rgb(img_rgb_u8)
-    head_entries = build_head_hair_union_masks(face_bboxes, hair_entries, img_h, img_w)
+    head_entries = build_head_hair_union_masks(face_detections, hair_entries, img_h, img_w)
 
     matched_map = assign_head_masks_to_boxes(head_entries, sorted_boxes, img_w, img_h)
     if not matched_map:
@@ -945,6 +1014,11 @@ def refine_dit_multi_cast_heads(
 
     for box_id in ordered_box_ids:
         entry = matched_map[box_id]
+        has_box_lora = bool(_extract_box_loras(entry["box"], unified_slots=unified_slots, regional_lora_map=regional_lora_map))
+        mask_ok, mask_reason = _validate_head_mask(entry["head"], img_h, img_w, has_lora=has_box_lora)
+        if not mask_ok:
+            print(f"{AW_BLUE}{log_prefix}{AW_RESET} Box [{box_id}] skipped by head mask guard ({mask_reason}).")
+            continue
         current_samples, refined_ok = _refine_single_dit_head_box(
             current_samples=current_samples,
             box_id=box_id,

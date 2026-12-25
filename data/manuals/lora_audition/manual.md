@@ -1,4 +1,4 @@
-![SSG LoRA Audition](web/assets/module_images/ssg_lora_audition.png)
+<p align="center"><img src="web/assets/module_images/ssg_lora_audition.png" alt="SSG LoRA Audition"></p>
 
 # SSG LoRA Audition
 

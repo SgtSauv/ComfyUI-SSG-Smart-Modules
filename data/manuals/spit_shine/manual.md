@@ -1,4 +1,4 @@
-![SSG Spit Shine](web/assets/module_images/ssg_spit_shine.png)
+<p align="center"><img src="web/assets/module_images/ssg_spit_shine.png" alt="SSG Spit Shine"></p>
 
 # SSG Spit Shine — User Manual
 

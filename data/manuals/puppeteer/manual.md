@@ -1,4 +1,4 @@
-![SSG Puppeteer](web/assets/module_images/ssg_puppeteer.png)
+<p align="center"><img src="web/assets/module_images/ssg_puppeteer.png" alt="SSG Puppeteer"></p>
 
 # SSG Puppeteer — User Manual
 

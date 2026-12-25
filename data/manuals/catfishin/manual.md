@@ -1,4 +1,4 @@
-![SSG Catfishin'](web/assets/module_images/ssg_catfishin.png)
+<p align="center"><img src="web/assets/module_images/ssg_catfishin.png" alt="SSG Catfishin'"></p>
 
 # SSG Catfishin' — User Manual
 

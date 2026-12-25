@@ -1,4 +1,4 @@
-![SSG Model Omnibus](web/assets/module_images/ssg_model_omnibus.png)
+<p align="center"><img src="web/assets/module_images/ssg_model_omnibus.png" alt="SSG Model Omnibus"></p>
 
 # SSG Model Omnibus — User Manual
 

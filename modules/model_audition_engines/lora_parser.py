@@ -84,7 +84,20 @@ _NOISE_TRIGGER_EXACT = {
     "score_9", "score_8_up", "score_7_up", "looking at viewer", "simple background", "white background",
     "nsfw", "sfw", "nude", "completely nude", "naked", "uncensored", "explicit", "standing", "sitting",
     "portrait", "full body", "upper body", "cowboy shot", "smile", "blush", "open mouth",
+    "forehead", "cheek", "cheeks", "chin", "neck", "shoulder", "shoulders", "waist", "hips",
+    "bar (place)", "japanese (nationality)", "plain light neutral backdrop", "excluding her head",
 }
+_DESTRUCTIVE_TRIGGER_RE = re.compile(
+    r"(?i)(?:"
+    r"\b(?:excluding|without|missing|no|lacking|cropped\s+out|cut\s+off)\s+(?:her|his|their|the|a)?\s*head\b"
+    r"|\b(?:headless|decapitated|no\s+head|head\s+excluded|head\s+not\s+shown|head\s+out\s+of\s+frame)\b"
+    r"|\b(?:plain\s+(?:light\s+|dark\s+|white\s+|grey\s+|gray\s+)?(?:neutral\s+)?backdrop|(?:light\s+|dark\s+|solid\s+|simple\s+|plain\s+)?neutral\s+backdrop|studio\s+backdrop|plain\s+backdrop|solid\s+backdrop|blank\s+backdrop)\b"
+    r"|\b(?:soft\s+even\s+studio[\s-]*style\s+daylight|soft\s+overcast\s+daylight)\b"
+    r")"
+)
+_NON_IDENTITY_PAREN_RE = re.compile(
+    r"(?i)\((?:place|location|setting|country|city|region|nationality|ethnicity|origin|demographic)\)"
+)
 
 
 def _read_safetensors_header_safe(file_path: str) -> Dict[str, Any]:
@@ -243,6 +256,8 @@ def classify_and_dedupe_lora_triggers(
                 continue
             norm = re.sub(r"[\s_]+", " ", tok.lower()).strip()
             if not norm or norm in _NOISE_TRIGGER_EXACT or norm in seen_norm:
+                continue
+            if _DESTRUCTIVE_TRIGGER_RE.search(norm) or _NON_IDENTITY_PAREN_RE.search(tok):
                 continue
             seen_norm.add(norm)
             flat_tokens.append(tok)
