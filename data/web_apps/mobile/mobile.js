@@ -110,7 +110,8 @@ function randomSeed() {
 const STATE = {
   omnibus: {
     model_name: "None", clip_name1: "None", clip_name2: "None", clip_name3: "None", vae_name: "None",
-    family_key: "sdxl_base", display_name: "SDXL 1.0 Base", encoder_topology: "single", is_monolithic: false,
+    family_key: "", target_lora_key: "", display_name: "No Model", encoder_topology: "single",
+    conditioning_mode: "", prompt_dialect: "", is_monolithic: false,
     loaded_bank_name: null, loaded_bank_payload: null,
   },
   lora: {
@@ -119,9 +120,11 @@ const STATE = {
   },
   lip_service: {
     positive_prompt: "", negative_prompt: "",
-    base_medium: "None", framing_ratio: "None", vantage: "None",
+    base_medium: "None", framing_ratio: "None", shot_framing: "shot_auto", vantage: "None", lens_aperture: "lens_none",
+    armed_medium_pool: null,
     auto_quality: true, seed: randomSeed(), seed_locked: false,
-    generator_armed: false, content_rating: "SFW Only", cast_pairing: "Auto/Any", harmony_mode: true,
+    generator_armed: false, generator_locked_by_regional: false,
+    content_rating: "SFW Only", cast_pairing: "Auto/Any", harmony_mode: true,
     loaded_bank_name: null, loaded_bank_payload: null,
   },
   hold_my_beer: {
@@ -256,6 +259,7 @@ function applyLoadedBankToState(modKey, fileName, rawEnvelope) {
       .filter(r => !r.name || r.name === "None" || charSet.has(r.name) || r.classification === "Subject/Character")
       .slice(0, 4).map(r => mapRow(r, true));
     st.detailer_loras = (slotData.detailer_loras || []).slice(0, 3).map(r => mapRow(r, false));
+    syncGeneratorRegionalLock({ notify: true });
     return;
   }
   applyLoadedBankModuleTail(modKey, st, slotData);
@@ -268,15 +272,36 @@ function applyLoadedBankModuleTail(modKey, st, slotData) {
     if (cur.positive_text !== undefined || cur.positive_prompt !== undefined) st.positive_prompt = cur.positive_text ?? cur.positive_prompt ?? "";
     if (cur.negative_text !== undefined || cur.negative_prompt !== undefined) st.negative_prompt = cur.negative_text ?? cur.negative_prompt ?? "";
     if (chip.idle_selected_medium) st.base_medium = chip.idle_selected_medium;
+    if (Array.isArray(chip.armed_medium_pool)) {
+      const validIds = new Set(getLipBaseMediumOptions().map(c => c.card_id));
+      st.armed_medium_pool = chip.armed_medium_pool.filter(id => validIds.has(id));
+    }
     const sels = Array.isArray(chip.selections) ? chip.selections : [];
     const framingIds = new Set((BOOT?.lip_service?.framing_ratios || []).map(c => c.card_id));
+    const shotOpts = getLipShotFramingOptions();
+    const shotIds = new Set(shotOpts.map(c => c.card_id));
     const vantageIds = new Set((BOOT?.lip_service?.vantage_composition || []).map(c => c.card_id));
+    const lensOpts = getLipLensApertureOptions();
+    const lensIds = new Set(lensOpts.map(c => c.card_id));
     const foundFrame = sels.find(s => framingIds.has(s?.card_id));
+    const foundShot = sels.find(s => shotIds.has(s?.card_id));
     const foundVantage = sels.find(s => vantageIds.has(s?.card_id));
+    const foundLens = sels.find(s => lensIds.has(s?.card_id));
     if (foundFrame) st.framing_ratio = foundFrame.card_id;
+    if (foundShot) st.shot_framing = foundShot.card_id;
+    else if (cur.shot_framing) {
+      const matchShot = shotOpts.find(c => c.card_id === cur.shot_framing || c.label === cur.shot_framing);
+      if (matchShot) st.shot_framing = matchShot.card_id;
+    }
     if (foundVantage) st.vantage = foundVantage.card_id;
+    if (foundLens) st.lens_aperture = foundLens.card_id;
+    else if (cur.lens_aperture) {
+      const matchLens = lensOpts.find(c => c.card_id === cur.lens_aperture || c.label === cur.lens_aperture);
+      if (matchLens) st.lens_aperture = matchLens.card_id;
+    }
     if (cur.auto_quality !== undefined) st.auto_quality = Boolean(cur.auto_quality);
     st.generator_armed = Boolean(gen.is_armed || chip.generator_armed);
+    syncGeneratorRegionalLock({ notify: false });
     const rawRating = chip.content_rating || cur.content_rating;
     if (rawRating) st.content_rating = rawRating === "ALL" ? "Both" : (rawRating === "NSFW Only" ? "NSFW" : rawRating);
     if (chip.cast_pairing || cur.cast_pairing) st.cast_pairing = chip.cast_pairing || cur.cast_pairing;
@@ -383,7 +408,12 @@ async function hydrateForModel(modelName, preserveOmnibusSelections = false) {
 
     STATE.omnibus.family_key = data.family_key || "sdxl_base";
     STATE.omnibus.display_name = data.display_name || data.family_key || "SDXL";
-    STATE.omnibus.encoder_topology = data.omnibus?.encoder_topology || "single";
+    const spec = BOOT?.matrix_specs?.[STATE.omnibus.family_key];
+    STATE.omnibus.target_lora_key = String(data.target_lora_key || spec?.target_lora_key || "").toLowerCase().trim();
+    const specTopo = spec?.encoder_topology;
+    STATE.omnibus.encoder_topology = String(data.omnibus?.encoder_topology || specTopo || "single").toLowerCase();
+    STATE.omnibus.conditioning_mode = String(data.conditioning_mode || spec?.conditioning_mode || "").toLowerCase();
+    STATE.omnibus.prompt_dialect = String(data.prompt_dialect || spec?.prompt_dialect || "").toLowerCase();
     STATE.omnibus.is_monolithic = Boolean(data.omnibus?.is_monolithic);
     if (!preserveOmnibusSelections && data.omnibus) {
       STATE.omnibus.clip_name1 = data.omnibus.clip_name1 || "None";
@@ -411,10 +441,13 @@ async function hydrateForModel(modelName, preserveOmnibusSelections = false) {
     }
     updateTopBarSummary();
     renderPanel("omnibus");
+    renderPanel("lora");
+    renderPanel("lip_service");
     renderPanel("hold_my_beer");
     renderPanel("catfishin");
   } catch (err) {
     console.warn(`[SSG Mobile] Model defaults hydration failed (${err?.message || err})`);
+    showToast(`Model auto-populate failed: ${err?.message || err}`, true);
   }
 }
 
@@ -592,7 +625,10 @@ function updateTopBarSummary() {
 
 function renderOmnibus(el) {
   const st = STATE.omnibus;
-  const topo = st.encoder_topology || "single";
+  const hasModel = Boolean(st.model_name && st.model_name !== "None");
+  const showExternalSlots = hasModel && !st.is_monolithic;
+  const specTopo = BOOT?.matrix_specs?.[st.family_key]?.encoder_topology;
+  const topo = String(st.encoder_topology || specTopo || "single").toLowerCase();
   const showClip2 = topo === "dual" || topo === "triple" || (st.clip_name2 && st.clip_name2 !== "None");
   const showClip3 = topo === "triple" || (st.clip_name3 && st.clip_name3 !== "None");
   const modelWarn = lookupMobileModelWarning(st.model_name);
@@ -608,6 +644,8 @@ function renderOmnibus(el) {
         <label>Model</label>
         ${buildTreeTriggerHtml({ id: "omniModel", value: st.model_name, warningInfo: modelWarn })}
       </div>
+      ${hasModel && st.is_monolithic ? `<div class="ssg-inline-hint">Monolithic checkpoint — CLIP &amp; VAE are built in; external pickers are hidden.</div>` : ""}
+      ${showExternalSlots ? `
       <div class="ssg-field">
         <label>CLIP 1</label>
         ${buildTreeTriggerHtml({ id: "omniClip1", value: st.clip_name1 })}
@@ -618,6 +656,7 @@ function renderOmnibus(el) {
         <label>VAE</label>
         ${buildTreeTriggerHtml({ id: "omniVae", value: st.vae_name })}
       </div>
+      ` : ""}
     </div>
   `;
   wireBankBar("omnibus", el);
@@ -630,10 +669,23 @@ function renderOmnibus(el) {
       selectedValue: st.model_name,
       warningCheck: (fullPath) => lookupMobileModelWarning(fullPath),
       onSelect: (chosenPath) => {
-        st.model_name = chosenPath;
+        st.model_name = chosenPath || "None";
         if (!chosenPath || chosenPath === "None") {
+          st.clip_name1 = "None";
+          st.clip_name2 = "None";
+          st.clip_name3 = "None";
+          st.vae_name = "None";
+          st.family_key = "";
+          st.target_lora_key = "";
+          st.display_name = "No Model";
+          st.encoder_topology = "single";
+          st.conditioning_mode = "";
+          st.prompt_dialect = "";
+          st.is_monolithic = false;
           updateTopBarSummary();
           renderPanel("omnibus");
+          renderPanel("lora");
+          renderPanel("lip_service");
         } else {
           hydrateForModel(chosenPath, false);
         }
@@ -697,36 +749,139 @@ function renderLoraSectionHtml(key, title, rows, options, maxCount) {
       </div>
     </div>
   `).join("");
+  const lockNotice = (key === "regional_loras" && hasActiveRegionalCharacterLora())
+    ? `<div class="ssg-lock-note" style="margin-bottom:8px;">🔒 Active Regional Character LoRA auto-arms and locks the Generator ON in Director.</div>`
+    : "";
   return `
     <div class="ssg-card">
       <div class="ssg-card-title">
         <span>${title}</span>
         <span class="ssg-pill">${rows.length} / ${maxCount}</span>
       </div>
+      ${lockNotice}
       ${rowsHtml || `<div class="ssg-empty" style="padding:10px;">No LoRAs added</div>`}
       <button type="button" class="ssg-btn-add" data-lora-add="${key}"${rows.length >= maxCount ? " disabled" : ""}>+ Add LoRA</button>
     </div>
   `;
 }
 
+const INCOMPATIBLE_LORA_FOLDER = "Incompatible / Other Families";
+const INCOMPATIBLE_LORA_PREFIX = `${INCOMPATIBLE_LORA_FOLDER}/`;
+const KLEIN_VARIANT_FAMILIES = new Set([
+  "flux2_klein_4b",
+  "flux2_klein_9b",
+  "flux3_klein",
+  "flux3_klein_distilled",
+]);
+
+function stripIncompatibleLoraPrefix(rawPath) {
+  const norm = normalizeTreePath(rawPath);
+  if (norm.startsWith(INCOMPATIBLE_LORA_PREFIX)) {
+    return norm.slice(INCOMPATIBLE_LORA_PREFIX.length);
+  }
+  return norm;
+}
+
+function getActiveLoraFilterContext() {
+  const modelName = normalizeTreePath(STATE.omnibus.model_name);
+  if (!modelName || modelName === "None") {
+    return { hasModel: false, familyKey: "", targetLoraKey: "", displayName: "No Model" };
+  }
+  const familyKey = String(STATE.omnibus.family_key || "").toLowerCase().trim();
+  const spec = BOOT?.matrix_specs?.[familyKey];
+  const targetLoraKey = String(
+    STATE.omnibus.target_lora_key || spec?.target_lora_key || familyKey || ""
+  ).toLowerCase().trim();
+  return {
+    hasModel: true,
+    familyKey,
+    targetLoraKey,
+    displayName: STATE.omnibus.display_name || familyKey || "Model",
+  };
+}
+
+function checkMobileLoraCompatibility(loraEntry, filterCtx = getActiveLoraFilterContext()) {
+  if (!filterCtx || !filterCtx.hasModel || (!filterCtx.familyKey && !filterCtx.targetLoraKey)) {
+    return { compatible: true, unchecked: true, family: String(loraEntry?.target_lora_key || loraEntry?.family || "unknown").toLowerCase().trim() || "unknown", reason: "No model selected" };
+  }
+  const cleanLora = String(loraEntry?.target_lora_key || loraEntry?.family || "").toLowerCase().trim();
+  const cleanFamily = String(filterCtx.familyKey || "").toLowerCase().trim();
+  const cleanTarget = String(filterCtx.targetLoraKey || cleanFamily).toLowerCase().trim();
+  if (!cleanLora || cleanLora === "unknown") {
+    return { compatible: true, unchecked: true, family: "unknown", reason: "Unchecked" };
+  }
+  if (KLEIN_VARIANT_FAMILIES.has(cleanLora) || KLEIN_VARIANT_FAMILIES.has(cleanFamily)) {
+    if (cleanLora === cleanFamily) {
+      return { compatible: true, unchecked: false, family: cleanLora, reason: "Exact Match" };
+    }
+    return { compatible: false, unchecked: false, family: cleanLora, reason: `LoRA is [${cleanLora}], model requires [${cleanFamily}]` };
+  }
+  if (cleanLora === cleanTarget) {
+    return { compatible: true, unchecked: false, family: cleanLora, reason: "Exact Match" };
+  }
+  if ((cleanLora === "chroma" && cleanTarget === "flux") || (cleanLora === "flux" && cleanTarget === "chroma")) {
+    return { compatible: true, unchecked: false, family: cleanLora, reason: "Chroma/FLUX Compatible" };
+  }
+  if (["illustrious", "pony", "sdxl"].includes(cleanTarget) && ["illustrious", "pony", "sdxl"].includes(cleanLora)) {
+    return { compatible: true, unchecked: false, family: cleanLora, reason: "Cross-XL Compatible" };
+  }
+  return { compatible: false, unchecked: false, family: cleanLora, reason: `LoRA is [${cleanLora}], model requires [${cleanTarget}]` };
+}
+
+function buildFilteredLoraPickerData(loraEntries) {
+  const filterCtx = getActiveLoraFilterContext();
+  const items = [];
+  const warningByPath = new Map();
+  let compatCount = 0;
+  let incompatCount = 0;
+
+  for (const entry of loraEntries || []) {
+    const cleanName = normalizeTreePath(entry?.name);
+    if (!cleanName || cleanName === "None") continue;
+    const compat = checkMobileLoraCompatibility(entry, filterCtx);
+    if (filterCtx.hasModel && !compat.compatible) {
+      incompatCount += 1;
+      const prefixed = `${INCOMPATIBLE_LORA_PREFIX}${cleanName}`;
+      items.push(prefixed);
+      warningByPath.set(prefixed, {
+        badge: compat.family ? compat.family.toUpperCase() : "OTHER",
+        reason: compat.reason,
+      });
+    } else {
+      compatCount += 1;
+      items.push(cleanName);
+    }
+  }
+
+  return { filterCtx, items, warningByPath, compatCount, incompatCount };
+}
+
 function renderLora(el) {
   const st = STATE.lora;
-  const allNames = (BOOT.loras || []).map(l => l.name);
-  const charOnlyNames = (BOOT.loras || []).filter(l => l.classification === "Subject/Character").map(l => l.name);
+  const allEntries = BOOT.loras || [];
+  const charEntries = allEntries.filter(l => l.classification === "Subject/Character");
+  const filterCtx = getActiveLoraFilterContext();
+  const statusPill = filterCtx.hasModel
+    ? `<span class="ssg-pill ssg-pill-cyan">FILTER: ${esc((filterCtx.targetLoraKey || filterCtx.familyKey).toUpperCase())}</span>`
+    : `<span class="ssg-pill">NO MODEL — SHOWING ALL</span>`;
 
   el.innerHTML = `
     ${buildBankBarHtml("lora")}
-    ${renderLoraSectionHtml("global_loras", "Global Stack", st.global_loras, allNames, 5)}
-    ${renderLoraSectionHtml("regional_loras", "Regional Stack (Characters Only)", st.regional_loras, charOnlyNames, 4)}
-    ${renderLoraSectionHtml("detailer_loras", "Detailer Stack", st.detailer_loras, allNames, 3)}
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px;">
+      <span style="font-size:12px;color:var(--muted);">${filterCtx.hasModel ? `Compatible LoRAs shown first for ${esc(filterCtx.displayName)}` : "No model selected — all LoRAs grouped by folder"}</span>
+      ${statusPill}
+    </div>
+    ${renderLoraSectionHtml("global_loras", "Global Stack", st.global_loras, allEntries.map(l => l.name), 5)}
+    ${renderLoraSectionHtml("regional_loras", "Regional Stack (Characters Only)", st.regional_loras, charEntries.map(l => l.name), 4)}
+    ${renderLoraSectionHtml("detailer_loras", "Detailer Stack", st.detailer_loras, allEntries.map(l => l.name), 3)}
   `;
   wireBankBar("lora", el);
 
   const limits = { global_loras: 5, regional_loras: 4, detailer_loras: 3 };
   const groupMeta = {
-    global_loras: { title: "Select Global LoRA", tag: "GLOBAL", pool: allNames },
-    regional_loras: { title: "Select Character LoRA", tag: "REGIONAL", pool: charOnlyNames },
-    detailer_loras: { title: "Select Detailer LoRA", tag: "DETAILER", pool: allNames },
+    global_loras: { title: "Select Global LoRA", tag: "GLOBAL", pool: allEntries },
+    regional_loras: { title: "Select Character LoRA", tag: "REGIONAL", pool: charEntries },
+    detailer_loras: { title: "Select Detailer LoRA", tag: "DETAILER", pool: allEntries },
   };
 
   el.querySelectorAll("[data-lora-add]").forEach(btn => {
@@ -745,6 +900,10 @@ function renderLora(el) {
     btn.addEventListener("click", () => {
       const [grp, idxStr] = btn.dataset.loraRemove.split(":");
       st[grp].splice(Number(idxStr), 1);
+      if (grp === "regional_loras") {
+        syncGeneratorRegionalLock({ notify: false });
+        renderPanel("lip_service");
+      }
       renderPanel("lora");
     });
   });
@@ -755,13 +914,24 @@ function renderLora(el) {
       const item = st[grp]?.[Number(idxStr)];
       const meta = groupMeta[grp];
       if (!item || !meta) return;
+      const { filterCtx: activeCtx, items, warningByPath } = buildFilteredLoraPickerData(meta.pool);
+      const normCurrent = normalizeTreePath(item.name);
+      const selectedPrefixed = warningByPath.has(`${INCOMPATIBLE_LORA_PREFIX}${normCurrent}`)
+        ? `${INCOMPATIBLE_LORA_PREFIX}${normCurrent}`
+        : normCurrent;
       openMobileTreeExplorer({
         title: meta.title,
-        tagLabel: meta.tag,
-        items: meta.pool,
-        selectedValue: item.name,
+        tagLabel: activeCtx.hasModel ? `${meta.tag} · ${(activeCtx.targetLoraKey || activeCtx.familyKey).toUpperCase()}` : `${meta.tag} · ALL`,
+        items,
+        selectedValue: selectedPrefixed,
+        warningCheck: (fullPath) => warningByPath.get(normalizeTreePath(fullPath)) || null,
         onSelect: (chosenPath) => {
-          item.name = chosenPath;
+          item.name = (!chosenPath || chosenPath === "None") ? "None" : stripIncompatibleLoraPrefix(chosenPath);
+          if (grp === "regional_loras") {
+            const shouldNotify = Boolean(item.enabled !== false && item.name && item.name !== "None");
+            syncGeneratorRegionalLock({ notify: shouldNotify });
+            renderPanel("lip_service");
+          }
           renderPanel("lora");
         },
       });
@@ -776,108 +946,300 @@ function renderLora(el) {
     rowEl.querySelectorAll("[data-lora-field]").forEach(inp => {
       const field = inp.dataset.loraField;
       inp.addEventListener("change", () => {
-        if (field === "enabled") item.enabled = inp.checked;
-        else item[field] = Number(inp.value) || 0;
+        if (field === "enabled") {
+          item.enabled = inp.checked;
+          if (grp === "regional_loras") {
+            const shouldNotify = Boolean(item.enabled && item.name && item.name !== "None");
+            syncGeneratorRegionalLock({ notify: shouldNotify });
+            renderPanel("lip_service");
+            renderPanel("lora");
+          }
+        } else {
+          item[field] = Number(inp.value) || 0;
+        }
       });
     });
   });
 }
-function cardOptsHtml(cards, selected) {
-  const opts = [`<option value="None"${selected === "None" ? " selected" : ""}>None</option>`];
-  for (const c of cards || []) {
+const FALLBACK_BASE_MEDIUMS = [
+  { card_id: "medium_photorealistic", label: "Photorealistic" },
+  { card_id: "medium_semirealistic_3d", label: "Semi-Realistic / 3D" },
+  { card_id: "medium_anime_illustrated", label: "Anime / Illustrated" },
+  { card_id: "medium_painterly_graphic", label: "Painterly / Graphic" },
+];
+
+const FALLBACK_SHOT_FRAMING = [
+  { card_id: "shot_auto", label: "Auto / None" },
+  { card_id: "shot_extreme_closeup", label: "Extreme Close-Up" },
+  { card_id: "shot_closeup_portrait", label: "Close-Up / Portrait" },
+  { card_id: "shot_bust_chest_up", label: "Bust / Chest-Up" },
+  { card_id: "shot_waist_up_medium", label: "Waist-Up / Medium" },
+  { card_id: "shot_cowboy_thighs_up", label: "Cowboy / Thighs-Up" },
+  { card_id: "shot_full_body", label: "Full Body" },
+  { card_id: "shot_wide_establishing", label: "Wide / Establishing" },
+  { card_id: "shot_epic_distant_vista", label: "Epic / Distant Vista" },
+];
+
+const FALLBACK_LENS_APERTURE = [
+  { card_id: "lens_none", label: "None" },
+  { card_id: "lens_24mm_f8", label: "24mm f/8" },
+  { card_id: "lens_35mm_f4", label: "35mm f/4" },
+  { card_id: "lens_50mm_f2", label: "50mm f/2" },
+  { card_id: "lens_85mm_f1_4", label: "85mm f/1.4" },
+  { card_id: "lens_135mm_f2", label: "135mm f/2" },
+];
+
+function getLipBaseMediumOptions() {
+  const raw = BOOT?.lip_service?.base_mediums;
+  return Array.isArray(raw) && raw.length ? raw : FALLBACK_BASE_MEDIUMS;
+}
+
+function getLipShotFramingOptions() {
+  const raw = BOOT?.lip_service?.shot_framing;
+  return Array.isArray(raw) && raw.length ? raw : FALLBACK_SHOT_FRAMING;
+}
+
+function getLipLensApertureOptions() {
+  const raw = BOOT?.lip_service?.lens_aperture;
+  return Array.isArray(raw) && raw.length ? raw : FALLBACK_LENS_APERTURE;
+}
+
+function getArmedMediumPool() {
+  const allIds = getLipBaseMediumOptions().map(c => c.card_id);
+  const saved = STATE.lip_service.armed_medium_pool;
+  if (!Array.isArray(saved)) return [...allIds];
+  return saved.filter(id => allIds.includes(id));
+}
+
+function hasActiveRegionalCharacterLora() {
+  const rows = STATE.lora?.regional_loras || [];
+  return rows.some(r => r && r.enabled !== false && r.name && r.name !== "None");
+}
+
+function syncGeneratorRegionalLock({ notify = false } = {}) {
+  const locked = hasActiveRegionalCharacterLora();
+  const prevLocked = Boolean(STATE.lip_service.generator_locked_by_regional);
+  const prevArmed = Boolean(STATE.lip_service.generator_armed);
+  STATE.lip_service.generator_locked_by_regional = locked;
+  if (locked) {
+    STATE.lip_service.generator_armed = true;
+    if (notify && (!prevLocked || !prevArmed)) {
+      showToast("Regional Character LoRA active — Generator auto-armed & locked ON.");
+    }
+  }
+  return locked;
+}
+
+function isSingleConditioningModel() {
+  const omni = STATE.omnibus;
+  if (!omni.model_name || omni.model_name === "None") return false;
+  const fam = String(omni.family_key || "").toLowerCase().trim();
+  const spec = BOOT?.matrix_specs?.[fam];
+  const rawMode = String(omni.conditioning_mode || spec?.conditioning_mode || "").toLowerCase().trim();
+  if (rawMode === "single") return true;
+  if (rawMode === "dual") return false;
+  return fam.includes("krea") || fam.includes("flux") || fam.includes("chroma") || fam.includes("sana");
+}
+
+function isNaturalDialectModel() {
+  const omni = STATE.omnibus;
+  if (!omni.model_name || omni.model_name === "None") return false;
+  const fam = String(omni.family_key || "").toLowerCase().trim();
+  const spec = BOOT?.matrix_specs?.[fam];
+  return String(omni.prompt_dialect || spec?.prompt_dialect || "").toLowerCase().includes("natural");
+}
+
+function cardOptsHtml(cards, selected, includeNone = true) {
+  const list = Array.isArray(cards) ? cards : [];
+  const opts = [];
+  const hasExplicitDefault = list.some(c => c.card_id === "None" || c.card_id === "shot_auto" || c.card_id === "lens_none");
+  if (includeNone && !hasExplicitDefault) {
+    opts.push(`<option value="None"${selected === "None" ? " selected" : ""}>None</option>`);
+  }
+  for (const c of list) {
     opts.push(`<option value="${esc(c.card_id)}"${c.card_id === selected ? " selected" : ""}>${esc(c.label)}</option>`);
   }
   return opts.join("");
 }
 
+function buildLipServiceIdleHtml(st, lipOpts, mediums, shotOptions, lensOptions, isSingleCond, isNaturalDialect) {
+  return `
+    <div class="ssg-field">
+      <label>Positive Prompt ${isSingleCond ? `<span class="ssg-field-cond-tag">Single Cond · No Negative</span>` : ""}</label>
+      <textarea id="lipPos" placeholder="Describe your scene…">${esc(st.positive_prompt)}</textarea>
+    </div>
+    ${!isSingleCond ? `
+    <div class="ssg-field">
+      <label>Negative Prompt</label>
+      <textarea id="lipNeg" placeholder="Unwanted elements…">${esc(st.negative_prompt)}</textarea>
+    </div>` : ""}
+    <hr class="ssg-director-divider">
+    <div class="ssg-grid-2">
+      <div class="ssg-field">
+        <label>Base Medium</label>
+        <select id="lipMedium">${cardOptsHtml(mediums, st.base_medium, true)}</select>
+      </div>
+      <div class="ssg-field">
+        <label>Aspect Ratio</label>
+        <select id="lipFraming">${cardOptsHtml(lipOpts.framing_ratios, st.framing_ratio, true)}</select>
+      </div>
+      <div class="ssg-field">
+        <label>Shot Framing / Crop</label>
+        <select id="lipShotFraming">${cardOptsHtml(shotOptions, st.shot_framing || "shot_auto", false)}</select>
+      </div>
+      <div class="ssg-field">
+        <label>Camera Angle</label>
+        <select id="lipVantage">${cardOptsHtml(lipOpts.vantage_composition, st.vantage, true)}</select>
+      </div>
+      <div class="ssg-field">
+        <label>Lens &amp; Aperture</label>
+        <select id="lipLens">${cardOptsHtml(lensOptions, st.lens_aperture || "lens_none", false)}</select>
+      </div>
+      <div class="ssg-field">
+        <label>Auto Quality</label>
+        <select id="lipAutoQ"${isNaturalDialect ? ' disabled title="Disabled for Natural Prose / DiT models"' : ""}>
+          <option value="on"${st.auto_quality && !isNaturalDialect ? " selected" : ""}>ON</option>
+          <option value="off"${!st.auto_quality || isNaturalDialect ? " selected" : ""}>OFF</option>
+        </select>
+      </div>
+    </div>
+    <hr class="ssg-director-divider">
+    <div class="ssg-field">
+      <label>Master Seed <span>${st.seed_locked ? "LOCKED" : "RANDOM EACH RUN"}</span></label>
+      <div class="ssg-seed-row">
+        <input type="number" id="lipSeed" value="${esc(st.seed)}">
+        <button type="button" class="ssg-btn-ghost" id="lipSeedRandBtn" aria-label="Randomize seed">🎲</button>
+        <button type="button" class="${st.seed_locked ? "ssg-btn-cyan" : "ssg-btn-ghost"}" id="lipSeedLockBtn">${st.seed_locked ? "🔒" : "🔓"}</button>
+      </div>
+    </div>
+  `;
+}
+
+function buildLipServiceArmedHtml(st, mediums, selectedMediumPool, ratings, pairings) {
+  const selectedSet = new Set(selectedMediumPool);
+  const countLbl = selectedMediumPool.length === mediums.length
+    ? "All allowed (auto)"
+    : (selectedMediumPool.length === 0 ? "None selected" : `${selectedMediumPool.length} / ${mediums.length} allowed`);
+  return `
+    <hr class="ssg-director-divider">
+    <div class="ssg-field">
+      <div class="ssg-medium-head">
+        <label style="margin:0;">Base Medium</label>
+        <div class="ssg-medium-actions">
+          <span class="ssg-field-cond-tag">${esc(countLbl)}</span>
+          <button type="button" class="ssg-mini-pill" id="lipMedAllBtn">All</button>
+          <button type="button" class="ssg-mini-pill" id="lipMedClearBtn">Clear</button>
+        </div>
+      </div>
+      <div class="cc-chip-grid" role="group" aria-label="Allowed Base Mediums">
+        ${mediums.map(m => {
+          const on = selectedSet.has(m.card_id);
+          return `<button type="button" class="cc-chip-btn${on ? " active" : ""}" data-lip-armed-medium="${esc(m.card_id)}" aria-pressed="${on ? "true" : "false"}">${esc(m.label || m.card_id)}</button>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="ssg-field">
+      <label>Content Rating</label>
+      <div class="ssg-seg">
+        ${ratings.map(r => `<button type="button" class="ssg-seg-btn${st.content_rating === r ? (r === "SFW Only" ? " active" : " nsfw-active") : ""}" data-lip-rating="${esc(r)}">${esc(r)}</button>`).join("")}
+      </div>
+    </div>
+    <div class="ssg-field">
+      <label>Cast Pairing</label>
+      <select id="lipPairing">${optsHtml(pairings, st.cast_pairing, false)}</select>
+    </div>
+    <div class="ssg-toggle-row">
+      <span class="ssg-toggle-lbl">Harmony Mode</span>
+      <label class="ssg-switch"><input type="checkbox" id="lipHarmony"${st.harmony_mode ? " checked" : ""}><span class="ssg-slider"></span></label>
+    </div>
+  `;
+}
+
 function renderLipService(el) {
   const st = STATE.lip_service;
+  const isLocked = syncGeneratorRegionalLock({ notify: false });
+  const isArmed = Boolean(st.generator_armed);
   const lipOpts = BOOT.lip_service || {};
+  const mediums = getLipBaseMediumOptions();
+  const shotOptions = getLipShotFramingOptions();
+  const lensOptions = getLipLensApertureOptions();
   const ratings = ["SFW Only", "NSFW", "Both"];
-  const pairings = lipOpts.cast_pairings || ["Auto/Any", "Hetero", "Yuri", "BL"];
+  const pairings = lipOpts.cast_pairings || ["Auto/Any", "Hetero", "Yuri", "BL", "Futa"];
+  const modePill = isLocked
+    ? `<span class="ssg-pill ssg-pill-green">🔒 GEN LOCKED</span>`
+    : (isArmed ? `<span class="ssg-pill ssg-pill-green">GEN ARMED</span>` : `<span class="ssg-pill">IDLE · MANUAL</span>`);
+  const bodyHtml = isArmed
+    ? buildLipServiceArmedHtml(st, mediums, getArmedMediumPool(), ratings, pairings)
+    : buildLipServiceIdleHtml(st, lipOpts, mediums, shotOptions, lensOptions, isSingleConditioningModel(), isNaturalDialectModel());
 
   el.innerHTML = `
     ${buildBankBarHtml("lip_service")}
     <div class="ssg-card">
-      <div class="ssg-card-title">
-        <span>Global Canvas</span>
-        <span class="ssg-pill${st.generator_armed ? " ssg-pill-green" : ""}">${st.generator_armed ? "GEN ARMED" : "MANUAL"}</span>
-      </div>
+      <div class="ssg-card-title"><span>Director</span>${modePill}</div>
       <div class="ssg-field">
-        <label>Positive Prompt</label>
-        <textarea id="lipPos" placeholder="Describe your scene…">${esc(st.positive_prompt)}</textarea>
-      </div>
-      <div class="ssg-field">
-        <label>Negative Prompt</label>
-        <textarea id="lipNeg" placeholder="Unwanted elements…">${esc(st.negative_prompt)}</textarea>
-      </div>
-      <div class="ssg-field">
-        <label>Base Medium</label>
-        <select id="lipMedium">${cardOptsHtml(lipOpts.base_mediums, st.base_medium)}</select>
-      </div>
-      <div class="ssg-field">
-        <label>Camera Framing (Aspect Ratio)</label>
-        <select id="lipFraming">${cardOptsHtml(lipOpts.framing_ratios, st.framing_ratio)}</select>
-      </div>
-      <div class="ssg-field">
-        <label>Camera Angle &amp; Perspective</label>
-        <select id="lipVantage">${cardOptsHtml(lipOpts.vantage_composition, st.vantage)}</select>
-      </div>
-      <div class="ssg-toggle-row">
-        <span class="ssg-toggle-lbl">Auto Quality</span>
-        <label class="ssg-switch"><input type="checkbox" id="lipAutoQ"${st.auto_quality ? " checked" : ""}><span class="ssg-slider"></span></label>
-      </div>
-      <div class="ssg-field" style="margin-top:10px;">
-        <label>Master Seed <span>${st.seed_locked ? "LOCKED" : "RANDOM EACH RUN"}</span></label>
-        <div class="ssg-seed-row">
-          <input type="number" id="lipSeed" value="${esc(st.seed)}">
-          <button type="button" class="ssg-btn-ghost" id="lipSeedRandBtn" aria-label="Randomize seed">🎲</button>
-          <button type="button" class="${st.seed_locked ? "ssg-btn-cyan" : "ssg-btn-ghost"}" id="lipSeedLockBtn">${st.seed_locked ? "🔒" : "🔓"}</button>
+        <div class="ssg-seg" role="group" aria-label="Generator mode">
+          <button type="button" class="ssg-seg-btn${!isArmed ? " active" : ""}" id="lipGenIdleBtn"${isLocked ? ' disabled title="Locked ON while a Regional Character LoRA is active"' : ""}>Generator Idle</button>
+          <button type="button" class="ssg-seg-btn${isArmed ? " armed" : ""}" id="lipGenArmBtn"${isLocked ? ' title="Auto-armed and locked ON by active Regional Character LoRA"' : ""}>${isLocked ? "🔒 Generator Armed" : "Generator Armed"}</button>
         </div>
+        ${isLocked ? `<div class="ssg-lock-note" role="status">🔒 Auto-armed &amp; locked ON while a Regional Character LoRA is active. Disable or remove Regional Character LoRAs in the LoRAs tab to unlock.</div>` : ""}
       </div>
-    </div>
-
-    <div class="ssg-card">
-      <div class="ssg-card-title"><span>Procedural Generator</span></div>
-      <div class="ssg-field">
-        <div class="ssg-seg">
-          <button type="button" class="ssg-seg-btn${!st.generator_armed ? " active" : ""}" id="lipGenIdleBtn">Generator Idle</button>
-          <button type="button" class="ssg-seg-btn${st.generator_armed ? " armed" : ""}" id="lipGenArmBtn">Generator Armed</button>
-        </div>
-      </div>
-      <div class="ssg-field">
-        <label>Content Rating</label>
-        <div class="ssg-seg">
-          ${ratings.map(r => `<button type="button" class="ssg-seg-btn${st.content_rating === r ? (r === "SFW Only" ? " active" : " nsfw-active") : ""}" data-lip-rating="${esc(r)}">${esc(r)}</button>`).join("")}
-        </div>
-      </div>
-      <div class="ssg-field">
-        <label>Cast Pairing</label>
-        <select id="lipPairing">${optsHtml(pairings, st.cast_pairing, false)}</select>
-      </div>
-      <div class="ssg-toggle-row">
-        <span class="ssg-toggle-lbl">Harmony Mode</span>
-        <label class="ssg-switch"><input type="checkbox" id="lipHarmony"${st.harmony_mode ? " checked" : ""}><span class="ssg-slider"></span></label>
-      </div>
+      ${bodyHtml}
     </div>
   `;
   wireBankBar("lip_service", el);
-  el.querySelector("#lipPos")?.addEventListener("input", e => { st.positive_prompt = e.target.value; });
-  el.querySelector("#lipNeg")?.addEventListener("input", e => { st.negative_prompt = e.target.value; });
-  el.querySelector("#lipMedium")?.addEventListener("change", e => { st.base_medium = e.target.value; });
-  el.querySelector("#lipFraming")?.addEventListener("change", e => { st.framing_ratio = e.target.value; });
-  el.querySelector("#lipVantage")?.addEventListener("change", e => { st.vantage = e.target.value; });
-  el.querySelector("#lipAutoQ")?.addEventListener("change", e => { st.auto_quality = e.target.checked; });
-  el.querySelector("#lipSeed")?.addEventListener("change", e => { st.seed = Math.max(0, Number(e.target.value) || 0); });
-  el.querySelector("#lipSeedRandBtn")?.addEventListener("click", () => { st.seed = randomSeed(); renderPanel("lip_service"); });
-  el.querySelector("#lipSeedLockBtn")?.addEventListener("click", () => { st.seed_locked = !st.seed_locked; renderPanel("lip_service"); });
-  el.querySelector("#lipGenIdleBtn")?.addEventListener("click", () => { st.generator_armed = false; renderPanel("lip_service"); });
-  el.querySelector("#lipGenArmBtn")?.addEventListener("click", () => { st.generator_armed = true; renderPanel("lip_service"); });
-  el.querySelectorAll("[data-lip-rating]").forEach(btn => {
-    btn.addEventListener("click", () => { st.content_rating = btn.dataset.lipRating; renderPanel("lip_service"); });
+  el.querySelector("#lipGenIdleBtn")?.addEventListener("click", () => {
+    if (syncGeneratorRegionalLock({ notify: false })) {
+      showToast("Disable or remove Regional Character LoRAs to unlock Generator.");
+      return;
+    }
+    st.generator_armed = false;
+    renderPanel("lip_service");
   });
-  el.querySelector("#lipPairing")?.addEventListener("change", e => { st.cast_pairing = e.target.value; });
-  el.querySelector("#lipHarmony")?.addEventListener("change", e => { st.harmony_mode = e.target.checked; });
+  el.querySelector("#lipGenArmBtn")?.addEventListener("click", () => {
+    st.generator_armed = true;
+    renderPanel("lip_service");
+  });
+  wireLipServiceBodyEvents(el, st, isArmed, mediums);
+}
+
+function wireLipServiceBodyEvents(el, st, isArmed, mediums) {
+  if (isArmed) {
+    el.querySelectorAll("[data-lip-armed-medium]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.lipArmedMedium;
+        const pool = new Set(getArmedMediumPool());
+        if (pool.has(id)) pool.delete(id);
+        else pool.add(id);
+        st.armed_medium_pool = Array.from(pool);
+        renderPanel("lip_service");
+      });
+    });
+    el.querySelector("#lipMedAllBtn")?.addEventListener("click", () => {
+      st.armed_medium_pool = mediums.map(m => m.card_id);
+      renderPanel("lip_service");
+    });
+    el.querySelector("#lipMedClearBtn")?.addEventListener("click", () => {
+      st.armed_medium_pool = [];
+      renderPanel("lip_service");
+    });
+    el.querySelectorAll("[data-lip-rating]").forEach(btn => {
+      btn.addEventListener("click", () => { st.content_rating = btn.dataset.lipRating; renderPanel("lip_service"); });
+    });
+    el.querySelector("#lipPairing")?.addEventListener("change", e => { st.cast_pairing = e.target.value; });
+    el.querySelector("#lipHarmony")?.addEventListener("change", e => { st.harmony_mode = e.target.checked; });
+  } else {
+    el.querySelector("#lipPos")?.addEventListener("input", e => { st.positive_prompt = e.target.value; });
+    el.querySelector("#lipNeg")?.addEventListener("input", e => { st.negative_prompt = e.target.value; });
+    el.querySelector("#lipMedium")?.addEventListener("change", e => { st.base_medium = e.target.value; });
+    el.querySelector("#lipFraming")?.addEventListener("change", e => { st.framing_ratio = e.target.value; });
+    el.querySelector("#lipShotFraming")?.addEventListener("change", e => { st.shot_framing = e.target.value; });
+    el.querySelector("#lipVantage")?.addEventListener("change", e => { st.vantage = e.target.value; });
+    el.querySelector("#lipLens")?.addEventListener("change", e => { st.lens_aperture = e.target.value; });
+    el.querySelector("#lipAutoQ")?.addEventListener("change", e => { st.auto_quality = e.target.value === "on"; });
+    el.querySelector("#lipSeed")?.addEventListener("change", e => { st.seed = Math.max(0, Number(e.target.value) || 0); });
+    el.querySelector("#lipSeedRandBtn")?.addEventListener("click", () => { st.seed = randomSeed(); renderPanel("lip_service"); });
+    el.querySelector("#lipSeedLockBtn")?.addEventListener("click", () => { st.seed_locked = !st.seed_locked; renderPanel("lip_service"); });
+  }
 }
 function renderHoldMyBeer(el) {
   const st = STATE.hold_my_beer;
@@ -1514,7 +1876,12 @@ function renderMobileTreeBranch(container, branchObj, pathAcc, depth, ctx) {
   const { isFiltering, lowerFilter, selectedAncestors, normalizedSelected, highlightCheck, warningCheck, onFocusFolder, onPick } = ctx;
   const folders = Object.keys(branchObj)
     .filter((k) => k !== "_files")
-    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+    .sort((a, b) => {
+      const aInc = a === INCOMPATIBLE_LORA_FOLDER ? 1 : 0;
+      const bInc = b === INCOMPATIBLE_LORA_FOLDER ? 1 : 0;
+      if (aInc !== bInc) return aInc - bInc;
+      return a.localeCompare(b, undefined, { sensitivity: "base" });
+    });
   let hasVisibleDescendant = false;
 
   folders.forEach((folder) => {
@@ -1523,7 +1890,7 @@ function renderMobileTreeBranch(container, branchObj, pathAcc, depth, ctx) {
     const row = document.createElement("div");
     row.className = "ssg-tree-folder";
 
-    let isOpen = isFiltering || depth === 0 || selectedAncestors.has(folderFullPath);
+    let isOpen = isFiltering;
 
     const left = document.createElement("div");
     left.className = "ssg-tree-folder-left";
@@ -1824,31 +2191,50 @@ function buildHeadlessPromptGraph(runSeed) {
   });
 
   // 3. Lip Service
+  syncGeneratorRegionalLock({ notify: false });
   const lipBankCur = (lip.loaded_bank_payload?.current && typeof lip.loaded_bank_payload.current === "object")
     ? JSON.parse(JSON.stringify(lip.loaded_bank_payload.current))
     : JSON.parse(JSON.stringify(lip.loaded_bank_payload || {}));
   const framingCards = BOOT?.lip_service?.framing_ratios || [];
-  const chosenFrameCard = framingCards.find(c => c.card_id === lip.framing_ratio);
+  const chosenFrameCard = !lip.generator_armed ? framingCards.find(c => c.card_id === lip.framing_ratio) : null;
   const selections = [];
   const lockedSections = [];
-  if (lip.framing_ratio && lip.framing_ratio !== "None") {
-    selections.push({ card_id: lip.framing_ratio, target_box: 0, locked: true, manual: true });
-    if (lip.generator_armed) lockedSections.push("framing_ratios");
-  }
-  if (lip.vantage && lip.vantage !== "None") {
-    selections.push({ card_id: lip.vantage, target_box: 0, locked: true, manual: true });
-    if (lip.generator_armed) lockedSections.push("vantage_composition");
-  }
-  if (lip.base_medium && lip.base_medium !== "None" && lip.generator_armed) {
-    lockedSections.push("base_mediums");
-  }
   const existingChip = lipBankCur.chip_state || {};
   const existingGen = lipBankCur.generator_state || {};
   const existingReg = lipBankCur.regional_state || {};
+  const customizedArmedPools = new Set(Array.isArray(existingChip.customized_armed_pools) ? existingChip.customized_armed_pools : []);
+  let armedMediumPool = Array.isArray(existingChip.armed_medium_pool) ? [...existingChip.armed_medium_pool] : [];
+  let idleSelectedMedium = lip.base_medium && lip.base_medium !== "None" ? lip.base_medium : null;
+
+  if (lip.generator_armed) {
+    const allMediumIds = getLipBaseMediumOptions().map(c => c.card_id);
+    const chosenPool = getArmedMediumPool();
+    armedMediumPool = chosenPool;
+    if (chosenPool.length === allMediumIds.length) {
+      customizedArmedPools.delete("base_mediums");
+    } else {
+      customizedArmedPools.add("base_mediums");
+    }
+    idleSelectedMedium = null;
+  } else {
+    if (lip.framing_ratio && lip.framing_ratio !== "None") {
+      selections.push({ card_id: lip.framing_ratio, target_box: 0, locked: true, manual: true });
+    }
+    if (lip.shot_framing && lip.shot_framing !== "shot_auto" && lip.shot_framing !== "None") {
+      selections.push({ card_id: lip.shot_framing, target_box: 0, locked: true, manual: true });
+    }
+    if (lip.vantage && lip.vantage !== "None") {
+      selections.push({ card_id: lip.vantage, target_box: 0, locked: true, manual: true });
+    }
+    if (lip.lens_aperture && lip.lens_aperture !== "lens_none" && lip.lens_aperture !== "None") {
+      selections.push({ card_id: lip.lens_aperture, target_box: 0, locked: true, manual: true });
+    }
+  }
+
   const activeRegionalLoras = (loraDeck?.slots?.A?.regional_loras || []).filter(
     r => r && r.enabled !== false && r.name && r.name !== "None"
   );
-  const armedNoExplicitFraming = Boolean(lip.generator_armed && (!lip.framing_ratio || lip.framing_ratio === "None"));
+  const armedNoExplicitFraming = Boolean(lip.generator_armed);
   const resolvedRegionalAspect = chosenFrameCard?.aspect_ratio
     || (armedNoExplicitFraming ? (activeRegionalLoras.length >= 3 ? "16:9" : "1:1") : (existingReg.aspect_ratio || "1:1"));
 
@@ -1856,12 +2242,16 @@ function buildHeadlessPromptGraph(runSeed) {
     positive_text: lip.positive_prompt,
     negative_text: lip.negative_prompt,
     auto_quality: Boolean(lip.auto_quality),
+    shot_framing: !lip.generator_armed && lip.shot_framing && lip.shot_framing !== "shot_auto" ? lip.shot_framing : "Auto / None",
+    lens_aperture: !lip.generator_armed && lip.lens_aperture && lip.lens_aperture !== "lens_none" ? lip.lens_aperture : "None",
     symbiosis_active: lip.generator_armed ? true : Boolean(lipBankCur.symbiosis_active),
     content_rating: lip.content_rating,
     cast_pairing: lip.cast_pairing,
     chip_state: Object.assign({}, existingChip, {
       selections,
-      idle_selected_medium: lip.base_medium && lip.base_medium !== "None" ? lip.base_medium : null,
+      idle_selected_medium: idleSelectedMedium,
+      armed_medium_pool: armedMediumPool,
+      customized_armed_pools: Array.from(customizedArmedPools),
       generator_armed: Boolean(lip.generator_armed),
       symbiosis_active: lip.generator_armed ? true : Boolean(existingChip.symbiosis_active),
       content_rating: lip.content_rating,
@@ -1933,7 +2323,7 @@ function assembleDownstreamNodes(runSeed, omni, omniDeck, loraDeck, lip, lipDeck
 
   // 4. Hold My Beer (Locked to AUTO res, batch_size=1, hires OFF, Tiled VAE ON)
   const hmbBase = Object.assign({}, modDefs.hold_my_beer || {}, hmb.loaded_bank_payload || {});
-  const armedNoExplicitFraming = Boolean(lip.generator_armed && (!lip.framing_ratio || lip.framing_ratio === "None"));
+  const armedNoExplicitFraming = Boolean(lip.generator_armed);
   const activeRegionalLoras = (loraDeck?.slots?.A?.regional_loras || []).filter(
     r => r && r.enabled !== false && r.name && r.name !== "None"
   );
@@ -2573,8 +2963,18 @@ async function bootstrapMobileStudio() {
       applyOverseerVramLock(bootData.overseer_vram_lock);
     }
 
-    const firstModel = (BOOT.models || []).find(m => m && m !== "None") || "None";
-    STATE.omnibus.model_name = firstModel;
+    STATE.omnibus.model_name = "None";
+    STATE.omnibus.clip_name1 = "None";
+    STATE.omnibus.clip_name2 = "None";
+    STATE.omnibus.clip_name3 = "None";
+    STATE.omnibus.vae_name = "None";
+    STATE.omnibus.family_key = "";
+    STATE.omnibus.target_lora_key = "";
+    STATE.omnibus.display_name = "No Model";
+    STATE.omnibus.encoder_topology = "single";
+    STATE.omnibus.conditioning_mode = "";
+    STATE.omnibus.prompt_dialect = "";
+    STATE.omnibus.is_monolithic = false;
 
     const catDef = BOOT.module_defaults?.catfishin || {};
     const faceList = BOOT.catfishin_face_models || [];
@@ -2600,7 +3000,6 @@ async function bootstrapMobileStudio() {
     switchTab("omnibus", { fromHistory: true });
     updateTopBarSummary();
     mobileStudioHydrated = true;
-    if (firstModel !== "None") await hydrateForModel(firstModel, false);
     refreshGallery();
   } catch (err) {
     mobileStudioHydrated = false;

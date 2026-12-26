@@ -12,6 +12,7 @@ import {
     createSurgicalUnlockTracker,
     openDesktopSurgicalSweepModal,
 } from "./engines/ssg_surgical_sweep_modal.js";
+import { runBrbUnlockSequence, runBrbDispensaryDropSequence } from "./engines/ssg_brb_unlock_sequence.js";
 
 const DESKTOP_CHIME_KEY = "ssg_brb_desktop_chime_enabled";
 
@@ -287,12 +288,13 @@ async function fetchBrbState() {
                 initialized: Boolean(data?.initialized),
                 warning_strikes: Math.max(0, Number(data?.warning_strikes || 0)),
                 brb_manual_unlocked: Boolean(data?.brb_manual_unlocked),
+                dispensary_drop_animation: Boolean(data?.dispensary_drop_animation),
             };
         }
     } catch (err) {
         console.warn("[The Big Red Button] State fetch fallback:", err);
     }
-    return { initialized: false, warning_strikes: 0, brb_manual_unlocked: false };
+    return { initialized: false, warning_strikes: 0, brb_manual_unlocked: false, dispensary_drop_animation: false };
 }
 
 async function postBrbState(payload) {
@@ -308,6 +310,7 @@ async function postBrbState(payload) {
                 initialized: Boolean(data?.initialized),
                 warning_strikes: Math.max(0, Number(data?.warning_strikes || 0)),
                 brb_manual_unlocked: Boolean(data?.brb_manual_unlocked),
+                dispensary_drop_animation: Boolean(data?.dispensary_drop_animation),
             };
         }
     } catch (err) {
@@ -399,6 +402,10 @@ function broadcastStateToAllBrbNodes(state) {
                 state.brb_manual_unlocked !== undefined
                     ? Boolean(state.brb_manual_unlocked)
                     : Boolean(n._brbState?.brb_manual_unlocked),
+            dispensary_drop_animation:
+                state.dispensary_drop_animation !== undefined
+                    ? Boolean(state.dispensary_drop_animation)
+                    : Boolean(n._brbState?.dispensary_drop_animation),
         };
         if (n._brbState.initialized) {
             n._brbFirstRunPending = false;
@@ -662,8 +669,21 @@ app.registerExtension({
     setup() {
         injectStylesOnce();
         setBrbAddNodeVisibility(readLocalBrbUnlocked());
-        window.addEventListener("ssg:brb_unlocked", () => {
+        window.addEventListener("ssg:brb_unlocked", (e) => {
             setBrbAddNodeVisibility(true);
+            if (e?.detail?.source === "cipher_unlock") {
+                runBrbUnlockSequence({
+                    app,
+                    playChime: () => playDesktopChime(),
+                });
+            }
+        });
+        window.addEventListener("ssg:brb_dispensary_drop", (e) => {
+            if (e?.detail) e.detail.handled = true;
+            runBrbDispensaryDropSequence({
+                app,
+                playChime: () => playDesktopChime(),
+            });
         });
         window.addEventListener("ssg:matrix_sweep_prefs_updated", (e) => {
             const det = e?.detail || {};

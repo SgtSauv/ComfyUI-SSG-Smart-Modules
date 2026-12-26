@@ -65,6 +65,8 @@ Both the desktop canvas node and `/ssg/brb` share `ComfyUI/user/ssg_suite/teleme
   * To allow unfiltered (SFW + NSFW) rolls, open `big_red_button_state.json`, find `"allow_nsfw": "NO"`, delete `NO` (leaving `"allow_nsfw": ""`), and save.
 * **Filtering Model Families (`allowed_model_families`):**
   * Delete any family key you want skipped during normal random rolls from `"allowed_model_families"` and save. Future Model Matrix image families append cleanly without re-adding families you removed.
+* **Dispensary Drop-In (`dispensary_drop_animation`):**
+  * Defaults to `false`. Set `"dispensary_drop_animation": true` in `big_red_button_state.json` and save if you want The Big Red Button to drop in when grabbed from the node dispensary.
 * **Lock-Screen Push Alerts (`ntfy`):**
   * Set `"ntfy_topic": "your-private-topic"`, `"ntfy_enabled": true`, and optionally `"ntfy_server_url"` (defaults to the public `ntfy.sh` service, or point to your own self-hosted ntfy server), `"ntfy_token"`, and `"ntfy_click_url"` to receive phone alerts when a single surprise, full batch, or Matrix Sweep finishes—or immediately if a stage fails.
 

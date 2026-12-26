@@ -36,6 +36,8 @@ from ssg_model_matrix import (
     SSG_MODEL_MATRIX,
     get_all_specs_dict,
     get_model_family_spec,
+    get_sampling_defaults,
+    is_aux_clip_required,
 )
 try:
     from ssg_prompt_core import get_user_ssg_dir as _core_get_user_ssg_dir
@@ -304,7 +306,7 @@ def derive_catfishin_matrix_defaults(family_key: str) -> dict:
 def _load_lip_service_canvas_options() -> dict:
     canvas_path = os.path.join(DATA_DECKS_DIR, "deck_global_canvas.json")
     deck = _read_json_file(canvas_path, {})
-    base_mediums, framing_ratios, vantage_composition = [], [], []
+    base_mediums, framing_ratios, shot_framing, vantage_composition, lens_aperture = [], [], [], [], []
     for sec in deck.get("sections", []):
         if not isinstance(sec, dict):
             continue
@@ -320,15 +322,27 @@ def _load_lip_service_canvas_options() -> dict:
                 {"card_id": c.get("card_id"), "label": c.get("label"), "aspect_ratio": c.get("aspect_ratio", "1:1")}
                 for c in cards if isinstance(c, dict) and c.get("card_id")
             ]
+        elif sec_id == "shot_framing":
+            shot_framing = [
+                {"card_id": c.get("card_id"), "label": c.get("label")}
+                for c in cards if isinstance(c, dict) and c.get("card_id")
+            ]
         elif sec_id == "vantage_composition":
             vantage_composition = [
+                {"card_id": c.get("card_id"), "label": c.get("label")}
+                for c in cards if isinstance(c, dict) and c.get("card_id")
+            ]
+        elif sec_id == "lens_aperture":
+            lens_aperture = [
                 {"card_id": c.get("card_id"), "label": c.get("label")}
                 for c in cards if isinstance(c, dict) and c.get("card_id")
             ]
     return {
         "base_mediums": base_mediums,
         "framing_ratios": framing_ratios,
+        "shot_framing": shot_framing,
         "vantage_composition": vantage_composition,
+        "lens_aperture": lens_aperture,
         "content_ratings": ["SFW Only", "NSFW", "Both"],
         "cast_pairings": ["Auto/Any", "Hetero", "Yuri", "BL", "Futa"],
         "harmony_modes": ["harmony", "chaos"],
@@ -829,6 +843,8 @@ def _collect_lora_catalog(force_refresh: bool = False) -> list:
             "name": item["name"],
             "stem": item["stem"],
             "family": item["family"],
+            "target_lora_key": item.get("target_lora_key") or item["family"],
+            "base_model": item.get("base_model") or "Unknown",
             "variant_badge": item.get("variant_badge") or resolve_model_variant_badge(item.get("family", ""), item),
             "classification": item["classification"],
             "is_character": bool(item["is_character"]),
@@ -861,10 +877,19 @@ def compute_model_defaults(model_name: str, pairings_data: dict = None) -> dict:
         pairings_data = _read_json_file(os.path.join(telemetry_dir, "model_pairings.json"), {})
 
     saved_rec = pairings_data.get(clean_key) or pairings_data.get(base_key) or {}
+    if not isinstance(saved_rec, dict) or not saved_rec:
+        norm_targets = {clean_key.lower(), rel_path.lower(), base_key.lower()}
+        for pk, pv in pairings_data.items():
+            if not isinstance(pv, dict):
+                continue
+            pk_norm = str(pk or "").replace("\\", "/").strip().lower()
+            if pk_norm in norm_targets or os.path.basename(pk_norm) == base_key.lower():
+                saved_rec = pv
+                break
     if not isinstance(saved_rec, dict):
         saved_rec = {}
 
-    is_monolithic = prefix == "Checkpoints"
+    is_monolithic = prefix.lower() == "checkpoints"
     family_key = "sdxl_base"
     if mod_omnibus is not None and clean_key and clean_key != "None":
         try:
@@ -872,6 +897,11 @@ def compute_model_defaults(model_name: str, pairings_data: dict = None) -> dict:
             if probe_path and os.path.isfile(probe_path):
                 if mod_omnibus._is_monolithic_checkpoint_header(probe_path):
                     is_monolithic = True
+            if hasattr(mod_omnibus, "_resolve_family_with_priority"):
+                resolved_fk = mod_omnibus._resolve_family_with_priority(probe_path, clean_key)
+                if resolved_fk and resolved_fk != "__UNKNOWN__":
+                    family_key = resolved_fk
+            elif probe_path and os.path.isfile(probe_path):
                 header_key = mod_omnibus._sniff_family_from_safetensors_header(probe_path)
                 if header_key:
                     family_key = header_key
@@ -886,18 +916,22 @@ def compute_model_defaults(model_name: str, pairings_data: dict = None) -> dict:
 
     spec = get_model_family_spec(family_key)
     encoder_topology = str(getattr(spec, "encoder_topology", "single") or "single").lower()
+    if encoder_topology == "single" and is_aux_clip_required(family_key):
+        encoder_topology = "dual"
 
     if is_monolithic:
         omnibus_pair = {
             "clip_name1": "None", "clip_name2": "None", "clip_name3": "None",
-            "vae_name": "None", "is_monolithic": True, "encoder_topology": encoder_topology,
+            "vae_name": "None", "audio_vae_name": "None",
+            "is_monolithic": True, "encoder_topology": encoder_topology,
         }
-    elif any(saved_rec.get(k) not in (None, "", "None") for k in ("clip_name1", "vae_name")):
+    elif any(saved_rec.get(k) not in (None, "", "None") for k in ("clip_name1", "clip_name2", "clip_name3", "vae_name")):
         omnibus_pair = {
             "clip_name1": str(saved_rec.get("clip_name1") or "None"),
             "clip_name2": str(saved_rec.get("clip_name2") or "None"),
             "clip_name3": str(saved_rec.get("clip_name3") or "None"),
             "vae_name": str(saved_rec.get("vae_name") or "None"),
+            "audio_vae_name": str(saved_rec.get("audio_vae_name") or "None"),
             "is_monolithic": False, "encoder_topology": encoder_topology,
         }
     elif mod_omnibus is not None:
@@ -907,13 +941,15 @@ def compute_model_defaults(model_name: str, pairings_data: dict = None) -> dict:
             "clip_name2": str(sugg.get("clip_name2") or "None"),
             "clip_name3": str(sugg.get("clip_name3") or "None"),
             "vae_name": str(sugg.get("vae_name") or "None"),
+            "audio_vae_name": str(sugg.get("audio_vae_name") or "None"),
             "is_monolithic": False, "encoder_topology": encoder_topology,
             "is_matrix_suggestion": True,
         }
     else:
         omnibus_pair = {
             "clip_name1": "None", "clip_name2": "None", "clip_name3": "None",
-            "vae_name": "None", "is_monolithic": False, "encoder_topology": encoder_topology,
+            "vae_name": "None", "audio_vae_name": "None",
+            "is_monolithic": False, "encoder_topology": encoder_topology,
         }
 
     hmb_mem = saved_rec.get("sampler_memory") if isinstance(saved_rec.get("sampler_memory"), dict) else None

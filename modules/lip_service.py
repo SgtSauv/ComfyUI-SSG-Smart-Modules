@@ -1253,6 +1253,7 @@ class SSGLipService:
                     rolled_framing_is_tight=rolled_framing_is_tight,
                     rng=rng,
                     active_env_tags=active_env_tags,
+                    avoid_contact_poses=bool(generator_state.get("avoid_contact_poses", False)),
                 )
                 rolled_theme_id = _scene_state["rolled_theme_id"]
                 rolled_theme_label = _scene_state["rolled_theme_label"]

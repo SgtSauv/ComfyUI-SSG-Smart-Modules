@@ -229,9 +229,12 @@ def run_step1_load_model(
     allowed_families=None,
     model_filters=None,
     preferred_lora_families=None,
+    first_init_safe: bool = False,
 ):
     brb_mod = _get_brb_module()
     effective_cast_count = int(cast_count or 1)
+    if first_init_safe:
+        effective_cast_count = min(2, max(1, effective_cast_count))
     clean_override = str(model_name_override or "").replace("\\", "/").strip()
     if clean_override and clean_override != "None":
         compat_info = brb_mod._inspect_candidate_compatibility(clean_override)
@@ -310,7 +313,10 @@ def run_step1_load_model(
             raise RuntimeError(
                 "[The Big Red Button] No compatible image models with required CLIP/VAE files were found on disk."
             )
-        candidates = brb_mod._order_candidates_family_first(candidates, rng)
+        if first_init_safe:
+            candidates = brb_mod._select_first_init_candidates(candidates, rng)
+        else:
+            candidates = brb_mod._order_candidates_family_first(candidates, rng)
 
     omnibus = brb_mod.mod_omnibus.SSGModelOmnibus()
     last_err = None
@@ -443,6 +449,7 @@ def run_step3_lip_service(
     allow_nsfw: bool = False, aspect_target: str = None,
     base_mediums=None, theme_ids=None, walk_index=None,
     content_rating: str = None, cast_pairing: str = "Auto/Any",
+    first_init_safe: bool = False,
 ):
     brb_mod = _get_brb_module()
     if content_rating is not None and str(content_rating).strip():
@@ -497,6 +504,15 @@ def run_step3_lip_service(
     selections = []
     locked_sections = []
     clean_aspect = str(aspect_target or "").strip()
+    if first_init_safe:
+        if not clean_aspect and int(cast_count or 1) >= 2:
+            clean_aspect = "16:9"
+        generator_state["avoid_contact_poses"] = True
+        selections.append(
+            {"card_id": "shot_full_body", "target_box": 0, "locked": True, "manual": True}
+        )
+        if "shot_framing" not in locked_sections:
+            locked_sections.append("shot_framing")
     if clean_aspect in ("9:16", "16:9"):
         frame_card_id = "aspect_9_16" if clean_aspect == "9:16" else "aspect_16_9"
         selections.append(

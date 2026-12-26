@@ -1346,6 +1346,7 @@ def roll_theme_scene_and_wardrobe(
     rolled_framing_is_tight,
     rng,
     active_env_tags=None,
+    avoid_contact_poses: bool = False,
 ) -> dict:
     rolled_theme_id = rolled_theme.get("theme_id", "")
     rolled_theme_label = rolled_theme.get("label") or rolled_theme.get("theme_name") or rolled_theme_id.replace("_", " ").title()
@@ -1511,6 +1512,18 @@ def roll_theme_scene_and_wardrobe(
                 ]
                 if _tight_ok_sc:
                     sc_list = _tight_ok_sc
+
+        if avoid_contact_poses and cast_n >= 2 and sc_list:
+            _non_contact_sc = [
+                sc for sc in sc_list
+                if not _is_interactive_duo_scene(
+                    [{} for _ in range(cast_n)],
+                    resolved_cast_n=2,
+                    selected_scenario=sc,
+                )
+            ]
+            if _non_contact_sc:
+                sc_list = _non_contact_sc
 
         if len(boxes) >= 2 and _narrow_vertical_boxes:
             def _scenario_has_horizontal_in_narrow(sc_cand):

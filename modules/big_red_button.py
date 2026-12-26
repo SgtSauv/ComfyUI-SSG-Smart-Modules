@@ -75,6 +75,7 @@ from .brb_engines.ntfy_alerts import (
 from .brb_engines.lora_bias import (
     MAX_PREFERRED_SWEEP_LORAS,
     build_matrix_sweep_character_lora_catalog,
+    compute_lora_popularity_score,
     load_preferred_sweep_loras,
     read_lora_popularity_signals,
     rank_lora_candidates_by_popularity,
@@ -308,6 +309,7 @@ def _load_brb_state() -> dict:
         "warning_strikes": 0,
         "allow_nsfw": "NO",
         "brb_manual_unlocked": False,
+        "dispensary_drop_animation": False,
         "casting_couch_manual_unlocked": False,
         "matrix_sweep_code_awarded": False,
         "matrix_sweep_review_video": False,
@@ -328,6 +330,8 @@ def _load_brb_state() -> dict:
             state["initialized"] = bool(data["initialized"])
         if "brb_manual_unlocked" in data:
             state["brb_manual_unlocked"] = bool(data["brb_manual_unlocked"])
+        if "dispensary_drop_animation" in data:
+            state["dispensary_drop_animation"] = _parse_optional_bool(data["dispensary_drop_animation"])
         if "casting_couch_manual_unlocked" in data:
             state["casting_couch_manual_unlocked"] = bool(data["casting_couch_manual_unlocked"])
         if "matrix_sweep_code_awarded" in data:
@@ -376,6 +380,7 @@ def _load_brb_state() -> dict:
         persisted["warning_strikes"] = state["warning_strikes"]
         persisted["allow_nsfw"] = state["allow_nsfw"]
         persisted["brb_manual_unlocked"] = state["brb_manual_unlocked"]
+        persisted["dispensary_drop_animation"] = state["dispensary_drop_animation"]
         persisted["casting_couch_manual_unlocked"] = state["casting_couch_manual_unlocked"]
         persisted["matrix_sweep_code_awarded"] = state["matrix_sweep_code_awarded"]
         persisted["matrix_sweep_review_video"] = state["matrix_sweep_review_video"]
@@ -408,6 +413,7 @@ def _save_brb_state(updates: dict) -> dict:
     persisted["warning_strikes"] = state["warning_strikes"]
     persisted["allow_nsfw"] = state["allow_nsfw"]
     persisted["brb_manual_unlocked"] = state["brb_manual_unlocked"]
+    persisted["dispensary_drop_animation"] = state["dispensary_drop_animation"]
     persisted["casting_couch_manual_unlocked"] = state["casting_couch_manual_unlocked"]
     persisted["matrix_sweep_code_awarded"] = state["matrix_sweep_code_awarded"]
     persisted["matrix_sweep_review_video"] = state["matrix_sweep_review_video"]
@@ -426,6 +432,10 @@ def _save_brb_state(updates: dict) -> dict:
         if "brb_manual_unlocked" in updates:
             state["brb_manual_unlocked"] = bool(updates["brb_manual_unlocked"])
             persisted["brb_manual_unlocked"] = state["brb_manual_unlocked"]
+        if "dispensary_drop_animation" in updates:
+            raw_dda = updates["dispensary_drop_animation"]
+            state["dispensary_drop_animation"] = False if raw_dda is None else _parse_optional_bool(raw_dda)
+            persisted["dispensary_drop_animation"] = state["dispensary_drop_animation"]
         if "casting_couch_manual_unlocked" in updates:
             state["casting_couch_manual_unlocked"] = bool(updates["casting_couch_manual_unlocked"])
             persisted["casting_couch_manual_unlocked"] = state["casting_couch_manual_unlocked"]
@@ -1059,6 +1069,234 @@ def _collect_compatible_image_models(cast_count: int = 1, allowed_families=None)
         })
 
     return candidates
+
+
+_FIRST_INIT_STANDARD_FAMILIES = frozenset({
+    "sdxl_base",
+    "sdxl_turbo",
+    "sdxl_lightning",
+    "illustrious",
+    "illustrious_finetune",
+    "illustrious_pie",
+    "pony_v6",
+})
+_FIRST_INIT_FLUX_FAMILIES = frozenset({
+    "flux_dev",
+    "flux_schnell",
+    "flux_fast",
+})
+_FIRST_INIT_QUANT_TOKENS = (
+    "fp8", "q8", "q6", "q5", "q4", "gguf", "nf4", "nvfp4", "int8", "int4",
+)
+_FIRST_INIT_LORA_BIAS_CONFIG = {
+    "enabled": True,
+    "mode": "popularity_weighted",
+    "min_candidates": 2,
+    "min_scored": 1,
+    "min_coverage": 0.10,
+    "power": 1.25,
+}
+_FIRST_INIT_FALLBACK_VRAM_GB = 8.0
+
+
+def _detect_gpu_vram_gb() -> tuple[float, float, str]:
+    """
+    Query total and free GPU VRAM (in GiB) via ComfyUI's model_management first,
+    falling back to torch.cuda, and returning (0.0, 0.0, "unavailable") if neither works.
+    """
+    total_bytes = 0.0
+    free_bytes = 0.0
+    source = "unavailable"
+    device = None
+    try:
+        device = mm.get_torch_device() if hasattr(mm, "get_torch_device") else None
+    except Exception:
+        device = None
+
+    try:
+        if hasattr(mm, "get_total_memory"):
+            val = float(mm.get_total_memory(device) or 0.0)
+            if val > 0.0:
+                total_bytes = val
+                source = "model_management"
+        if hasattr(mm, "get_free_memory"):
+            val = float(mm.get_free_memory(device) or 0.0)
+            if val > 0.0:
+                free_bytes = val
+                source = "model_management"
+    except Exception:
+        pass
+
+    if total_bytes <= 0.0 or free_bytes <= 0.0:
+        try:
+            if torch.cuda.is_available():
+                if free_bytes <= 0.0 or total_bytes <= 0.0:
+                    cu_free, cu_total = torch.cuda.mem_get_info()
+                    if free_bytes <= 0.0 and float(cu_free or 0.0) > 0.0:
+                        free_bytes = float(cu_free)
+                        if "torch.cuda" not in source:
+                            source = "torch.cuda" if source == "unavailable" else f"{source}+torch.cuda"
+                    if total_bytes <= 0.0 and float(cu_total or 0.0) > 0.0:
+                        total_bytes = float(cu_total)
+                        if "torch.cuda" not in source:
+                            source = "torch.cuda" if source == "unavailable" else f"{source}+torch.cuda"
+                if total_bytes <= 0.0:
+                    props = torch.cuda.get_device_properties(0)
+                    cu_prop_total = float(getattr(props, "total_memory", 0.0) or 0.0)
+                    if cu_prop_total > 0.0:
+                        total_bytes = cu_prop_total
+                        if "torch.cuda" not in source:
+                            source = "torch.cuda" if source == "unavailable" else f"{source}+torch.cuda"
+        except Exception:
+            pass
+
+    gib = float(1024 ** 3)
+    return (total_bytes / gib if total_bytes > 0.0 else 0.0, free_bytes / gib if free_bytes > 0.0 else 0.0, source)
+
+
+def _is_first_init_preferred_family(cand: dict) -> bool:
+    fk = str(cand.get("family_key") or "").strip().lower()
+    if fk in _FIRST_INIT_STANDARD_FAMILIES:
+        return True
+    if fk in _FIRST_INIT_FLUX_FAMILIES:
+        probe = f"{cand.get('model_name') or ''} {cand.get('stem') or ''}".lower()
+        return any(tok in probe for tok in _FIRST_INIT_QUANT_TOKENS)
+    return False
+
+
+def _read_model_popularity_score(cand: dict) -> float:
+    full_path = str(cand.get("full_path") or "").strip()
+    if not full_path:
+        model_name = str(cand.get("model_name") or "").strip()
+        if model_name:
+            try:
+                full_path = str(mod_omnibus._resolve_model_file_path(model_name) or "").strip()
+            except Exception:
+                full_path = ""
+    if not full_path or not os.path.isfile(full_path):
+        return 0.0
+    try:
+        sig = read_lora_popularity_signals(full_path)
+        if isinstance(sig, dict) and sig.get("has_popularity_data"):
+            return float(compute_lora_popularity_score(sig))
+    except Exception:
+        pass
+    try:
+        meta = mod_omnibus._read_model_sidecar_metadata(full_path, asset_name=str(cand.get("model_name") or ""))
+        raw = meta.get("raw") if isinstance(meta, dict) and isinstance(meta.get("raw"), dict) else {}
+        civ = raw.get("civitai") if isinstance(raw.get("civitai"), dict) else {}
+        stats = civ.get("stats") if isinstance(civ.get("stats"), dict) else (raw.get("stats") if isinstance(raw.get("stats"), dict) else {})
+        if stats:
+            fallback_sig = {
+                "download_count": stats.get("downloadCount") or stats.get("downloads") or stats.get("download_count") or 0.0,
+                "thumbs_up_count": stats.get("thumbsUpCount") or stats.get("thumbs_up_count") or 0.0,
+                "favorite_count": stats.get("favoriteCount") or stats.get("favorite_count") or 0.0,
+                "rating": stats.get("rating") or 0.0,
+                "rating_count": stats.get("ratingCount") or stats.get("rating_count") or 0.0,
+            }
+            return float(compute_lora_popularity_score(fallback_sig))
+    except Exception:
+        pass
+    return 0.0
+
+
+def _select_first_init_candidates(candidates: list, rng: random.Random) -> list:
+    """
+    VRAM-safe, quality-aware candidate ordering for the one-time first BRB run:
+    1) Detect total/free GPU VRAM (with conservative fallback).
+    2) Filter candidates whose file size + CLIP/VAE runtime headroom comfortably fit.
+    3) Prefer higher-scored models when local Civitai sidecar metadata is present,
+       falling back cleanly to reliable standard families (SDXL, Illustrious, Flux FP8).
+    """
+    if not candidates:
+        return []
+
+    total_gb, free_gb, vram_src = _detect_gpu_vram_gb()
+    if total_gb > 0.0 and free_gb > 0.0:
+        budget_gb = min(total_gb, free_gb)
+    elif total_gb > 0.0:
+        budget_gb = total_gb
+    elif free_gb > 0.0:
+        budget_gb = free_gb
+    else:
+        budget_gb = _FIRST_INIT_FALLBACK_VRAM_GB
+
+    enriched = []
+    fitting = []
+    for cand in candidates:
+        full_path = str(cand.get("full_path") or "").strip()
+        if not full_path:
+            model_name = str(cand.get("model_name") or "").strip()
+            if model_name:
+                try:
+                    full_path = str(mod_omnibus._resolve_model_file_path(model_name) or "").strip()
+                except Exception:
+                    full_path = ""
+        file_gb = 0.0
+        if full_path and os.path.isfile(full_path):
+            try:
+                file_gb = os.path.getsize(full_path) / float(1024 ** 3)
+            except OSError:
+                file_gb = 0.0
+
+        has_ext_clip = str(cand.get("clip_name1") or "None").strip() not in ("", "None")
+        headroom_gb = 1.5 if has_ext_clip else 0.75
+        max_file_gb = max(0.5, budget_gb * 0.95 - headroom_gb)
+
+        fk = str(cand.get("family_key") or "").strip().lower()
+        name_probe = f"{cand.get('model_name') or ''} {cand.get('stem') or ''}".lower()
+        is_quant = any(tok in name_probe for tok in _FIRST_INIT_QUANT_TOKENS)
+        is_heavy_dit = fk.startswith(("flux", "qwen_image", "ideogram", "ernie_image", "moss_image", "sd35_large"))
+        fits_vram = (file_gb <= 0.0 or file_gb <= max_file_gb) and not (is_heavy_dit and not is_quant and budget_gb < 16.0)
+
+        pop_score = _read_model_popularity_score(cand)
+        is_pref_family = _is_first_init_preferred_family(cand)
+        row = {
+            "cand": cand,
+            "file_gb": file_gb,
+            "pop_score": pop_score,
+            "is_pref_family": is_pref_family,
+            "fits_vram": fits_vram,
+        }
+        enriched.append(row)
+        if fits_vram:
+            fitting.append(row)
+
+    used_fallback = False
+    active_rows = fitting
+    if not active_rows:
+        used_fallback = True
+        active_rows = sorted(
+            enriched,
+            key=lambda r: (
+                0 if r["is_pref_family"] else 1,
+                r["file_gb"] if r["file_gb"] > 0.0 else 999.0,
+            ),
+        )[:3]
+
+    scored_pref = [r for r in active_rows if r["pop_score"] > 0.0 and r["is_pref_family"]]
+    scored_other = [r for r in active_rows if r["pop_score"] > 0.0 and not r["is_pref_family"]]
+    unscored_pref = [r for r in active_rows if r["pop_score"] <= 0.0 and r["is_pref_family"]]
+    unscored_other = [r for r in active_rows if r["pop_score"] <= 0.0 and not r["is_pref_family"]]
+
+    def _sort_scored(rows):
+        rng.shuffle(rows)
+        rows.sort(key=lambda r: r["pop_score"], reverse=True)
+        return [r["cand"] for r in rows]
+
+    ordered = []
+    ordered.extend(_sort_scored(scored_pref))
+    ordered.extend(_sort_scored(scored_other))
+    ordered.extend(_order_candidates_family_first([r["cand"] for r in unscored_pref], rng))
+    ordered.extend(_order_candidates_family_first([r["cand"] for r in unscored_other], rng))
+
+    print(
+        f"[The Big Red Button] First-init VRAM guard ({vram_src}): "
+        f"total={total_gb:.1f}GB, free={free_gb:.1f}GB, budget={budget_gb:.1f}GB, "
+        f"fitting={len(fitting)}/{len(enriched)}, scored={len(scored_pref) + len(scored_other)}, "
+        f"fallback={used_fallback}"
+    )
+    return ordered
 
 
 _BRB_PURE_HAIRSTYLE_TRAIT_RE = re.compile(
@@ -2101,6 +2339,7 @@ class TheBigRedButton:
         allowed_families=None,
         model_filters=None,
         preferred_lora_families=None,
+        first_init_safe: bool = False,
     ):
         return run_step1_load_model(
             rng,
@@ -2109,6 +2348,7 @@ class TheBigRedButton:
             allowed_families=allowed_families,
             model_filters=model_filters,
             preferred_lora_families=preferred_lora_families,
+            first_init_safe=first_init_safe,
         )
 
     def _run_step2_cast_loras(
@@ -2140,6 +2380,7 @@ class TheBigRedButton:
         allow_nsfw: bool = False, aspect_target: str = None,
         base_mediums=None, theme_ids=None, walk_index=None,
         content_rating: str = None, cast_pairing: str = "Auto/Any",
+        first_init_safe: bool = False,
     ):
         return run_step3_lip_service(
             cand,
@@ -2154,6 +2395,7 @@ class TheBigRedButton:
             walk_index=walk_index,
             content_rating=content_rating,
             cast_pairing=cast_pairing,
+            first_init_safe=first_init_safe,
         )
 
     def _run_step4_sample(
@@ -2301,9 +2543,18 @@ class TheBigRedButton:
             current_stage = "Step 1: Model Load"
             try:
                 install_safe_stdio_guard()
-                # Step 1: Roll 1-4 cast count (or Casting Couch cast_counts), then select & load a compatible image model
+                # Step 0: Purge VRAM/RAM before loading any model/CLIP/VAE
+                current_stage = "Step 0: Pre-Run Purge"
+                _purge_vram_and_ram()
+
+                # Step 1: Roll 1-4 cast count (capped at 2 on first init; or Casting Couch cast_counts), then select & load a compatible image model
                 current_stage = "Step 1: Model Load"
-                cast_count = rng.choice(cc_casts) if cc_casts else rng.randint(1, 4)
+                if cc_casts:
+                    cast_count = rng.choice(cc_casts)
+                elif is_first_init:
+                    cast_count = rng.randint(1, 2)
+                else:
+                    cast_count = rng.randint(1, 4)
                 cand, model, clip, vae, cast_count = self._run_step1_load_model(
                     rng,
                     cast_count=cast_count,
@@ -2311,12 +2562,19 @@ class TheBigRedButton:
                     allowed_families=allowed_families,
                     model_filters=cc_models,
                     preferred_lora_families=preferred_lora_families,
+                    first_init_safe=is_first_init,
                 )
 
-                # Step 2: Pick strictly Character LoRAs matching rolled cast_count
+                # Step 2: Pick strictly Character LoRAs matching rolled cast_count (prefer popular ones on first init)
                 current_stage = "Step 2: Cast LoRAs"
                 model, clip = self._run_step2_cast_loras(
-                    cand, model, clip, cast_count, rng, lora_filters=cc_loras
+                    cand,
+                    model,
+                    clip,
+                    cast_count,
+                    rng,
+                    lora_filters=cc_loras,
+                    popularity_bias_config=(_FIRST_INIT_LORA_BIAS_CONFIG if is_first_init else None),
                 )
 
                 # Step 3: Arm Lip Service for fresh scene & regional staging (SFW Only, Both, or NSFW)
@@ -2329,6 +2587,7 @@ class TheBigRedButton:
                     walk_index=(cc_cfg.get("walk_index") if isinstance(cc_cfg, dict) else None),
                     content_rating=cc_rating,
                     cast_pairing=cc_pairing,
+                    first_init_safe=is_first_init,
                 )
 
                 # Step 4: Sample via Hold My Beer (AUTO + forced Tiled VAE + auto V8 + landscape guardrail for 3+ cast)
