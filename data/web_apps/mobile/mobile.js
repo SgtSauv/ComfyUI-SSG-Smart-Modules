@@ -2321,7 +2321,7 @@ function resolveInstalledEyeDetector(bootData) {
 function assembleDownstreamNodes(runSeed, omni, omniDeck, loraDeck, lip, lipDeck, hmb, cat, spit, ms) {
   const modDefs = BOOT?.module_defaults || {};
 
-  // 4. Hold My Beer (Locked to AUTO res, batch_size=1, hires OFF, Tiled VAE ON)
+  // 4. Hold My Beer (Locked to AUTO res, batch_size=1, architecture-matched hires, Tiled VAE ON)
   const hmbBase = Object.assign({}, modDefs.hold_my_beer || {}, hmb.loaded_bank_payload || {});
   const armedNoExplicitFraming = Boolean(lip.generator_armed);
   const activeRegionalLoras = (loraDeck?.slots?.A?.regional_loras || []).filter(
@@ -2329,17 +2329,49 @@ function assembleDownstreamNodes(runSeed, omni, omniDeck, loraDeck, lip, lipDeck
   );
   const explicitCastNum = Number(lipDeck?.current?.generator_state?.cast_size);
   const expectsWideCast = activeRegionalLoras.length >= 3 || (Number.isFinite(explicitCastNum) && explicitCastNum >= 3);
+  const familyKey = omni.family_key || "sdxl_base";
+  const familyKeyLow = String(familyKey).trim().toLowerCase();
+  const hmbSpec = BOOT?.matrix_specs?.[familyKey] || BOOT?.matrix_specs?.[familyKeyLow] || null;
+  const UNET_FAMILY_KEYS = new Set([
+    "sd15", "sd2", "sdxl_base", "sdxl_turbo", "sdxl_lightning",
+    "pony_v6", "illustrious", "illustrious_finetune", "illustrious_pie",
+    "kolors", "animatediff_sd15", "animatediff_sdxl",
+  ]);
+  const UNET_PREFIXES = ["sd15", "sd2", "sdxl", "pony", "illustrious", "noob", "kolors", "animatediff_sd"];
+  const isUnetArch = UNET_FAMILY_KEYS.has(familyKeyLow)
+    || UNET_PREFIXES.some(p => familyKeyLow.startsWith(p))
+    || (!familyKeyLow && hmbSpec
+      ? Number(hmbSpec.latent_channels || 4) === 4 && (hmbSpec.flowmatch_shift === null || hmbSpec.flowmatch_shift === undefined)
+      : !familyKeyLow);
+  const isNativeHiresDit = familyKeyLow.startsWith("krea2")
+    || (!Boolean(hmbSpec?.is_video) && !isUnetArch && Number(hmbSpec?.latent_channels || 4) >= 16);
+  const hiresScale = (isUnetArch && !isNativeHiresDit) ? "1.5x" : "OFF";
+  const lipRegBoxes = lipDeck?.current?.regional_state?.boxes;
+  const isRegional = Boolean(
+    activeRegionalLoras.length >= 2
+    || (Array.isArray(lipRegBoxes) && lipRegBoxes.filter(b => b && b.enabled !== false).length >= 2)
+  );
 
   const hmbDeck = Object.assign({}, hmbBase, {
     bus_lane: LANE_ID,
-    target_model: omni.family_key || "sdxl_base",
+    target_model: familyKey,
+    is_regional: isRegional,
     topology_state: "AUTO",
     latent_mode: "AUTO",
     tiled_vae: true,
     use_tiled_vae: true,
     tile_size: Number(hmbBase.tile_size || 512),
     vae_tile_size: Number(hmbBase.vae_tile_size || 512),
+    v8_routing_mode: "AUTO",
+    segmentation_mode: "AUTO",
+    enable_seam_blend: true,
+    blend_denoise: 0.28,
+    hires_scale: hiresScale,
   });
+  if (hiresScale !== "OFF") {
+    hmbDeck.hires_denoise = 0.35;
+    hmbDeck.hires_steps = Math.max(10, Math.round(Number(hmb.steps || 25) * 0.50));
+  }
   let fallbackW = 1024;
   let fallbackH = 1024;
   if (armedNoExplicitFraming) {
@@ -2462,7 +2494,7 @@ function assembleDownstreamNodes(runSeed, omni, omniDeck, loraDeck, lip, lipDeck
       class_type: "SSGHoldMyBeer",
       inputs: {
         target_socket: TARGET_SOCKET,
-        hires_scale: "OFF",
+        hires_scale: hiresScale,
         latent_source: true,
         resolution_mode: true,
         resolution_preset: "Auto (Injected)",
