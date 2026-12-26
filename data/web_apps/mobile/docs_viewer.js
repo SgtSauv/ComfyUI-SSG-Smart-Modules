@@ -77,14 +77,29 @@ export function renderMobileMarkdown(mdText, extensionFolder = "ComfyUI-SSG-Smar
   });
 
   text = text.replace(/\$\\rightarrow\$/g, "→").replace(/\\rightarrow/g, "→");
-  text = text.replace(/\[!\[(.*?)\]\((.*?)\)\]\((.*?)\)/g, (_, alt, imgSrc, targetUrl) => {
-    let s = imgSrc.trim();
+  const rewriteImgSrc = (src) => {
+    let s = String(src || "").trim();
     if (!/^https?:|^data:/i.test(s)) s = `/extensions/${extensionFolder}/${s.replace(/^(\.\/|\/)?(web\/)?/, "")}`;
+    return s;
+  };
+  const renderEscapedImg = (attrs) => {
+    const srcM = attrs.match(/\bsrc=(?:"([^"]*)"|'([^']*)')/i);
+    const altM = attrs.match(/\balt=(?:"([^"]*)"|'([^']*)')/i);
+    const s = rewriteImgSrc(srcM ? (srcM[1] ?? srcM[2] ?? "") : "");
+    const alt = altM ? (altM[1] ?? altM[2] ?? "") : "";
+    return `<img src="${s}" alt="${alt}" class="ssg-md-img" />`;
+  };
+  text = text.replace(
+    /^&lt;p\s+align="center"&gt;[ \t]*&lt;img\s+([^&]*?)\/?&gt;[ \t]*&lt;\/p&gt;[ \t]*$/gim,
+    (_, attrs) => `<p style="text-align:center;margin:8px 0 14px 0;">${renderEscapedImg(attrs)}</p>`
+  );
+  text = text.replace(/&lt;img\s+([^&]*?)\/?&gt;/gi, (_, attrs) => renderEscapedImg(attrs));
+  text = text.replace(/\[!\[(.*?)\]\((.*?)\)\]\((.*?)\)/g, (_, alt, imgSrc, targetUrl) => {
+    const s = rewriteImgSrc(imgSrc);
     return `<a href="${targetUrl.trim()}" target="_blank" rel="noopener noreferrer"><img src="${s}" alt="${alt}" class="ssg-md-img" /></a>`;
   });
   text = text.replace(/!\[(.*?)\]\((.*?)\)/g, (_, alt, src) => {
-    let s = src.trim();
-    if (!/^https?:|^data:/i.test(s)) s = `/extensions/${extensionFolder}/${s.replace(/^(\.\/|\/)?(web\/)?/, "")}`;
+    const s = rewriteImgSrc(src);
     return `<img src="${s}" alt="${alt}" class="ssg-md-img" />`;
   });
   text = text.replace(/\[(.*?)\]\((.*?)\)/g, (_, label, url) =>
@@ -119,7 +134,7 @@ export function renderMobileMarkdown(mdText, extensionFolder = "ComfyUI-SSG-Smar
   text = text.split(/\n{2,}/).map(block => {
     const t = block.trim();
     if (!t) return "";
-    if (/^<(?:div|blockquote|pre|ul|ol|hr|table|p\s+style="text-align:center;color:#DC2626;)/i.test(t) || t.startsWith("\x00CODEBLOCK_")) return t;
+    if (/^<(?:div|blockquote|pre|ul|ol|hr|table|p\s+style="text-align:center;|img\b)/i.test(t) || t.startsWith("\x00CODEBLOCK_")) return t;
     return `<p>${t.replace(/\n/g, "<br/>")}</p>`;
   }).join("\n");
   text = text.replace(/\x00INLINECODE_(\d+)\x00/g, (_, idx) => inlineCodes[Number(idx)]);
