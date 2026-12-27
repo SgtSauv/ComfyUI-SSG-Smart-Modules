@@ -1421,7 +1421,12 @@ function renderClusterResultsGrid(gridEl, onSync) {
             : (uniqueCkpts.size > 1 ? ` • ${uniqueCkpts.size} CKPT (LEGACY)` : "");
         const hdr = document.createElement("div");
         hdr.className = "ssg-laud-band-hdr";
-        hdr.innerHTML = `<span>CLUSTER • ${charGrp.display.toUpperCase()}</span><span style="font-size:10.5px;color:${AW_CYAN};">${charGrp.items.length} RENDERS${ckptTag}</span>`;
+        const hdrTitle = document.createElement("span");
+        hdrTitle.textContent = `CLUSTER • ${String(charGrp.display ?? "").toUpperCase()}`;
+        const hdrMeta = document.createElement("span");
+        hdrMeta.style.cssText = `font-size:10.5px;color:${AW_CYAN};`;
+        hdrMeta.textContent = `${charGrp.items.length} RENDERS${ckptTag}`;
+        hdr.append(hdrTitle, hdrMeta);
         sec.appendChild(hdr);
 
         const cardsWrap = document.createElement("div");
@@ -1449,7 +1454,12 @@ function renderClusterResultsGrid(gridEl, onSync) {
             nameEl.textContent = item.lora_name || item.lora_rel; nameEl.title = item.lora_rel;
             const sub = document.createElement("div");
             sub.style.cssText = "display:flex;justify-content:space-between;font-size:9.5px;color:#94a3b8;";
-            sub.innerHTML = `<span>${item.medium_label || "Raw"} • str ${item.lora_strength}</span><span style="color:#cbd5e1;font-weight:700;">${formatSizeMbGb(item.size_bytes)}</span>`;
+            const subLeft = document.createElement("span");
+            subLeft.textContent = `${item.medium_label || "Raw"} • str ${item.lora_strength}`;
+            const subRight = document.createElement("span");
+            subRight.style.cssText = "color:#cbd5e1;font-weight:700;";
+            subRight.textContent = formatSizeMbGb(item.size_bytes);
+            sub.append(subLeft, subRight);
 
             const qLabel = document.createElement("label");
             qLabel.className = "ssg-laud-q-label";

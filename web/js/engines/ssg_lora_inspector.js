@@ -32,6 +32,15 @@ const AW_TEXT_MUTED = "#94A3B8";
 const AW_AMBER_WARNING = "#F59E0B";
 const MAX_PHYSICAL_DESCRIPTORS = 6;
 
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 const PHYS_EXCLUDED_RE = /(?:\b(?:outfit|outfits|costume|costumes|attire|clothing|clothes|uniform|armor|armour|dress|skirt|shirt|blouse|jacket|coat|hoodie|sweater|cardigan|vest|suit|blazer|pants|trousers|jeans|shorts|leggings|bikini|swimsuit|lingerie|underwear|panties|bra|leotard|bodysuit|catsuit|kimono|yukata|qipao|cheongsam|apron|cloak|cape|scarf|gloves|sleeves|boots|shoes|heels|sneakers|sandals|socks|stockings|thighhighs|pantyhose|belt|strap|buckles?|zippers?|pockets?|buttons?|collar|choker|necktie|bowtie|tie)\b|\b(?:glasses|sunglasses|goggles|eyepatch|mask|earrings?|necklace|pendant|bracelet|ring|jewelry|jewellery|tiara|crown|halo|veil|hat|cap|beret|beanie|helmet|headband|hairband|hair\s*(?:ornament|clip|pin|ribbon|bow|flower|tie|bell|ring|tube)|ribbon|bow|barrette|brooch|badge|watch|piercing|makeup|lipstick|eyeshadow|mascara)\b|\b(?:holding|wearing|carrying|wielding|using|eating|drinking|reading|playing|sitting|standing|lying|laying|kneeling|crouching|leaning|walking|running|jumping|pointing|waving|hugging|looking\s+at|looking\s+away|looking\s+back|from\s+above|from\s+below|from\s+behind|from\s+side)\b|\b(?:sword|katana|dagger|knife|spear|lance|axe|hammer|mace|rifle|pistol|shotgun|gun|weapon|shield|staff|wand|scythe|polearm|bow|arrow|umbrella|bag|backpack|purse|phone|book|cup|mug|glass|bottle|microphone|guitar|cigarette|flower|bouquet|prop|props)\b|\b(?:smile|smiling|grin|grinning|frown|frowning|pout|pouting|blush|blushing|crying|tears|angry|sad|happy|surprised|smirk|wink|winking|laughing|yawning|screaming|glaring|open\s+mouth|closed\s+mouth|closed\s+eyes|one\s+eye\s+closed|expression|expressionless|tongue\s+out|drooling)\b|\b(?:background|indoors|outdoors|room|street|forest|beach|sky|clouds?|night|day|sunset|sunlight|moonlight|shadow|lighting|bokeh|depth\s+of\s+field|portrait|full\s+body|upper\s+body|cowboy\s+shot|close[\s-]*up|wide\s+shot|dutch\s+angle|low\s+angle|high\s+angle|solo|1girl|1boy|\d+\s*(?:girls?|boys?))\b)/i;
 const PHYS_CORE_RE = /(?:\b(?:(?:blue|red|green|yellow|purple|violet|pink|brown|hazel|orange|amber|golden|gold|grey|gray|black|white|silver|aqua|cyan|teal|crimson|emerald|turquoise|indigo|magenta|ruby|sapphire|dark\s+\w+|light\s+\w+|pale\s+\w+|bright\s+\w+|deep\s+\w+|multicolored|mismatched)\s+eyes|heterochromia)\b|\b(?:(?:blonde|blond|platinum\s+blonde|strawberry\s+blonde|black|jet\s+black|white|snow\s+white|silver|grey|gray|ash\s+grey|red|crimson|scarlet|ginger|copper|auburn|blue|dark\s+blue|light\s+blue|navy\s+blue|aqua|cyan|teal|pink|pastel\s+pink|purple|violet|lavender|green|dark\s+green|light\s+green|mint\s+green|emerald|brown|chestnut|brunette|dark\s+brown|light\s+brown|orange|multicolored|two[\s-]tone|gradient|streaked|split[\s-]color|ombre)\s+hair|blonde|brunette|redhead|ginger)\b|\b(?:petite(?:\s+(?:stature|frame|build))?|short(?:\s+stature)?|miniature(?:\s+stature)?|small\s+(?:stature|frame|build)|diminutive|compact\s+frame|tall(?:\s+(?:stature|frame|build))?|very\s+tall|towering|giant(?:ess)?|statuesque|amazonesque|lanky|muscular(?:\s+female|\s+male|\s+build)?|athletic(?:\s+(?:build|frame|body))?|toned(?:\s+(?:body|build))?|slender(?:\s+(?:frame|build|body))?|slim(?:\s+(?:frame|build|body))?|lean(?:\s+build)?|lithe|curvy|voluptuous|plump|chubby|broad[\s-]+shoulders?|bulky|burly|stocky|skinny|thick\s+thighs|wide\s+hips|narrow\s+waist|abs|flat\s+chest|(?:small|medium|large|huge)\s+breasts)\b)/i;
 const PHYS_SECONDARY_RE = /(?:\b(?:(?:very\s+long|absurdly\s+long|long|short|medium|shoulder[\s-]+length|waist[\s-]+length|hip[\s-]+length|wavy|curly|straight|spiky|messy|fluffy|flowing|slicked[\s-]+back|parted|braided|tied)\s+hair|(?:long\s+)?twin\s*tails?|twintails?|low\s+twintails?|high\s+ponytail|side\s+ponytail|low\s+ponytail|ponytail|twin\s+braids?|french\s+braid|side\s+braid|single\s+braid|braid|braids|bob\s+cut|hime\s+cut|pixie\s+cut|wolf\s+cut|undercut|drill\s+hair|ringlets|hair\s+bun|double\s+bun|single\s+hair\s+bun|side\s+bun|topknot|ahoge|blunt\s+bangs|swept\s+bangs|parted\s+bangs|crossed\s+bangs|bangs|sidelocks|hair\s+over\s+(?:one\s+)?eye|hair\s+between\s+eyes|hair\s+intakes|dreadlocks|cornrows|afro|mohawk|mullet|buzz\s+cut|bald|chignon)\b|\b(?:freckles|mole(?:\s+under\s+(?:eye|mouth))?|beauty\s+mark|(?:pointy|pointed|elf|elven|cat|fox|wolf|dog|rabbit|bunny|animal|horse|mouse|bear|sheep|goat|cow|bat|dragon|demon|long)\s+ears|(?:cat|fox|wolf|dog|rabbit|bunny|demon|dragon|horse|lizard|reptile|animal)\s+tail|horns|(?:demon|dragon|oni|ram|goat|curved|small)\s+horns|(?:angel|demon|bat|dragon|fairy|feathered|black|white)\s+wings|wings|fangs?|skin\s+fang|sharp\s+teeth|slit\s+pupils|symbol[\s-]+shaped\s+pupils|ringed\s+eyes|glowing\s+eyes|colored\s+sclera|black\s+sclera|tareme|tsurime|sanpaku|long\s+eyelashes|thick\s+eyebrows|(?:pale|fair|light|dark|tan|tanned|olive|brown|ebony|blue|green|red|purple|grey|gray|colored)\s+skin|tanlines|scar(?:\s+across\s+\w+|\s+on\s+\w+)?|facial\s+scar|tattoo|facial\s+tattoo|beard|mustache|stubble|goatee|sideburns|claws|sharp\s+fingernails|scales|feathers|antennae)\b)/i;
@@ -694,9 +703,9 @@ export function openQuickHud(anchorEvent, slot, hostNode = null) {
     const loraVariant = resolveModelVariantBadge("", liveSlot);
     const loraVariantHtml = buildVariantBadgeHtml(loraVariant, "full");
     metaRow.innerHTML = `
-        <span style="display:inline-flex;align-items:center;gap:4px;">Base: <b style="color:#FFFFFF;">${liveSlot.base_model || "Unknown"}</b>${loraVariantHtml}</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;">Base: <b style="color:#FFFFFF;">${escapeHtml(liveSlot.base_model || "Unknown")}</b>${loraVariantHtml}</span>
         <span>|</span>
-        <span>Hash: <b style="color:${AW_BLUE};">${(liveSlot.hash || "N/A").substring(0, 8)}...</b></span>
+        <span>Hash: <b style="color:${AW_BLUE};">${escapeHtml((liveSlot.hash || "N/A").substring(0, 8))}...</b></span>
         ${catBadgeHtml ? `<span>|</span>${catBadgeHtml}` : ""}
     `;
     body.appendChild(metaRow);
@@ -972,7 +981,7 @@ export function renderLoraOverviewTab(core, container) {
             const catHtml = buildCategoryBadgeHtml(slot.classification);
             const strVal = Number(slot.str ?? slot.model_weight ?? 1.0).toFixed(2);
             const clipVal = Number(slot.clip ?? slot.clip_weight ?? 1.0).toFixed(2);
-            const safeStem = stem.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const safeStem = escapeHtml(stem);
             row.innerHTML = `
                 <div style="display:flex; align-items:center; gap:6px; min-width:0; flex:1 1 auto;">
                     <span style="width:7px; height:7px; border-radius:50%; flex-shrink:0; background:${slot.enabled === false ? "#475569" : AW_EMERALD};"></span>
@@ -1330,7 +1339,7 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         <span class="ssg-section-banner ${bannerCls}" style="margin-right:6px;">
             ${bannerLabel}
         </span>
-        <span style="color:#64748B;">${dirPart}</span><span style="color:${accentColor}; font-weight:bold;">${filePart}</span>
+        <span style="color:#64748B;">${escapeHtml(dirPart)}</span><span style="color:${accentColor}; font-weight:bold;">${escapeHtml(filePart)}</span>
     `;
 
     const btnActions = document.createElement("div");
@@ -1666,7 +1675,8 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
             posText.style.color = "#E2E8F0";
             posText.style.lineHeight = "1.3";
             posText.style.wordBreak = "break-word";
-            posText.innerHTML = `<span style="color:${AW_BLUE}; font-weight:bold;">POS:</span> ${metaObj.prompt}`;
+            posText.innerHTML = `<span style="color:${AW_BLUE}; font-weight:bold;">POS:</span> `;
+            posText.appendChild(document.createTextNode(String(metaObj.prompt)));
 
             const copyPosBtn = document.createElement("button");
             copyPosBtn.className = "ssg-deck-chip";
@@ -1701,7 +1711,8 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
             negText.style.color = "#E2E8F0";
             negText.style.lineHeight = "1.3";
             negText.style.wordBreak = "break-word";
-            negText.innerHTML = `<span style="color:#F59E0B; font-weight:bold;">NEG:</span> ${metaObj.negative}`;
+            negText.innerHTML = `<span style="color:#F59E0B; font-weight:bold;">NEG:</span> `;
+            negText.appendChild(document.createTextNode(String(metaObj.negative)));
 
             const copyNegBtn = document.createElement("button");
             copyNegBtn.className = "ssg-deck-chip";
@@ -1736,13 +1747,13 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
             seedBadge.style.fontSize = "9px";
             seedBadge.style.color = "#FFFFFF";
             seedBadge.style.backgroundColor = "rgba(30, 41, 59, 0.8)";
-            seedBadge.innerHTML = `Seed: <b style="color:${AW_BLUE}; margin-left:3px;">${metaObj.seed}</b> 📋`;
+            seedBadge.innerHTML = `Seed: <b style="color:${AW_BLUE}; margin-left:3px;">${escapeHtml(metaObj.seed)}</b> 📋`;
             seedBadge.addEventListener("click", (e) => {
                 e.stopPropagation();
                 navigator.clipboard.writeText(String(metaObj.seed).trim());
                 seedBadge.innerHTML = `Seed: <b style="color:#00FF66; margin-left:3px;">Copied!</b>`;
                 setTimeout(() => {
-                    seedBadge.innerHTML = `Seed: <b style="color:${AW_BLUE}; margin-left:3px;">${metaObj.seed}</b> 📋`;
+                    seedBadge.innerHTML = `Seed: <b style="color:${AW_BLUE}; margin-left:3px;">${escapeHtml(metaObj.seed)}</b> 📋`;
                 }, 1500);
             });
             techRow.appendChild(seedBadge);
@@ -1875,19 +1886,19 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         : "Default (1.00)";
     detailsTable.innerHTML = `
         <span style="color:#64748B;">Base Model:</span>
-        <span style="color:#FFFFFF; font-family:monospace; display:inline-flex; align-items:center; gap:6px;">${slot.base_model || "Unknown / Not Indexed"}${inspectorVariantBadge}</span>
+        <span style="color:#FFFFFF; font-family:monospace; display:inline-flex; align-items:center; gap:6px;">${escapeHtml(slot.base_model || "Unknown / Not Indexed")}${inspectorVariantBadge}</span>
         <span style="color:#64748B;">Detected Category:</span>
         <span class="ssg-inspector-cat-pill">${detectedCatBadge}</span>
         <span style="color:#64748B;">Primary Anchor:</span>
-        <span style="color:#00FF66; font-family:monospace; font-weight:bold;">${slot.primary_anchor || "None Isolated"}</span>
+        <span style="color:#00FF66; font-family:monospace; font-weight:bold;">${escapeHtml(slot.primary_anchor || "None Isolated")}</span>
         <span style="color:#64748B;">Creator Default Weight:</span>
         <span style="color:${AW_BLUE}; font-family:monospace;">${recWeightLabel}</span>
         <span style="color:#64748B;">Civitai Model Version:</span>
-        <span style="color:#FFFFFF; font-family:monospace;">${slot.civitai_version_id || "None"}</span>
+        <span style="color:#FFFFFF; font-family:monospace;">${escapeHtml(slot.civitai_version_id || "None")}</span>
         <span style="color:#64748B;">Civitai Model ID:</span>
-        <span style="color:#FFFFFF; font-family:monospace;">${slot.civitai_id || "None"}</span>
+        <span style="color:#FFFFFF; font-family:monospace;">${escapeHtml(slot.civitai_id || "None")}</span>
         <span style="color:#64748B;">SHA256 Hash:</span>
-        <span style="color:${AW_BLUE}; font-family:monospace; word-break:break-all;">${slot.hash || "Not Computed"}</span>
+        <span style="color:${AW_BLUE}; font-family:monospace; word-break:break-all;">${escapeHtml(slot.hash || "Not Computed")}</span>
     `;
     infoCard.appendChild(detailsTable);
 

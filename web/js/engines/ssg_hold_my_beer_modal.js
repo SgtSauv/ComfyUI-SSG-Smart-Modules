@@ -1351,7 +1351,11 @@ export function renderHmbGuideTab(ctx, container) {
     if (ctx._cachedYoloModels && ctx._cachedYoloModels.length > 0) {
         populateOptions(ctx._cachedYoloModels);
     } else {
-        yoloSelect.innerHTML = `<option value="${ctx.state.yolo_model || 'yolov8m-seg.pt'}">${ctx.state.yolo_model || 'Loading models...'}</option>`;
+        yoloSelect.innerHTML = "";
+        const fallbackOpt = document.createElement("option");
+        fallbackOpt.value = ctx.state.yolo_model || "yolov8m-seg.pt";
+        fallbackOpt.textContent = ctx.state.yolo_model || "Loading models...";
+        yoloSelect.appendChild(fallbackOpt);
         fetch("/ssg/models/yolo_seg")
             .then(r => r.json())
             .then(data => {

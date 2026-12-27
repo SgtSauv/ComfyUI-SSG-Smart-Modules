@@ -34,6 +34,15 @@ function getMissingStudioCompanions(node) {
 }
 
 const REGION_LABELS = { 1: "A", 2: "B", 3: "C", 4: "D", 5: "E", 6: "F" };
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 const TAB_ICON_MAP = {
     deck_lora_triggers: "⚡", lora_triggers: "⚡",
     deck_global_canvas: "🎨", global_canvas: "🎨",
@@ -855,14 +864,16 @@ export function renderPreviewDeck(node) {
     const activePosText = node._liveExecutedPositive || node.compilePositivePrompt() || "(No active conditioning selected)";
     const posRow = document.createElement("div");
     posRow.style.cssText = "color:#F1F5F9; font-family:monospace; font-size:11px; word-break:break-all; line-height: 1.4;";
-    posRow.innerHTML = `<span style="color:${AW_BLUE}; font-weight:bold;">POS:</span> ${activePosText}`;
+    posRow.innerHTML = `<span style="color:${AW_BLUE}; font-weight:bold;">POS:</span> `;
+    posRow.appendChild(document.createTextNode(String(activePosText)));
     globalCard.appendChild(posRow);
 
     if (!isSingle) {
         const activeNegText = node._liveExecutedNegative || node.compileNegativePrompt() || "(No active negative conditioning)";
         const negRow = document.createElement("div");
         negRow.style.cssText = "color:#F1F5F9; font-family:monospace; font-size:11px; word-break:break-all; line-height: 1.4;";
-        negRow.innerHTML = `<span style="color:#FFB300; font-weight:bold;">NEG:</span> ${activeNegText}`;
+        negRow.innerHTML = `<span style="color:#FFB300; font-weight:bold;">NEG:</span> `;
+        negRow.appendChild(document.createTextNode(String(activeNegText)));
         globalCard.appendChild(negRow);
     }
     container.appendChild(globalCard);
@@ -890,7 +901,7 @@ export function renderPreviewDeck(node) {
             else if (box.actor === "auto") actorText = " | 🎲 Auto";
             else if (box.actor === "female") actorText = " | 👩 Female";
             else if (box.actor === "male") actorText = " | 👨 Male";
-            else actorText = ` | 🧬 ${box.actor.replace("dna:", "")}`;
+            else actorText = ` | 🧬 ${escapeHtml(String(box.actor).replace("dna:", ""))}`;
         }
 
         const liveRegText =
@@ -916,7 +927,8 @@ export function renderPreviewDeck(node) {
         const regPrompt = liveRegText || node.compileBoxRegionalPrompt(boxId) || box.prompt || "(No prompt or chips assigned to this region)";
         const regRow = document.createElement("div");
         regRow.style.cssText = "color:#F1F5F9; font-family:monospace; font-size:11px; word-break:break-all; line-height: 1.4;";
-        regRow.innerHTML = `<span style="color:${col}; font-weight:bold;">REG POS:</span> ${regPrompt}`;
+        regRow.innerHTML = `<span style="color:${col}; font-weight:bold;">REG POS:</span> `;
+        regRow.appendChild(document.createTextNode(String(regPrompt)));
         regCard.appendChild(regRow);
 
         container.appendChild(regCard);

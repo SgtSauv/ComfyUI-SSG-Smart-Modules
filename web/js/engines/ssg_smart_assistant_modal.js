@@ -1425,7 +1425,11 @@ export function renderAssistantLogsTab(container) {
                 treeEl.appendChild(dDet);
             }
         } catch (err) {
-            treeEl.innerHTML = `<div style="color:${AW_RED};font-size:11px;">Error: ${err.message}</div>`;
+            treeEl.innerHTML = "";
+            const errDiv = document.createElement("div");
+            errDiv.style.cssText = `color:${AW_RED};font-size:11px;`;
+            errDiv.textContent = "Error: " + (err?.message ?? err);
+            treeEl.appendChild(errDiv);
         }
     };
 

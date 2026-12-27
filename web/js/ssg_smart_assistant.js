@@ -1092,7 +1092,14 @@ function buildAssistantNodeFace(node) {
                 const row = document.createElement("div");
                 row.className = "ssg-sa-term-line";
                 const tagCls = (entry.tag === "ERROR" || entry.level === "error") ? "t-error" : (entry.tag === "SELF-HEAL" || entry.level === "warn" ? "t-warn" : (entry.tag === "ARMED" || entry.level === "ok" ? "t-ok" : ""));
-                row.innerHTML = `<span class="ssg-sa-term-ts">${entry.ts || ""}</span><span class="ssg-sa-term-tag ${tagCls}">[${entry.tag || "INFO"}]</span>`;
+                const tsSpan = document.createElement("span");
+                tsSpan.className = "ssg-sa-term-ts";
+                tsSpan.textContent = entry.ts || "";
+                const tagSpan = document.createElement("span");
+                tagSpan.className = `ssg-sa-term-tag ${tagCls}`;
+                tagSpan.textContent = `[${entry.tag || "INFO"}]`;
+                row.appendChild(tsSpan);
+                row.appendChild(tagSpan);
                 row.appendChild(document.createTextNode(entry.message || ""));
                 terminalEl.appendChild(row);
             }

@@ -415,7 +415,12 @@ export class SSGTokenHealthMeter {
         this.dom.fill.style.background = report.color;
         this.dom.readoutEl.style.color = report.color;
         this.dom.readoutEl.textContent = `${report.totalTokens}t · ${report.statusTag}`;
-        this.dom.tooltip.innerHTML = `<span style="color: ${report.color}; font-weight: bold;">${this.label}</span>: ${report.tooltipText}`;
+        this.dom.tooltip.textContent = "";
+        const tipLabel = document.createElement("span");
+        tipLabel.style.color = report.color;
+        tipLabel.style.fontWeight = "bold";
+        tipLabel.textContent = this.label;
+        this.dom.tooltip.append(tipLabel, document.createTextNode(`: ${report.tooltipText}`));
 
         if (this.dom.noticeEl) {
             if (report.warningText && !this.compact) {
@@ -506,7 +511,12 @@ export class SSGTokenHealthMeter {
         this.dom.fill.style.background = color;
         this.dom.readoutEl.style.color = color;
         this.dom.readoutEl.textContent = `${count}t • ${statusTag}`;
-        this.dom.tooltip.innerHTML = `<span style="color: ${color}; font-weight: bold;">${this.label}</span>: ${tooltipText}`;
+        this.dom.tooltip.textContent = "";
+        const tipLabel = document.createElement("span");
+        tipLabel.style.color = color;
+        tipLabel.style.fontWeight = "bold";
+        tipLabel.textContent = this.label;
+        this.dom.tooltip.append(tipLabel, document.createTextNode(`: ${tooltipText}`));
 
         if (statusTag.includes("RISK") && typeof this.onWarning === "function") {
             this.onWarning({ tokens: count, zone: TOKEN_ZONES.RISK });

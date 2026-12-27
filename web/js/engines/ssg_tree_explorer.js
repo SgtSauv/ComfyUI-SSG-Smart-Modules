@@ -852,7 +852,12 @@ export function openNativeTreeExplorer(
     header.className = "ssg-tree-header";
     const titleEl = document.createElement("div");
     titleEl.className = "ssg-tree-title";
-    titleEl.innerHTML = `<span>${title}</span><span class="ssg-tree-title-tag">${tagLabel}</span>`;
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = title ?? "";
+    const tagSpan = document.createElement("span");
+    tagSpan.className = "ssg-tree-title-tag";
+    tagSpan.textContent = tagLabel ?? "";
+    titleEl.append(titleSpan, tagSpan);
 
     let keyHandler = null;
     function safeDismiss() {

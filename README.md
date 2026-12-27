@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.1.0 for ComfyUI
+# SSG Smart Modules V4.1.1 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -26,6 +26,18 @@
 > V4.0 is a ground-up rethink of how ComfyUI workflows come together—built to run as a complete daily-driver suite, with a lot of ideas you won't find in a typical custom node pack. I'll be actively refining and tightening edge cases across the ecosystem over the next few weeks as more real-world rigs and workflows hit it.
 >
 > Whether you're running the wireless multi-pass engines and built-in regional stage, pushing tools like **Puppeteer**, **Choreographer**, and **Copycat**, pairing **Smart Assistant** with Ollama, or controlling runs from the **Mobile Companion** (`/ssg/mobile`), feedback and bug reports on **Civitai** or **GitHub** go a long way in keeping everything sharp.
+
+---
+
+## What's New in V4.1.1
+
+**V4.1.1** is a targeted frontend security hardening release eliminating unescaped dynamic HTML interpolation and inline event handlers across 11 UI modules:
+
+* **LoRA Inspector (`ssg_lora_inspector.js`):** Escaped external Civitai/sidecar metadata fields (`base_model`, `primary_anchor`, `civitai_version_id`, `civitai_id`, `hash`, `seed`, folder/file names, and LoRA stems) with a full 5-character `escapeHtml()` helper and rendered prompt/negative metadata via `document.createTextNode()`.
+* **Lip Service Studio (`ssg_lip_service_studio.js`):** Rendered positive, negative, and regional prompt previews with `document.createTextNode()` and escaped DNA character actor names.
+* **Copycat, Catfishin' Studio & Hold My Beer (`ssg_copycat.js`, `ssg_catfishin_studio.js`, `ssg_hold_my_beer_modal.js`):** Replaced raw `<img>` string interpolation with DOM `createElement("img")`, escaped image URLs and model option values/badges, and built fallback `<option>` elements safely via the DOM API.
+* **LoRA Audition, Smart Assistant, Tree Explorer & Token Telemetry (`ssg_lora_audition.js`, `ssg_smart_assistant.js`, `ssg_smart_assistant_modal.js`, `ssg_tree_explorer.js`, `ssg_token_telemetry_engine.js`):** Replaced dynamic `innerHTML` sinks with `createElement` + `textContent` / `createTextNode` for cluster headers, card subtitles, error messages, terminal log entries, modal titles, and tooltip labels.
+* **Surgical Sweep Modal (`ssg_surgical_sweep_modal.js`):** Removed the inline `onerror` attribute on sidecar thumbnails and attached a JS `addEventListener("error", ...)` handler instead.
 
 ---
 

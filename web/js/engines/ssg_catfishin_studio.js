@@ -29,6 +29,15 @@ import {
     compileCatfishinPrompts,
     compilePromptsAndCommit
 } from "./ssg_catfishin_compiler.js";
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 import {
     CATFISHIN_FACTORY_DEFAULTS,
     CATFISHIN_BEST_PACK_WINNERS,
@@ -738,7 +747,7 @@ function renderDetailersTab(ctx) {
                     <label>Active Model Version:</label>
                     <select id="ext_${passKey}_model" class="ssg-deck-input-text" style="max-width:210px;">
                         ${passDef.supportsAuto ? `<option value="AUTO" ${String(cfg.model || "").toUpperCase() === "AUTO" ? "selected" : ""}>⚡ Auto (Anime / Realism Sniffer)</option>` : ""}
-                        ${passDef.models.map(m => `<option value="${m}" ${cfg.model === m ? "selected" : ""}>${m}</option>`).join("")}
+                        ${passDef.models.map(m => `<option value="${escapeHtml(m)}" ${cfg.model === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
                     </select>
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;gap:6px;">
@@ -1245,10 +1254,10 @@ function buildCatfishinDetectorCard(node, updateSidebarBadges, state = null, isD
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>YOLO Model:</label>
                     <select id="cat_w_yolo_model" class="ssg-deck-input-text" style="max-width:320px;">
-                        ${yoloOpts.map(v => `<option value="${v}" ${curYoloVal === String(v) ? "selected" : ""}>${v === "AUTO" ? "⚡ Auto (Anime / Realism Sniffer)" : v}</option>`).join("")}
+                        ${yoloOpts.map(v => `<option value="${escapeHtml(v)}" ${curYoloVal === String(v) ? "selected" : ""}>${v === "AUTO" ? "⚡ Auto (Anime / Realism Sniffer)" : escapeHtml(v)}</option>`).join("")}
                     </select>
                 </div>
-                <div id="cat_w_yolo_auto_status" style="font-family:monospace;font-size:10px;color:${AW_CYAN};display:${autoBadgeText ? "block" : "none"};">${autoBadgeText}</div>
+                <div id="cat_w_yolo_auto_status" style="font-family:monospace;font-size:10px;color:${AW_CYAN};display:${autoBadgeText ? "block" : "none"};">${escapeHtml(autoBadgeText)}</div>
             </div>
             <div class="ssg-deck-row" style="justify-content:space-between;">
                 <label>Max Faces (1–10):</label>
@@ -1328,7 +1337,7 @@ function renderOverviewTab(ctx) {
             <div><strong>Target Architecture:</strong> ${ctx.eff.arch}</div>
             <div><strong>Conditioning Dialect:</strong> ${ctx.isDiT ? "Natural Prose (DiT Normalized)" : "Danbooru / CLIP Standard"}</div>
             <div><strong>Hardware Vault:</strong> Active Bank [${state.active_slot}]</div>
-            <div><strong>Lip Service Expression Link:</strong> ${state.injected_expression ? `<span style="color:${AW_EMERALD}">${state.injected_expression}</span>` : "Listening on Bus..."}</div>
+            <div><strong>Lip Service Expression Link:</strong> ${state.injected_expression ? `<span style="color:${AW_EMERALD}">${escapeHtml(state.injected_expression)}</span>` : "Listening on Bus..."}</div>
             <div><strong>Symbiosis Highway:</strong> ${isSymbiosisActiveOnLane() ? `<span style="color:${AW_EMERALD}">ENGAGED</span>` : "STANDALONE"} <span style="color:#64748B;">(Micro-Exp: ${resolveCatfishinMicroExpMode(state, isSymbiosisActiveOnLane()).toUpperCase()})</span></div>
         </div>
     `;

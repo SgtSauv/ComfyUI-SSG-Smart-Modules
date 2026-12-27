@@ -545,7 +545,7 @@ export async function openDesktopSurgicalSweepModal({
                 const thumbUrl = sc.has_image ? buildComfyViewUrl(sc.sweep_dir, sc.image_filename) : "";
                 return `
                     <div class="ssg-surg-sidecar-item${sel}" data-sidecar-path="${escapeHtml(sc.sidecar_path)}">
-                        ${thumbUrl ? `<img class="ssg-surg-thumb" loading="lazy" src="${escapeHtml(thumbUrl)}" alt="" onerror="this.style.display='none'">` : ""}
+                        ${thumbUrl ? `<img class="ssg-surg-thumb" loading="lazy" src="${escapeHtml(thumbUrl)}" alt="">` : ""}
                         <div class="ssg-surg-sc-meta">
                             <div class="ssg-surg-sc-name" title="${escapeHtml(sc.filename)}">${escapeHtml(sc.filename)}</div>
                             <div class="ssg-surg-sc-sub">${escapeHtml(sc.display_name || sc.family_key || "Model")} · ${escapeHtml(sc.cast_count || 1)}c · ${escapeHtml(sc.width)}×${escapeHtml(sc.height)}</div>
@@ -555,6 +555,12 @@ export async function openDesktopSurgicalSweepModal({
                 `;
             })
             .join("");
+
+        sidecarListEl.querySelectorAll("img.ssg-surg-thumb").forEach((img) => {
+            img.addEventListener("error", () => {
+                img.style.display = "none";
+            });
+        });
 
         sidecarListEl.querySelectorAll("[data-sidecar-path]").forEach((el) => {
             el.addEventListener("click", () => selectSidecar(el.dataset.sidecarPath));

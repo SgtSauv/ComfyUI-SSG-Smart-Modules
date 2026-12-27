@@ -33,6 +33,15 @@ import { getTaxonomySpec, ensureModelMatrixLoaded, SSGBusEngine, sniffModelArchi
   const SUBFOLDER_PATH = "ssg_suite/copycat/raw";
   const TARGET_NODE_WIDTH = 380;
 
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function resolveNodeBusLane(n) {
     if (!n) return null;
     const rawLane = n.properties?.bus_lane ?? n.lane;
@@ -416,7 +425,9 @@ import { getTaxonomySpec, ensureModelMatrixLoaded, SSGBusEngine, sniffModelArchi
     if (!src) return;
     const box = document.createElement("div");
     box.className = "ssg-copycat-lightbox";
-    box.innerHTML = `<img src="${src}">`;
+    const img = document.createElement("img");
+    img.src = src;
+    box.appendChild(img);
     let onEscKey = null;
     const closeLightbox = () => {
       if (onEscKey) {
@@ -1494,7 +1505,7 @@ import { getTaxonomySpec, ensureModelMatrixLoaded, SSGBusEngine, sniffModelArchi
                 </div>
                 <div class="ssg-copycat-dropzone-compact" data-slot="${i}">
                   ${imgSrc
-                  ? `<img class="ssg-copycat-thumb-compact" src="${imgSrc}">
+                  ? `<img class="ssg-copycat-thumb-compact" src="${escapeHtml(imgSrc)}">
                        <button class="ssg-copycat-zoom-btn" title="View Full High-Res Image">🔎</button>`
                   : `<span style="font-size:10px; color:#64748B;">[Drop / Click]</span>`}
                 </div>
