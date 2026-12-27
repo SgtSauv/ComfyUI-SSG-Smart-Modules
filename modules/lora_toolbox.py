@@ -46,6 +46,15 @@ from ssg_model_matrix import (
     get_model_family_spec,
     get_target_lora_family
 )
+from ssg_lora_cap import (
+    apply_regional_lora_weight_cap_to_stack,
+    delete_lora_weight_override,
+    get_lora_weight_override,
+    is_character_lora_entry,
+    is_regional_lora_weight_locked,
+    load_lora_weight_overrides,
+    save_lora_weight_override,
+)
 
 AW_BLUE = "\033[38;2;0;225;255m"
 AW_RESET = "\033[0m"
@@ -1453,7 +1462,19 @@ try:
         if not meta:
             return web.json_response({"error": "LoRA not found on disk"}, status=404)
 
-        return web.json_response(meta)
+        resp_meta = dict(meta)
+        try:
+            saved_ov = get_lora_weight_override(
+                lora_hash=resp_meta.get("hash"),
+                lora_name=lora_name,
+                compute_hash=False,
+            )
+            if saved_ov is not None:
+                resp_meta["user_weight_override"] = saved_ov
+        except Exception:
+            pass
+
+        return web.json_response(resp_meta)
 
     async def handle_lora_civitai_fetch(request):
         try:
@@ -1545,19 +1566,19 @@ try:
             return web.Response(status=404)
 
         unquoted = urllib.request.unquote(raw_path)
-        clean_norm = os.path.normpath(os.path.abspath(unquoted))
+        real_path = os.path.realpath(unquoted)
 
-        if not os.path.exists(clean_norm) or not os.path.isfile(clean_norm):
+        if not os.path.exists(real_path) or not os.path.isfile(real_path):
             return web.Response(status=404)
 
         allowed_roots = list(get_all_lora_search_roots())
         allowed_roots.extend(get_lm_examples_directories())
         allowed_roots.extend(get_lora_manager_allowed_media_roots())
 
-        if not is_path_within_roots(clean_norm, allowed_roots):
+        if not is_path_within_roots(real_path, allowed_roots):
             return web.Response(status=403)
 
-        return web.FileResponse(clean_norm)
+        return web.FileResponse(real_path)
 
     async def handle_lora_list_filtered(request):
         """
@@ -1665,9 +1686,77 @@ try:
             "stature_tier": infer_stature_tier_from_tags(sanitized.get("all", [])),
         })
 
+    async def handle_lora_weight_overrides_list(request):
+        """Return all saved per-LoRA-hash weight overrides from user/ssg_suite/."""
+        try:
+            overrides = load_lora_weight_overrides()
+            return web.json_response({
+                "status": "success",
+                "count": len(overrides),
+                "overrides": overrides,
+            })
+        except Exception as e:
+            return web.json_response({"status": "error", "message": str(e)}, status=500)
+
+    async def handle_lora_weight_override_save(request):
+        """Persist or clear a per-LoRA-hash weight override in user/ssg_suite/."""
+        try:
+            body = await request.json()
+        except Exception:
+            return web.json_response({"error": "Invalid JSON body"}, status=400)
+
+        lora_name = str(body.get("name") or "").strip()
+        raw_hash = str(body.get("hash") or "").strip().lower() or None
+        clear_flag = bool(body.get("clear", False))
+
+        full_path = find_actual_lora_path(lora_name) if (lora_name and lora_name != "None") else None
+        if not raw_hash and full_path and os.path.isfile(full_path):
+            loop = asyncio.get_event_loop()
+            raw_hash = await loop.run_in_executor(None, compute_file_sha256, full_path)
+
+        if not raw_hash:
+            return web.json_response({"error": "Could not resolve LoRA content hash"}, status=400)
+
+        if clear_flag:
+            deleted = delete_lora_weight_override(lora_hash=raw_hash)
+            return web.json_response({
+                "status": "success",
+                "cleared": bool(deleted),
+                "hash": raw_hash,
+            })
+
+        try:
+            m_w = float(body.get("model_weight", body.get("weight")))
+        except (TypeError, ValueError):
+            return web.json_response({"error": "Invalid model_weight"}, status=400)
+
+        raw_c = body.get("clip_weight", m_w)
+        try:
+            c_w = float(raw_c) if raw_c is not None else m_w
+        except (TypeError, ValueError):
+            c_w = m_w
+
+        saved = save_lora_weight_override(
+            m_w,
+            c_w,
+            lora_hash=raw_hash,
+            lora_path=full_path,
+            lora_name=lora_name,
+        )
+        if not saved:
+            return web.json_response({"error": "Failed saving per-hash weight override"}, status=500)
+
+        return web.json_response({
+            "status": "success",
+            "hash": saved["hash"],
+            "override": saved,
+        })
+
     routes.add_get("/ssg/lora/metadata", handle_lora_metadata)
     routes.add_post("/ssg/lora/civitai", handle_lora_civitai_fetch)
     routes.add_post("/ssg/lora/physical_tags", handle_lora_physical_tags_save)
+    routes.add_get("/ssg/lora/weight_overrides", handle_lora_weight_overrides_list)
+    routes.add_post("/ssg/lora/weight_override", handle_lora_weight_override_save)
     routes.add_get("/ssg/lora/preview", handle_lora_preview_serve)
     routes.add_get("/ssg/lora/list", handle_lora_list_filtered)
     routes.add_get("/api/ssg/lora/list", handle_lora_list_filtered)
@@ -1758,12 +1847,19 @@ class SSGLoraToolbox:
             return (model, clip)
         lane_model_info = SSG_BACKEND_BUS.get(lane, {}).get("model", {}) if lane > 0 else {}
         active_target_lora_key = lane_model_info.get("target_lora_key")
+        active_family_key = str(lane_model_info.get("family_key") or "").strip()
 
         arch_override = str(parsed_config.get("arch_override") or "AUTO").strip()
         if arch_override.lower() == "unfiltered":
             active_target_lora_key = None
+            active_family_key = ""
         elif arch_override and arch_override.upper() != "AUTO":
             active_target_lora_key = get_target_lora_family(arch_override)
+            active_family_key = arch_override
+        elif not active_family_key:
+            cfg_target_model = str(parsed_config.get("target_model") or "").strip()
+            if cfg_target_model and cfg_target_model.lower() not in ("unfiltered", "unknown", "auto"):
+                active_family_key = cfg_target_model
 
         active_slot = parsed_config.get("active_slot", "A")
         slots_block = parsed_config.get("slots", {})
@@ -1915,10 +2011,36 @@ class SSGLoraToolbox:
                 raw_selected = r_slot.get("selected_triggers", [])
                 clean_selected = deduplicate_hair_eye_traits(list(raw_selected)) if isinstance(raw_selected, list) else raw_selected
 
-                applied_regional_telemetry.append({
+                slot_hash = str(r_slot.get("hash") or "").strip().lower() or None
+                if not slot_hash:
+                    try:
+                        slot_hash = compute_file_sha256(full_lora_path)
+                    except Exception:
+                        slot_hash = None
+
+                is_manual_adjusted = bool(
+                    r_slot.get("manual_weight")
+                    or r_slot.get("_manualWeight")
+                    or is_regional_lora_weight_locked(r_slot)
+                )
+                if is_manual_adjusted and slot_hash and is_character_lora_entry({"classification": slot_cls}):
+                    try:
+                        save_lora_weight_override(
+                            model_weight,
+                            clip_weight,
+                            lora_hash=slot_hash,
+                            lora_path=full_lora_path,
+                            lora_name=r_name,
+                            name_hint=clean_stem,
+                        )
+                    except Exception:
+                        pass
+
+                reg_entry = {
                     "id": r_slot.get("id"),
                     "name": clean_stem,
                     "file": r_name,
+                    "hash": slot_hash,
                     "model_weight": model_weight,
                     "clip_weight": clip_weight,
                     "classification": slot_cls,
@@ -1930,10 +2052,22 @@ class SSGLoraToolbox:
                     "provenance": provenance,
                     "context_buckets": context_buckets,
                     "inferred_family": inferred_family
-                })
+                }
+                for lock_k in ("weight_locked", "user_locked", "lock_weight", "cap_override"):
+                    if r_slot.get(lock_k):
+                        reg_entry[lock_k] = True
+                if is_manual_adjusted:
+                    reg_entry["manual_weight"] = True
+                applied_regional_telemetry.append(reg_entry)
             except Exception as e:
                 missing_count += 1
                 print(f"{AW_BLUE}[SSG LoRA Toolbox Error]{AW_RESET} Failed to serialize regional LoRA '{r_name}': {e}")
+
+        apply_regional_lora_weight_cap_to_stack(
+            applied_regional_telemetry,
+            model_family=active_family_key or active_target_lora_key,
+            mutate=True,
+        )
 
         regional_stack_payload = {
             "version": "4.0",

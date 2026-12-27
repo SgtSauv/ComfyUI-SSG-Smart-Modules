@@ -178,6 +178,36 @@ def resolve_stack_dir(stack_type, create: bool = False):
         os.makedirs(target, exist_ok=True)
     return target
 
+
+def _resolve_jailed_json_file(root_dir: str, raw_name):
+    """
+    Validates a single JSON filename (rejecting null bytes, path separators,
+    and '..' traversal tokens) and enforces realpath + commonpath containment
+    inside root_dir before disk read/delete.
+    Returns (real_file_path, None) on success or (None, error_message) on failure.
+    """
+    if not isinstance(raw_name, str):
+        return None, "Invalid file name"
+    clean = raw_name.strip()
+    if not clean or "\x00" in clean or "/" in clean or "\\" in clean or ".." in clean:
+        return None, "Invalid file name"
+    base = os.path.basename(clean)
+    if not base or base != clean or base in (".", ".."):
+        return None, "Invalid file name"
+    file_name = base if base.lower().endswith(".json") else f"{base}.json"
+    real_root = os.path.realpath(root_dir)
+    real_file = os.path.realpath(os.path.join(real_root, file_name))
+    try:
+        norm_root = os.path.normcase(real_root)
+        norm_file = os.path.normcase(real_file)
+        if os.path.commonpath([norm_root, norm_file]) != norm_root or norm_file == norm_root:
+            return None, "Invalid file path"
+        if os.path.normcase(os.path.dirname(real_file)) != norm_root:
+            return None, "Invalid file path"
+    except ValueError:
+        return None, "Invalid file path"
+    return real_file, None
+
 loaded_modules_count = 0
 
 # ==========================================================================
@@ -627,10 +657,11 @@ try:
             return web.json_response({"error": "Missing stack name"}, status=400)
 
         target_dir = resolve_stack_dir(stack_type)
-        file_name = name if name.lower().endswith(".json") else f"{name}.json"
-        file_path = os.path.join(target_dir, file_name)
+        file_path, err = _resolve_jailed_json_file(target_dir, name)
+        if err:
+            return web.json_response({"error": err}, status=400)
 
-        if not os.path.exists(file_path):
+        if not os.path.isfile(file_path):
             return web.json_response({"error": "Stack file not found on disk"}, status=404)
 
         try:
@@ -706,10 +737,11 @@ try:
             return web.json_response({"error": "Missing character name"}, status=400)
 
         dna_root = os.path.join(get_user_ssg_dir(), "dna_chars")
-        file_name = name if name.lower().endswith(".json") else f"{name}.json"
-        file_path = os.path.join(dna_root, file_name)
+        file_path, err = _resolve_jailed_json_file(dna_root, name)
+        if err:
+            return web.json_response({"error": err}, status=400)
 
-        if not os.path.exists(file_path):
+        if not os.path.isfile(file_path):
             return web.json_response({"error": "Character file not found on disk"}, status=404)
 
         try:
@@ -733,13 +765,14 @@ try:
                 return web.json_response({"error": "Missing character name"}, status=400)
 
             dna_root = os.path.join(get_user_ssg_dir(), "dna_chars")
-            base_name = os.path.basename(str(name).strip())
-            file_name = base_name if base_name.lower().endswith(".json") else f"{base_name}.json"
-            file_path = os.path.join(dna_root, file_name)
+            file_path, err = _resolve_jailed_json_file(dna_root, str(name))
+            if err:
+                return web.json_response({"error": err}, status=400)
 
-            if not os.path.exists(file_path):
+            if not os.path.isfile(file_path):
                 return web.json_response({"error": "Character file not found on disk"}, status=404)
 
+            file_name = os.path.basename(file_path)
             os.remove(file_path)
             return web.json_response({"status": "success", "deleted": file_name})
         except Exception as e:

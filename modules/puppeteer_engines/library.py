@@ -71,7 +71,55 @@ LEGACY_BUILTIN_POSES_DIR = os.path.join(_suite_root, "data", "poses")
 
 USER_POSE_TIERS = ("SFW", "NSFW")
 USER_POSE_MODALITIES = ("dwpose", "depth", "canny", "lineart")
-STAGING_FOLDER_NAME = "SSG_Pose_Staging"
+USER_STAGING_MODALITIES = ("dwpose", "canny", "lineart", "depth")
+STAGING_FOLDER_NAME = "staging"
+STAGING_README_FILENAME = "README_STAGING.txt"
+
+STAGING_README_TEXT = """SSG PUPPETEER - PERMANENT POSE STAGING FOLDER
+=============================================
+
+Permanent staging root: ComfyUI/user/ssg_suite/staging/
+
+1. HOW TO USE
+Drop raw .png / .jpg / .webp pose or control map images into the matching
+subfolder for their rating and modality:
+
+  SFW/dwpose/    NSFW/dwpose/    (DWPose / OpenPose skeletons)
+  SFW/canny/     NSFW/canny/     (Canny edge maps)
+  SFW/lineart/   NSFW/lineart/   (Lineart sketches)
+  SFW/depth/     NSFW/depth/     (Depth grayscale silhouettes)
+
+Raw maps in the 768px-1536px range work best (outputs are capped at 1024px).
+Open Puppeteer's Studio modal and click "Convert" in the right-rail
+Conversion card. Converted RGBA PNGs are saved into the live library at:
+  ComfyUI/user/ssg_suite/poses/<SFW|NSFW>/<modality>/
+
+2. OPTIONAL: "Delete after conversion finishes"
+When checked, Puppeteer deletes the processed raw image files from this
+staging folder after conversion completes with zero errors.
+- Deletion is strictly locked inside this staging folder only.
+- The SFW/NSFW/modality folders and this README_STAGING.txt stay intact.
+- If any file fails to convert, deletion is skipped so nothing is lost.
+
+3. HONEST EXPECTATIONS
+Automatic conversion is best-effort. Clean, high-contrast maps on solid
+black or white backgrounds convert best. Busy backgrounds, soft gradients,
+low-res images (<512px), or noisy photos convert poorly — and some source
+images will not convert properly with automatic processing at all.
+
+4. MANUAL FALLBACK GUIDE
+If an image fails automatic conversion, open it in an image editor
+(Photoshop, GIMP, Krita, Photopea, etc.) and manually mask, clean up, or
+paint/trace the map:
+- DWPose: Colored skeleton lines on pure black (#000000) or transparent bg.
+- Canny: Crisp white edges on pure black (#000000) or transparent bg.
+- Lineart: High-contrast clean lines with stray noise erased.
+- Depth: Grayscale silhouette (bright = close, dark = far) on black/alpha.
+
+Export as PNG and drop it into the matching staging folder (then click
+Convert), or directly into ComfyUI/user/ssg_suite/poses/<SFW|NSFW>/<mod>/
+if it is already clean RGBA.
+"""
 
 
 def _get_user_poses_dir(create: bool = False) -> str:
@@ -81,16 +129,48 @@ def _get_user_poses_dir(create: bool = False) -> str:
     return path
 
 
+def get_permanent_staging_dir(create: bool = False) -> str:
+    """Returns the permanent Puppeteer staging root: ComfyUI/user/ssg_suite/staging/."""
+    path = os.path.join(get_user_ssg_dir(), STAGING_FOLDER_NAME)
+    if create:
+        os.makedirs(path, exist_ok=True)
+    return path
+
+
+def ensure_staging_folder_structure(staging_dir: Optional[str] = None) -> str:
+    """
+    Ensures the permanent staging folder tree and README_STAGING.txt exist
+    (idempotent; never overwrites an existing README_STAGING.txt or user files).
+    """
+    root = staging_dir or get_permanent_staging_dir(create=True)
+    os.makedirs(root, exist_ok=True)
+    for tier in USER_POSE_TIERS:
+        for mod in USER_STAGING_MODALITIES:
+            os.makedirs(os.path.join(root, tier, mod), exist_ok=True)
+    readme_path = os.path.join(root, STAGING_README_FILENAME)
+    if not os.path.exists(readme_path):
+        try:
+            with open(readme_path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(STAGING_README_TEXT)
+        except OSError:
+            pass
+    return root
+
+
 def ensure_user_pose_folder_structure(base_dir: Optional[str] = None) -> str:
     """
-    Ensures ComfyUI's user poses/ directory and its pre-built SFW/NSFW modality
-    subfolders exist (strictly additive; never deletes or overwrites user data).
+    Ensures ComfyUI's user poses/ directory, its pre-built SFW/NSFW modality
+    subfolders, and (when using the default user root) the permanent
+    user/ssg_suite/staging/ folder tree + README_STAGING.txt exist.
+    Strictly additive; never deletes or overwrites user data.
     """
     root = base_dir or _get_user_poses_dir(create=True)
     os.makedirs(root, exist_ok=True)
     for tier in USER_POSE_TIERS:
         for mod in USER_POSE_MODALITIES:
             os.makedirs(os.path.join(root, tier, mod), exist_ok=True)
+    if base_dir is None:
+        ensure_staging_folder_structure()
     return root
 
 
@@ -105,6 +185,10 @@ try:
     USER_POSES_DIR = ensure_user_pose_folder_structure()
 except Exception:
     USER_POSES_DIR = _get_user_poses_dir(create=False)
+try:
+    USER_STAGING_DIR = ensure_staging_folder_structure()
+except Exception:
+    USER_STAGING_DIR = get_permanent_staging_dir(create=False)
 USER_PUPPETEER_STACKS_DIR = _get_user_puppeteer_stacks_dir(create=False)
 
 KNOWN_POSE_MODALITIES = (

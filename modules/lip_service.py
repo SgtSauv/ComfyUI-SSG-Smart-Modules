@@ -143,6 +143,7 @@ from .lip_service_engines.dialect_formatters import (
     _normalize_sandpaper_token,
     _is_legacy_crowd_sensitive_encoder,
     _sandpaper_global_prompts,
+    _merge_default_negative_parts,
     _ZONE_SPECIFIC_PROP_LIGHTING_RE,
     _strip_zone_specific_prop_lighting_phrases,
     _DYNAMIC_ACTION_VERB_RE,
@@ -2283,6 +2284,36 @@ class SSGLipService:
         effective_cond_mode = "DUAL" if (detected_cond_mode == "DUAL" or nag_active_on_lane) else "SINGLE"
 
         neg_parts = [raw_user_negative.strip()] if raw_user_negative.strip() else []
+        _suppress_default_neg = bool(
+            (not auto_quality)
+            or current_payload.get("disable_default_negative")
+            or current_payload.get("suppress_default_negative")
+            or parsed_config.get("disable_default_negative")
+            or parsed_config.get("suppress_default_negative")
+            or (current_payload.get("use_default_negative") is False)
+            or (parsed_config.get("use_default_negative") is False)
+        )
+        if effective_cond_mode == "DUAL" and not _suppress_default_neg:
+            neg_pills_raw = [
+                str(p).strip()
+                for p in (quality_pills.get("neg", []) if isinstance(quality_pills, dict) else [])
+                if p and not str(p).startswith("vcard_")
+            ]
+            if neg_pills_raw:
+                neg_parts = _merge_default_negative_parts(
+                    neg_parts,
+                    ", ".join(neg_pills_raw),
+                    effective_cond_mode=effective_cond_mode,
+                    suppress_default_negative=False,
+                )
+            matrix_default_neg = str(getattr(model_spec, "default_negative", "") or "").strip()
+            if matrix_default_neg:
+                neg_parts = _merge_default_negative_parts(
+                    neg_parts,
+                    matrix_default_neg,
+                    effective_cond_mode=effective_cond_mode,
+                    suppress_default_negative=False,
+                )
         if dna_neg_tokens:
             if len(boxes) > 1:
                 neg_parts.extend(_quarantine_multi_cast_dna_negatives(dna_neg_tokens))

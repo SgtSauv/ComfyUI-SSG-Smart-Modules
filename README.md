@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.0.5 for ComfyUI
+# SSG Smart Modules V4.1.0 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -26,6 +26,27 @@
 > V4.0 is a ground-up rethink of how ComfyUI workflows come together—built to run as a complete daily-driver suite, with a lot of ideas you won't find in a typical custom node pack. I'll be actively refining and tightening edge cases across the ecosystem over the next few weeks as more real-world rigs and workflows hit it.
 >
 > Whether you're running the wireless multi-pass engines and built-in regional stage, pushing tools like **Puppeteer**, **Choreographer**, and **Copycat**, pairing **Smart Assistant** with Ollama, or controlling runs from the **Mobile Companion** (`/ssg/mobile`), feedback and bug reports on **Civitai** or **GitHub** go a long way in keeping everything sharp.
+
+---
+
+## What's New in V4.1.0
+
+**V4.1.0** introduces calibrated wide-shot face detailing, UNet/SDXL regional character LoRA weight capping with per-hash overrides, and tightened path-containment security across module routes:
+
+* **Model Matrix `face_denoise_wide` & `default_negative` Hygiene:**
+  * Added calibrated `face_denoise_wide` auto-step-up for wide and 3+ cast shots in **Catfishin'** and **Money Shot** sidecars (respecting manual locks).
+  * Added dialect-calibrated `default_negative` baseline strings for `DUAL`-conditioning **Lip Service** prompts (`SINGLE`/DiT models stay empty).
+* **DiT Head+Hair Refiner & Tighter Face/Eye Detection:**
+  * Wired `resolve_effective_face_denoise()` into the **DiT Head+Hair Refiner** so multi-cast DiT renders apply `face_denoise_wide` properly.
+  * Raised `locate_face_bboxes()` default confidence to `0.45` (with aspect-ratio filtering) and tightened eye/other detailer confidence to `0.40` / `0.38`.
+* **UNet/SDXL Regional Character LoRA Weight Cap & Per-Hash Overrides:**
+  * Added automatic multi-cast regional character LoRA tier caps (`1 -> untouched / 0.90`, `2 -> 0.85`, `3 -> 0.75`, `4+ -> 0.65`) scoped strictly to UNet/SDXL families (DiT, Flux, Krea, Moss, SD3/3.5, Lumina, AuraFlow, Qwen, Chroma, and Z-Image remain uncapped).
+  * Added SHA-256 per-hash override persistence (`lora_weight_overrides.json`), API endpoints, dismissible **LoRA Toolbox** notice banner, `CAP` header pill, interactive stacking feedback, and one-click `Reset to Auto`.
+* **Security & Registry Policy Cleanup:**
+  * Removed OS folder-launch routes and buttons from **Money Shot**.
+  * Jailed all previously un-jailed read/write paths (`handle_load_stack`, `handle_load_dna_char`, `handle_delete_dna_char`, **Choreographer** cache/source preview routes, **Copycat** reference filenames, and **Puppeteer** staging routes) with strict `realpath` + `commonpath` containment and traversal rejection.
+  * **Puppeteer** staging folders can no longer be placed outside ComfyUI: staging is now permanently jailed to `ComfyUI/user/ssg_suite/staging/` (auto-created with `{SFW,NSFW}/{dwpose,canny,lineart,depth}/` and `README_STAGING.txt`), and any previously created external staging folders are no longer accessible.
+  * **Choreographer** cleanup: removed the legacy arbitrary-path `Active Path / Clip` input (videos now load strictly via the ComfyUI `input/` drag-and-drop/dropdown or the jailed cached clip library, with a read-only active cached clip badge), and stopped storing/returning original `source_path` disk paths in clip metadata or preview route lookups.
 
 ---
 

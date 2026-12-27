@@ -187,15 +187,20 @@ def load_selected_yolo(node, model_filename, ultralytics_available=None, yolo_cl
 
     return node._cached_yolo_model
 
-def locate_face_bboxes(node, img_np_h_w_c, yolo_model_name, max_faces=4, face_order="largest_first", min_face_size=48, return_masks=False):
+MIN_FACE_ASPECT_RATIO = 0.40
+MAX_FACE_ASPECT_RATIO = 2.20
+
+
+def locate_face_bboxes(node, img_np_h_w_c, yolo_model_name, max_faces=4, face_order="largest_first", min_face_size=48, return_masks=False, conf=0.45):
     model = node._load_selected_yolo(yolo_model_name)
     if model is None:
         return ([], []) if return_masks else []
 
     img_bgr = (img_np_h_w_c * 255).astype(np.uint8)[:, :, ::-1]
     min_px = max(0, int(min_face_size or 0))
+    detect_conf = max(0.05, min(0.95, float(conf if conf is not None else 0.45)))
     try:
-        results = model.predict(img_bgr, conf=0.3, verbose=False)
+        results = model.predict(img_bgr, conf=detect_conf, verbose=False)
         if results and len(results[0].boxes) > 0:
             raw_boxes = results[0].boxes.xyxy.cpu().numpy()
             raw_masks = results[0].masks.data.cpu().numpy() if getattr(results[0], "masks", None) is not None else None
@@ -205,6 +210,9 @@ def locate_face_bboxes(node, img_np_h_w_c, yolo_model_name, max_faces=4, face_or
                 if bx2 > bx1 and by2 > by1:
                     bw = bx2 - bx1
                     bh = by2 - by1
+                    aspect = float(bw) / float(max(1, bh))
+                    if aspect < MIN_FACE_ASPECT_RATIO or aspect > MAX_FACE_ASPECT_RATIO:
+                        continue
                     area = bw * bh
                     cx = (bx1 + bx2) // 2
                     seg_m = raw_masks[idx] if (raw_masks is not None and idx < len(raw_masks)) else None

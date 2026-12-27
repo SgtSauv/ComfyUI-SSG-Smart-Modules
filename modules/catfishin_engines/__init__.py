@@ -99,7 +99,11 @@ from .spatial_matching import (
 )
 from .detailer_runner import run_detailer_pass
 from .face_pipeline import (
+    FACE_WIDE_AREA_RATIO_THRESHOLD,
+    FACE_WIDE_CAST_THRESHOLD,
+    FACE_WIDE_HEIGHT_RATIO_THRESHOLD,
     publish_detailer_telemetry_and_defaults,
+    resolve_effective_face_denoise,
     run_dit_head_refiner_if_needed,
     run_extremity_passes,
     run_face_crop_loop,
@@ -189,7 +193,11 @@ __all__ = [
     "resolve_detector_model",
     "resolve_slot_best_on_disk",
     "run_detailer_pass",
+    "FACE_WIDE_AREA_RATIO_THRESHOLD",
+    "FACE_WIDE_CAST_THRESHOLD",
+    "FACE_WIDE_HEIGHT_RATIO_THRESHOLD",
     "publish_detailer_telemetry_and_defaults",
+    "resolve_effective_face_denoise",
     "run_dit_head_refiner_if_needed",
     "run_extremity_passes",
     "run_face_crop_loop",

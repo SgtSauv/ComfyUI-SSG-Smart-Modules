@@ -922,7 +922,41 @@ export function compileNegativePrompt(node) {
         }
     }
     const qualWidget = node.widgets?.find(w => w.name === "auto_quality");
-    if (!qualWidget || qualWidget.value) {
+    const autoQualityOn = !qualWidget || Boolean(qualWidget.value);
+    const suppressDefaultNeg = Boolean(
+        !autoQualityOn ||
+        node.disableDefaultNegative ||
+        node.properties?.disable_default_negative
+    );
+    if (!suppressDefaultNeg) {
+        const modelFamily = resolveNodeModelFamily(node).toLowerCase();
+        const spec = (typeof window !== "undefined" && modelFamily)
+            ? window.SSG_TAXONOMY_CACHE?.[modelFamily]
+            : null;
+        const matrixDefaultNeg = typeof spec?.default_negative === "string" ? spec.default_negative.trim() : "";
+        if (matrixDefaultNeg) {
+            const existingNorms = new Set();
+            for (const entry of tokenList) {
+                for (const seg of String(entry).split(",")) {
+                    const n = normalizeSandpaperToken(seg);
+                    if (n) existingNorms.add(n);
+                }
+            }
+            const missingBaseline = [];
+            for (const seg of matrixDefaultNeg.split(",")) {
+                const clean = seg.trim();
+                const n = normalizeSandpaperToken(clean);
+                if (clean && n && !existingNorms.has(n)) {
+                    existingNorms.add(n);
+                    missingBaseline.push(clean);
+                }
+            }
+            if (missingBaseline.length > 0) {
+                tokenList.unshift(missingBaseline.join(", "));
+            }
+        }
+    }
+    if (autoQualityOn) {
         for (const p of node.activeQualityPills.neg) {
             if (p && !p.startsWith("vcard_")) {
                 tokenList.push(p);

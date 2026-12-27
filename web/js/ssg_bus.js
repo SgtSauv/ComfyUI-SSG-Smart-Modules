@@ -194,6 +194,11 @@ const FALLBACK_SDXL_SPEC = {
     standard_steps: [25, 35],
     denoise_unmasked: 0.30,
     denoise_masked: 0.70,
+    face_denoise: 0.22,
+    face_denoise_wide: 0.40,
+    face_feather: 24,
+    face_cfg: 3.8,
+    default_negative: "low quality, worst quality, blurry, bad anatomy, bad hands, extra digits, deformed face",
     guidance_notes: "Dual CLIP tokenization required; supports hybrid weighting."
 };
 

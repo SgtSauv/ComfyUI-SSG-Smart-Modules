@@ -6,6 +6,7 @@
 # ==========================================================================
 
 import os
+import re
 import sys
 import json
 import copy
@@ -67,6 +68,43 @@ if "clip_vision" not in folder_paths.folder_names_and_paths:
     folder_paths.add_model_folder_path("clip_vision", os.path.join(folder_paths.models_dir, "clip_vision"))
 
 COPYCAT_INPUT_DIR = get_copycat_raw_dir(create=False)
+
+
+def _resolve_copycat_reference_path(raw_filename: Any) -> Optional[str]:
+    """
+    Sanitizes a Copycat slot reference filename (rejecting null bytes, '..',
+    path separators, and absolute paths) and verifies realpath + commonpath
+    containment inside COPYCAT_INPUT_DIR / get_copycat_raw_dir() before read.
+    """
+    if not isinstance(raw_filename, str):
+        return None
+    clean = raw_filename.strip()
+    if not clean or "\x00" in clean:
+        return None
+    if os.path.isabs(clean) or "/" in clean or "\\" in clean or ".." in clean:
+        return None
+    safe_name = os.path.basename(clean)
+    if not safe_name or safe_name != clean or safe_name in (".", ".."):
+        return None
+
+    candidate_roots: List[str] = []
+    for root in (COPYCAT_INPUT_DIR, get_copycat_raw_dir(create=False)):
+        if root and root not in candidate_roots:
+            candidate_roots.append(root)
+
+    for root in candidate_roots:
+        real_root = os.path.realpath(root)
+        real_cand = os.path.realpath(os.path.join(real_root, safe_name))
+        try:
+            norm_root = os.path.normcase(real_root)
+            norm_cand = os.path.normcase(real_cand)
+            if os.path.commonpath([norm_root, norm_cand]) != norm_root or norm_cand == norm_root:
+                continue
+        except ValueError:
+            continue
+        if os.path.isfile(real_cand):
+            return real_cand
+    return None
 
 # ------------------------------------------------------------------------------
 # SSG BUS SCHEMA REGISTRATION (V4 CLEAN PIN STANDARD)
@@ -858,23 +896,22 @@ class SSGCopycat:
             slot_mode = str(s_data.get("mode", "Full Frame" if slot_idx == 0 else "Face"))
             filename = s_data.get("filename", "")
             if not filename and s_data.get("image_path", ""):
-                filename = os.path.basename(s_data.get("image_path", ""))
+                raw_image_path = str(s_data.get("image_path", "")).strip()
+                if "\x00" not in raw_image_path and not any(
+                    p == ".." for p in re.split(r"[\\/]+", raw_image_path)
+                ):
+                    filename = os.path.basename(raw_image_path)
 
             raw_image = None
-            if filename:
-                img_path = os.path.join(COPYCAT_INPUT_DIR, filename)
-                if not os.path.exists(img_path):
-                    alt_path = os.path.join(get_copycat_raw_dir(create=False), filename)
-                    if os.path.exists(alt_path):
-                        img_path = alt_path
-                if os.path.exists(img_path):
-                    try:
-                        img_pil = Image.open(img_path)
-                        img_pil = ImageOps.exif_transpose(img_pil).convert("RGB")
-                        image_np = np.array(img_pil).astype(np.float32) / 255.0
-                        raw_image = torch.from_numpy(image_np)[None,]
-                    except Exception as e:
-                        print(f"[SSG Copycat] Failed to load reference '{filename}': {e}")
+            img_path = _resolve_copycat_reference_path(filename)
+            if img_path:
+                try:
+                    img_pil = Image.open(img_path)
+                    img_pil = ImageOps.exif_transpose(img_pil).convert("RGB")
+                    image_np = np.array(img_pil).astype(np.float32) / 255.0
+                    raw_image = torch.from_numpy(image_np)[None,]
+                except Exception as e:
+                    print(f"[SSG Copycat] Failed to load reference '{filename}': {e}")
 
             if raw_image is None:
                 continue

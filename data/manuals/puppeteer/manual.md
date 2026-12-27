@@ -3,7 +3,7 @@
 # SSG Puppeteer — User Manual
 
 
-If you are brand new to ControlNet, this guide explains everything in plain English—what Puppeteer does, how to get clean poses and hands on the first try, how to use the built-in **`SSG_Pose_Staging/`** converter, and how Puppeteer stays synced with **Lip Service**, **Mugshot**, and **Hold My Beer**.
+If you are brand new to ControlNet, this guide explains everything in plain English—what Puppeteer does, how to get clean poses and hands on the first try, how to use the built-in **`user/ssg_suite/staging/`** converter, and how Puppeteer stays synced with **Lip Service**, **Mugshot**, and **Hold My Beer**.
 
 ---
 
@@ -93,30 +93,29 @@ If a generated pose looks wrong or fingers drift:
 
 ---
 
-## Converting Your Own Maps (`SSG_Pose_Staging/` Walkthrough)
+## Converting Your Own Maps (`ComfyUI/user/ssg_suite/staging/`)
 
 > **Pose Packs Coming Soon:** Downloadable, pre-converted **pose packs** (created by **SgtSauv**) will be available for download as they are released—ready to drop straight into your Puppeteer pose library without manual staging or conversion.
 
 Standard pose, edge, lineart, and depth images downloaded from the web usually have **solid black or solid white backgrounds**. If you drop two solid-background images onto the same canvas, the top image covers the bottom character like a cardboard box. That breaks Puppeteer's regional canvas setup and prevents you from layering separate poses for multiple regional characters on the same stage.
 
-Puppeteer's built-in **Conversion** card (in the **right rail directly under Master Controls**) fixes that automatically:
+Puppeteer automatically creates a **permanent staging folder** inside **`ComfyUI/user/ssg_suite/staging/`** on install/init (containing 8 simple subfolders plus a **`README_STAGING.txt`** guide right next to `SFW/` and `NSFW/`):
+* `SFW/dwpose/`, `SFW/canny/`, `SFW/lineart/`, `SFW/depth/`
+* `NSFW/dwpose/`, `NSFW/canny/`, `NSFW/lineart/`, `NSFW/depth/`
 
-1. Click **`Create Staging Folder`**:
-   * Opens your computer's folder picker so you can choose any convenient parent folder (e.g., Desktop or Downloads).
-   * Puppeteer builds **`<your_folder>/SSG_Pose_Staging/`** containing 8 simple folders:
-     * `SFW/dwpose/`, `SFW/canny/`, `SFW/lineart/`, `SFW/depth/`
-     * `NSFW/dwpose/`, `NSFW/canny/`, `NSFW/lineart/`, `NSFW/depth/`
+1. Copy the staging path shown in the right-rail **Conversion** card (directly under Master Controls) and open **`ComfyUI/user/ssg_suite/staging/`**.
+   * External staging folders outside ComfyUI are no longer supported—all staging stays permanently inside `ComfyUI/user/ssg_suite/staging/`.
 2. Drop your raw `.png` / `.jpg` / `.webp` maps into the matching subfolder (you don't need to create category subfolders).
-3. *(Optional)* Check **`Delete after conversion finishes`** if you want Puppeteer to automatically remove the temporary **`SSG_Pose_Staging/`** folder once everything succeeds.
-   * **Safety Guarantee:** This option only ever deletes the **`SSG_Pose_Staging/`** leaf folder—**never** the parent folder you selected—and skips deletion automatically if any conversion error occurs.
-4. Click **`⚡ Convert`** *(dimmed until a staging folder is created)*:
+3. *(Optional)* Check **`Delete after conversion finishes`** if you want Puppeteer to clean up processed raw files from **`user/ssg_suite/staging/`** once everything succeeds.
+   * **Safety Guarantee:** This option only ever deletes processed image files inside `user/ssg_suite/staging/`, leaves the folder tree and `README_STAGING.txt` intact, and skips deletion automatically if any conversion error occurs.
+4. Click **`⚡ Convert`**:
    * Puppeteer automatically knows each file's rating (`SFW`/`NSFW`) and type (`dwpose`/`canny`/`lineart`/`depth`) from its folder:
      * **DWPose / Canny:** Keys near-black backgrounds cleanly to transparent alpha with soft edge feathering.
      * **LineArt:** Automatically detects black-on-white sketches, inverts lines to white, and strips the background cleanly.
      * **Depth:** Runs border-connected flood fill so dark shadows *inside* a character never get punched with holes.
    * All finished RGBA PNGs (capped safely at `1024px` max dimension) are written directly into **`ComfyUI/user/ssg_suite/poses/<SFW|NSFW>/<type>/`** and appear immediately in the Pose Library below the stage.
 
-> **Input Map Resolution Guideline (No Built-In Upscaler):** Start with raw maps in the **768px–1536px** range on the longest side. Avoid maps under **512px** — fine lines and skeleton joints can blur or break up when stretched or zoomed on the stage. Anything larger than **1024px** is automatically downscaled safely by the converter, and Puppeteer does **not** include a built-in upscaler.
+> **Honest Expectations & Manual Fallback:** Automatic conversion works best on clean, high-contrast maps with solid black/white backgrounds in the **768px–1536px** range (avoid maps under **512px**; Puppeteer does **not** include a built-in upscaler). Some source images will not convert cleanly with automatic processing at all. If a map fails, open it in an image editor (Photoshop, GIMP, Krita, Photopea, etc.) to mask, clean up, or trace it with a pure black/transparent background, then drop the PNG back into the matching staging folder (or directly into `ComfyUI/user/ssg_suite/poses/<SFW|NSFW>/<type>/` if already formatted as clean RGBA). See **`README_STAGING.txt`** inside the staging folder for a quick reference.
 
 ---
 
@@ -128,7 +127,7 @@ Puppeteer's built-in **Conversion** card (in the **right rail directly under Mas
 Puppeteer **always requires an SSG Smart Socket** (`target_socket`) — it does not wire directly into stock ComfyUI nodes with `target_socket` set to `None`. Pair Puppeteer with a Smart Socket when dropping it into a non-SSG graph:
 * **Socket Inputs:** `model` *(fallback only — lets a Puppeteer + socket pair sniff the model family in non-SSG workflows)*, `positive` *(optional)*, `negative` *(optional)*, `image_ref` *(optional, lazy)*, `mask_ref` *(optional, lazy)*, `vae` *(optional)*.
 * **Socket Outputs:** `model`, `positive`, `negative`.
-* Even standalone, the socket exposes the 3-column Studio, automatic **`[UNION]`** prioritization, ControlNet auto-download buttons, per-model ControlNet memory, the **`SSG_Pose_Staging/`** converter, lazy `image_ref` / `mask_ref` gating, manual family override (or **`Unfiltered`**), and **`A`–`E` user save banks** (up to 5 hot-swappable `.json` profiles loaded at once from unlimited saved profiles).
+* Even standalone, the socket exposes the 3-column Studio, automatic **`[UNION]`** prioritization, ControlNet auto-download buttons, per-model ControlNet memory, the permanent **`user/ssg_suite/staging/`** converter, lazy `image_ref` / `mask_ref` gating, manual family override (or **`Unfiltered`**), and **`A`–`E` user save banks** (up to 5 hot-swappable `.json` profiles loaded at once from unlimited saved profiles).
 
 ### Full SSG Workflow (Bound to `SSGSmartSocket`)
 Select your **`SSGSmartSocket`** in **`target_socket`** to sync Puppeteer across the SSG bus lane:
@@ -154,8 +153,9 @@ Select your **`SSGSmartSocket`** in **`target_socket`** to sync Puppeteer across
 * **Resetting:** Click **`↺ RESET`** in the Studio title bar to reset the active bank back to a clean Global stage and remove all spawned regional boxes across both Puppeteer and Lip Service.
 * **Saved locations & APIs:**
   * User pose library: `ComfyUI/user/ssg_suite/poses/`
+  * Permanent staging folder: `ComfyUI/user/ssg_suite/staging/` (includes `README_STAGING.txt`)
   * Saved `A`–`E` banks: `ComfyUI/user/ssg_suite/stacks/puppeteer/`
-  * Staging routes: `/ssg/puppeteer/create_staging_folder`, `/ssg/puppeteer/convert_staging_folder`
+  * Staging conversion route: `/ssg/puppeteer/convert_staging_folder`
 
 ---
 

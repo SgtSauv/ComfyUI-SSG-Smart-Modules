@@ -43,7 +43,11 @@ from .state_and_grid import (
     DEFAULT_PASS_CONFIG,
     PREVIEW_VIDEO_PASSES,
     _flush_vram,
+    _get_allowed_cache_roots,
+    _get_allowed_video_roots,
     _get_input_video_roots,
+    _is_path_within_any_root,
+    _is_path_within_root,
     _normalize_pixel_budget_tier,
     _set_live_state,
     compute_target_dimensions,
@@ -58,15 +62,31 @@ from .state_and_grid import (
 # 1. GIT-SAFE DISK CACHE LIBRARY & 4-STEP PIPELINE ORCHESTRATOR
 # ==============================================================================
 
+def _has_unsafe_path_segments(raw: str) -> bool:
+    if not raw or "\x00" in raw:
+        return True
+    return any(part == ".." for part in re.split(r"[\\/]+", raw))
+
+
 def resolve_cache_root(custom_cache_dir: Optional[str] = None) -> str:
     raw = str(custom_cache_dir or "").strip()
     if raw:
-        expanded = os.path.abspath(os.path.expanduser(raw))
-        try:
-            os.makedirs(expanded, exist_ok=True)
-            return expanded
-        except Exception as e:
-            print(f"[SSG Choreographer Warning] Invalid custom cache dir '{raw}', falling back to default: {e}")
+        if _has_unsafe_path_segments(raw):
+            print(f"[SSG Choreographer Warning] Rejected unsafe custom cache dir '{raw}', falling back to default.")
+        else:
+            expanded = os.path.realpath(os.path.abspath(os.path.expanduser(raw)))
+            allowed_roots = _get_allowed_cache_roots()
+            if _is_path_within_any_root(expanded, allowed_roots):
+                try:
+                    os.makedirs(expanded, exist_ok=True)
+                    return expanded
+                except Exception as e:
+                    print(f"[SSG Choreographer Warning] Invalid custom cache dir '{raw}', falling back to default: {e}")
+            else:
+                print(
+                    f"[SSG Choreographer Warning] Custom cache dir '{raw}' is outside allowed ComfyUI "
+                    "user/output/temp roots, falling back to default."
+                )
     default_root = get_default_cache_root()
     os.makedirs(default_root, exist_ok=True)
     return default_root
@@ -74,28 +94,39 @@ def resolve_cache_root(custom_cache_dir: Optional[str] = None) -> str:
 
 def resolve_source_video_path(source_video: str, cache_root: str) -> Tuple[Optional[str], Optional[str]]:
     """
-    Resolves `source_video` either as:
+    Resolves `source_video` safely within allowed ComfyUI input/output/cache roots either as:
       - an existing cached clip_hash folder inside `cache_root` -> (None, clip_hash)
-      - a local video file path (absolute, relative, or inside ComfyUI/input) -> (abs_path, None)
+      - a jailed local video file path inside input/, output/, or cache_root -> (abs_path, None)
     """
     raw = str(source_video or "").strip().strip('"').strip("'")
     if not raw or raw.lower() in ("none", "select clip", ""):
         return None, None
+    if _has_unsafe_path_segments(raw):
+        return None, None
 
+    real_cache_root = os.path.realpath(cache_root) if cache_root else os.path.realpath(get_default_cache_root())
     safe_clip = os.path.basename(raw)
-    if safe_clip == raw and ".." not in raw and "/" not in raw and "\\" not in raw:
-        cand_dir = os.path.join(cache_root, safe_clip)
-        if os.path.isfile(os.path.join(cand_dir, "metadata.json")):
+    if safe_clip == raw and ".." not in raw and "/" not in raw and "\\" not in raw and "\x00" not in raw:
+        cand_dir = os.path.realpath(os.path.join(real_cache_root, safe_clip))
+        if (
+            _is_path_within_root(real_cache_root, cand_dir)
+            and os.path.normcase(cand_dir) != os.path.normcase(real_cache_root)
+            and os.path.isfile(os.path.join(cand_dir, "metadata.json"))
+        ):
             return None, safe_clip
 
-    expanded = os.path.expanduser(raw)
-    if os.path.isfile(expanded):
-        return os.path.abspath(expanded), None
+    allowed_roots = _get_allowed_video_roots(real_cache_root)
 
-    for root in _get_input_video_roots():
-        cand = os.path.join(root, raw)
-        if os.path.isfile(cand):
-            return os.path.abspath(cand), None
+    if os.path.isabs(raw):
+        cand_real = os.path.realpath(os.path.expanduser(raw))
+        if _is_path_within_any_root(cand_real, allowed_roots) and os.path.isfile(cand_real):
+            return cand_real, None
+        return None, None
+
+    for root in allowed_roots:
+        cand_real = os.path.realpath(os.path.join(root, raw))
+        if _is_path_within_root(root, cand_real) and os.path.isfile(cand_real):
+            return cand_real, None
 
     return None, None
 
@@ -165,7 +196,6 @@ def list_cached_clips(custom_cache_dir: Optional[str] = None) -> List[Dict[str, 
             clips.append({
                 "clip_hash": entry,
                 "name": str(meta.get("source_name") or entry),
-                "source_path": str(meta.get("source_path") or ""),
                 "architecture": str(meta.get("architecture") or "wan_22"),
                 "architecture_name": str(meta.get("architecture_name") or meta.get("architecture") or "Wan 2.2"),
                 "width": tw,
@@ -198,14 +228,11 @@ def list_cached_clips(custom_cache_dir: Optional[str] = None) -> List[Dict[str, 
 def delete_cached_clip(clip_hash: str, custom_cache_dir: Optional[str] = None) -> Tuple[bool, str]:
     cache_root = resolve_cache_root(custom_cache_dir)
     clean_id = str(clip_hash or "").strip()
-    if not clean_id or "/" in clean_id or "\\" in clean_id or ".." in clean_id:
+    if not clean_id or "\x00" in clean_id or "/" in clean_id or "\\" in clean_id or ".." in clean_id:
         return False, "Invalid clip_hash"
     root_real = os.path.realpath(cache_root)
     target_real = os.path.realpath(os.path.join(root_real, clean_id))
-    try:
-        if os.path.commonpath([root_real, target_real]) != root_real or target_real == root_real:
-            return False, "Unsafe cache path"
-    except ValueError:
+    if not _is_path_within_root(root_real, target_real) or os.path.normcase(target_real) == os.path.normcase(root_real):
         return False, "Unsafe cache path"
     if not os.path.isdir(target_real):
         return False, f"Clip '{clean_id}' not found"
@@ -624,7 +651,6 @@ def extract_and_cache_clip(
     now_ts = time.time()
     meta_payload = {
         "clip_hash": clip_hash, "source_name": source_name,
-        "source_path": os.path.abspath(video_path),
         "architecture": arch_key, "architecture_name": str(grid_spec.get("display_name", arch_key)),
         "width": int(target_w), "height": int(target_h),
         "src_width": int(scan["src_w"]), "src_height": int(scan["src_h"]),

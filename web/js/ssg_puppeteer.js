@@ -412,7 +412,6 @@ import {
                 o.properties.bank_slots = this.properties.bank_slots;
                 o.properties.banks = this.properties.bank_slots;
                 o.properties.pose_lib_show_nsfw = Boolean(this.properties.pose_lib_show_nsfw);
-                o.properties.staging_parent_dir = String(this.properties.staging_parent_dir || "");
                 o.properties.delete_staging_after_convert = Boolean(this.properties.delete_staging_after_convert);
             };
 
@@ -1000,6 +999,7 @@ import {
                     poseModalities: [],
                     poseCategories: [],
                     userPosesDir: "",
+                    stagingDir: "",
                     activeTier: "all",
                     activeModality: "all",
                     activeFilter: "all",
@@ -1055,6 +1055,9 @@ import {
                             modalCtx.poseCategories = Array.isArray(data.categories) ? data.categories : [];
                             if (typeof data.user_poses_dir === "string" && data.user_poses_dir) {
                                 modalCtx.userPosesDir = data.user_poses_dir;
+                            }
+                            if (typeof data.staging_dir === "string" && data.staging_dir) {
+                                modalCtx.stagingDir = data.staging_dir;
                             }
                         }
                     } catch (_) {}

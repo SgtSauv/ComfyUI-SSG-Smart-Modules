@@ -22,6 +22,11 @@ import {
     getVariantMismatchAdvisory
 } from "../ssg_bus.js";
 import { buildCategoryBadgeHtml } from "./ssg_lora_classifier.js";
+import {
+    applySavedOverrideToSlot,
+    buildRegionalCapNoticeBanner,
+    persistSlotWeightOverride
+} from "./ssg_lora_cap_ui.js";
 
 const AW_TEXT_MUTED = "#94A3B8";
 const AW_AMBER_WARNING = "#F59E0B";
@@ -753,6 +758,13 @@ export function openQuickHud(anchorEvent, slot, hostNode = null) {
 }
 
 export function renderLoraOverviewTab(core, container) {
+    const capBanner = buildRegionalCapNoticeBanner(core, {
+        onRefresh: () => core.renderActiveTabContent()
+    });
+    if (capBanner) {
+        container.appendChild(capBanner);
+    }
+
     const card = document.createElement("div");
     card.className = "ssg-deck-card";
 
@@ -801,12 +813,14 @@ export function renderLoraOverviewTab(core, container) {
 
     archSelect.addEventListener("change", (e) => {
         core.state.arch_override = e.target.value;
+        core.rebalanceRegionalWeights?.();
         core.commitState();
         if (typeof core._updateModalArchBadge === "function") {
             core._updateModalArchBadge();
         }
         if (core.node.rebuildDomRows) core.node.rebuildDomRows();
         if (core.node.recalculateSize) core.node.recalculateSize();
+        core.renderActiveTabContent();
     });
     archRow.appendChild(archSelect);
     card.appendChild(archRow);
@@ -1012,6 +1026,9 @@ export function resetSlotMetadataAndTriggers(slot, stackType = "global") {
     slot._classificationSynced = false;
     slot._manualWeight = false;
     slot.manual_weight = false;
+    slot._hasSavedWeightOverride = false;
+    slot.has_saved_weight_override = false;
+    slot._autoRegionalCapWeight = false;
     slot.recommended_weight = null;
     slot.creator_weight_raw = null;
     slot.recommended_weight_clamped = false;
@@ -1064,7 +1081,9 @@ export function applyLoraMetadataToSlot(slot, meta, tierFallback = "Local Disk",
         : null;
     slot.recommended_weight_clamped = Boolean(meta.recommended_weight_clamped);
     slot.recommended_weight_source = meta.recommended_weight_source || null;
-    if (options?.applyRecommendedWeight && recW !== null && !isManualWeight) {
+    slot.hash = meta.hash || slot.hash || null;
+    const appliedSavedOverride = applySavedOverrideToSlot(slot, meta.user_weight_override || null);
+    if (!appliedSavedOverride && options?.applyRecommendedWeight && recW !== null && !isManualWeight) {
         slot.model_weight = recW;
         slot.str = recW;
         slot.clip_weight = recW;
@@ -1136,7 +1155,7 @@ export function applyLoraMetadataToSlot(slot, meta, tierFallback = "Local Disk",
     slot.carousel_previews = Array.isArray(meta.carousel_previews) ? [...meta.carousel_previews] : [];
     slot.civitai_id = meta.civitai_id || null;
     slot.civitai_version_id = meta.civitai_version_id || null;
-    slot.hash = meta.hash || null;
+    slot.hash = meta.hash || slot.hash || null;
     slot.raw_json = meta.raw_json || null;
 }
 
@@ -1285,6 +1304,15 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         }
     }
 
+    if (isRegional) {
+        const capBanner = buildRegionalCapNoticeBanner(core, {
+            onRefresh: () => core.renderActiveTabContent()
+        });
+        if (capBanner) {
+            container.appendChild(capBanner);
+        }
+    }
+
     const card = document.createElement("div");
     card.className = "ssg-deck-card";
 
@@ -1383,15 +1411,25 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
     mVal.className = "ssg-deck-slider-val";
     mVal.textContent = Number(currentModelVal).toFixed(2);
 
+    const persistIfRegionalChar = () => {
+        if (isRegional && isCharacterLoraSlot(slot)) {
+            persistSlotWeightOverride(slot);
+        }
+    };
+
     mSlider.addEventListener("input", () => {
         const val = parseFloat(mSlider.value);
         slot.model_weight = val;
         slot.str = val;
         slot._manualWeight = true;
         slot.manual_weight = true;
+        slot._autoRegionalCapWeight = false;
         mVal.textContent = val.toFixed(2);
         core.commitState();
         if (core.node.rebuildDomRows) core.node.rebuildDomRows();
+    });
+    mSlider.addEventListener("change", () => {
+        persistIfRegionalChar();
     });
 
     attachInlineNumericEditor(mVal, mSlider, (val) => {
@@ -1399,6 +1437,8 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         slot.str = val;
         slot._manualWeight = true;
         slot.manual_weight = true;
+        slot._autoRegionalCapWeight = false;
+        persistIfRegionalChar();
         core.commitState();
         if (core.node.rebuildDomRows) core.node.rebuildDomRows();
     });
@@ -1432,9 +1472,13 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         slot.clip = val;
         slot._manualWeight = true;
         slot.manual_weight = true;
+        slot._autoRegionalCapWeight = false;
         cVal.textContent = val.toFixed(2);
         core.commitState();
         if (core.node.rebuildDomRows) core.node.rebuildDomRows();
+    });
+    cSlider.addEventListener("change", () => {
+        persistIfRegionalChar();
     });
 
     attachInlineNumericEditor(cVal, cSlider, (val) => {
@@ -1442,6 +1486,8 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         slot.clip = val;
         slot._manualWeight = true;
         slot.manual_weight = true;
+        slot._autoRegionalCapWeight = false;
+        persistIfRegionalChar();
         core.commitState();
         if (core.node.rebuildDomRows) core.node.rebuildDomRows();
     });
@@ -1452,6 +1498,31 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
     strGrid.appendChild(cRow);
 
     card.appendChild(strGrid);
+
+    if (isRegional && isCharacterLoraSlot(slot) && (slot._hasSavedWeightOverride || slot.has_saved_weight_override)) {
+        const ovBar = document.createElement("div");
+        ovBar.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:5px 9px; border-radius:4px; background:rgba(56, 189, 248, 0.08); border:1px solid rgba(56, 189, 248, 0.30); color:#94A3B8; font-size:10px;";
+        ovBar.innerHTML = `<span>Saved per-hash weight override active (bypasses automatic UNet/SDXL cap).</span>`;
+        const resetOvBtn = document.createElement("button");
+        resetOvBtn.type = "button";
+        resetOvBtn.className = "ssg-deck-chip";
+        resetOvBtn.style.cssText = "padding:2px 7px; font-size:10px;";
+        resetOvBtn.textContent = "Reset to Auto";
+        resetOvBtn.addEventListener("click", async () => {
+            await persistSlotWeightOverride(slot, { clear: true });
+            slot._manualWeight = false;
+            slot.manual_weight = false;
+            slot._hasSavedWeightOverride = false;
+            slot.has_saved_weight_override = false;
+            slot._autoRegionalCapWeight = true;
+            core.rebalanceRegionalWeights?.(slot);
+            core.commitState();
+            if (core.node.rebuildDomRows) core.node.rebuildDomRows();
+            core.renderActiveTabContent();
+        });
+        ovBar.appendChild(resetOvBtn);
+        card.appendChild(ovBar);
+    }
 
     const classRow = document.createElement("div");
     classRow.className = "ssg-deck-row";
@@ -2291,9 +2362,16 @@ export function serializeLoraBusSlot(slot, applyMaster, masterStr, defaultClassi
         id: slot.id,
         name: cleanStem,
         file: slot.name,
+        hash: slot.hash || null,
         enabled: slot.enabled !== false,
         model_weight: effectiveM,
         clip_weight: effectiveC,
+        manual_weight: Boolean(slot._manualWeight || slot.manual_weight),
+        has_saved_weight_override: Boolean(slot._hasSavedWeightOverride || slot.has_saved_weight_override),
+        weight_locked: Boolean(slot.weight_locked),
+        user_locked: Boolean(slot.user_locked),
+        lock_weight: Boolean(slot.lock_weight),
+        cap_override: Boolean(slot.cap_override),
         primary_anchor: slot.primary_anchor || null,
         physical_descriptors: phys,
         core_physical_triggers: phys.core,

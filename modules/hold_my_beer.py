@@ -30,6 +30,10 @@ from ssg_model_matrix import (
     get_model_family_spec,
     get_sampling_defaults,
 )
+from ssg_lora_cap import (
+    cap_regional_lora_weights,
+    count_active_regional_loras,
+)
 from ssg_prompt_core import (
     SSG_BACKEND_BUS,
     create_feathered_mask,
@@ -441,6 +445,7 @@ class SSGHoldMyBeer:
         global_env_bleed_floor=0.40,
         regional_end_percent=0.65,
         return_meta=False,
+        model_family=None,
     ):
         return compose_spatial_conditioning(
             base_pos=base_pos,
@@ -459,6 +464,7 @@ class SSGHoldMyBeer:
             global_env_bleed_floor=global_env_bleed_floor,
             regional_end_percent=regional_end_percent,
             return_meta=return_meta,
+            model_family=model_family,
         )
 
 
@@ -1350,6 +1356,15 @@ class SSGHoldMyBeer:
                     lora_filename = lora_payload.get("file") or lora_payload.get("name")
                     m_weight = float(lora_payload.get("model_weight", 1.0))
                     c_weight = float(lora_payload.get("clip_weight", 1.0))
+                    _reg_lora_cnt = count_active_regional_loras(regional_lora_map) or count_active_regional_loras(_init_reg_stack)
+                    m_weight, c_weight, _ = cap_regional_lora_weights(
+                        m_weight,
+                        c_weight,
+                        _reg_lora_cnt,
+                        entry=lora_payload,
+                        name=str(lora_filename or ""),
+                        model_family=family_key,
+                    )
                     lora_path = find_actual_lora_path(lora_filename)
                     if lora_path and os.path.exists(lora_path):
                         lora_sd = None
@@ -1551,6 +1566,7 @@ class SSGHoldMyBeer:
                         regional_lora_map=regional_lora_map,
                         set_area_to_bounds=bool(deck_cfg.get("set_area_to_bounds", False)),
                         return_meta=True,
+                        model_family=family_key,
                     )
                     active_pos_conditioning = self._apply_embedded_guidance(active_pos_conditioning, exec_emb_guidance)
                     if incoming_ref_latents:

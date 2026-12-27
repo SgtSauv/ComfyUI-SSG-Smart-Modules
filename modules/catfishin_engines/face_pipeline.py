@@ -58,6 +58,91 @@ except ImportError:
 
 from .detectors import save_catfishin_memory
 
+FACE_WIDE_CAST_THRESHOLD = 3
+FACE_WIDE_HEIGHT_RATIO_THRESHOLD = 0.12
+FACE_WIDE_AREA_RATIO_THRESHOLD = 0.010
+
+
+def _resolve_scene_cast_count(effective_telemetry=None, regional_boxes=None, detected_faces_count: int = 0) -> int:
+    counts = [
+        int(detected_faces_count or 0),
+        len(regional_boxes) if isinstance(regional_boxes, (list, tuple)) else 0,
+    ]
+    if isinstance(effective_telemetry, dict):
+        try:
+            counts.append(int(effective_telemetry.get("box_count") or 0))
+        except (TypeError, ValueError):
+            pass
+        raw_cs = str(effective_telemetry.get("cast_size") or "").strip()
+        if raw_cs.isdigit():
+            counts.append(int(raw_cs))
+    return max(1, max(counts))
+
+
+def resolve_effective_face_denoise(
+    base_denoise: float,
+    *,
+    spec=None,
+    cast_count: int = 1,
+    face_bbox=None,
+    img_w: int = 0,
+    img_h: int = 0,
+    parsed_salon_cfg=None,
+):
+    """
+    Resolves effective face pass denoise:
+    - Keeps `base_denoise` (`face_denoise` baseline) for 1-2 character close-up/medium shots.
+    - Automatically steps up to `spec.face_denoise_wide` when `cast_count >= 3` OR the detected
+      face bounding box height (<12% canvas height) or area (<1.0% canvas area) is small.
+    - Never overrides an explicitly locked manual denoise.
+    Returns `(effective_denoise, stepped_up, reason_str)`.
+    """
+    eff = float(base_denoise)
+    wide_val = getattr(spec, "face_denoise_wide", None) if spec is not None else None
+    if wide_val is None:
+        return eff, False, ""
+    try:
+        wide_f = float(wide_val)
+    except (TypeError, ValueError):
+        return eff, False, ""
+    if wide_f <= eff + 1e-4:
+        return eff, False, ""
+
+    cfg = parsed_salon_cfg if isinstance(parsed_salon_cfg, dict) else {}
+    if bool(cfg.get("face_denoise_manual", False)) or bool(cfg.get("face_denoise_locked", False)):
+        return eff, False, "manual_lock"
+    if cfg.get("face_denoise_manual") is None:
+        spec_base = float(getattr(spec, "face_denoise", 0.22) or 0.22) if spec is not None else 0.22
+        near_matrix_base = abs(eff - spec_base) <= 0.025
+        near_factory_base = abs(eff - 0.22) <= 0.005
+        if not (near_matrix_base or near_factory_base):
+            return eff, False, "implicit_manual_override"
+
+    reasons = []
+    try:
+        cast_n = int(cast_count or 1)
+    except (TypeError, ValueError):
+        cast_n = 1
+    if cast_n >= FACE_WIDE_CAST_THRESHOLD:
+        reasons.append(f"cast_count={cast_n}")
+
+    if face_bbox is not None and img_w > 0 and img_h > 0:
+        try:
+            bx1, by1, bx2, by2 = face_bbox[:4]
+            bw = max(0.0, float(bx2) - float(bx1))
+            bh = max(0.0, float(by2) - float(by1))
+            h_ratio = bh / float(img_h)
+            area_ratio = (bw * bh) / float(img_w * img_h)
+            if h_ratio < FACE_WIDE_HEIGHT_RATIO_THRESHOLD or area_ratio < FACE_WIDE_AREA_RATIO_THRESHOLD:
+                reasons.append(f"small_face(h={h_ratio * 100:.1f}%,area={area_ratio * 100:.2f}%)")
+        except Exception:
+            pass
+
+    if not reasons:
+        return eff, False, ""
+
+    return max(eff, wide_f), True, "+".join(reasons)
+
 def run_dit_head_refiner_if_needed(
     node,
     canvas,
@@ -79,6 +164,10 @@ def run_dit_head_refiner_if_needed(
     compiled_positive,
     neg_str,
     is_tag_dialect_global,
+    eff_denoise=None,
+    parsed_salon_cfg=None,
+    face_denoise_stats=None,
+    detected_faces=None,
     bus_backend=None,
 ):
     """Runs the standalone DiT Head+Hair Refiner pass once per image when eligible."""
@@ -96,14 +185,50 @@ def run_dit_head_refiner_if_needed(
         )
     ):
         try:
+            _spec = dit_ctx.get("spec")
+            scene_cast_count = _resolve_scene_cast_count(
+                effective_telemetry=effective_telemetry,
+                regional_boxes=regional_boxes,
+                detected_faces_count=len(detected_faces) if detected_faces else 0,
+            )
+            base_denoise = (
+                float(eff_denoise)
+                if eff_denoise is not None
+                else float(getattr(_spec, "face_denoise", 0.22) or 0.22)
+            )
+            bbox_candidates = [fb for fb in (detected_faces or []) if fb is not None] or [None]
+            dit_eff_denoise = base_denoise
+            wide_stepped = False
+            wide_reason = ""
+            for fb in bbox_candidates:
+                cand_eff, cand_stepped, cand_reason = resolve_effective_face_denoise(
+                    base_denoise,
+                    spec=_spec,
+                    cast_count=scene_cast_count,
+                    face_bbox=fb,
+                    img_w=w,
+                    img_h=h,
+                    parsed_salon_cfg=parsed_salon_cfg,
+                )
+                if cand_stepped and (not wide_stepped or cand_eff > dit_eff_denoise):
+                    dit_eff_denoise = cand_eff
+                    wide_stepped = True
+                    wide_reason = cand_reason
+                elif not wide_stepped and cand_reason and not wide_reason:
+                    wide_reason = cand_reason
+
+            is_manual_lock = wide_reason in ("manual_lock", "implicit_manual_override")
+            denoise_override = dit_eff_denoise if (wide_stepped or is_manual_lock) else None
+
             enc_samples = vae.encode(canvas[:, :, :, :3])
             href = refine_dit_multi_cast_heads(
                 samples=enc_samples, model=model, clip=clip, vae=vae,
-                sorted_boxes=regional_boxes, family_key=dit_ctx.get("family_key"), spec=dit_ctx.get("spec"),
+                sorted_boxes=regional_boxes, family_key=dit_ctx.get("family_key"), spec=_spec,
                 seed=exec_seed + b, steps=steps_int, cfg=cfg_scalar,
                 sampler_name=sampler_name, scheduler=scheduler,
                 global_positive=str((effective_telemetry.get("positive_prompt") if isinstance(effective_telemetry, dict) else "") or compiled_positive or ""),
                 global_negative=neg_str, is_booru=is_tag_dialect_global,
+                denoise_override=denoise_override,
                 unified_slots=effective_telemetry.get("unified_slots") if isinstance(effective_telemetry, dict) else None,
                 regional_lora_map=effective_telemetry.get("regional_lora_map") if isinstance(effective_telemetry, dict) else None,
                 embedded_guidance=float(dit_ctx.get("emb_guidance", 0.0) or 0.0),
@@ -118,6 +243,21 @@ def run_dit_head_refiner_if_needed(
                 batch_dit_head_refined = True
                 dit_head_refiner_ran_here = True
                 dit_head_refiner_count += int(href.get("refined_count", 0))
+                if wide_stepped:
+                    print(
+                        f"[SSG Catfishin'] Auto face_denoise_wide step-up "
+                        f"(DiT head refiner, {wide_reason}): "
+                        f"{base_denoise:.2f} -> {dit_eff_denoise:.2f}"
+                    )
+                if isinstance(face_denoise_stats, dict):
+                    face_denoise_stats.setdefault("effective_denoises", []).append(round(float(dit_eff_denoise), 4))
+                    face_denoise_stats["cast_count"] = scene_cast_count
+                    face_denoise_stats["wide_step_up_applied"] = bool(wide_stepped)
+                    face_denoise_stats["wide_step_up_reason"] = wide_reason
+                    if wide_stepped:
+                        face_denoise_stats["stepped_up"] = True
+                        if wide_reason and wide_reason not in face_denoise_stats.setdefault("reasons", []):
+                            face_denoise_stats["reasons"].append(wide_reason)
                 _bus.setdefault(lane, {}).setdefault("sampling", {})["dit_head_refiner_completed"] = True
             del enc_samples, href
             mm.soft_empty_cache()
@@ -163,11 +303,40 @@ def run_face_crop_loop(
     scheduler,
     exec_seed,
     executed_face_prompts,
+    face_denoise_stats=None,
 ):
     """Executes the 7-tier hierarchical prompt compilation and isolated crop inpainting loop for detected faces."""
+    scene_cast_count = _resolve_scene_cast_count(
+        effective_telemetry=effective_telemetry,
+        regional_boxes=regional_boxes,
+        detected_faces_count=len(faces_for_crop_loop),
+    )
+    _active_spec = dit_ctx.get("spec") if isinstance(dit_ctx, dict) else None
     for face_idx, (bx1, by1, bx2, by2) in enumerate(faces_for_crop_loop):
         bw = bx2 - bx1
         bh = by2 - by1
+        face_eff_denoise, wide_stepped, wide_reason = resolve_effective_face_denoise(
+            eff_denoise,
+            spec=_active_spec,
+            cast_count=scene_cast_count,
+            face_bbox=(bx1, by1, bx2, by2),
+            img_w=w,
+            img_h=h,
+            parsed_salon_cfg=parsed_salon_cfg,
+        )
+        if wide_stepped:
+            print(
+                f"[SSG Catfishin'] Auto face_denoise_wide step-up "
+                f"(face {face_idx + 1}/{len(faces_for_crop_loop)}, {wide_reason}): "
+                f"{eff_denoise:.2f} -> {face_eff_denoise:.2f}"
+            )
+        if isinstance(face_denoise_stats, dict):
+            face_denoise_stats.setdefault("effective_denoises", []).append(round(float(face_eff_denoise), 4))
+            face_denoise_stats["cast_count"] = scene_cast_count
+            if wide_stepped:
+                face_denoise_stats["stepped_up"] = True
+                if wide_reason and wide_reason not in face_denoise_stats.setdefault("reasons", []):
+                    face_denoise_stats["reasons"].append(wide_reason)
         cx, cy = (bx1 + bx2) // 2, (by1 + by2) // 2
         norm_cx = cx / max(1, w)
         norm_cy = cy / max(1, h)
@@ -521,7 +690,7 @@ def run_face_crop_loop(
             positive=positive_cond,
             negative=negative_cond,
             latent=latent_dict,
-            denoise=eff_denoise,
+            denoise=face_eff_denoise,
             width=guide_size,
             height=guide_size,
             compression=int(_spec_comp or 16),
@@ -702,6 +871,9 @@ def publish_detailer_telemetry_and_defaults(
     extremity_cfg,
     detailer_counts,
     detailer_loras,
+    effective_denoise=None,
+    wide_step_up_applied=False,
+    wide_step_up_reason="",
     bus_backend=None,
     update_bus_lane_fn=None,
     prompt_server=None,
@@ -736,6 +908,7 @@ def publish_detailer_telemetry_and_defaults(
         model_name=dit_ctx.get("model_name", ""),
         auto_arch_route=bool(parsed_salon_cfg.get("face_auto_arch_route", False)) or (str(yolo_model or "").strip().upper() == "AUTO"),
     )
+    reported_denoise = float(effective_denoise) if effective_denoise is not None else float(denoise_scalar)
     detailer_summary = {
         "enabled": True,
         "face_enabled": bool(face_enabled),
@@ -747,7 +920,11 @@ def publish_detailer_telemetry_and_defaults(
         "bbox_crop_factor": float(bbox_crop_factor),
         "bbox_dilation": int(bbox_dilation),
         "feather": int(feather),
-        "denoise": float(denoise_scalar),
+        "denoise": reported_denoise,
+        "base_denoise": float(denoise_scalar),
+        "effective_denoise": reported_denoise,
+        "face_denoise_wide_applied": bool(wide_step_up_applied),
+        "face_denoise_wide_reason": str(wide_step_up_reason or ""),
         "steps": int(steps_int),
         "cfg": float(cfg_scalar),
         "sampler_name": str(sampler_name),

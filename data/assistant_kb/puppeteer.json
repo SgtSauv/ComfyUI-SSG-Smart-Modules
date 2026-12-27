@@ -59,7 +59,8 @@
       "lineart",
       "1024",
       "staging folder",
-      "ssg_pose_staging",
+      "user/ssg_suite/staging",
+      "readme_staging",
       "ratio-lock",
       "char mask",
       "image_ref",
@@ -74,7 +75,7 @@
     "checks": [
       "Check target_socket: None runs Standalone (manual model/positive/negative/image_ref/mask_ref/vae pins); binding SSGSmartSocket syncs boxes, depth planes (FG/MG/BG), and aspect ratio two-way with Lip Service.",
       "Confirm Hold My Beer is not in INGEST mode if you expect Puppeteer Char Mask mode to control Mugshot's mask.",
-      "Check raw pose map dimensions before running SSG_Pose_Staging/ conversion."
+      "Check raw pose map dimensions before running conversion from ComfyUI/user/ssg_suite/staging/ (see README_STAGING.txt inside for manual fallback tips)."
     ],
     "recommended_settings": {
       "raw_input_resolution": "768px-1536px on the longest side. Avoid maps under 512px.",
@@ -82,6 +83,7 @@
       "ref_mode": "Ratio-Lock crops full-frame to nearest Model Matrix bucket; Char Mask pulls an isolated person cutout from Mugshot onto #000000 black."
     },
     "gotchas": [
+      "Puppeteer staging is permanently jailed to ComfyUI/user/ssg_suite/staging/ — external staging folders are no longer supported.",
       "Puppeteer has NO built-in upscaler — maps under 512px stay low-res and can blur or break skeleton joints.",
       "LineArt conversion automatically detects and inverts black-on-white sketches to white-on-black; Depth uses border-connected flood fill so dark interior shadows are preserved.",
       "image_ref and mask_ref are lazy-evaluated: Mugshot is only pulled when at least one enabled, unmuted layer slot uses image_ref.",

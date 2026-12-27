@@ -531,3 +531,89 @@ def _get_input_video_roots() -> List[str]:
         if p not in roots:
             roots.append(p)
     return roots
+
+
+def _is_path_within_root(root_dir: str, candidate_path: str) -> bool:
+    if not root_dir or not candidate_path:
+        return False
+    if "\x00" in root_dir or "\x00" in candidate_path:
+        return False
+    try:
+        norm_root = os.path.normcase(os.path.realpath(root_dir))
+        norm_cand = os.path.normcase(os.path.realpath(candidate_path))
+        return os.path.commonpath([norm_root, norm_cand]) == norm_root
+    except (ValueError, OSError):
+        return False
+
+
+def _is_path_within_any_root(candidate_path: str, roots: List[str]) -> bool:
+    return any(_is_path_within_root(root, candidate_path) for root in roots if root)
+
+
+def _dedupe_roots(candidates: List[str]) -> List[str]:
+    roots: List[str] = []
+    seen = set()
+    for path in candidates:
+        if not path:
+            continue
+        real = os.path.realpath(path)
+        key = os.path.normcase(real)
+        if key not in seen:
+            seen.add(key)
+            roots.append(real)
+    return roots
+
+
+def _get_allowed_cache_roots() -> List[str]:
+    """
+    Returns allowed ComfyUI roots for Choreographer cache directories:
+    ComfyUI user/, output/, and temp/.
+    """
+    candidates: List[str] = []
+    try:
+        ssg_user = get_user_ssg_dir()
+        if ssg_user:
+            candidates.append(ssg_user)
+            parent_user = os.path.dirname(os.path.abspath(ssg_user))
+            if parent_user:
+                candidates.append(parent_user)
+    except Exception:
+        pass
+    if folder_paths is not None:
+        for fn_name in ("get_user_directory", "get_output_directory", "get_temp_directory"):
+            fn = getattr(folder_paths, fn_name, None)
+            if callable(fn):
+                try:
+                    d = fn()
+                    if d:
+                        candidates.append(d)
+                except Exception:
+                    pass
+    comfy_base = os.path.abspath(os.path.join(_SUITE_ROOT, "..", ".."))
+    for sub in ("user", "output", "temp"):
+        candidates.append(os.path.join(comfy_base, sub))
+    return _dedupe_roots(candidates)
+
+
+def _get_allowed_video_roots(cache_root: Optional[str] = None) -> List[str]:
+    """
+    Returns allowed roots for Choreographer source video lookups and preview serving:
+    ComfyUI input/ roots, ComfyUI output/, and the active/default jailed cache root.
+    """
+    candidates: List[str] = list(_get_input_video_roots())
+    if folder_paths is not None and hasattr(folder_paths, "get_output_directory"):
+        try:
+            out_dir = folder_paths.get_output_directory()
+            if out_dir:
+                candidates.append(out_dir)
+        except Exception:
+            pass
+    default_out = os.path.abspath(os.path.join(_SUITE_ROOT, "..", "..", "output"))
+    candidates.append(default_out)
+    if cache_root:
+        candidates.append(cache_root)
+    try:
+        candidates.append(get_default_cache_root())
+    except Exception:
+        pass
+    return _dedupe_roots(candidates)

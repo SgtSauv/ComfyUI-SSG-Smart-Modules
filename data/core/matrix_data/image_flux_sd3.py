@@ -39,6 +39,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.25,
             denoise_masked=0.72,
             face_denoise=0.20,
+            face_denoise_wide=0.38,
             face_feather=24,
             face_cfg=1.0,
             ipadapter_spec=IPAdapterSpec(
@@ -218,6 +219,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.25,
             denoise_masked=0.72,
             face_denoise=0.20,
+            face_denoise_wide=0.38,
             face_feather=24,
             face_cfg=1.0,
             ipadapter_spec=IPAdapterSpec(supported=False),
@@ -350,6 +352,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.25,
             denoise_masked=0.72,
             face_denoise=0.20,
+            face_denoise_wide=0.38,
             face_feather=24,
             face_cfg=1.0,
             ipadapter_spec=IPAdapterSpec(supported=False),
@@ -401,6 +404,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.25,
             denoise_masked=0.72,
             face_denoise=0.20,
+            face_denoise_wide=0.40,
             face_feather=24,
             face_cfg=3.0,
             ipadapter_spec=IPAdapterSpec(supported=False),
@@ -495,6 +499,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.24,
             denoise_masked=0.68,
             face_denoise=0.20,
+            face_denoise_wide=0.38,
             face_feather=24,
             face_cfg=3.2,
             ipadapter_spec=IPAdapterSpec(
@@ -620,6 +625,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.25,
             denoise_masked=0.65,
             face_denoise=0.20,
+            face_denoise_wide=0.38,
             face_feather=24,
             face_cfg=3.2,
             ipadapter_spec=IPAdapterSpec(supported=False),
@@ -715,6 +721,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.28,
             denoise_masked=0.72,
             face_denoise=0.20,
+            face_denoise_wide=0.38,
             face_feather=24,
             face_cfg=3.5,
             ipadapter_spec=IPAdapterSpec(
@@ -824,6 +831,7 @@ def build_flux_sd3_families(ModelFamilySpec, IPAdapterSpec, ControlNetSpec) -> D
             denoise_unmasked=0.28,
             denoise_masked=0.70,
             face_denoise=0.20,
+            face_denoise_wide=0.38,
             face_feather=24,
             face_cfg=3.5,
             ipadapter_spec=IPAdapterSpec(

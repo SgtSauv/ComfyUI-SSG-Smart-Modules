@@ -154,7 +154,7 @@ def run_detailer_pass(
     h, w = canvas.shape[1], canvas.shape[2]
     img_np = canvas[0].cpu().numpy()
     img_bgr = (img_np * 255).astype(np.uint8)[:, :, ::-1]
-    detect_conf = 0.35 if pass_type == "eyes" else 0.30
+    detect_conf = 0.40 if pass_type == "eyes" else 0.38
 
     detections = []
     results = None

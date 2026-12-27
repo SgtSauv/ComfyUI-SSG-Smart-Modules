@@ -1141,7 +1141,11 @@ function renderDetailersTab(ctx) {
         });
         card.querySelector("#ext_face_denoise").addEventListener("input", (e) => {
             const v = parseFloat(e.target.value);
-            if (Number.isFinite(v)) setWidgetVal("denoise", Math.max(0.05, Math.min(1.0, v)));
+            if (Number.isFinite(v)) {
+                state.face_denoise_manual = true;
+                commitCatfishinStateToNode(node, state);
+                setWidgetVal("denoise", Math.max(0.05, Math.min(1.0, v)));
+            }
         });
         card.querySelector("#ext_face_crop").addEventListener("input", (e) => {
             const v = parseFloat(e.target.value);

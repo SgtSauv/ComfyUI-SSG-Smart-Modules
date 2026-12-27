@@ -647,6 +647,11 @@ function configureFaceDetailerChassis(node) {
                 w.callback = function () {
                     if (origCb) origCb.apply(this, arguments);
                     if (!node._programmaticSolverSet) {
+                        if (wName === "denoise") {
+                            const st = getNormalizedState(node);
+                            st.face_denoise_manual = true;
+                            commitCatfishinStateToNode(node, st);
+                        }
                         node.saveCatfishinMemory();
                         broadcastCatfishinTelemetry(node);
                     }
@@ -724,6 +729,9 @@ function configureFaceDetailerChassis(node) {
                 setW("denoise", resolvedFaceDenoise);
                 setW("sampler_name", spec.baseline_sampler || "euler");
                 setW("scheduler", spec.baseline_scheduler || "normal");
+                const st = getNormalizedState(node);
+                st.face_denoise_manual = false;
+                commitCatfishinStateToNode(node, st);
                 if (!node._ssgUserEditedFeather) {
                     const prevHydrating = node._ssgHydratingDefaults;
                     node._ssgHydratingDefaults = true;
@@ -747,6 +755,13 @@ function configureFaceDetailerChassis(node) {
                             if (mem.denoise !== undefined) setW("denoise", mem.denoise);
                             if (mem.sampler_name) setW("sampler_name", mem.sampler_name);
                             if (mem.scheduler) setW("scheduler", mem.scheduler);
+                            const st = getNormalizedState(node);
+                            const baseFaceD = Number(spec.face_denoise ?? 0.22);
+                            st.face_denoise_manual = (
+                                mem.denoise !== undefined &&
+                                Math.abs(Number(mem.denoise) - baseFaceD) > 0.025
+                            );
+                            commitCatfishinStateToNode(node, st);
                             node._programmaticSolverSet = false;
                             broadcastCatfishinTelemetry(node);
                             node.setDirtyCanvas(true, true);

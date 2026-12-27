@@ -593,22 +593,6 @@ function openSaveDeck(node) {
     routeTitle.style.margin = "0";
     routeTitle.textContent = "Destination & Routing";
     routeHead.appendChild(routeTitle);
-    const openFolderBtn = document.createElement("button");
-    openFolderBtn.className = "ssg-card-action-btn";
-    openFolderBtn.innerHTML = `<span>📂</span><span>Open Output Folder</span>`;
-    openFolderBtn.title = "Open active target subfolder in OS File Explorer";
-    openFolderBtn.addEventListener("click", async () => {
-        try {
-            await api.fetchApi("/ssg/open_output_folder", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ subfolder: state.subfolder || "" })
-            });
-        } catch (e) {
-            console.warn("[SSG Money Shot] Error opening folder:", e);
-        }
-    });
-    routeHead.appendChild(openFolderBtn);
     routeCard.appendChild(routeHead);
     let activeInputTarget = "subfolder";
     const subContainer = document.createElement("div");

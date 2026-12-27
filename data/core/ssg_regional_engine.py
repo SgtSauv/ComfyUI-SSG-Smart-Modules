@@ -51,6 +51,10 @@ from ssg_prompt_core import (
     derive_footprint_from_anchor_xy,
     encode_text_safe,
 )
+from ssg_lora_cap import (
+    cap_regional_lora_weights,
+    count_active_regional_loras,
+)
 
 AW_BLUE = "\033[38;2;0;225;255m"
 AW_RESET = "\033[0m"
@@ -1082,13 +1086,27 @@ def _build_normalized_box_masks(
 # 3. BUCKETS 1-3: NATIVE SINGLE-PASS UNET REGIONAL + COMFY.HOOKS LORA ISOLATION
 # ==========================================================================
 
-def _load_box_lora_hook(box_id: int, lora_payload, cond_area_mode: str = "default"):
+def _load_box_lora_hook(
+    box_id: int,
+    lora_payload,
+    cond_area_mode: str = "default",
+    regional_lora_count: int = 1,
+    model_family: str = None,
+):
     """Loads a box's Character LoRA and wraps it in a native comfy.hooks HookGroup."""
     if not isinstance(lora_payload, dict):
         return None, None, 0.0, 0.0, None
     lora_filename = lora_payload.get("file") or lora_payload.get("name")
     m_weight = float(lora_payload.get("model_weight", 1.0))
     c_weight = float(lora_payload.get("clip_weight", 1.0))
+    m_weight, c_weight, _ = cap_regional_lora_weights(
+        m_weight,
+        c_weight,
+        regional_lora_count,
+        entry=lora_payload,
+        name=str(lora_filename or ""),
+        model_family=model_family,
+    )
     if abs(m_weight) <= 1e-6 and abs(c_weight) <= 1e-6:
         return None, None, 0.0, 0.0, lora_filename
     lora_path = find_actual_lora_path(lora_filename)
@@ -1181,6 +1199,7 @@ def compose_unet_spatial_conditioning(
     regional_end_percent: float = 0.65,
     include_early_cast_anchor: bool = True,
     strip_single_count_on_multicast: bool = True,
+    model_family: str = None,
 ):
     """Single-pass ComfyUI regional CONDITIONING + native comfy.hooks LoRA isolation (Buckets 1-3)."""
     eff_end_pct = max(0.05, min(1.0, float(regional_end_percent if regional_end_percent is not None else 0.65)))
@@ -1327,6 +1346,18 @@ def compose_unet_spatial_conditioning(
         hook_meta["early_cast_anchor_active"] = True
         hook_meta["early_cast_anchor_strength"] = early_anchor_strength
 
+    _active_reg_lora_count = count_active_regional_loras(
+        [s.get("lora_payload") for s in active_box_specs if isinstance(s.get("lora_payload"), dict)]
+    )
+
+    _eff_hook_family = model_family or (
+        telemetry.get("family_key")
+        or telemetry.get("model_family")
+        or telemetry.get("target_model")
+        if isinstance(telemetry, dict)
+        else None
+    )
+
     for spec_i in active_box_specs:
         box_id, clean_box_text = spec_i["box_id"], spec_i["prompt"]
         if clean_box_text and reg_style_suffix and reg_style_suffix.lower() not in clean_box_text.lower():
@@ -1334,7 +1365,13 @@ def compose_unet_spatial_conditioning(
         else:
             regional_text = clean_box_text or reg_style_suffix
         box_hook_group, lora_sd, m_weight, c_weight, lora_fn = (
-            _load_box_lora_hook(box_id, spec_i.get("lora_payload"), cond_area_mode)
+            _load_box_lora_hook(
+                box_id,
+                spec_i.get("lora_payload"),
+                cond_area_mode,
+                regional_lora_count=_active_reg_lora_count,
+                model_family=_eff_hook_family,
+            )
             if attach_lora_hooks else (None, None, 0.0, 0.0, None)
         )
         if box_hook_group is not None:

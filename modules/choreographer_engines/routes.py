@@ -24,8 +24,11 @@ from .state_and_grid import (
     PREVIEW_VIDEO_PASSES,
     PromptServer,
     VIDEO_FILE_EXTS,
+    _get_allowed_video_roots,
     _get_input_video_roots,
     _get_live_state,
+    _is_path_within_any_root,
+    _is_path_within_root,
     compute_vram_budget,
     get_default_cache_root,
     list_video_architectures,
@@ -52,65 +55,44 @@ def _resolve_source_preview_path(
     """
     Safely resolves the REAL source video path for /ssg/choreographer/source_preview.
     Returns (abs_file_path, http_status_if_none).
+    Strictly jailed to ComfyUI input/, output/, and the jailed cache root.
     Never returns DWPose/Depth/Canny/LineArt passes.
     """
     clean_path = str(raw_path or "").strip()
     clean_clip = str(clip_hash or "").strip()
+    cache_root = resolve_cache_root(custom_cache_dir)
+    allowed_roots = _get_allowed_video_roots(cache_root)
 
     if clean_path:
         if _is_unsafe_path_token(clean_path):
             return None, 400
-        # 1. Check ComfyUI input roots safely
-        for root in _get_input_video_roots():
-            root_real = os.path.realpath(root)
-            cand_real = os.path.realpath(os.path.join(root_real, clean_path))
-            try:
-                if os.path.commonpath([root_real, cand_real]) == root_real:
+        if os.path.isabs(clean_path):
+            cand_real = os.path.realpath(os.path.expanduser(clean_path))
+            if _is_path_within_any_root(cand_real, allowed_roots):
+                if os.path.isfile(cand_real) and cand_real.lower().endswith(VIDEO_FILE_EXTS):
+                    return cand_real, 200
+            elif not clean_clip:
+                return None, 403
+        else:
+            for root in allowed_roots:
+                root_real = os.path.realpath(root)
+                cand_real = os.path.realpath(os.path.join(root_real, clean_path))
+                if _is_path_within_root(root_real, cand_real):
                     if os.path.isfile(cand_real) and cand_real.lower().endswith(VIDEO_FILE_EXTS):
                         return cand_real, 200
-            except ValueError:
-                pass
-        # 2. Check explicit absolute local video file
-        expanded = os.path.abspath(os.path.expanduser(clean_path))
-        if (
-            os.path.isabs(clean_path)
-            and os.path.isfile(expanded)
-            and expanded.lower().endswith(VIDEO_FILE_EXTS)
-        ):
-            return os.path.realpath(expanded), 200
 
     if clean_clip:
         if "/" in clean_clip or "\\" in clean_clip or ".." in clean_clip or "\x00" in clean_clip:
             return None, 400
-        cache_root = resolve_cache_root(custom_cache_dir)
         root_real = os.path.realpath(cache_root)
         clip_real = os.path.realpath(os.path.join(root_real, clean_clip))
-        try:
-            if os.path.commonpath([root_real, clip_real]) != root_real or clip_real == root_real:
-                return None, 400
-        except ValueError:
+        if not _is_path_within_root(root_real, clip_real) or os.path.normcase(clip_real) == os.path.normcase(root_real):
             return None, 400
         if os.path.isdir(clip_real):
-            # Prefer the original source file recorded in metadata.json
-            meta_path = os.path.join(clip_real, "metadata.json")
-            if os.path.isfile(meta_path):
-                try:
-                    with open(meta_path, "r", encoding="utf-8") as f:
-                        meta = json.load(f)
-                    orig = str((meta or {}).get("source_path") or "").strip()
-                    if (
-                        orig
-                        and not _is_unsafe_path_token(orig)
-                        and os.path.isfile(orig)
-                        and orig.lower().endswith(VIDEO_FILE_EXTS)
-                    ):
-                        return os.path.realpath(orig), 200
-                except Exception:
-                    pass
-            # Fallback to cached full_source.mp4 or chunk_01_source.mp4
+            # Serve cached full_source.mp4 or chunk_01_source.mp4 inside the jailed clip dir
             for fallback_name in ("full_source.mp4", "chunk_01_source.mp4"):
-                fb_path = os.path.join(clip_real, fallback_name)
-                if os.path.isfile(fb_path):
+                fb_path = os.path.realpath(os.path.join(clip_real, fallback_name))
+                if _is_path_within_root(clip_real, fb_path) and os.path.isfile(fb_path):
                     return fb_path, 200
 
     return None, 404
@@ -123,14 +105,17 @@ def _resolve_preview_mp4_path(
     custom_cache_dir: Optional[str] = None,
 ) -> Optional[str]:
     clean_clip = str(clip_hash or "").strip()
+    cache_root = resolve_cache_root(custom_cache_dir)
     if clean_clip.lower() == "live":
-        live_p = str(_get_live_state().get("live_preview_path") or "")
+        live_p = str(_get_live_state().get("live_preview_path") or "").strip()
         low_p = live_p.lower()
-        if low_p.endswith("_face_mask.mp4") or low_p.endswith("_person_mask.mp4"):
+        if not live_p or "\x00" in live_p or low_p.endswith("_face_mask.mp4") or low_p.endswith("_person_mask.mp4"):
             return None
-        return live_p if (live_p and os.path.isfile(live_p)) else None
+        live_real = os.path.realpath(live_p)
+        allowed_roots = _get_allowed_video_roots(cache_root)
+        return live_real if (_is_path_within_any_root(live_real, allowed_roots) and os.path.isfile(live_real)) else None
 
-    if not clean_clip or "/" in clean_clip or "\\" in clean_clip or ".." in clean_clip:
+    if not clean_clip or "\x00" in clean_clip or "/" in clean_clip or "\\" in clean_clip or ".." in clean_clip:
         return None
 
     clean_pass = str(pass_name or "source").strip().lower()
@@ -141,30 +126,26 @@ def _resolve_preview_mp4_path(
     elif clean_pass not in PREVIEW_VIDEO_PASSES:
         return None
 
-    cache_root = resolve_cache_root(custom_cache_dir)
     root_real = os.path.realpath(cache_root)
     clip_real = os.path.realpath(os.path.join(root_real, clean_clip))
-    try:
-        if os.path.commonpath([root_real, clip_real]) != root_real:
-            return None
-    except ValueError:
+    if not _is_path_within_root(root_real, clip_real) or os.path.normcase(clip_real) == os.path.normcase(root_real):
         return None
     if not os.path.isdir(clip_real):
         return None
 
     c_idx = max(1, int(chunk_idx or 1))
-    cand = os.path.join(clip_real, f"chunk_{c_idx:02d}_{clean_pass}.mp4")
-    if os.path.isfile(cand):
+    cand = os.path.realpath(os.path.join(clip_real, f"chunk_{c_idx:02d}_{clean_pass}.mp4"))
+    if _is_path_within_root(clip_real, cand) and os.path.isfile(cand):
         return cand
     if clean_pass == "source":
-        full_src = os.path.join(clip_real, "full_source.mp4")
-        if os.path.isfile(full_src):
+        full_src = os.path.realpath(os.path.join(clip_real, "full_source.mp4"))
+        if _is_path_within_root(clip_real, full_src) and os.path.isfile(full_src):
             return full_src
 
     # Fallback: first available video pass for requested chunk (never masks)
     for fallback_p in PREVIEW_VIDEO_PASSES:
-        alt = os.path.join(clip_real, f"chunk_{c_idx:02d}_{fallback_p}.mp4")
-        if os.path.isfile(alt):
+        alt = os.path.realpath(os.path.join(clip_real, f"chunk_{c_idx:02d}_{fallback_p}.mp4"))
+        if _is_path_within_root(clip_real, alt) and os.path.isfile(alt):
             return alt
     return None
 
@@ -253,7 +234,12 @@ def register_choreographer_routes() -> bool:
             clip_hash=clip_hash, raw_path=raw_path, custom_cache_dir=custom_dir
         )
         if not video_path:
-            msg = "Invalid source preview path" if status_code == 400 else "Source video not found"
+            if status_code == 400:
+                msg = "Invalid source preview path"
+            elif status_code == 403:
+                msg = "Source preview path outside allowed directories"
+            else:
+                msg = "Source video not found"
             return web.Response(status=status_code, text=msg)
         ext = os.path.splitext(video_path)[1].lower()
         mime_map = {

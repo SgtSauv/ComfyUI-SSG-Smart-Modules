@@ -14,6 +14,11 @@ import {
     openSearchableLoraMenu
 } from "./ssg_lora_classifier.js";
 import { openQuickHud, cloneLoraSlotSnapshot } from "./ssg_lora_inspector.js";
+import {
+    buildRegionalHeaderCapPill,
+    isRegionalCharacterSlot,
+    persistSlotWeightOverride
+} from "./ssg_lora_cap_ui.js";
 
 const AW_FAULT_RED = "#FF3333";
 const AW_TEXT_MUTED = "#94A3B8";
@@ -856,6 +861,7 @@ export function setupNumericPillDrag(pillEl, key, rowIdx, nodeRef, stackType) {
                 slot[key] = newVal;
                 slot._manualWeight = true;
                 slot.manual_weight = true;
+                slot._autoRegionalCapWeight = false;
                 if (key === "str") slot.model_weight = newVal;
                 if (key === "clip") slot.clip_weight = newVal;
                 nodeRef.loraCore.commitState();
@@ -867,7 +873,11 @@ export function setupNumericPillDrag(pillEl, key, rowIdx, nodeRef, stackType) {
             pillEl.removeEventListener("pointermove", onMove);
             pillEl.removeEventListener("pointerup", onUp);
 
-            if (!moved) {
+            if (moved) {
+                if (stackType === "regional" && isRegionalCharacterSlot(slot)) {
+                    persistSlotWeightOverride(slot);
+                }
+            } else {
                 const currentVal = slot[key] !== undefined ? slot[key] : (key === "str" ? slot.model_weight : 1.0);
                 openElevatedPromptDialog({
                     title: `Set ${key.toUpperCase()} Weight`,
@@ -882,8 +892,12 @@ export function setupNumericPillDrag(pillEl, key, rowIdx, nodeRef, stackType) {
                             slot[key] = clamped;
                             slot._manualWeight = true;
                             slot.manual_weight = true;
+                            slot._autoRegionalCapWeight = false;
                             if (key === "str") slot.model_weight = clamped;
                             if (key === "clip") slot.clip_weight = clamped;
+                            if (stackType === "regional" && isRegionalCharacterSlot(slot)) {
+                                persistSlotWeightOverride(slot);
+                            }
                             pillEl.textContent = clamped.toFixed(2);
                             pillEl.innerText = clamped.toFixed(2);
                             void pillEl.offsetHeight;
@@ -922,8 +936,12 @@ export function setupNumericPillDrag(pillEl, key, rowIdx, nodeRef, stackType) {
         slot[key] = newVal;
         slot._manualWeight = true;
         slot.manual_weight = true;
+        slot._autoRegionalCapWeight = false;
         if (key === "str") slot.model_weight = newVal;
         if (key === "clip") slot.clip_weight = newVal;
+        if (stackType === "regional" && isRegionalCharacterSlot(slot)) {
+            persistSlotWeightOverride(slot);
+        }
         pillEl.textContent = newVal.toFixed(2);
         pillEl.innerText = newVal.toFixed(2);
         nodeRef.loraCore.commitState();
@@ -1218,11 +1236,19 @@ export function buildLoraStackSection(node, stackType, isWired, isWarning, isDim
     }
     header.appendChild(badge);
 
+    const activeArchForCols = node.loraCore?.resolveActiveArchitecture() || "unfiltered";
+    const lorasForHeader = node.loraCore?.getLorasByStackType(stackType) || [];
+    if (stackType === "regional") {
+        const capPill = buildRegionalHeaderCapPill(node, activeArchForCols, lorasForHeader);
+        if (capPill) {
+            header.appendChild(capPill);
+        }
+    }
+
     const spacer = document.createElement("div");
     spacer.className = "ssg-dom-spacer";
     header.appendChild(spacer);
 
-    const activeArchForCols = node.loraCore?.resolveActiveArchitecture() || "unfiltered";
     const activeSpecForCols = activeArchForCols === "unfiltered" ? null : getTaxonomySpec(activeArchForCols);
     const activeLoraKeyForCols = (activeSpecForCols?.target_lora_key || activeArchForCols || "").toLowerCase();
     const isLtxMultiModal = stackType !== "detailer"
@@ -1296,7 +1322,16 @@ export function buildLoraStackSection(node, stackType, isWired, isWarning, isDim
             slot.enabled = !slot.enabled;
             dot.className = `ssg-dom-mute-dot ${slot.name === "None" ? "ssg-dot-empty" : (slot.enabled ? "ssg-dot-active" : "")}`;
             rowEl.classList.toggle("ssg-row-disabled", !slot.enabled);
+            if (stackType === "regional") {
+                node.loraCore?.rebalanceRegionalWeights?.();
+            }
             node.loraCore.commitState();
+            if (stackType === "regional" && typeof node.rebuildDomRows === "function") {
+                node.rebuildDomRows();
+            }
+            if (stackType === "regional" && node.loraCore?.modalElement?.isConnected) {
+                node.loraCore.renderActiveTabContent();
+            }
         });
         rowEl.appendChild(mute);
 

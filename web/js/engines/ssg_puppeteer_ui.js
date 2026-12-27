@@ -1086,21 +1086,11 @@ export function renderPoseLibrary(ctx) {
     renderThumbGrid();
 }
 
-export async function runStagingCreate(savedParentDir) {
-    const resp = await fetch("/ssg/puppeteer/create_staging_folder", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ initial_dir: savedParentDir || "" })
-    });
-    return { ok: resp.ok, data: await resp.json() };
-}
-
-export async function runStagingConvert(node, savedParentDir) {
+export async function runStagingConvert(node) {
     const resp = await fetch("/ssg/puppeteer/convert_staging_folder", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            parent_dir: savedParentDir,
             delete_after: Boolean(node.properties?.delete_staging_after_convert)
         })
     });
@@ -1112,47 +1102,53 @@ export function renderConversionCard(ctx) {
     convCard.className = "ssg-pup-rail-card";
     convCard.innerHTML = `<div class="ssg-pup-rail-header"><span>Conversion</span></div>`;
     ctx.node.properties = ctx.node.properties || {};
-    const savedParentDir = String(ctx.node.properties.staging_parent_dir || "").trim();
-    const savedStagingPath = savedParentDir ? `${savedParentDir.replace(/[\\/]+$/, "")}/SSG_Pose_Staging` : "";
+    const stagingPath = String(ctx.stagingDir || "").trim() || "ComfyUI/user/ssg_suite/staging";
 
-    const createBtn = document.createElement("button");
-    createBtn.type = "button";
-    createBtn.className = "ssg-pup-btn";
-    createBtn.textContent = "Create Staging Folder";
-    createBtn.title = "Pick a parent directory to build SSG_Pose_Staging/ with SFW & NSFW -> dwpose, canny, lineart, depth";
-    createBtn.style.cssText += "width:100%; padding:4px 6px;";
-    createBtn.onclick = async () => {
-        createBtn.disabled = true; createBtn.textContent = "Selecting Folder...";
+    const pathWrap = document.createElement("div");
+    pathWrap.style.cssText = "display:flex; flex-direction:column; gap:3px;";
+    const pathHead = document.createElement("div");
+    pathHead.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:4px; font-family:monospace; font-size:9px; color:#94A3B8;";
+    pathHead.textContent = "Staging Folder:";
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "ssg-pup-btn";
+    copyBtn.textContent = "Copy Path";
+    copyBtn.style.cssText += "padding:1px 5px; font-size:8px;";
+    copyBtn.onclick = async () => {
         try {
-            const { ok, data } = await runStagingCreate(savedParentDir);
-            if (ok && data?.status === "success" && data.parent_dir) {
-                ctx.node.properties.staging_parent_dir = data.parent_dir;
-                ctx.batchConvertStatus = `Ready: ${data.staging_dir}`;
-                ctx.node.onEngineStateSync();
-            } else if (data?.status !== "cancelled") {
-                ctx.batchConvertStatus = `Error: ${data?.error || "Could not create staging folder"}`;
-            }
-        } catch (err) { ctx.batchConvertStatus = `Error: ${err?.message || err}`; }
-        finally { ctx.renderRightRail(); }
+            await navigator.clipboard.writeText(stagingPath);
+            copyBtn.textContent = "Copied ✓";
+        } catch (_) {}
     };
+    pathHead.appendChild(copyBtn);
+
+    const pathText = document.createElement("div");
+    pathText.title = stagingPath;
+    pathText.style.cssText = "font-family:monospace; font-size:9px; color:#CBD5E1; background:#090C10; border:1px solid #1E293B; border-radius:3px; padding:4px 5px; word-break:break-all; user-select:text; cursor:text; line-height:1.3;";
+    pathText.textContent = stagingPath;
+    pathWrap.append(pathHead, pathText);
+
+    const hintLine = document.createElement("div");
+    hintLine.style.cssText = "font-family:monospace; font-size:8px; color:#64748B; line-height:1.3;";
+    hintLine.textContent = "Drop raw maps into SFW/NSFW -> dwpose, canny, lineart, depth (see README_STAGING.txt inside).";
 
     const convBtn = document.createElement("button");
     convBtn.type = "button";
     convBtn.className = "ssg-pup-btn";
     convBtn.textContent = "⚡ Convert";
-    convBtn.disabled = !savedParentDir;
-    convBtn.title = savedParentDir
-        ? `Scan ${savedStagingPath}, convert maps to RGBA PNG, and save to ComfyUI/user/ssg_suite/poses/`
-        : "Create a staging folder first to enable conversion";
-    convBtn.style.cssText += `width:100%; padding:4px 6px; border-color:${savedParentDir ? AW_BLUE : "#334155"}; color:${savedParentDir ? AW_BLUE : "#64748B"}; background:${savedParentDir ? "rgba(0,225,255,0.12)" : "#111827"}; opacity:${savedParentDir ? "1" : "0.45"}; cursor:${savedParentDir ? "pointer" : "not-allowed"};`;
+    convBtn.title = `Scan ${stagingPath}, convert maps to RGBA PNG, and save to ComfyUI/user/ssg_suite/poses/`;
+    convBtn.style.cssText += `width:100%; padding:4px 6px; border-color:${AW_BLUE}; color:${AW_BLUE}; background:rgba(0,225,255,0.12); cursor:pointer;`;
     convBtn.onclick = async () => {
-        if (!savedParentDir) return;
         convBtn.disabled = true; convBtn.textContent = "Converting...";
         try {
-            const { ok, data } = await runStagingConvert(ctx.node, savedParentDir);
+            const { ok, data } = await runStagingConvert(ctx.node);
             if (ok && data?.status === "success") {
-                ctx.batchConvertStatus = `Converted ${Number(data.processed || 0)}${data.errors ? ` · ${data.errors} err` : ""}${data.deleted_staging ? " · staging deleted" : ""}`;
-                if (data.deleted_staging) ctx.node.properties.staging_parent_dir = "";
+                if (typeof data.staging_dir === "string" && data.staging_dir) {
+                    ctx.stagingDir = data.staging_dir;
+                }
+                const cleanedCnt = Number(data.deleted_files || 0);
+                const errCnt = Number(data.errors || 0);
+                ctx.batchConvertStatus = `Converted ${Number(data.processed || 0)}${errCnt ? ` · ${errCnt} err` : ""}${cleanedCnt ? ` · ${cleanedCnt} cleaned` : ""}`;
                 await ctx.fetchPoseAssets(); ctx.renderPoseLibrary(); ctx.node.onEngineStateSync();
             } else {
                 ctx.batchConvertStatus = `Error: ${data?.error || "Conversion failed"}`;
@@ -1169,11 +1165,7 @@ export function renderConversionCard(ctx) {
     delCb.onchange = () => { ctx.node.properties.delete_staging_after_convert = delCb.checked; ctx.node.onEngineStateSync(); };
     delRow.append(delCb, document.createTextNode("Delete after conversion finishes"));
 
-    const pathLine = document.createElement("div");
-    pathLine.title = savedStagingPath || "No staging folder selected";
-    pathLine.style.cssText = "font-family:monospace; font-size:9px; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;";
-    pathLine.textContent = savedStagingPath || "No staging folder selected";
-    convCard.append(createBtn, convBtn, delRow, pathLine);
+    convCard.append(pathWrap, hintLine, convBtn, delRow);
     if (ctx.batchConvertStatus) {
         const sEl = document.createElement("div");
         sEl.style.cssText = `font-family:monospace; font-size:9px; color:${ctx.batchConvertStatus.startsWith("Error:") ? "#F87171" : AW_EMERALD}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;`;

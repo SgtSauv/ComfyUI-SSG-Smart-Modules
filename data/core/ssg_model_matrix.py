@@ -64,8 +64,10 @@ class ModelFamilySpec:
     ipadapter_spec: IPAdapterSpec
     controlnet_spec: ControlNetSpec
     face_denoise: float = 0.22
+    face_denoise_wide: Optional[float] = None
     face_feather: int = 24
     face_cfg: Optional[float] = None
+    default_negative: str = ""
     spatial_compression: int = 8
     flowmatch_shift: Optional[float] = None
     embedded_guidance: Optional[float] = None
@@ -208,8 +210,10 @@ def get_all_specs_dict() -> Dict[str, Dict[str, Any]]:
         spec_dict["controlnet_recommended_mode"] = spec.controlnet_spec.recommended_mode
         spec_dict["controlnet_guidance_hint"] = spec.controlnet_spec.guidance_hint
         spec_dict["face_denoise"] = float(spec.face_denoise)
+        spec_dict["face_denoise_wide"] = None if spec.face_denoise_wide is None else float(spec.face_denoise_wide)
         spec_dict["face_feather"] = int(spec.face_feather)
         spec_dict["face_cfg"] = _resolve_face_cfg(spec)
+        spec_dict["default_negative"] = str(getattr(spec, "default_negative", "") or "")
         spec_dict["flowmatch_shift"] = spec.flowmatch_shift
         spec_dict["embedded_guidance"] = spec.embedded_guidance
         spec_dict["sampling_patcher"] = spec.sampling_patcher
@@ -308,8 +312,10 @@ def get_sampling_defaults(family_key: str, is_regional: bool = False) -> Dict[st
         "denoise_unmasked": spec.denoise_unmasked,
         "denoise_masked": spec.denoise_masked,
         "face_denoise": float(spec.face_denoise),
+        "face_denoise_wide": None if spec.face_denoise_wide is None else float(spec.face_denoise_wide),
         "face_feather": int(spec.face_feather),
         "face_cfg": _resolve_face_cfg(spec),
+        "default_negative": str(getattr(spec, "default_negative", "") or ""),
         "flowmatch_shift": spec.flowmatch_shift,
         "embedded_guidance": spec.embedded_guidance,
         "sampling_patcher": spec.sampling_patcher,
@@ -366,7 +372,7 @@ def get_sampling_defaults(family_key: str, is_regional: bool = False) -> Dict[st
             defaults["flowmatch_shift"] = None if reg_ov["shift"] is None else float(reg_ov["shift"])
         if "embedded_guidance" in reg_ov:
             defaults["embedded_guidance"] = None if reg_ov["embedded_guidance"] is None else float(reg_ov["embedded_guidance"])
-        for num_key in ("denoise", "denoise_unmasked", "denoise_masked", "regional_denoise", "face_denoise"):
+        for num_key in ("denoise", "denoise_unmasked", "denoise_masked", "regional_denoise", "face_denoise", "face_denoise_wide"):
             if reg_ov.get(num_key) is not None:
                 defaults[num_key] = float(reg_ov[num_key])
         for int_key in ("width", "height", "max_pixel_budget"):

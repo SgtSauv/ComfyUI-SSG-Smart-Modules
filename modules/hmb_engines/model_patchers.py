@@ -626,6 +626,7 @@ def compose_spatial_conditioning(
     global_env_bleed_floor=0.40,
     regional_end_percent=0.65,
     return_meta=False,
+    model_family=None,
 ):
     composite_pos, hook_meta = compose_unet_spatial_conditioning(
         base_pos=base_pos,
@@ -643,6 +644,7 @@ def compose_spatial_conditioning(
         set_area_to_bounds=set_area_to_bounds,
         global_env_bleed_floor=global_env_bleed_floor,
         regional_end_percent=regional_end_percent,
+        model_family=model_family,
     )
     if return_meta:
         return composite_pos, hook_meta

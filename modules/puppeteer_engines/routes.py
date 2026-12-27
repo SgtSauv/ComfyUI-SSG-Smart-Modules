@@ -18,6 +18,7 @@ from .library import (
     _list_pose_assets,
     _resolve_controlnet_path,
     _resolve_pose_path,
+    ensure_staging_folder_structure,
     ensure_user_pose_folder_structure,
     folder_paths,
     get_or_render_pose_thumbnail_bytes,
@@ -32,8 +33,7 @@ from .image_processing import (
 )
 from .staging import (
     convert_staging_to_user_poses,
-    create_staging_folder_tree,
-    pick_parent_directory_dialog,
+    validate_permanent_staging_dir,
 )
 from .controlnet_catalog import (
     _download_file_atomic,
@@ -52,6 +52,7 @@ _PUPPETEER_ROUTES_REGISTERED = False
 
 async def _handle_puppeteer_poses(request):
     user_poses_dir = ensure_user_pose_folder_structure()
+    staging_dir = ensure_staging_folder_structure()
     all_poses = _list_pose_assets()
     q = request.query.get("q", "").strip()
     filtered_poses = search_pose_assets(all_poses, q) if q else all_poses
@@ -63,6 +64,7 @@ async def _handle_puppeteer_poses(request):
         "categories": _build_pose_categories(all_poses),
         "total": len(all_poses),
         "user_poses_dir": user_poses_dir,
+        "staging_dir": staging_dir,
         "user_pose_subfolders": [
             f"{t}/{m}" for t in USER_POSE_TIERS for m in USER_POSE_MODALITIES
         ],
@@ -256,44 +258,33 @@ async def _handle_puppeteer_download_controlnet(request):
             status=502,
         )
 
-async def _handle_puppeteer_create_staging_folder(request):
-    try:
-        parent_dir = ""
-        initial_dir = None
-        if request.can_read_body:
-            try:
-                body = await request.json()
-                if isinstance(body, dict):
-                    parent_dir = str(body.get("parent_dir") or "").strip()
-                    initial_dir = str(body.get("initial_dir") or "").strip() or None
-            except Exception:
-                pass
-        if not parent_dir:
-            loop = asyncio.get_running_loop()
-            chosen = await loop.run_in_executor(None, pick_parent_directory_dialog, initial_dir)
-            if not chosen:
-                return web.json_response({"status": "cancelled"})
-            parent_dir = chosen
-        res = create_staging_folder_tree(parent_dir)
-        status_code = 200 if res.get("status") == "success" else 400
-        return web.json_response(res, status=status_code)
-    except Exception as e:
-        return web.json_response({"status": "error", "error": str(e)}, status=500)
-
 async def _handle_puppeteer_convert_staging_folder(request):
     try:
-        body = await request.json() if request.can_read_body else {}
-        parent_dir = str((body or {}).get("parent_dir") or "").strip()
-        delete_after = bool((body or {}).get("delete_after", False))
-        if not parent_dir:
-            return web.json_response({"status": "error", "error": "No staging parent directory specified."}, status=400)
+        body = {}
+        if request.can_read_body:
+            try:
+                parsed = await request.json()
+                if isinstance(parsed, dict):
+                    body = parsed
+            except Exception:
+                body = {}
+        delete_after = bool(body.get("delete_after", False))
+        supplied_path = ""
+        for key in ("parent_dir", "staging_dir", "path"):
+            val = body.get(key)
+            if val is not None and str(val).strip():
+                supplied_path = str(val).strip()
+                break
+        jailed_staging, err, err_status = validate_permanent_staging_dir(supplied_path or None)
+        if err or not jailed_staging:
+            return web.json_response({"status": "error", "error": err or "Invalid staging directory."}, status=err_status)
         res = convert_staging_to_user_poses(
-            parent_dir=parent_dir,
+            parent_dir=supplied_path or None,
             delete_after=delete_after,
             max_dim=1024,
             autocrop=False,
         )
-        status_code = 200 if res.get("status") == "success" else 400
+        status_code = 200 if res.get("status") == "success" else int(res.get("http_status", 400))
         return web.json_response(res, status=status_code)
     except Exception as e:
         return web.json_response({"status": "error", "error": str(e)}, status=500)
@@ -311,7 +302,6 @@ def register_puppeteer_routes() -> bool:
         _pup_routes.add_get("/ssg/puppeteer/asset", _handle_puppeteer_asset)
         _pup_routes.add_post("/ssg/puppeteer/upload_pose", _handle_puppeteer_upload_pose)
         _pup_routes.add_post("/ssg/puppeteer/batch_convert_user_folders", _handle_puppeteer_batch_convert_user_folders)
-        _pup_routes.add_post("/ssg/puppeteer/create_staging_folder", _handle_puppeteer_create_staging_folder)
         _pup_routes.add_post("/ssg/puppeteer/convert_staging_folder", _handle_puppeteer_convert_staging_folder)
         _pup_routes.add_get("/ssg/puppeteer/scan_controlnets", _handle_puppeteer_scan_controlnets)
         _pup_routes.add_post("/ssg/puppeteer/controlnet_memory/save", _handle_puppeteer_save_controlnet_memory)

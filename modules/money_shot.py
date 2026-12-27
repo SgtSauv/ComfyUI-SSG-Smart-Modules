@@ -11,7 +11,6 @@ import gc
 import copy
 import time
 import json
-import subprocess
 from datetime import datetime
 import numpy as np
 from PIL import Image
@@ -133,33 +132,7 @@ SSG_BUS_SCHEMA = {
 }
 
 # ==========================================================================
-# 2. DIRECTORY EXPLORER ROUTE REGISTRATION
-# ==========================================================================
-
-@PromptServer.instance.routes.post("/ssg/open_output_folder")
-async def open_output_folder_endpoint(request):
-    try:
-        body = await request.json()
-        subfolder = body.get("subfolder", "").strip().strip('"').strip("'")
-        output_dir = folder_paths.get_output_directory()
-        target_dir = os.path.normpath(os.path.join(output_dir, subfolder))
-
-        if not os.path.exists(target_dir):
-            os.makedirs(target_dir, exist_ok=True)
-
-        if os.name == "nt":
-            os.startfile(target_dir)
-        elif os.uname().sysname == "Darwin":
-            subprocess.Popen(["open", target_dir])
-        else:
-            subprocess.Popen(["xdg-open", target_dir])
-
-        return web.json_response({"status": "ok", "path": target_dir})
-    except Exception as e:
-        return web.json_response({"status": "error", "message": str(e)}, status=500)
-
-# ==========================================================================
-# 3. STANDALONE MODULE EXECUTION CONTROLLER
+# 2. STANDALONE MODULE EXECUTION CONTROLLER
 # ==========================================================================
 
 class SSGMoneyShot:
@@ -814,10 +787,14 @@ class SSGMoneyShot:
             )
 
             c_denoise = (
-                catfish_telem.get("denoise") or
-                (catfish_node_inputs.get("denoise") if catfish_node_inputs else None) or
-                0.25
+                catfish_telem.get("effective_denoise")
+                or catfish_telem.get("denoise")
+                or (catfish_node_inputs.get("denoise") if catfish_node_inputs else None)
+                or 0.25
             )
+            c_base_denoise = catfish_telem.get("base_denoise")
+            c_wide_applied = bool(catfish_telem.get("face_denoise_wide_applied", False))
+            c_wide_reason = str(catfish_telem.get("face_denoise_wide_reason") or "").strip()
             c_steps = (
                 catfish_telem.get("steps") or
                 (catfish_node_inputs.get("steps") if catfish_node_inputs else None) or
@@ -839,10 +816,16 @@ class SSGMoneyShot:
                 "simple"
             )
 
+            denoise_display = f"{float(c_denoise):.2f}" if isinstance(c_denoise, (int, float)) else str(c_denoise)
+            if c_wide_applied:
+                base_part = f" from {float(c_base_denoise):.2f}" if isinstance(c_base_denoise, (int, float)) else ""
+                reason_part = f"; {c_wide_reason}" if c_wide_reason else ""
+                denoise_display = f"{denoise_display} (wide auto-step-up{base_part}{reason_part})"
+
             report.append(f" Detector: {detector_name}")
             report.append(f" Traversal: {max_faces} faces ({face_order})")
             report.append(f" Geometry: Guide: {guide_sz}px | Crop: {crop_fact}x | Dilation: {dilation_px}px | Feather: {feather_px}px")
-            report.append(f" Solver: Denoise: {c_denoise} | Steps: {c_steps} | CFG: {c_cfg} | {c_sampler} ({c_scheduler})")
+            report.append(f" Solver: Denoise: {denoise_display} | Steps: {c_steps} | CFG: {c_cfg} | {c_sampler} ({c_scheduler})")
 
             pos_face = ""
             if catfish_node_inputs:

@@ -13,9 +13,7 @@ import json
 import time
 import random
 import logging
-import subprocess
 import traceback
-import urllib.request
 from datetime import datetime
 from contextlib import contextmanager
 
@@ -42,6 +40,7 @@ from ssg_model_matrix import (
     is_aux_clip_required,
 )
 from ssg_sweep_telemetry import record_sweep_guardrail
+from ssg_lora_cap import apply_regional_lora_weight_cap_to_stack
 
 from . import model_omnibus as mod_omnibus
 from . import lora_toolbox as mod_lora
@@ -482,54 +481,12 @@ def _save_brb_state(updates: dict) -> dict:
     return state
 
 
-_BRB_DESKTOP_HELPER_OPEN_URL = "http://127.0.0.1:8100/api/fs/open"
-
-
-def _open_brb_output_folder_path(
-    out_dir: str,
-    *,
-    helper_url: str = _BRB_DESKTOP_HELPER_OPEN_URL,
-    timeout: float = 1.2,
-) -> str:
-    """
-    Open the Big Red Button output folder.
-    On Windows, first delegate to the logged-in Desktop Session Helper so
-    Explorer opens in the interactive desktop session (even if ComfyUI was
-    launched headless in Session 0), falling back to a direct local process.
-    """
-    if os.name == "nt":
-        try:
-            payload = json.dumps({"path": out_dir}).encode("utf-8")
-            req = urllib.request.Request(
-                helper_url,
-                data=payload,
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                status = getattr(resp, "status", None)
-                if status is None and hasattr(resp, "getcode"):
-                    status = resp.getcode()
-                raw_body = resp.read()
-            if status == 200:
-                data = json.loads(raw_body.decode("utf-8")) if raw_body else {}
-                if isinstance(data, dict) and data.get("ok") is True:
-                    return "desktop_session_helper"
-        except Exception:
-            pass
-
-        subprocess.Popen(["explorer.exe", os.path.normpath(out_dir)])
-        return "local_process"
-
-    opener = "open" if sys.platform == "darwin" else "xdg-open"
-    subprocess.Popen([opener, out_dir])
-    return "local_process"
-
-
 if PromptServer is not None and getattr(PromptServer, "instance", None) is not None and web is not None:
     @PromptServer.instance.routes.get("/ssg/brb/state")
     async def _handle_brb_get_state(request):
-        return web.json_response(_load_brb_state())
+        payload = _load_brb_state()
+        payload["output_dir"] = os.path.join(folder_paths.get_output_directory(), BRB_SUBFOLDER)
+        return web.json_response(payload)
 
     @PromptServer.instance.routes.post("/ssg/brb/state")
     async def _handle_brb_post_state(request):
@@ -538,6 +495,7 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
             if not isinstance(body, dict):
                 return web.json_response({"error": "Invalid JSON payload"}, status=400)
             updated = _save_brb_state(body)
+            updated["output_dir"] = os.path.join(folder_paths.get_output_directory(), BRB_SUBFOLDER)
             return web.json_response(updated)
         except Exception as e:
             return web.json_response({"error": str(e)}, status=500)
@@ -547,15 +505,6 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
         if os.path.isfile(BRB_REAPER_AVATAR_PATH):
             return web.FileResponse(BRB_REAPER_AVATAR_PATH)
         return web.Response(status=404, text="Not found")
-
-    @PromptServer.instance.routes.post("/ssg/brb/open_output_folder")
-    async def _handle_brb_open_output_folder(request):
-        try:
-            out_dir = _ensure_brb_output_and_readme(is_first_init=False)
-            handled_by = _open_brb_output_folder_path(out_dir)
-            return web.json_response({"success": True, "path": out_dir, "handled_by": handled_by})
-        except Exception as e:
-            return web.json_response({"success": False, "error": str(e)}, status=500)
 
     @PromptServer.instance.routes.post("/ssg/brb/arm_matrix_sweep")
     async def _handle_brb_arm_matrix_sweep(request):
@@ -2032,7 +1981,13 @@ def _select_character_loras(
             selected_entry["selection_meta"] = dict(rec["selection_meta"])
         selected.append(selected_entry)
 
-    return reconcile_multi_slot_character_triggers(selected)
+    return reconcile_multi_slot_character_triggers(
+        apply_regional_lora_weight_cap_to_stack(
+            selected,
+            model_family=clean_family_key or clean_target_key,
+            mutate=True,
+        )
+    )
 
 
 def _normalize_str_list(raw_val) -> list[str]:
@@ -2645,6 +2600,7 @@ class TheBigRedButton:
                             }
                         ],
                         "is_first_init": [bool(is_first_init)],
+                        "output_dir": [str(output_dir)],
                     }
                 }
             except Exception as exc:

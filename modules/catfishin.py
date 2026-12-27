@@ -865,6 +865,7 @@ class SSGCatfishin:
         strip_eye_color = self._has_eye_occlusion_or_override(parsed_salon_cfg, compiled_positive)
 
         executed_face_prompts = []
+        face_denoise_stats = {"effective_denoises": [], "stepped_up": False, "reasons": [], "cast_count": 1}
         extremity_cfg = parsed_salon_cfg.get("extremity_repair", {}) if isinstance(parsed_salon_cfg, dict) else {}
         face_enabled = self._resolve_face_enabled(parsed_salon_cfg, extremity_cfg)
         detailer_counts = {"eyes": 0, "hands": 0, "feet": 0, "hair": 0, "clothing": 0, "anatomy": 0}
@@ -959,6 +960,9 @@ class SSGCatfishin:
                 compiled_positive=compiled_positive,
                 neg_str=neg_str,
                 is_tag_dialect_global=is_tag_dialect_global,
+                eff_denoise=eff_denoise,
+                parsed_salon_cfg=parsed_salon_cfg,
+                face_denoise_stats=face_denoise_stats,
                 bus_backend=SSG_BACKEND_BUS,
             )
             if _ran_dit_head:
@@ -1032,6 +1036,7 @@ class SSGCatfishin:
                 scheduler=scheduler,
                 exec_seed=exec_seed,
                 executed_face_prompts=executed_face_prompts,
+                face_denoise_stats=face_denoise_stats,
             )
 
             canvas = _engine_run_extremity_passes(
@@ -1074,6 +1079,14 @@ class SSGCatfishin:
         del output_images
         final_image = repack_image_batch(combined_output, orig_shape)
 
+        reported_effective_denoise = (
+            max(face_denoise_stats["effective_denoises"])
+            if face_denoise_stats.get("effective_denoises")
+            else eff_denoise
+        )
+        wide_step_up_applied = bool(face_denoise_stats.get("stepped_up", False))
+        wide_step_up_reason = ", ".join(face_denoise_stats.get("reasons") or [])
+
         _engine_publish_detailer_telemetry_and_defaults(
             self,
             lane=lane,
@@ -1103,6 +1116,9 @@ class SSGCatfishin:
             extremity_cfg=extremity_cfg,
             detailer_counts=detailer_counts,
             detailer_loras=detailer_loras,
+            effective_denoise=reported_effective_denoise,
+            wide_step_up_applied=wide_step_up_applied,
+            wide_step_up_reason=wide_step_up_reason,
             bus_backend=SSG_BACKEND_BUS,
             update_bus_lane_fn=update_bus_lane,
             prompt_server=PromptServer,

@@ -1412,13 +1412,13 @@ async def _handle_serve_omnibus_preview(request):
     if not raw_path:
         return web.Response(status=404)
     unquoted = urllib.parse.unquote(raw_path)
-    clean_norm = os.path.normpath(os.path.abspath(unquoted))
-    if not os.path.isfile(clean_norm):
+    real_path = os.path.realpath(unquoted)
+    if not os.path.isfile(real_path):
         return web.Response(status=404)
     allowed_roots = _get_allowed_omnibus_preview_roots()
-    if not is_path_within_roots(clean_norm, allowed_roots):
+    if not is_path_within_roots(real_path, allowed_roots):
         return web.Response(status=403)
-    return web.FileResponse(clean_norm)
+    return web.FileResponse(real_path)
 
 
 PromptServer.instance.routes.post("/api/ssg/omnibus/memory/save")(_handle_save_omnibus_memory)

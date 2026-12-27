@@ -389,6 +389,12 @@ def run_step2_cast_loras(
     elif cast_count >= 2 and picked:
         for item in picked:
             regional_stack.append({k: v for k, v in item.items() if k != "full_path"})
+        if hasattr(brb_mod, "apply_regional_lora_weight_cap_to_stack"):
+            brb_mod.apply_regional_lora_weight_cap_to_stack(
+                regional_stack,
+                model_family=family_key or target_lora_key,
+                mutate=True,
+            )
 
     active_items = global_stack if cast_count == 1 else regional_stack
     if isinstance(selection_info, dict):
@@ -755,9 +761,14 @@ def run_step5_catfishin(
         "clothing": {"enabled": False},
         "anatomy": {"enabled": False},
     }
-    salon_cfg = {"bus_lane": brb_mod.BRB_LANE, "extremity_repair": extremity_repair}
+    salon_cfg = {
+        "bus_lane": brb_mod.BRB_LANE,
+        "face_denoise_manual": False,
+        "extremity_repair": extremity_repair,
+    }
 
     spec = cand.get("spec")
+    spec_face_denoise = float(getattr(spec, "face_denoise", 0.22) or 0.22)
     cond_mode = str(getattr(spec, "conditioning_mode", "") or "").strip().lower()
     is_distilled_turbo = brb_mod._is_distilled_model(cand.get("family_key", ""), spec) or (
         cond_mode == "single" and int(base_steps) <= 16
@@ -776,7 +787,7 @@ def run_step5_catfishin(
         bbox_crop_factor=2.8,
         bbox_dilation=8,
         feather=8,
-        steps=c_steps, cfg=base_cfg, denoise=0.28,
+        steps=c_steps, cfg=base_cfg, denoise=spec_face_denoise,
         sampler_name=base_sampler, scheduler=base_scheduler,
         seed=exec_seed, compiled_positive="", compiled_negative="",
         salon_config=json.dumps(salon_cfg), target_socket=brb_mod.BRB_SOCKET,

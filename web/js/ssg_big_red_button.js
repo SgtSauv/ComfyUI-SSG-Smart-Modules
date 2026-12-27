@@ -104,12 +104,9 @@ const BRB_MODAL_CSS = [
     ".ssg-brb-reaper-close:hover { background:rgba(0,229,255,0.18); border-color:#00E5FF; color:#FFFFFF; }",
     ".ssg-brb-reaper-avatar { display:block; max-height:300px; max-width:100%; width:auto; height:auto; object-fit:contain; border-radius:6px; border:1px solid #00E5FF; background:#04060A; margin-bottom:16px; }",
     ".ssg-brb-reaper-quote { margin:0; color:#E2E8F0; font-size:14px; line-height:1.55; font-style:italic; letter-spacing:0.01em; }",
-    ".ssg-brb-reaper-folder-btn { margin-top:16px; padding:9px 16px; border-radius:6px; border:1px solid #00E5FF; background:rgba(0,229,255,0.14); color:#00E5FF; font-size:13px; font-weight:700; letter-spacing:0.02em; cursor:pointer; transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease; }",
-    ".ssg-brb-reaper-folder-btn:hover:not(:disabled) { background:#00E5FF; color:#0B0E14; box-shadow:0 0 14px rgba(0,229,255,0.65); }",
-    ".ssg-brb-reaper-folder-btn:disabled { opacity:0.72; cursor:wait; }",
-    ".ssg-brb-reaper-folder-btn.is-confirmed, .ssg-brb-reaper-folder-btn.is-confirmed:disabled { opacity:1; cursor:default; border-color:#10B981; background:rgba(16,185,129,0.2); color:#6EE7B7; box-shadow:0 0 14px rgba(16,185,129,0.45), 0 0 8px rgba(0,229,255,0.25); }",
-    ".ssg-brb-reaper-folder-meta { margin-top:8px; max-width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:11px; line-height:1.4; color:#94A3B8; word-break:break-all; user-select:text; -webkit-user-select:text; }",
-    ".ssg-brb-reaper-folder-meta.is-error { color:#FCA5A5; }",
+    ".ssg-brb-reaper-folder-box { margin-top:16px; width:100%; box-sizing:border-box; padding:10px 12px; border-radius:6px; border:1px solid rgba(0,229,255,0.4); background:rgba(4,6,10,0.85); text-align:left; }",
+    ".ssg-brb-reaper-folder-label { font-size:11px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#00E5FF; margin-bottom:4px; }",
+    ".ssg-brb-reaper-folder-meta { margin:0; max-width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:11px; line-height:1.4; color:#E2E8F0; word-break:break-all; user-select:text; -webkit-user-select:text; }",
 ];
 
 function isBigRedButtonNode(node) {
@@ -257,15 +254,21 @@ function notifyBrbUnlocked(isManualUnlocked = true) {
 
 function handleBrbExecutedOutput(targetNode, output, allowOpenFinale = true) {
     if (Array.isArray(output?.is_first_init) && output.is_first_init[0] === true) {
+        const outputDir =
+            (Array.isArray(output?.output_dir) && typeof output.output_dir[0] === "string"
+                ? output.output_dir[0].trim()
+                : "") ||
+            (typeof targetNode._brbState?.output_dir === "string" ? targetNode._brbState.output_dir.trim() : "");
         const nextState = {
             initialized: true,
             warning_strikes: Math.max(2, Number(targetNode._brbState?.warning_strikes || 0)),
             brb_manual_unlocked: Boolean(targetNode._brbState?.brb_manual_unlocked),
+            output_dir: outputDir,
         };
         targetNode._brbFirstRunPending = false;
         broadcastStateToAllBrbNodes(nextState);
         if (allowOpenFinale) {
-            openReaperModal(REAPER_QUOTE_FINALE, { showFolderButton: true });
+            openReaperModal(REAPER_QUOTE_FINALE, { showOutputPath: true, outputDir });
         }
         return true;
     }
@@ -289,12 +292,13 @@ async function fetchBrbState() {
                 warning_strikes: Math.max(0, Number(data?.warning_strikes || 0)),
                 brb_manual_unlocked: Boolean(data?.brb_manual_unlocked),
                 dispensary_drop_animation: Boolean(data?.dispensary_drop_animation),
+                output_dir: typeof data?.output_dir === "string" ? data.output_dir : "",
             };
         }
     } catch (err) {
         console.warn("[The Big Red Button] State fetch fallback:", err);
     }
-    return { initialized: false, warning_strikes: 0, brb_manual_unlocked: false, dispensary_drop_animation: false };
+    return { initialized: false, warning_strikes: 0, brb_manual_unlocked: false, dispensary_drop_animation: false, output_dir: "" };
 }
 
 async function postBrbState(payload) {
@@ -550,87 +554,38 @@ function openReaperModal(quoteText, options = {}) {
     card.appendChild(avatar);
     card.appendChild(quote);
 
-    let folderResetTimer = null;
+    if (options.showOutputPath || options.showFolderButton) {
+        const folderBox = document.createElement("div");
+        folderBox.className = "ssg-brb-reaper-folder-box";
 
-    if (options.showFolderButton) {
-        const defaultFolderLabel = "📂 Open Output / The Big Red Button";
-        const folderBtn = document.createElement("button");
-        folderBtn.type = "button";
-        folderBtn.className = "ssg-brb-reaper-folder-btn";
-        folderBtn.textContent = defaultFolderLabel;
+        const folderLabel = document.createElement("div");
+        folderLabel.className = "ssg-brb-reaper-folder-label";
+        folderLabel.textContent = "Output Folder";
 
         const folderMeta = document.createElement("div");
         folderMeta.className = "ssg-brb-reaper-folder-meta";
-        folderMeta.hidden = true;
+        const initialPath = typeof options.outputDir === "string" ? options.outputDir.trim() : "";
+        folderMeta.textContent = initialPath || "output/The Big Red Button";
 
-        folderBtn.addEventListener("click", async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (folderBtn.disabled) return;
+        folderBox.appendChild(folderLabel);
+        folderBox.appendChild(folderMeta);
+        card.appendChild(folderBox);
 
-            if (folderResetTimer !== null) {
-                clearTimeout(folderResetTimer);
-                folderResetTimer = null;
-            }
-
-            folderBtn.disabled = true;
-            folderBtn.classList.remove("is-confirmed");
-            folderMeta.classList.remove("is-error");
-
-            try {
-                const res = await fetch("/ssg/brb/open_output_folder", { method: "POST" });
-                let data = null;
-                try {
-                    data = await res.json();
-                } catch (_) {
-                    data = null;
-                }
-
-                if (res.ok && data?.success) {
-                    folderBtn.textContent = "✓ Opened Output Folder";
-                    folderBtn.classList.add("is-confirmed");
-                    const pathText = typeof data.path === "string" ? data.path.trim() : "";
-                    if (pathText) {
-                        folderMeta.textContent = pathText;
-                        folderMeta.hidden = false;
+        if (!initialPath) {
+            fetchBrbState()
+                .then((st) => {
+                    const resolved = typeof st?.output_dir === "string" ? st.output_dir.trim() : "";
+                    if (resolved && overlay.isConnected) {
+                        folderMeta.textContent = resolved;
                     }
-                    folderResetTimer = setTimeout(() => {
-                        folderResetTimer = null;
-                        folderBtn.classList.remove("is-confirmed");
-                        folderBtn.textContent = defaultFolderLabel;
-                        folderBtn.disabled = false;
-                    }, 2000);
-                } else {
-                    const errMsg =
-                        (data && typeof data.error === "string" && data.error.trim()) ||
-                        `Could not open output folder (HTTP ${res.status})`;
-                    folderMeta.textContent = errMsg;
-                    folderMeta.classList.add("is-error");
-                    folderMeta.hidden = false;
-                    folderBtn.textContent = defaultFolderLabel;
-                    folderBtn.disabled = false;
-                }
-            } catch (err) {
-                console.warn("[The Big Red Button] Could not open output folder:", err);
-                folderMeta.textContent = err?.message || "Could not open output folder.";
-                folderMeta.classList.add("is-error");
-                folderMeta.hidden = false;
-                folderBtn.textContent = defaultFolderLabel;
-                folderBtn.disabled = false;
-            }
-        });
-
-        card.appendChild(folderBtn);
-        card.appendChild(folderMeta);
+                })
+                .catch(() => {});
+        }
     }
 
     overlay.appendChild(card);
 
     const dismiss = () => {
-        if (folderResetTimer !== null) {
-            clearTimeout(folderResetTimer);
-            folderResetTimer = null;
-        }
         window.removeEventListener("keydown", onKeyDown, true);
         if (overlay.parentNode) {
             overlay.parentNode.removeChild(overlay);

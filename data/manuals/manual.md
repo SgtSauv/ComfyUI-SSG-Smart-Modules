@@ -166,6 +166,7 @@ When you want to return from customized pairings or tuning memory back to clean 
   * `ComfyUI/user/ssg_suite/telemetry/assistant_config.json` & `telemetry/assistant_logs/YYYY-MM-DD/HH/` — **Smart Assistant** settings and logs.
   * `ComfyUI/user/ssg_suite/dna_chars/` — **Build-a-Bae** saved character `.json` files.
   * `ComfyUI/user/ssg_suite/poses/` — **Puppeteer** imported/converted pose files.
+  * `ComfyUI/user/ssg_suite/staging/` — **Puppeteer** permanent pose staging folder (`{SFW,NSFW}/{dwpose,canny,lineart,depth}/` + `README_STAGING.txt`).
   * `ComfyUI/user/ssg_suite/puppeteer_thumbs/` — **Puppeteer** cached pose thumbnail PNGs.
   * `ComfyUI/user/ssg_suite/choreographer_cache/` — **Choreographer** permanent clip and WAV cache.
   * `ComfyUI/user/ssg_suite/example/example.png` — Optional custom calibration image for **Spit Shine** wipe preview (see `example/instructions.txt`).

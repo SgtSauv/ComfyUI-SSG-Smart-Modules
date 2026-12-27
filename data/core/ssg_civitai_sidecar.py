@@ -257,32 +257,20 @@ def get_lora_manager_allowed_media_roots(lm_settings: dict = None) -> list:
 
 
 def is_path_within_roots(target_path: str, allowed_roots: list) -> bool:
-    """Safely checks whether target_path (or its realpath) resides inside any allowed root."""
+    """Safely checks whether the resolved realpath of target_path resides inside any allowed root."""
     if not target_path or not allowed_roots:
         return False
-    target_variants = []
-    for v in (os.path.abspath(target_path), os.path.realpath(target_path)):
-        nv = os.path.normcase(os.path.normpath(v))
-        if nv not in target_variants:
-            target_variants.append(nv)
+    real_target = os.path.normcase(os.path.realpath(target_path))
 
-    root_variants, seen_roots = [], set()
-    for r in allowed_roots:
-        if not r:
+    for root in allowed_roots:
+        if not root:
             continue
-        for rv in (os.path.abspath(r), os.path.realpath(r)):
-            nr = os.path.normcase(os.path.normpath(rv))
-            if nr not in seen_roots:
-                seen_roots.add(nr)
-                root_variants.append(nr)
-
-    for tv in target_variants:
-        for rv in root_variants:
-            try:
-                if os.path.commonpath([tv, rv]) == rv:
-                    return True
-            except ValueError:
-                continue
+        real_root = os.path.normcase(os.path.realpath(root))
+        try:
+            if os.path.commonpath([real_root, real_target]) == real_root:
+                return True
+        except ValueError:
+            continue
     return False
 
 

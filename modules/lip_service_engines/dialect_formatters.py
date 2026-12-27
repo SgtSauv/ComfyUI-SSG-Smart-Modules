@@ -1105,6 +1105,45 @@ def _sandpaper_global_prompts(
     return clean_pos, ", ".join(filtered_neg)
 
 
+def _merge_default_negative_parts(
+    neg_parts,
+    default_negative: str = "",
+    *,
+    effective_cond_mode: str = "DUAL",
+    suppress_default_negative: bool = False,
+):
+    """
+    Prepends non-duplicate baseline quality/anatomy tokens from Model Matrix `default_negative`
+    into `neg_parts` when `effective_cond_mode == "DUAL"` and baseline negatives are not suppressed.
+    Returns a new list of parts suitable for `sanitize_prompt_tokens(...)`.
+    """
+    parts = [str(p).strip() for p in (neg_parts or []) if p and str(p).strip()]
+    if str(effective_cond_mode or "").strip().upper() != "DUAL" or suppress_default_negative:
+        return parts
+    base_neg = str(default_negative or "").strip()
+    if not base_neg:
+        return parts
+
+    existing_norms = set()
+    for entry in parts:
+        for seg in entry.split(","):
+            norm = _normalize_sandpaper_token(seg)
+            if norm:
+                existing_norms.add(norm)
+
+    missing_tokens = []
+    for seg in base_neg.split(","):
+        clean = seg.strip()
+        norm = _normalize_sandpaper_token(clean)
+        if clean and norm and norm not in existing_norms:
+            existing_norms.add(norm)
+            missing_tokens.append(clean)
+
+    if not missing_tokens:
+        return parts
+    return [", ".join(missing_tokens)] + parts
+
+
 _ZONE_SPECIFIC_PROP_LIGHTING_RE = re.compile(
     r"(?:"
     r"\bholding\s+(?:a|an|the)?\s*[^,.;]+"

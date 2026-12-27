@@ -58,6 +58,12 @@ import {
     buildLoraStackSection,
     SSG_STACK_COLORS
 } from "./engines/ssg_lora_deck_dom.js";
+import {
+    REGIONAL_LORA_DEFAULT_WEIGHT,
+    isUnetSdxlCapFamily,
+    hydrateLoraWeightOverrides,
+    rebalanceRegionalCapWeights
+} from "./engines/ssg_lora_cap_ui.js";
 
 (function () {
     "use strict";
@@ -491,8 +497,13 @@ import {
         initBusSubscription() {
             this.disposeBusSubscription();
             const handleSync = () => {
+                const prevArch = this.state.target_model;
                 this.state.target_model = this.resolveActiveArchitecture();
-                this.syncBusLaneToConfig();
+                if (prevArch !== this.state.target_model && this.rebalanceRegionalWeights()) {
+                    this.commitState();
+                } else {
+                    this.syncBusLaneToConfig();
+                }
                 if (this.node.rebuildDomRows) this.node.rebuildDomRows();
                 if (this.node.recalculateSize) this.node.recalculateSize();
                 if (typeof this.node.updateChassisFace === "function") {
@@ -803,19 +814,28 @@ import {
             return true;
         }
 
+        rebalanceRegionalWeights(freshSlot = null) {
+            return rebalanceRegionalCapWeights(this, { freshSlot });
+        }
+
         async addLoraSlot(stackType = "global", loraName = "None", weight = 1.0) {
+            const activeArch = this.resolveActiveArchitecture();
+            const initWeight = (stackType === "regional" && weight === 1.0 && isUnetSdxlCapFamily(activeArch))
+                ? REGIONAL_LORA_DEFAULT_WEIGHT
+                : weight;
             const newSlot = {
                 id: this.mintSlotId(stackType),
                 name: loraName,
                 enabled: true,
-                str: weight,
-                clip: weight,
-                model_weight: weight,
-                clip_weight: weight,
+                str: initWeight,
+                clip: initWeight,
+                model_weight: initWeight,
+                clip_weight: initWeight,
                 classification: stackType === "regional" ? "Subject/Character" : (stackType === "detailer" ? "Detail/Concept" : "Style/Aesthetic"),
                 _manualClassification: false,
                 manual_classification: false,
                 _classificationSynced: false,
+                _autoRegionalCapWeight: stackType === "regional" && weight === 1.0 && isUnetSdxlCapFamily(activeArch),
                 primary_anchor: null,
                 all_triggers: [],
                 author_triggers: [],
@@ -841,16 +861,23 @@ import {
             if (loraName !== "None") {
                 const meta = await fetchLoraMetadata(loraName, false, this.state.civitai_provider);
                 if (meta) {
-                    applyLoraMetadataToSlot(newSlot, meta, "Local Disk", { applyRecommendedWeight: weight === 1.0 });
+                    const useRecWeight = weight === 1.0 && !(stackType === "regional" && isUnetSdxlCapFamily(activeArch));
+                    applyLoraMetadataToSlot(newSlot, meta, "Local Disk", { applyRecommendedWeight: useRecWeight });
                     seedStackSlotTriggers(newSlot, stackType);
                 }
             }
 
             const targetArray = this.getLorasByStackType(stackType);
             targetArray.push(newSlot);
+            if (stackType === "regional" && loraName !== "None") {
+                this.rebalanceRegionalWeights(newSlot);
+            }
             this.commitState();
             if (this.node.rebuildDomRows) this.node.rebuildDomRows();
             if (this.node.recalculateSize) this.node.recalculateSize();
+            if (this.modalElement && this.modalElement.isConnected) {
+                this.renderActiveTabContent();
+            }
         }
 
         async updateSlotModel(stackType, slotIndex, newLoraName) {
@@ -884,23 +911,34 @@ import {
             }
 
             const expectedSlotId = slot.id;
+            const activeArch = this.resolveActiveArchitecture();
+            const isRegionalUnetCap = stackType === "regional" && isUnetSdxlCapFamily(activeArch);
             if (newLoraName !== "None") {
                 slot.metadata_tier = "Pending";
                 const meta = await fetchLoraMetadata(newLoraName, false, this.state.civitai_provider);
                 // Guard against concurrent overwrite while async metadata fetch was in flight
                 if (slot.id !== expectedSlotId || slot.name !== newLoraName) return;
                 if (meta) {
-                    applyLoraMetadataToSlot(slot, meta, "Local Disk", { applyRecommendedWeight: true });
+                    applyLoraMetadataToSlot(slot, meta, "Local Disk", { applyRecommendedWeight: !isRegionalUnetCap });
                     seedStackSlotTriggers(slot, stackType);
                 } else {
                     slot.metadata_tier = "None";
                 }
+                if (stackType === "regional") {
+                    this.rebalanceRegionalWeights(slot);
+                }
             } else {
                 slot.metadata_tier = "None";
+                if (stackType === "regional") {
+                    this.rebalanceRegionalWeights();
+                }
             }
 
             this.commitState();
             if (this.node.rebuildDomRows) this.node.rebuildDomRows();
+            if (this.modalElement && this.modalElement.isConnected) {
+                this.renderActiveTabContent();
+            }
         }
 
         removeLoraSlot(stackType, index) {
@@ -914,9 +952,15 @@ import {
                 if (removedSlot?.name && removedSlot.name !== "None") {
                     this.recordRemovedLoraFile(removedSlot.name);
                 }
+                if (stackType === "regional") {
+                    this.rebalanceRegionalWeights();
+                }
                 this.commitState();
                 if (this.node.rebuildDomRows) this.node.rebuildDomRows();
                 if (this.node.recalculateSize) this.node.recalculateSize();
+                if (this.modalElement && this.modalElement.isConnected) {
+                    this.renderActiveTabContent();
+                }
             }
         }
 
@@ -1009,6 +1053,10 @@ import {
             }
             if (prevLoraName && prevLoraName !== "None") {
                 this.recordRemovedLoraFile(prevLoraName);
+            }
+
+            if (stackType === "regional") {
+                this.rebalanceRegionalWeights();
             }
 
             if (commit) {
@@ -1104,6 +1152,9 @@ import {
             }
 
             this.state.target_model = this.resolveActiveArchitecture();
+            if (targetStack === "regional" || sourceStack === "regional") {
+                this.rebalanceRegionalWeights(targetStack === "regional" ? incomingSlot : null);
+            }
             this.commitState();
             this._refreshUiAfterSlotMutation();
 
@@ -1362,6 +1413,7 @@ import {
         name: "SSG.LoraToolbox.Deck",
         async setup() {
             hydrateLoraVariantMap();
+            hydrateLoraWeightOverrides();
         },
         async nodeCreated(node) {
             if (node.comfyClass !== "SSGLoraToolbox") return;

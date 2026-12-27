@@ -23,6 +23,7 @@ from ssg_sweep_telemetry import (
     record_sweep_guardrail,
     record_sweep_loras,
 )
+from ssg_lora_cap import apply_regional_lora_weight_cap_to_stack
 
 from .matrix_sweep import (
     CANVAS_SWEEP_SUBFOLDER,
@@ -1368,6 +1369,7 @@ def apply_surgical_locked_loras(cand: dict, model, clip, cast_count: int, locked
     """
     brb_mod = _get_brb_module()
     target_lora_key = str(getattr(cand["spec"], "target_lora_key", "") or "").strip()
+    family_key = str(cand.get("family_key") or "").strip()
 
     global_stack = []
     regional_stack = []
@@ -1425,6 +1427,12 @@ def apply_surgical_locked_loras(cand: dict, model, clip, cast_count: int, locked
         else:
             regional_stack.append(entry)
             applied_names.append(clean_stem)
+
+    apply_regional_lora_weight_cap_to_stack(
+        regional_stack,
+        model_family=family_key or target_lora_key,
+        mutate=True,
+    )
 
     bus_loras = {
         "active_slot": "BRB_SURGICAL",

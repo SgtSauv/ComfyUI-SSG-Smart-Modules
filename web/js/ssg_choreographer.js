@@ -314,7 +314,6 @@ import {
         clip_hash: String(activeClip.clip_hash || "")
       });
       if (cfg.custom_cache_dir) params.set("cache_dir", cfg.custom_cache_dir);
-      if (activeClip.source_path) params.set("path", activeClip.source_path);
       return {
         url: `/ssg/choreographer/source_preview?${params.toString()}`,
         label: activeClip.name || activeClip.clip_hash
@@ -1594,6 +1593,18 @@ import {
             `;
 
           const hasLoadedSource = Boolean(cfg.active_clip_hash || cfg.source_video);
+          const matchesInputVideo = Boolean(cfg.source_video && inputVideos.some(v => v.path === cfg.source_video));
+          const activeClipObj = cfg.active_clip_hash ? (node._cachedClips.find(c => c.clip_hash === cfg.active_clip_hash) || null) : null;
+          const showCachedBadge = Boolean(cfg.active_clip_hash && !matchesInputVideo);
+          const cachedClipLabel = activeClipObj
+            ? `${activeClipObj.name || activeClipObj.clip_hash}${activeClipObj.name && activeClipObj.name !== activeClipObj.clip_hash ? ` (${String(activeClipObj.clip_hash).slice(0, 10)})` : ""}`
+            : String(cfg.active_clip_hash || "");
+          const cachedRowInner = showCachedBadge
+            ? `<div style="min-width:0;flex:1;display:flex;align-items:center;gap:6px;overflow:hidden;">
+                 <span style="min-width:96px;font-size:10.5px;color:#94A3B8;flex-shrink:0;">Cached Clip:</span>
+                 <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:monospace;font-size:10px;color:${AW_CYAN};background:rgba(0,225,255,0.08);border:1px solid rgba(0,225,255,0.3);border-radius:4px;padding:2px 7px;" title="${escapeHtml(cachedClipLabel)} — loaded from jailed cache library">${escapeHtml(cachedClipLabel)}</span>
+               </div>`
+            : `<div style="min-width:0;flex:1;"></div>`;
           srcCard.innerHTML = `
             <div class="ssg-deck-card-title">REFERENCE VIDEO SOURCE</div>
             <div class="ssg-choreo-half-card-body">
@@ -1607,8 +1618,7 @@ import {
                   <button class="ssg-deck-chip" id="choreo_unload_btn" ${hasLoadedSource ? "" : "disabled"} style="width:142px;text-align:center;justify-content:center;flex-shrink:0;${hasLoadedSource ? "" : "opacity:0.45;cursor:not-allowed;"}" title="Unload the active reference video / cached clip from this node (does not delete cached files on disk)">Force Unload</button>
                 </div>
                 <div class="ssg-deck-row">
-                  <label style="min-width:96px;" title="Direct local path to a video file on disk, or an active cached clip hash">Active Path / Clip:</label>
-                  <input type="text" class="ssg-deck-input-text" id="choreo_src_path" style="min-width:0;flex:1;" value="${escapeHtml(cfg.active_clip_hash || cfg.source_video || "")}" placeholder="C:\\path\\to\\video.mp4 or clip hash" title="Full path to local reference video file or cached clip ID">
+                  ${cachedRowInner}
                   <button class="ssg-deck-chip ${cfg.force_reextract ? "active" : ""}" id="choreo_force_btn" style="width:142px;text-align:center;justify-content:center;flex-shrink:0;${cfg.force_reextract ? `border-color:${AW_AMBER};color:${AW_AMBER};background:rgba(245,158,11,0.14);` : ""}" title="Ignore cached files and re-run full extraction on the next ComfyUI run">${cfg.force_reextract ? "⚠ RE-EXTRACT ARMED" : "↻ Force Re-Extract"}</button>
                 </div>
               </div>
@@ -1728,16 +1738,6 @@ import {
             cfg.active_clip_hash = "";
             node.setChunkIndex(1);
             node.onEngineSync();
-            renderTab("controls");
-          });
-          srcCard.querySelector("#choreo_src_path").addEventListener("change", (e) => {
-            revokeLocalPreview();
-            const val = e.target.value.trim();
-            const cached = node._cachedClips.find(c => c.clip_hash === val);
-            cfg.source_video = val;
-            cfg.active_clip_hash = cached ? cached.clip_hash : "";
-            node.onEngineSync();
-            node.refreshPreviewVideo(true);
             renderTab("controls");
           });
           srcCard.querySelector("#choreo_unload_btn").addEventListener("click", () => {
@@ -2053,7 +2053,6 @@ import {
                 .join(" ");
               const srcParams = new URLSearchParams({ clip_hash: String(clip.clip_hash || "") });
               if (cfg.custom_cache_dir) srcParams.set("cache_dir", cfg.custom_cache_dir);
-              if (clip.source_path) srcParams.set("path", clip.source_path);
               const primaryThumbUrl = `/ssg/choreographer/source_preview?${srcParams.toString()}`;
               const fallbackThumbUrl = buildPreviewUrl(clip.clip_hash, 1, "pose", cfg.custom_cache_dir);
               item.innerHTML = `
