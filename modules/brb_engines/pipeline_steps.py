@@ -487,7 +487,7 @@ def run_step3_lip_service(
         "cast_size": str(cast_count),
         "symbiosis_active": True,
         "armed_medium_pool": custom_mediums if custom_mediums else list(brb_mod.mod_lip.ALL_BASE_MEDIUMS),
-        "weighted_medium_roll": not bool(custom_mediums),
+        "weighted_medium_roll": (len(custom_mediums) != 1),
     }
     if custom_mediums:
         chip_state["customized_armed_pools"] = ["base_mediums"]

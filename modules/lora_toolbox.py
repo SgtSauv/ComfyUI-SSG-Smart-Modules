@@ -248,7 +248,7 @@ SET_ATTIRE = {
     "backless", "plunging neckline", "v-neck", "crew neck", "turtleneck", "high collar",
     "mandarin collar", "sailor collar", "pleated skirt", "mini skirt", "pencil skirt",
     "a-line skirt", "maxi skirt", "long skirt", "denim skirt", "tiered skirt", "wrap skirt",
-    "slitted skirt", "pencil dress", "bodycon dress", "slip dress", "sundress", "evening gown",
+    "slitted skirt", "microskirt", "micro skirt", "miniskirt", "pencil dress", "bodycon dress", "slip dress", "sundress", "evening gown",
     "ballgown", "cocktail dress", "wedding dress", "cheongsam", "qipao", "kimono", "yukata",
     "hanbok", "maid", "maid apron", "school uniform", "serafuku", "blazer uniform",
     "sailor uniform", "gym uniform", "bloomers", "swimsuit", "one-piece swimsuit", "bikini",
@@ -548,7 +548,7 @@ _CHAR_NON_IDENTITY_EXACT = {
     "tights", "loafers", "gauntlets", "wrist gauntlets", "wrist cuffs", "cuffs",
     "hair tie", "hair ties", "tube top", "crop top", "tank top", "white tube top",
     "gray tanktop", "grey tanktop", "tanktop", "straps",
-    "miniskirt", "black crown", "crown", "tiara", "veil", "hood", "beret", "beanie",
+    "miniskirt", "mini skirt", "microskirt", "micro skirt", "black crown", "crown", "tiara", "veil", "hood", "beret", "beanie",
     "forehead", "cheek", "cheeks", "chin", "neck", "shoulder", "shoulders", "back",
     "waist", "hips", "arm", "arms", "elbow", "wrist", "hand", "hands", "finger",
     "fingers", "palm", "leg", "legs", "knee", "knees", "ankle", "ankles", "foot",
@@ -572,9 +572,9 @@ _CHAR_NON_IDENTITY_RE = re.compile(
     r"|\b(?:cat|fox|wolf|demon|dragon|animal)\s+tail\b"
     r"|\b(?:winged\s+arms|feathered\s+arms|bird\s+wings|feathered\s+wings|harpy\s+wings|angel\s+wings|demon\s+wings|bat\s+wings|bird\s+legs|talons)\b"
     r"|\b(?:large|medium|small|huge|gigantic)\s+breasts\b"
-    r"|\b(?:\d+\s*outfits?|outfits?|costumes?|uniform|armor|armour|swimsuit|bikini|lingerie|leotard|bodysuit|kimono|yukata|dress|skirt|jacket|shirt|blouse|hoodie|sweater|pants|shorts|stockings|thighhighs|kneehighs|knee\s*highs|tights|leggings|socks|boots|shoes|heels|loafers|sneakers|sandals|footwear|gloves|gauntlets|cuffs|wristbands?|armbands?|sleeves|choker|collar|ribbon|hairband|hair\s*ties?|hat|cap|helmet|cape|cloak|scarf|apron|crop\s*top|tube\s*top|tank\s*top|tanktop|straps?)\b"
+    r"|\b(?:\d+\s*outfits?|outfits?|costumes?|uniform|armor|armour|swimsuit|bikini|lingerie|leotard|bodysuit|kimono|yukata|dress|(?:micro|mini|maxi|midi|pleated|pencil|denim|wrap)?\s*skirt|jacket|shirt|blouse|hoodie|sweater|pants|shorts|stockings|thighhighs|kneehighs|knee\s*highs|tights|leggings|socks|boots|shoes|heels|loafers|sneakers|sandals|footwear|gloves|gauntlets|cuffs|wristbands?|armbands?|sleeves|choker|collar|ribbon|hairband|hair\s*ties?|hat|cap|helmet|cape|cloak|scarf|apron|crop\s*top|tube\s*top|tank\s*top|tanktop|straps?)\b"
     r"|\b(?:nude|naked|nipples?|areolae?|navel|pussy|penis|genitals?|topless|bottomless|undressed|nsfw|uncensored|instapic|detailed\s+skin|halftone\s+grain|film\s+grain)\b"
-    r"|\b(?:miniskirt|mini\s*skirt|crown|tiara|veil|hood|beret|beanie|necktie|bowtie|waistcoat|pantyhose|swimwear)\b"
+    r"|\b(?:miniskirt|mini\s*skirt|microskirt|micro\s*skirt|crown|tiara|veil|hood|beret|beanie|necktie|bowtie|waistcoat|pantyhose|swimwear)\b"
     r"|\b(?:forehead|cheeks?|chin|neck|shoulders?|waist|hips|elbows?|wrists?|hands?|fingers?|palms?|knees?|ankles?|feet|toes?|thighs?|lips?|nose|eyebrows?|eyelashes?|jawline|stomach|belly|collarbone|nape)\b"
     r"|\b(?:holding\s+\w+|wearing\s+\w+|looking\s+at\s+viewer|simple\s+background|white\s+background|solo\s+focus|\d+\s*(?:girls?|boys?|persons?|people))\b"
     r")",
@@ -759,7 +759,7 @@ _PHYS_EXCLUDED_EXACT = {
 
 _PHYS_EXCLUDED_RE = re.compile(
     r"(?:"
-    r"\b(?:outfit|outfits|costume|costumes|attire|clothing|clothes|uniform|armor|armour|dress|skirt|shirt|blouse|jacket|coat|hoodie|sweater|cardigan|vest|suit|blazer|pants|trousers|jeans|shorts|leggings|tights|bikini|swimsuit|lingerie|underwear|panties|bra|leotard|bodysuit|catsuit|kimono|yukata|qipao|cheongsam|apron|cloak|cape|scarf|gloves|gauntlets?|cuffs?|wristbands?|armbands?|sleeves|boots|shoes|heels|sneakers|sandals|loafers?|footwear|socks|stockings|thighhighs|kneehighs?|knee\s*highs?|pantyhose|belt|straps?|buckles?|zippers?|pockets?|buttons?|collar|choker|necktie|bowtie|tie|crop\s*top|tube\s*top|tank\s*top|tanktop|halterneck)\b"
+    r"\b(?:outfit|outfits|costume|costumes|attire|clothing|clothes|uniform|armor|armour|dress|(?:micro|mini|maxi|midi|pleated|pencil|denim|wrap)?\s*skirt|shirt|blouse|jacket|coat|hoodie|sweater|cardigan|vest|suit|blazer|pants|trousers|jeans|shorts|leggings|tights|bikini|swimsuit|lingerie|underwear|panties|bra|leotard|bodysuit|catsuit|kimono|yukata|qipao|cheongsam|apron|cloak|cape|scarf|gloves|gauntlets?|cuffs?|wristbands?|armbands?|sleeves|boots|shoes|heels|sneakers|sandals|loafers?|footwear|socks|stockings|thighhighs|kneehighs?|knee\s*highs?|pantyhose|belt|straps?|buckles?|zippers?|pockets?|buttons?|collar|choker|necktie|bowtie|tie|crop\s*top|tube\s*top|tank\s*top|tanktop|halterneck)\b"
     r"|\b(?:glasses|sunglasses|goggles|eyepatch|mask|earrings?|necklace|pendant|bracelet|ring|jewelry|jewellery|tiara|crown|halo|veil|hat|cap|beret|beanie|helmet|headband|hairband|hair\s*(?:ornament|clip|pin|ribbon|bow|flower|ties?|bell|ring|tube)|ribbon|bow|barrette|brooch|badge|watch|piercing|makeup|lipstick|eyeshadow|mascara)\b"
     r"|\b(?:nude|naked|nipples?|areolae?|navel|pussy|penis|genitals?|topless|bottomless|undressed|no\s+bra|no\s+panties|nsfw|uncensored|blushed\s+cheeks|torso)\b"
     r"|\b(?:instapic|detailed\s+skin|halftone\s+grain|film\s+grain|skin\s+texture|photorealistic|hyperrealistic|high[\s\-]*res(?:olution)?|cgi\s+render(?:ing)?)\b"
@@ -834,7 +834,7 @@ _CJK_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaf
 _CJK_PUNCT_RE = re.compile(r"[。，；：！？、】【《》「」『』]")
 
 _ATTIRE_KEYWORD_RE = re.compile(
-    r"\b(?:dress|jacket|mini\s*skirt|skirt|suit|boots|shoes|heels|sandals|loafers?|footwear|socks|stockings|thighhighs|kneehighs?|knee\s*highs?|tights|leggings|pantyhose|fishnets|corset|bikini|swimsuit|swimwear|lingerie|underwear|panties|bra|leotard|bodysuit|catsuit|kimono|yukata|qipao|cheongsam|uniform|armor|armour|coat|hoodie|sweater|cardigan|waistcoat|shirt|blouse|pants|trousers|jeans|shorts|gloves|gauntlets?|cuffs?|wristbands?|armbands?|sleeves|scarf|cape|cloak|apron|belt|straps?|hat|cap|beret|beanie|helmet|crown|tiara|veil|hood|headband|hairband|hair\s*ties?|ribbon|bow|collar|choker|necktie|bowtie|earrings?|necklace|bracelet|ring|jewelry|glasses|sunglasses|goggles|mask|crop\s*top|tube\s*top|tank\s*top|tanktop|halterneck|vest)\b",
+    r"\b(?:dress|jacket|(?:micro|mini|maxi|midi|pleated|pencil|denim|wrap)?\s*skirt|suit|boots|shoes|heels|sandals|loafers?|footwear|socks|stockings|thighhighs|kneehighs?|knee\s*highs?|tights|leggings|pantyhose|fishnets|corset|bikini|swimsuit|swimwear|lingerie|underwear|panties|bra|leotard|bodysuit|catsuit|kimono|yukata|qipao|cheongsam|uniform|armor|armour|coat|hoodie|sweater|cardigan|waistcoat|shirt|blouse|pants|trousers|jeans|shorts|gloves|gauntlets?|cuffs?|wristbands?|armbands?|sleeves|scarf|cape|cloak|apron|belt|straps?|hat|cap|beret|beanie|helmet|crown|tiara|veil|hood|headband|hairband|hair\s*ties?|ribbon|bow|collar|choker|necktie|bowtie|earrings?|necklace|bracelet|ring|jewelry|glasses|sunglasses|goggles|mask|crop\s*top|tube\s*top|tank\s*top|tanktop|halterneck|vest)\b",
     re.IGNORECASE,
 )
 

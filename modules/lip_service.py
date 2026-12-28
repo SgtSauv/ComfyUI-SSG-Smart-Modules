@@ -48,6 +48,7 @@ from ssg_model_matrix import (
     is_dual_conditioning,
     allows_prompt_weighting,
 )
+from . import lora_toolbox as mod_lora
 
 register_wildcard_api_routes()
 
@@ -1016,6 +1017,7 @@ class SSGLipService:
         if cast_size.isdigit():
             resolved_cast_n = max(resolved_cast_n, int(cast_size))
         is_interactive_duo = False
+        ambient_cast_active = False
         decks = get_wildcard_decks() if is_armed else []
 
         # ── 4. Procedural Theme Rolling & DNA Prioritization (When ARMED) ──
@@ -1153,6 +1155,8 @@ class SSGLipService:
                     if not st_clean:
                         continue
                     st_low = st_clean.lower()
+                    if st_low != g_anchor.lower() and mod_lora._is_attire_or_accessory_tag(st_clean):
+                        continue
                     if st_low in existing_g_toks or re.search(rf"(?<![\w-]){re.escape(st_low)}(?![\w-])", existing_g_blob):
                         continue
                     lora_tokens_by_box[0].append(st_clean)
@@ -1255,6 +1259,12 @@ class SSGLipService:
                     rng=rng,
                     active_env_tags=active_env_tags,
                     avoid_contact_poses=bool(generator_state.get("avoid_contact_poses", False)),
+                    theme_catalog=theme_catalog,
+                    content_rating=content_rating,
+                    cast_pairing=cast_pairing,
+                    chip_state=chip_state,
+                    chaos=bool(generator_state.get("chaos") or chip_state.get("chaos") or chip_state.get("theme_chaos")),
+                    rolled_shot_framing_label=rolled_shot_framing_label,
                 )
                 rolled_theme_id = _scene_state["rolled_theme_id"]
                 rolled_theme_label = _scene_state["rolled_theme_label"]
@@ -1265,6 +1275,7 @@ class SSGLipService:
                 selected_scenario = _scene_state["selected_scenario"]
                 active_env_tags = _scene_state.get("active_env_tags", active_env_tags)
                 rolled_linked_props = _scene_state.get("rolled_linked_props", {})
+                ambient_cast_active = bool(_scene_state.get("ambient_cast_active", False))
 
             _duo_state = apply_interactive_duo_aspect_guard(
                 boxes,
@@ -1678,6 +1689,8 @@ class SSGLipService:
                     if not st_clean:
                         return
                     st_low = st_clean.lower()
+                    if st_low != (anchor or "").lower() and mod_lora._is_attire_or_accessory_tag(st_clean):
+                        return
                     if st_low in existing_box_id_toks or re.search(rf"(?<![\w-]){re.escape(st_low)}(?![\w-])", existing_box_id_blob):
                         return
                     identity_parts.append(st_clean)
@@ -2420,6 +2433,7 @@ class SSGLipService:
             "catfish_face_prompts": resolved_face_prompts,
             "box_count": len(boxes),
             "interactive_duo": bool(is_interactive_duo and len(boxes) == 2),
+            "ambient_cast_active": bool(ambient_cast_active),
             "max_safe_cast": int((safe_cast_info or {}).get("max_safe_cast", 0)) if isinstance(safe_cast_info, dict) else 0,
             "safe_cast_aspect": str(((safe_cast_info or {}).get("dimensions") or {}).get("aspect_ratio") or aspect_intent),
             "is_armed": is_armed,
@@ -2458,7 +2472,7 @@ class SSGLipService:
                         "Distant-cast scenic framing active; downstream V8 crops, LoRA hooks, and Catfishin' bypassed.",
                         kind="override",
                     )
-                if str(cast_size).isdigit() and int(cast_size) >= 2 and len(boxes) != int(cast_size):
+                if not ambient_cast_active and str(cast_size).isdigit() and int(cast_size) >= 2 and len(boxes) != int(cast_size):
                     record_sweep_guardrail(
                         lane,
                         "lip_service",

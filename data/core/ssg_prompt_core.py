@@ -904,6 +904,7 @@ def get_user_ssg_dir() -> str:
 
 def get_theme_packs():
     themes = {}
+    raw_entries = []
     base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     stock_theme_dir = os.path.join(base_dir, "data", "themes")
 
@@ -915,6 +916,16 @@ def get_theme_packs():
                     data = json.load(f)
                     data["theme_id"] = data.get("theme_id") or theme_key
 
+                    raw_sv = data.get("schema_version", 1)
+                    if isinstance(raw_sv, bool):
+                        schema_ver = 1
+                    else:
+                        try:
+                            schema_ver = int(raw_sv)
+                        except (TypeError, ValueError):
+                            schema_ver = 1
+                    data["schema_version"] = schema_ver
+
                     rating = str(data.get("rating", "")).upper()
                     is_nsfw_bool = bool(
                         data.get("is_nsfw", False) or
@@ -922,9 +933,21 @@ def get_theme_packs():
                         rating in ("NSFW", "EXPLICIT", "18+")
                     )
                     data["_is_nsfw"] = is_nsfw_bool
-                    themes[theme_key] = data
+                    raw_entries.append((theme_key, data))
             except Exception as e:
                 print(f"[SSG Prompt Core Error] Failed reading theme {filepath}: {e}")
+
+    # Preserve V1 theme_id ownership when V1 and V2 packs coexist with the same id.
+    raw_entries.sort(key=lambda pair: (0 if pair[1].get("schema_version", 1) == 1 else 1, pair[0]))
+    seen_theme_ids = set()
+    for theme_key, data in raw_entries:
+        tid = str(data.get("theme_id") or theme_key).strip()
+        if tid in seen_theme_ids:
+            data["_base_theme_id"] = tid
+            tid = theme_key
+            data["theme_id"] = tid
+        seen_theme_ids.add(tid)
+        themes[theme_key] = data
 
     return list(themes.values())
 

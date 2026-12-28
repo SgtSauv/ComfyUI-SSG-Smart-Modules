@@ -1567,7 +1567,6 @@ def assemble_character_lora_triggers(
                     candidate_pool.append(t_clean)
             except Exception:
                 pass
-    candidate_pool.extend(meta.get("triggers") or [])
 
     for raw_trig in candidate_pool:
         if len(physical_triggers) >= max_traits:

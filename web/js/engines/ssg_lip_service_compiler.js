@@ -44,10 +44,10 @@ export function isClipBasedUnet(nodeOrFamily = null, dialectKey = "STANDARD") {
     return String(dialectKey || "STANDARD").toUpperCase() === "STANDARD";
 }
 
-export function resolvePerspectiveDepthCue(depth = "FG") {
+export function resolvePerspectiveDepthCue(depth = "FG", isTightFramed = false) {
+    if (isTightFramed) return "";
     const plane = String(depth || "FG").toUpperCase().trim();
-    if (plane === "MG") return "in the midground";
-    if (plane === "BG") return "in the background";
+    if (plane === "MG" || plane === "BG") return "in the midground";
     return "in the foreground";
 }
 

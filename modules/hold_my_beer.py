@@ -943,7 +943,7 @@ class SSGHoldMyBeer:
             record_sweep_guardrail(lane, "hold_my_beer.routing", "2d_in_photo_force_v8", "Forced V8 multi-pass for isolated 2D/Anime slot rendering.", kind="override")
 
         if _dit_seg_dilation_clamped and engage_v8_multipass and len(sorted_boxes) >= 2 and not is_ideogram4_family:
-            record_sweep_guardrail(lane, "hold_my_beer.clamps", "dit_seg_dilation_floor", f"DiT seg_dilation adjusted {seg_dilation}px -> {effective_seg_dilation}px.", kind="clamp")
+            record_sweep_guardrail(lane, "hold_my_beer.clamps", "dit_seg_dilation_floor", f"DiT pre-segmentation seg_dilation ceiling adjusted {seg_dilation}px -> {effective_seg_dilation}px (3-/4-cast adaptive cap: 16px/12px; >15% overlap: 10px).", kind="clamp")
         if _dit_blend_denoise_clamped and engage_v8_multipass and enable_seam_blend:
             record_sweep_guardrail(lane, "hold_my_beer.clamps", "dit_blend_denoise_cap", f"Clamped blend_denoise {_raw_blend_denoise_for_log:.2f} -> 0.14.", kind="clamp")
 
@@ -1192,6 +1192,7 @@ class SSGHoldMyBeer:
                                 "missed_box_ids": _m_ids,
                                 "clamped_box_ids": list(v8_seg_meta.get("clamped_box_ids", [])),
                                 "anime_tight_box_ids": list(v8_seg_meta.get("anime_tight_box_ids", [])),
+                                "pre_seg_dilation_ceiling": int(effective_seg_dilation),
                                 "per_box_dilation": {str(k): int(v) for k, v in (v8_seg_meta.get("per_box_dilation") or {}).items()},
                             }
                             _sw_seg["cast_diagnostics"]["pass0_detected_count"] = len(_d_ids)

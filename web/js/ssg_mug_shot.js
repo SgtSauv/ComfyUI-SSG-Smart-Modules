@@ -707,11 +707,7 @@ function showEngineDecisionModal(diagnostics, onSelectChoice) {
     } else {
         proActionHtml = `
             <div style="font-size: 11px; color: #cbd5e1; line-height: 1.45;">
-                SAM 3 / SAM 2 runtime is not installed in this Python environment. Copy the command below to build and install SAM 2 (or install a SAM 3 loader):
-            </div>
-            <div class="ssg-code-snippet-box">
-                <span id="ssg_pip_cmd_text">pip install git+https://github.com/facebookresearch/segment-anything-2.git</span>
-                <button id="ssg_copy_pip_btn" class="ssg-deck-chip" style="padding: 2px 8px; font-size: 10px;">Copy</button>
+                SAM 3 / SAM 2 runtime is not installed in this Python environment. Install Segment Anything 2 from its official repository or via ComfyUI Manager (or install a SAM 3 loader) to enable high-precision garment segmentation.
             </div>
             <button id="ssg_choice_halt_btn" class="ssg-studio-action-btn-clear" style="margin-top: 4px; justify-content: center; color: #cbd5e1; border-color: #334155; width: 100%;">
                 Halt Execution to Install SAM
@@ -790,14 +786,6 @@ function showEngineDecisionModal(diagnostics, onSelectChoice) {
         if (e.target === overlay) closeOverlay();
     });
     document.body.appendChild(overlay);
-    const copyPipBtn = box.querySelector("#ssg_copy_pip_btn");
-    if (copyPipBtn) {
-        copyPipBtn.addEventListener("click", () => {
-            navigator.clipboard.writeText("pip install git+https://github.com/facebookresearch/segment-anything-2.git");
-            copyPipBtn.textContent = "Copied!";
-            setTimeout(() => { copyPipBtn.textContent = "Copy"; }, 1200);
-        });
-    }
     const fetchWeightsBtn = box.querySelector("#ssg_fetch_weights_btn");
     if (fetchWeightsBtn) {
         fetchWeightsBtn.addEventListener("click", async () => {

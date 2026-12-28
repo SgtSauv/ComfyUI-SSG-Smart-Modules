@@ -10,13 +10,13 @@
 SSG V4 Modular Build Log Splitter & Master Indexer
 Zero-dependency Python stdlib script with three modes:
   - --migrate          : One-time migration from monolithic SSG_V4_COMPLETE_BUILD_LOG.md
-                         into D:\\SSG_Logs\\_archive_SSG_V4_COMPLETE_BUILD_LOG_backup.md,
-                         15 domain logs under D:\\SSG_Logs\\*.md, and a slim Master Index TOC.
-  - --process-pending  : (Default) Ingest D:\\SSG_Logs\\_pending_entry.md (File-First drop-box),
-                         append each block to its routed D:\\SSG_Logs\\<group>.md, add matching
+                         into <logs-dir>/_archive_SSG_V4_COMPLETE_BUILD_LOG_backup.md,
+                         15 domain logs under <logs-dir>/*.md, and a slim Master Index TOC.
+  - --process-pending  : (Default) Ingest <logs-dir>/_pending_entry.md (File-First drop-box),
+                         append each block to its routed <logs-dir>/<group>.md, add matching
                          Smart Suite / Smart Modules summary rows to SSG_V4_COMPLETE_BUILD_LOG.md,
                          and delete _pending_entry.md.
-  - --rebuild-index    : Rebuild SSG_V4_COMPLETE_BUILD_LOG.md directly from D:\\SSG_Logs\\*.md,
+  - --rebuild-index    : Rebuild SSG_V4_COMPLETE_BUILD_LOG.md directly from <logs-dir>/*.md,
                          filtering the Master Index to Smart Suite + Smart Modules entries only.
 """
 
@@ -34,10 +34,14 @@ from typing import Dict, List, Optional, Sequence, Tuple
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 DEFAULT_MASTER_LOG = os.path.join(REPO_ROOT, "SSG_V4_COMPLETE_BUILD_LOG.md")
-DEFAULT_LOGS_DIR = r"D:\SSG_Logs"
-EXTERNAL_LOGS_LINK_PREFIX = "D:/SSG_Logs"
+DEFAULT_LOGS_DIR = os.environ.get("SSG_EXTERNAL_LOGS_DIR", "").strip()
 BACKUP_FILENAME = "_archive_SSG_V4_COMPLETE_BUILD_LOG_backup.md"
 PENDING_FILENAME = "_pending_entry.md"
+
+
+def _format_logs_link_prefix(logs_dir: str) -> str:
+    clean = str(logs_dir or DEFAULT_LOGS_DIR or "").strip().replace("\\", "/").rstrip("/")
+    return clean if clean else "external_logs"
 
 INDEX_TABLE_HEADER = "| Timestamp / Date | Module Group | Touched File(s) | 1-Line Summary |"
 INDEX_TABLE_SEP = "|---|---|---|---|"
@@ -689,16 +693,19 @@ def build_master_index_markdown(
     index_rows: Sequence[str],
     all_groups: Sequence[str],
     now_str: str,
+    logs_dir: str = "",
 ) -> str:
+    link_prefix = _format_logs_link_prefix(logs_dir)
+    logs_label = str(logs_dir or DEFAULT_LOGS_DIR or "SSG_EXTERNAL_LOGS_DIR").strip() or "SSG_EXTERNAL_LOGS_DIR"
     parts: List[str] = [
         "# SSG V4 Complete Build Log — Master Index",
         "",
         f"**Last Updated:** {now_str}  ",
         f"**Scope:** `ComfyUI-SSG-Smart-Suite` (Pack 1) & `ComfyUI-SSG-Smart-Modules` (Pack 2)  ",
-        f"**Architecture:** External Modular Build Logs (`D:\\SSG_Logs\\*.md`) + Automated Drop-Box (`D:\\SSG_Logs\\{PENDING_FILENAME}` via `tools/split_build_log.py`)  ",
-        f"**Legacy Monolithic Archive:** [`{EXTERNAL_LOGS_LINK_PREFIX}/{BACKUP_FILENAME}`]({EXTERNAL_LOGS_LINK_PREFIX}/{BACKUP_FILENAME})",
+        f"**Architecture:** External Modular Build Logs (`{logs_label}/*.md`) + Automated Drop-Box (`{logs_label}/{PENDING_FILENAME}` via `tools/split_build_log.py`)  ",
+        f"**Legacy Monolithic Archive:** [`{link_prefix}/{BACKUP_FILENAME}`]({link_prefix}/{BACKUP_FILENAME})",
         "",
-        f"> **How This Index Works:** Detailed engineering entries live in domain-specific files under external log store [`D:\\SSG_Logs`]({EXTERNAL_LOGS_LINK_PREFIX}/). New Cline briefs write a compact file-first drop-box entry to `D:\\SSG_Logs\\{PENDING_FILENAME}`, and `tools/split_build_log.py` automatically routes each block into its matching `D:\\SSG_Logs\\<group>.md` file. This Master Index tracks `ComfyUI-SSG-Smart-Suite` and `ComfyUI-SSG-Smart-Modules` milestones only (external standalone companion tools continue logging full history inside `D:\\SSG_Logs\\*.md`).",
+        f"> **How This Index Works:** Detailed engineering entries live in domain-specific files under external log store [`{logs_label}`]({link_prefix}/). New Cline briefs write a compact file-first drop-box entry to `{logs_label}/{PENDING_FILENAME}`, and `tools/split_build_log.py` automatically routes each block into its matching `{logs_label}/<group>.md` file. This Master Index tracks `ComfyUI-SSG-Smart-Suite` and `ComfyUI-SSG-Smart-Modules` milestones only (external standalone companion tools continue logging full history inside `{logs_label}/*.md`).",
         "",
         "---",
         "",
@@ -709,7 +716,7 @@ def build_master_index_markdown(
 
     parts.extend(
         [
-            "## Modular Log Directory (`D:\\SSG_Logs`)",
+            f"## Modular Log Directory (`{logs_label}`)",
             "",
             "| Log File | Module Group | Entries | Scope |",
             "|---|---|---:|---|",
@@ -718,7 +725,7 @@ def build_master_index_markdown(
     for gid in all_groups:
         title, desc = group_title_and_desc(gid)
         cnt = group_counts.get(gid, 0)
-        log_link = f"{EXTERNAL_LOGS_LINK_PREFIX}/{gid}.md"
+        log_link = f"{link_prefix}/{gid}.md"
         parts.append(
             f"| [`{log_link}`]({log_link}) | {sanitize_table_cell(title)} | {cnt} | {sanitize_table_cell(desc)} |"
         )
@@ -784,6 +791,7 @@ def run_migrate(master_log_path: str, logs_dir: str) -> int:
         content = "\n".join(doc_parts).rstrip() + "\n"
         atomic_write_text(os.path.join(logs_dir, f"{gid}.md"), content)
 
+    link_prefix = _format_logs_link_prefix(logs_dir)
     index_rows: List[str] = []
     for entry in entries:
         entry_files: List[str] = list(entry["files"])
@@ -793,7 +801,7 @@ def run_migrate(master_log_path: str, logs_dir: str) -> int:
         date_cell = sanitize_table_cell(str(entry["date_label"]))
         groups_list: List[str] = list(entry["groups"])
         group_links = ", ".join(
-            f"[`{g}`]({EXTERNAL_LOGS_LINK_PREFIX}/{g}.md)" for g in groups_list
+            f"[`{g}`]({link_prefix}/{g}.md)" for g in groups_list
         )
         files_cell = format_files_cell(pack_files)
         summary_cell = sanitize_table_cell(str(entry["title"]))
@@ -806,6 +814,7 @@ def run_migrate(master_log_path: str, logs_dir: str) -> int:
         index_rows=index_rows,
         all_groups=all_groups,
         now_str=now_str,
+        logs_dir=logs_dir,
     )
     atomic_write_text(master_log_path, master_md)
 
@@ -863,7 +872,7 @@ def parse_pending_entry(text: str) -> Tuple[str, str, List[Dict[str, str]]]:
 
 
 def parse_domain_log_entries(log_path: str, group_id: str) -> List[Dict[str, object]]:
-    """Parse all ### entries in a domain log file under D:\\SSG_Logs\\<group>.md."""
+    """Parse all ### entries in a domain log file under <logs_dir>/<group>.md."""
     if not os.path.isfile(log_path):
         return []
 
@@ -941,7 +950,7 @@ def count_entries_in_log(log_path: str, pack_only: bool = True) -> int:
 
 
 def run_rebuild_index(master_log_path: str, logs_dir: str) -> int:
-    """Rebuild SSG_V4_COMPLETE_BUILD_LOG.md directly from D:\\SSG_Logs\\*.md (Pack 1 + Pack 2 only)."""
+    """Rebuild SSG_V4_COMPLETE_BUILD_LOG.md directly from <logs_dir>/*.md (Pack 1 + Pack 2 only)."""
     if not os.path.isdir(logs_dir):
         print(f"[ERROR] Logs directory not found: {logs_dir}", file=sys.stderr)
         return 1
@@ -1007,13 +1016,14 @@ def run_rebuild_index(master_log_path: str, logs_dir: str) -> int:
                     "summary": e["summary"],
                 }
 
+    link_prefix = _format_logs_link_prefix(logs_dir)
     ordered_entries = sorted(merged_entries.values(), key=lambda x: x["sort_key"])
     index_rows: List[str] = []
     for item in ordered_entries:
         date_cell = sanitize_table_cell(str(item["date_label"]))
         groups_list: List[str] = list(item["groups"])
         group_links = ", ".join(
-            f"[`{g}`]({EXTERNAL_LOGS_LINK_PREFIX}/{g}.md)" for g in groups_list
+            f"[`{g}`]({link_prefix}/{g}.md)" for g in groups_list
         )
         files_cell = format_files_cell(list(item["pack_files"]))
         summary_cell = sanitize_table_cell(str(item["summary"]))
@@ -1026,6 +1036,7 @@ def run_rebuild_index(master_log_path: str, logs_dir: str) -> int:
         index_rows=index_rows,
         all_groups=all_groups,
         now_str=now_str,
+        logs_dir=logs_dir,
     )
     atomic_write_text(master_log_path, master_md)
 
@@ -1043,6 +1054,7 @@ def update_master_index_with_rows(
     touched_groups: Sequence[str],
     now_str: str,
 ) -> None:
+    link_prefix = _format_logs_link_prefix(logs_dir)
     if not os.path.isfile(master_log_path):
         all_groups = list(GROUP_ORDER)
         for g in touched_groups:
@@ -1052,7 +1064,7 @@ def update_master_index_with_rows(
             g: count_entries_in_log(os.path.join(logs_dir, f"{g}.md"), pack_only=True)
             for g in all_groups
         }
-        md = build_master_index_markdown("", counts, list(new_rows), all_groups, now_str)
+        md = build_master_index_markdown("", counts, list(new_rows), all_groups, now_str, logs_dir=logs_dir)
         atomic_write_text(master_log_path, md)
         return
 
@@ -1071,7 +1083,7 @@ def update_master_index_with_rows(
     for gid in touched_groups:
         cnt = count_entries_in_log(os.path.join(logs_dir, f"{gid}.md"), pack_only=True)
         title, desc = group_title_and_desc(gid)
-        log_link = f"{EXTERNAL_LOGS_LINK_PREFIX}/{gid}.md"
+        log_link = f"{link_prefix}/{gid}.md"
         new_dir_row = (
             f"| [`{log_link}`]({log_link}) | {sanitize_table_cell(title)} | {cnt} | "
             f"{sanitize_table_cell(desc)} |"
@@ -1179,7 +1191,7 @@ def run_process_pending(master_log_path: str, logs_dir: str) -> int:
             if gid not in pack_touched_groups:
                 pack_touched_groups.append(gid)
             date_cell = sanitize_table_cell(timestamp)
-            group_cell = f"[`{gid}`]({EXTERNAL_LOGS_LINK_PREFIX}/{gid}.md)"
+            group_cell = f"[`{gid}`]({_format_logs_link_prefix(logs_dir)}/{gid}.md)"
             file_cell = f"`{sanitize_table_cell(strip_repo_prefix(normalize_path(fp)))}`"
             summary_cell = sanitize_table_cell(blk["summary"] or brief)
             new_index_rows.append(f"| {date_cell} | {group_cell} | {file_cell} | {summary_cell} |")
@@ -1215,17 +1227,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     mode.add_argument(
         "--migrate",
         action="store_true",
-        help="Backup SSG_V4_COMPLETE_BUILD_LOG.md, split into D:\\SSG_Logs\\*.md, and write slim Master Index.",
+        help="Backup SSG_V4_COMPLETE_BUILD_LOG.md, split into <logs-dir>/*.md, and write slim Master Index.",
     )
     mode.add_argument(
         "--process-pending",
         action="store_true",
-        help="Ingest D:\\SSG_Logs\\_pending_entry.md into D:\\SSG_Logs\\*.md and Master Index (default).",
+        help="Ingest <logs-dir>/_pending_entry.md into <logs-dir>/*.md and Master Index (default).",
     )
     mode.add_argument(
         "--rebuild-index",
         action="store_true",
-        help="Rebuild SSG_V4_COMPLETE_BUILD_LOG.md directly from D:\\SSG_Logs\\*.md (Smart Suite + Smart Modules only).",
+        help="Rebuild SSG_V4_COMPLETE_BUILD_LOG.md directly from <logs-dir>/*.md (Smart Suite + Smart Modules only).",
     )
     parser.add_argument(
         "--master-log",
@@ -1235,9 +1247,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument(
         "--logs-dir",
         default=DEFAULT_LOGS_DIR,
-        help="Path to external SSG_Logs directory (default: D:\\SSG_Logs)",
+        help="Path to external build logs directory (default: SSG_EXTERNAL_LOGS_DIR env var)",
     )
     args = parser.parse_args(argv)
+
+    if not str(args.logs_dir or "").strip():
+        print(
+            "[SPLIT-LOG] No external logs directory configured. Pass --logs-dir <path> or set SSG_EXTERNAL_LOGS_DIR.",
+            file=sys.stderr,
+        )
+        return 1
 
     if args.migrate:
         return run_migrate(args.master_log, args.logs_dir)

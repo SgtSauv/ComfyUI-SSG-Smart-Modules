@@ -239,7 +239,7 @@ def build_neighbor_fallback_framing_cue(box_data: dict, neighbor_ctx: dict, exis
     else:
         cues.append("consistent head-to-body scale matching adjacent character")
 
-    depth_phrase = "in the foreground" if plane == "FG" else ("in the midground" if plane == "MG" else "in the background")
+    depth_phrase = "in the foreground" if plane == "FG" else "in the midground"
     if not re.search(r"\bin the (?:foreground|midground|background)\b", low_existing):
         cues.append(depth_phrase)
 

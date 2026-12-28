@@ -562,7 +562,7 @@ try:
                 return web.FileResponse(docs_html_path, headers={"Cache-Control": "no-store"})
         return web.json_response(build_docs_payload())
 
-    SSG_EXTERNAL_LOGS_DIR = r"D:\SSG_Logs"
+    SSG_EXTERNAL_LOGS_DIR = os.environ.get("SSG_EXTERNAL_LOGS_DIR", "").strip()
     _BUILD_LOG_GROUP_RE = re.compile(r"^[a-z0-9_]+$")
 
     async def handle_get_build_log_group(request):
@@ -570,7 +570,11 @@ try:
         if not _BUILD_LOG_GROUP_RE.match(group):
             return web.json_response({"error": "Invalid build log group"}, status=400)
 
-        logs_root = os.path.realpath(SSG_EXTERNAL_LOGS_DIR)
+        logs_dir_cfg = os.environ.get("SSG_EXTERNAL_LOGS_DIR", SSG_EXTERNAL_LOGS_DIR).strip()
+        if not logs_dir_cfg or not os.path.isdir(logs_dir_cfg):
+            return web.json_response({"error": f"Build log group '{group}' not found"}, status=404)
+
+        logs_root = os.path.realpath(logs_dir_cfg)
         target_path = os.path.realpath(os.path.join(logs_root, f"{group}.md"))
         try:
             in_root = os.path.commonpath([logs_root, target_path]) == logs_root

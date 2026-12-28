@@ -41,7 +41,6 @@ _BRB_NTFY_KEYS = (
     "ntfy_click_url",
 )
 _BRB_PHONE_CONTROLS_CONFIG_CANDIDATES = (
-    r"D:\SSG_Phone_Controls\phone_controls_config.json",
     os.path.abspath(os.path.join(_COMFY_APP_ROOT, "..", "..", "SSG_Phone_Controls", "phone_controls_config.json")),
     os.path.abspath(os.path.join(_PACK_ROOT, "..", "..", "SSG_Phone_Controls", "phone_controls_config.json")),
     os.path.abspath(os.path.join(_PACK_ROOT, "..", "..", "..", "SSG_Phone_Controls", "phone_controls_config.json")),
@@ -116,11 +115,15 @@ def _resolve_brb_ntfy_config(state_path: str = None, phone_config_paths=None):
     target_state_path = _resolve_default_brb_state_file() if state_path is None else state_path
     state_data = _read_json_dict_silent(target_state_path)
 
-    phone_candidates = (
-        _BRB_PHONE_CONTROLS_CONFIG_CANDIDATES
-        if phone_config_paths is None
-        else phone_config_paths
-    )
+    if phone_config_paths is None:
+        env_phone_cfg = os.environ.get("SSG_PHONE_CONTROLS_CONFIG", "").strip()
+        phone_candidates = (
+            (env_phone_cfg, *_BRB_PHONE_CONTROLS_CONFIG_CANDIDATES)
+            if env_phone_cfg
+            else _BRB_PHONE_CONTROLS_CONFIG_CANDIDATES
+        )
+    else:
+        phone_candidates = phone_config_paths
     phone_data = {}
     seen_paths = set()
     for cand_path in (phone_candidates or ()):

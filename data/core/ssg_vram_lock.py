@@ -9,7 +9,8 @@
 Lightweight exclusive VRAM lockout inspector shared by ComfyUI /prompt queue gate
 and SSG Mobile API routes.
 
-Checks D:\\SSG_Overseer\\vram_lock_state.json AND verifies live against
+Checks the optional lockfile configured via SSG_VRAM_LOCK_FILE (or local user
+config under ComfyUI/user/ssg_suite/) AND verifies live against
 http://127.0.0.1:11434/api/ps (0.4s timeout, 1.5s TTL cache) so normal ComfyUI
 runs add negligible latency and stale lockfiles self-heal automatically.
 """
@@ -24,7 +25,30 @@ import urllib.error
 import urllib.request
 from typing import Any, Dict
 
-DEFAULT_LOCK_FILE = r"D:\SSG_Overseer\vram_lock_state.json"
+
+def _resolve_default_lock_file() -> str:
+    env_path = os.environ.get("SSG_VRAM_LOCK_FILE", "").strip()
+    if env_path:
+        return env_path
+    try:
+        try:
+            from ssg_prompt_core import get_user_ssg_dir
+        except ImportError:
+            from .ssg_prompt_core import get_user_ssg_dir
+        cfg_path = os.path.join(get_user_ssg_dir(), "ssg_local_config.json")
+        if os.path.isfile(cfg_path):
+            with open(cfg_path, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            if isinstance(data, dict):
+                val = str(data.get("vram_lock_file") or "").strip()
+                if val:
+                    return val
+    except Exception:
+        pass
+    return ""
+
+
+DEFAULT_LOCK_FILE = _resolve_default_lock_file()
 DEFAULT_OLLAMA_PS_URL = "http://127.0.0.1:11434/api/ps"
 CACHE_TTL_SEC = 1.5
 PENDING_LOAD_GRACE_SEC = 15.0

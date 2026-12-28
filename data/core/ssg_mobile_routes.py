@@ -1366,8 +1366,17 @@ def _collect_theme_catalog_grouped() -> dict:
             or pack.get("nsfw", False)
             or str(pack.get("rating") or "").strip().upper() in ("NSFW", "EXPLICIT", "18+")
         )
-        scenarios_dict = pack.get("scenarios") if isinstance(pack.get("scenarios"), dict) else {}
-        scenario_count = sum(len(v) for v in scenarios_dict.values() if isinstance(v, list))
+        if pack.get("schema_version") == 2:
+            scenario_count = sum(
+                len(v)
+                for env in (pack.get("environments") or [])
+                if isinstance(env, dict) and isinstance(env.get("scenarios"), dict)
+                for v in env["scenarios"].values()
+                if isinstance(v, list)
+            )
+        else:
+            scenarios_dict = pack.get("scenarios") if isinstance(pack.get("scenarios"), dict) else {}
+            scenario_count = sum(len(v) for v in scenarios_dict.values() if isinstance(v, list))
         item = {
             "theme_id": theme_id,
             "label": label,

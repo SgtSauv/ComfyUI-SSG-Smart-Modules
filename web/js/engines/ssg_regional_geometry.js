@@ -107,14 +107,14 @@ export function snapCoordsToLatentGrid(coords, dimensions = { width: 1024, heigh
 
 export const PLANE_STAGE_SPECS = {
     FG: { plane: "FG", baseHeight: 0.82, floorY2: 0.96, minFloorY2: 0.93, maxFloorY2: 0.98, depthCue: "in the foreground", hdMinW: 256, hdMinH: 384, floorMinW: 144, floorMinH: 224 },
-    MG: { plane: "MG", baseHeight: 0.74, floorY2: 0.92, minFloorY2: 0.89, maxFloorY2: 0.95, depthCue: "in the midground", hdMinW: 208, hdMinH: 304, floorMinW: 120, floorMinH: 176 },
-    BG: { plane: "BG", baseHeight: 0.66, floorY2: 0.88, minFloorY2: 0.85, maxFloorY2: 0.91, depthCue: "in the background", hdMinW: 160, hdMinH: 224, floorMinW: 96, floorMinH: 128 }
+    MG: { plane: "MG", baseHeight: 0.78, floorY2: 0.93, minFloorY2: 0.90, maxFloorY2: 0.96, depthCue: "in the midground", hdMinW: 208, hdMinH: 304, floorMinW: 120, floorMinH: 176 },
+    BG: { plane: "BG", baseHeight: 0.75, floorY2: 0.91, minFloorY2: 0.88, maxFloorY2: 0.94, depthCue: "in the midground", hdMinW: 176, hdMinH: 256, floorMinW: 104, floorMinH: 144 }
 };
 
 export const PLANE_FOOTPRINT_SPECS = {
     FG: { halfW: 0.22, height: 0.82, ringPx: 56, corePx: 28 },
-    MG: { halfW: 0.18, height: 0.74, ringPx: 44, corePx: 24 },
-    BG: { halfW: 0.15, height: 0.66, ringPx: 34, corePx: 20 }
+    MG: { halfW: 0.18, height: 0.78, ringPx: 44, corePx: 24 },
+    BG: { halfW: 0.15, height: 0.75, ringPx: 34, corePx: 20 }
 };
 
 export const DEFAULT_PIN_PRESETS = {

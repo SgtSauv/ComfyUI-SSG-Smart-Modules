@@ -299,6 +299,19 @@ export function createMobileSurgicalController({
     if (typeof showToast === "function") showToast(msg, isErr);
   };
 
+  if (container) {
+    container.addEventListener(
+      "error",
+      (ev) => {
+        const target = ev?.target;
+        if (target instanceof HTMLImageElement && target.classList.contains("ssg-surg-m-thumb")) {
+          target.style.display = "none";
+        }
+      },
+      true
+    );
+  }
+
   function readDraftFromDom() {
     if (!state.draft || !container) return;
     const val = (id) => container.querySelector(`#${id}`)?.value;
@@ -689,7 +702,7 @@ export function createMobileSurgicalController({
             const thumb = sc.has_image ? buildMobileImageThumbUrl(state.sessionSubpath, sc.image_filename) : "";
             return `
               <button type="button" class="ssg-surg-m-sc-item${active ? " is-selected" : ""}" data-surg-mob-sc="${esc(sc.sidecar_path)}">
-                ${thumb ? `<img class="ssg-surg-m-thumb" loading="lazy" src="${esc(thumb)}" alt="" onerror="this.style.display='none'">` : ""}
+                ${thumb ? `<img class="ssg-surg-m-thumb" loading="lazy" src="${esc(thumb)}" alt="">` : ""}
                 <span class="ssg-surg-m-sc-meta">
                   <span class="ssg-surg-m-sc-name">${esc(sc.filename)}</span>
                   <span class="ssg-surg-m-sc-sub">${esc(sc.display_name || sc.family_key || "Model")} · ${esc(sc.cast_count || 1)}c · ${esc(sc.width)}×${esc(sc.height)}</span>

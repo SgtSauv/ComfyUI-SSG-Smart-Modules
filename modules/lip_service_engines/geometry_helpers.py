@@ -54,10 +54,10 @@ PLANE_STAGE_SPECS = {
     },
     "MG": {
         "plane": "MG",
-        "baseHeight": 0.74,
-        "floorY2": 0.92,
-        "minFloorY2": 0.89,
-        "maxFloorY2": 0.95,
+        "baseHeight": 0.78,
+        "floorY2": 0.93,
+        "minFloorY2": 0.90,
+        "maxFloorY2": 0.96,
         "depthCue": "in the midground",
         "hdMinW": 208,
         "hdMinH": 304,
@@ -66,15 +66,15 @@ PLANE_STAGE_SPECS = {
     },
     "BG": {
         "plane": "BG",
-        "baseHeight": 0.66,
-        "floorY2": 0.88,
-        "minFloorY2": 0.85,
-        "maxFloorY2": 0.91,
-        "depthCue": "in the background",
-        "hdMinW": 160,
-        "hdMinH": 224,
-        "floorMinW": 96,
-        "floorMinH": 128,
+        "baseHeight": 0.75,
+        "floorY2": 0.91,
+        "minFloorY2": 0.88,
+        "maxFloorY2": 0.94,
+        "depthCue": "in the midground",
+        "hdMinW": 176,
+        "hdMinH": 256,
+        "floorMinW": 104,
+        "floorMinH": 144,
     },
 }
 
@@ -134,11 +134,11 @@ DEFAULT_LAYOUT_PRESETS = {
 
 
 def _resolve_perspective_depth_cue(depth="FG", is_booru=False, is_tight_framed=False) -> str:
+    if is_tight_framed:
+        return ""
     plane = str(depth or "FG").upper().strip()
-    if plane == "MG":
+    if plane in ("MG", "BG"):
         return "in the midground"
-    if plane == "BG":
-        return "in the background"
     return "in the foreground"
 
 

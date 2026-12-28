@@ -16,7 +16,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import threading
 import time
 from datetime import datetime
@@ -80,9 +79,8 @@ def invalidate_vram_pct_cache() -> None:
 def get_live_vram_usage_pct(cache_ttl: float = 0.75) -> Optional[float]:
     """
     Lightweight live GPU VRAM usage percentage (0.0-100.0).
-    Uses torch.cuda.mem_get_info() when available, with a safe nvidia-smi fallback
-    and a short TTL cache so repeated checks never stall execution.
-    Returns None when GPU telemetry is unavailable.
+    Uses torch.cuda.mem_get_info() with a short TTL cache so repeated checks
+    never stall execution. Returns None when GPU telemetry is unavailable.
     """
     global _VRAM_PCT_CACHE_TS, _VRAM_PCT_CACHE_VAL
     now = time.monotonic()
@@ -100,27 +98,6 @@ def get_live_vram_usage_pct(cache_ttl: float = 0.75) -> Optional[float]:
                 pct = max(0.0, min(100.0, (used_b / float(total_b)) * 100.0))
     except Exception:
         pct = None
-
-    if pct is None:
-        try:
-            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
-            proc = subprocess.run(
-                ["nvidia-smi", "--query-gpu=memory.used,memory.total", "--format=csv,noheader,nounits"],
-                capture_output=True,
-                text=True,
-                timeout=1.0,
-                creationflags=creationflags,
-            )
-            if proc.returncode == 0 and proc.stdout:
-                first_line = proc.stdout.strip().splitlines()[0].strip()
-                parts = [p.strip() for p in first_line.split(",")]
-                if len(parts) >= 2:
-                    used_mb = float(parts[0])
-                    total_mb = float(parts[1])
-                    if total_mb > 0:
-                        pct = max(0.0, min(100.0, (used_mb / total_mb) * 100.0))
-        except Exception:
-            pct = None
 
     if pct is not None:
         pct = round(pct, 2)
@@ -1046,15 +1023,22 @@ class AssistantMarkdownLogger:
                 except OSError:
                     pass
             return removed
-        for date_name in os.listdir(root):
+        root_real = os.path.realpath(root)
+        for date_name in os.listdir(root_real):
             if not _SAFE_DATE_RE.match(date_name):
                 continue
-            dpath = os.path.join(root, date_name)
-            if os.path.isdir(dpath):
-                for _r, _dirs, files in os.walk(dpath):
+            dpath_real = os.path.realpath(os.path.join(root_real, date_name))
+            try:
+                in_root = os.path.commonpath([root_real, dpath_real]) == root_real
+            except ValueError:
+                in_root = False
+            if not in_root or os.path.normcase(dpath_real) == os.path.normcase(root_real):
+                continue
+            if os.path.isdir(dpath_real):
+                for _r, _dirs, files in os.walk(dpath_real):
                     removed += sum(1 for f in files if f.lower().endswith(".md"))
                 try:
-                    shutil.rmtree(dpath, ignore_errors=True)
+                    shutil.rmtree(dpath_real, ignore_errors=True)
                 except OSError:
                     pass
         return removed

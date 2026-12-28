@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.1.1 for ComfyUI
+# SSG Smart Modules V4.1.2 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -26,6 +26,27 @@
 > V4.0 is a ground-up rethink of how ComfyUI workflows come together—built to run as a complete daily-driver suite, with a lot of ideas you won't find in a typical custom node pack. I'll be actively refining and tightening edge cases across the ecosystem over the next few weeks as more real-world rigs and workflows hit it.
 >
 > Whether you're running the wireless multi-pass engines and built-in regional stage, pushing tools like **Puppeteer**, **Choreographer**, and **Copycat**, pairing **Smart Assistant** with Ollama, or controlling runs from the **Mobile Companion** (`/ssg/mobile`), feedback and bug reports on **Civitai** or **GitHub** go a long way in keeping everything sharp.
+
+---
+
+## News
+
+* **ComfyUI Registry & Manager Status:** We are currently working through an issue getting the pack unflagged and accessible through the ComfyUI Registry and ComfyUI Manager, and are actively working to get it resolved.
+* **Theme Deck & Generator Overhaul:** We are doing a complete overhaul of the generator's theme decks and how the generator processes random rolls—moving to a much cleaner, more capable system.
+* **Puppeteer & Copycat Fine-Tuning:** Both the **Puppeteer** and **Copycat** nodes are actively being fine-tuned.
+* **Upcoming Puppeteer Pose Packs:** Separate downloadable pose packs for **Puppeteer** are planned as soon as time allows.
+
+---
+
+## What's New in V4.1.2
+
+**V4.1.2** is a Registry & policy cleanup release removing hardcoded local paths, subprocess/shell fallbacks, and inline handlers:
+
+* **Registry Metadata (`pyproject.toml`):** Bumped version to `4.1.2` and removed duplicate lowercase `[tool.comfy]` keys (`publisher_id`, `display_name`), keeping canonical `PublisherId` and `DisplayName`.
+* **Dynamic LoRA Manager Examples Lookup (`data/core/ssg_civitai_sidecar.py`):** Removed hardcoded drive-letter example-folder fallbacks in favor of dynamic discovery from LoRA Manager's configured `example_images_path` / settings files plus an optional `SSG_LM_EXAMPLES_DIR` environment variable override.
+* **No Subprocess VRAM Fallback (`modules/assistant_engines/assistant_helpers.py`, `modules/choreographer.py`):** Removed the external GPU CLI subprocess fallback in favor of `torch.cuda.mem_get_info()` only, removed unused `subprocess` imports, and added explicit `realpath` + `commonpath` validation before `shutil.rmtree` in assistant log cleanup.
+* **Environment-Driven Local Paths (`__init__.py`, `data/core/ssg_vram_lock.py`, `modules/brb_engines/ntfy_alerts.py`, `tools/split_build_log.py`):** Replaced personal hardcoded Windows drive paths with environment variable / local user config lookups (`SSG_EXTERNAL_LOGS_DIR`, `SSG_VRAM_LOCK_FILE`, `SSG_PHONE_CONTROLS_CONFIG`) that fail cleanly when unset.
+* **Frontend Hygiene (`data/web_apps/mobile/surgical_sweep_ui.js`, `web/js/ssg_mug_shot.js`):** Replaced the inline error handler attribute on mobile Surgical Sweep thumbnails with a delegated capture-phase `error` listener, and replaced the Mugshot `pip install` command snippet with plain-English installation guidance.
 
 ---
 

@@ -68,6 +68,8 @@ def get_lora_manager_root_dirs() -> list:
         os.path.join(base_comfy, "custom_nodes", "ComfyUI-Lora-Manager"),
         os.path.join(base_comfy, "user", "default", "ComfyUI-Lora-Manager"),
         os.path.join(base_comfy, "user", "default", "comfyui-lora-manager"),
+        os.path.join(base_comfy, "user", "ComfyUI-Lora-Manager"),
+        os.path.join(base_comfy, "user", "comfyui-lora-manager"),
     ]
     roots = []
     seen = set()
@@ -89,6 +91,8 @@ def get_lora_manager_settings(force_reload: bool = False) -> dict:
         os.path.join(base_comfy, "custom_nodes", "ComfyUI-Lora-Manager", "settings.json"),
         os.path.join(base_comfy, "user", "default", "ComfyUI-Lora-Manager", "settings.json"),
         os.path.join(base_comfy, "user", "default", "comfyui-lora-manager", "settings.json"),
+        os.path.join(base_comfy, "user", "ComfyUI-Lora-Manager", "settings.json"),
+        os.path.join(base_comfy, "user", "comfyui-lora-manager", "settings.json"),
     ]
 
     found_path = None
@@ -217,19 +221,33 @@ def get_lora_manager_examples_dirs(lm_settings: dict = None) -> list:
     if lm_settings is None:
         lm_settings = get_lora_manager_settings()
     candidates = []
+
+    env_override = os.environ.get("SSG_LM_EXAMPLES_DIR", "").strip()
+    if env_override:
+        for part in env_override.split(os.pathsep):
+            clean_part = part.strip()
+            if clean_part:
+                candidates.append(clean_part)
+
     if isinstance(lm_settings, dict):
-        configured = lm_settings.get("example_images_path")
-        if isinstance(configured, str) and configured.strip():
-            candidates.append(configured.strip())
+        for key in ("example_images_path", "examples_path", "example_images_dir"):
+            configured = lm_settings.get(key)
+            if isinstance(configured, str) and configured.strip():
+                candidates.append(configured.strip())
+        libs = lm_settings.get("libraries")
+        if isinstance(libs, dict):
+            for lib in libs.values():
+                if not isinstance(lib, dict):
+                    continue
+                lib_ex = lib.get("example_images_path")
+                if isinstance(lib_ex, str) and lib_ex.strip():
+                    candidates.append(lib_ex.strip())
 
     base_comfy = _resolve_comfy_base_path()
-    candidates.extend([
-        os.path.join(base_comfy, "output", "lora_manager_examples"),
-        os.path.join(base_comfy, "custom_nodes", "ComfyUI-Lora-Manager", "examples"),
-        os.path.join(base_comfy, "custom_nodes", "comfyui-lora-manager", "examples"),
-        os.path.join(base_comfy, "user", "default", "ComfyUI-Lora-Manager", "examples"),
-        r"E:\LM_Examples", r"D:\LM_Examples", r"C:\LM_Examples",
-    ])
+    for lm_root in get_lora_manager_root_dirs():
+        candidates.append(os.path.join(lm_root, "examples"))
+    candidates.append(os.path.join(base_comfy, "output", "lora_manager_examples"))
+
     unique, seen = [], set()
     for d in candidates:
         if not d or not os.path.isdir(d):
