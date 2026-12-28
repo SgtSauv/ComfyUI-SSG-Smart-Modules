@@ -32,7 +32,6 @@ from .matrix_sweep import (
     _compute_matrix_sweep_counts,
     _format_sweep_lora_report,
     _next_session_filename,
-    _notify_matrix_sweep_summary,
     _pick_representative_model,
     _save_sweep_plan,
     _strip_model_file_ext,
@@ -1843,7 +1842,6 @@ def execute_surgical_sweep_job(node, plan: dict, jobs: list, job_idx: int):
                     plan["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                     write_surgical_sweep_summary(plan)
                     _clear_sweep_plan()
-                    _notify_matrix_sweep_summary(plan, cancelled=True)
                     raise
                 elapsed = time.perf_counter() - t_start
                 err_text = " ".join(str(err).split())[:300]

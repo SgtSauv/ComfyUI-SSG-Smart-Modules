@@ -48,13 +48,12 @@ All 8 module tabs sit in a compact **two-row, non-scrolling tab bar** at the top
 
 * **Core Files:** `data/core/ssg_mobile_routes.py`, `data/web_apps/mobile/index.html`, `data/web_apps/mobile/mobile.js`, `data/web_apps/mobile/mobile.css`, `data/web_apps/mobile/docs.html`, `data/web_apps/mobile/docs_viewer.js`.
 * **Isolated Headless Execution:** Runs queued graphs directly on isolated **Bus Lane `98`**, keeping phone jobs separated from desktop lanes (`B1`–`B5`).
-* **Optional VRAM-Lock Guard:** Respects an external VRAM-lock guard if configured *(inactive by default; no external app required)*.
 * **Output & Storage Paths:**
   * Mobile Companion renders and `.txt` sidecars: `ComfyUI/output/mobile/<YYYY-MM-DD>/` (Gallery strictly scoped to `output/mobile/`).
   * Read-only shared desktop save bank profiles: `ComfyUI/user/ssg_suite/stacks/<module>/`; saved defaults: `ComfyUI/user/ssg_suite/telemetry/model_pairings.json` and `module_defaults.json` (falling back to `data/core/ssg_model_matrix.py`).
 * **Relative Routes:**
   * Pages & Docs: `/ssg/mobile`, `/ssg/docs`, `/ssg/docs/data`, `/ssg/assistant/voice`.
-  * Mobile APIs: `/ssg/mobile/bootstrap`, `/ssg/mobile/model_defaults`, `/ssg/mobile/queue_status`, `/ssg/mobile/vram_lock`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/stacks/load`, `/ssg/lora/variant_map`.
+  * Mobile APIs: `/ssg/mobile/bootstrap`, `/ssg/mobile/model_defaults`, `/ssg/mobile/queue_status`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/stacks/load`, `/ssg/lora/variant_map`.
 
 ---
 

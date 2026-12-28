@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.1.3 for ComfyUI
+# SSG Smart Modules V4.1.4 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -38,105 +38,12 @@
 
 ---
 
-## What's New in V4.1.3
+## What's New in V4.1.4
 
-**V4.1.3** adds the `3:2 (Classic Horizontal)` aspect ratio card and applies `policy-v0.10` security and Registry compliance hardening across backend routes and downloaders:
-
-* **`3:2 (Classic Horizontal)` Aspect Ratio Card:** Added `aspect_3_2` to `data/decks/deck_global_canvas.json`, synced with the **Lip Service** node-face `FRAMING_OPTIONS` dropdown (`web/js/engines/ssg_lip_service_helpers.js`), `FALLBACK_FRAMING_CARDS` (`modules/lip_service_engines/theme_roller.py`), and `_SELECTOR_SYNONYM_RULES["framing_ratios"]` (`modules/assistant_engines/prompt_compiler_engine.py`).
-* **Masked Voice API Key (`modules/smart_assistant.py`, `web/js/engines/ssg_smart_assistant_modal.js`):** Omitted plaintext `voice_api_key` from `get_state_payload()` HTTP and WebSocket state responses (exposing `voice_api_key_set: bool` instead), preserved saved keys when blank or masked values are submitted, and updated the settings modal input placeholder accordingly.
-* **Origin-Checked Voice Bearer Attachment & SSRF Guard (`modules/assistant_engines/http_routes.py`, `modules/assistant_engines/ollama_client.py`):** Added `http`/`https` validation and cloud metadata / link-local blocking (while continuing to allow `127.0.0.1`, `localhost`, private LAN, and Tailscale ranges) across Ollama and Voice endpoints, and restricted stored `voice_api_key` attachment to requests whose origin (`scheme`, `hostname`, `port`) matches the saved `voice_server_url`.
-* **Civitai Download Hardening (`data/core/ssg_civitai_sidecar.py`, `modules/lora_toolbox.py`):** Validated preview downloads against `https://` `civitai.com` / `civitai.red` domains (and subdomains), stripped `Authorization` headers on cross-origin redirects via a shared opener, and consolidated `civitai_api_key` lookup behind `get_civitai_api_key()`.
-* **Model & Detector Download Allowlists (`modules/mug_shot.py`, `modules/catfishin_engines/detectors.py`, `modules/choreographer_engines/detectors.py`):** Enforced an initial `https://huggingface.co/` / `https://github.com/` URL prefix check right before issuing `_stream_download_file` requests (leaving server CDN redirects unaffected).
-* **Tightened `ntfy_alerts` Config Discovery (`modules/brb_engines/ntfy_alerts.py`):** Removed unconditional probing of relative `SSG_Phone_Controls/phone_controls_config.json` paths; external config files are now read only when `SSG_PHONE_CONTROLS_CONFIG` is explicitly set, preferring `user/ssg_suite/telemetry/big_red_button_state.json`.
-
----
-
-## What's New in V4.1.2
-
-**V4.1.2** is a Registry & policy cleanup release removing hardcoded local paths, subprocess/shell fallbacks, and inline handlers:
-
-* **Registry Metadata (`pyproject.toml`):** Bumped version to `4.1.2` and removed duplicate lowercase `[tool.comfy]` keys (`publisher_id`, `display_name`), keeping canonical `PublisherId` and `DisplayName`.
-* **Dynamic LoRA Manager Examples Lookup (`data/core/ssg_civitai_sidecar.py`):** Removed hardcoded drive-letter example-folder fallbacks in favor of dynamic discovery from LoRA Manager's configured `example_images_path` / settings files plus an optional `SSG_LM_EXAMPLES_DIR` environment variable override.
-* **No Subprocess VRAM Fallback (`modules/assistant_engines/assistant_helpers.py`, `modules/choreographer.py`):** Removed the external GPU CLI subprocess fallback in favor of `torch.cuda.mem_get_info()` only, removed unused `subprocess` imports, and added explicit `realpath` + `commonpath` validation before `shutil.rmtree` in assistant log cleanup.
-* **Environment-Driven Local Paths (`__init__.py`, `data/core/ssg_vram_lock.py`, `modules/brb_engines/ntfy_alerts.py`, `tools/split_build_log.py`):** Replaced personal hardcoded Windows drive paths with environment variable / local user config lookups (`SSG_EXTERNAL_LOGS_DIR`, `SSG_VRAM_LOCK_FILE`, `SSG_PHONE_CONTROLS_CONFIG`) that fail cleanly when unset.
-* **Frontend Hygiene (`data/web_apps/mobile/surgical_sweep_ui.js`, `web/js/ssg_mug_shot.js`):** Replaced the inline error handler attribute on mobile Surgical Sweep thumbnails with a delegated capture-phase `error` listener, and replaced the Mugshot `pip install` command snippet with plain-English installation guidance.
-
----
-
-## What's New in V4.1.1
-
-**V4.1.1** is a targeted frontend security hardening release eliminating unescaped dynamic HTML interpolation and inline event handlers across 11 UI modules:
-
-* **LoRA Inspector (`ssg_lora_inspector.js`):** Escaped external Civitai/sidecar metadata fields (`base_model`, `primary_anchor`, `civitai_version_id`, `civitai_id`, `hash`, `seed`, folder/file names, and LoRA stems) with a full 5-character `escapeHtml()` helper and rendered prompt/negative metadata via `document.createTextNode()`.
-* **Lip Service Studio (`ssg_lip_service_studio.js`):** Rendered positive, negative, and regional prompt previews with `document.createTextNode()` and escaped DNA character actor names.
-* **Copycat, Catfishin' Studio & Hold My Beer (`ssg_copycat.js`, `ssg_catfishin_studio.js`, `ssg_hold_my_beer_modal.js`):** Replaced raw `<img>` string interpolation with DOM `createElement("img")`, escaped image URLs and model option values/badges, and built fallback `<option>` elements safely via the DOM API.
-* **LoRA Audition, Smart Assistant, Tree Explorer & Token Telemetry (`ssg_lora_audition.js`, `ssg_smart_assistant.js`, `ssg_smart_assistant_modal.js`, `ssg_tree_explorer.js`, `ssg_token_telemetry_engine.js`):** Replaced dynamic `innerHTML` sinks with `createElement` + `textContent` / `createTextNode` for cluster headers, card subtitles, error messages, terminal log entries, modal titles, and tooltip labels.
-* **Surgical Sweep Modal (`ssg_surgical_sweep_modal.js`):** Removed the inline `onerror` attribute on sidecar thumbnails and attached a JS `addEventListener("error", ...)` handler instead.
-
----
-
-## What's New in V4.1.0
-
-**V4.1.0** introduces calibrated wide-shot face detailing, UNet/SDXL regional character LoRA weight capping with per-hash overrides, and tightened path-containment security across module routes:
-
-* **Model Matrix `face_denoise_wide` & `default_negative` Hygiene:**
-  * Added calibrated `face_denoise_wide` auto-step-up for wide and 3+ cast shots in **Catfishin'** and **Money Shot** sidecars (respecting manual locks).
-  * Added dialect-calibrated `default_negative` baseline strings for `DUAL`-conditioning **Lip Service** prompts (`SINGLE`/DiT models stay empty).
-* **DiT Head+Hair Refiner & Tighter Face/Eye Detection:**
-  * Wired `resolve_effective_face_denoise()` into the **DiT Head+Hair Refiner** so multi-cast DiT renders apply `face_denoise_wide` properly.
-  * Raised `locate_face_bboxes()` default confidence to `0.45` (with aspect-ratio filtering) and tightened eye/other detailer confidence to `0.40` / `0.38`.
-* **UNet/SDXL Regional Character LoRA Weight Cap & Per-Hash Overrides:**
-  * Added automatic multi-cast regional character LoRA tier caps (`1 -> untouched / 0.90`, `2 -> 0.85`, `3 -> 0.75`, `4+ -> 0.65`) scoped strictly to UNet/SDXL families (DiT, Flux, Krea, Moss, SD3/3.5, Lumina, AuraFlow, Qwen, Chroma, and Z-Image remain uncapped).
-  * Added SHA-256 per-hash override persistence (`lora_weight_overrides.json`), API endpoints, dismissible **LoRA Toolbox** notice banner, `CAP` header pill, interactive stacking feedback, and one-click `Reset to Auto`.
-* **Security & Registry Policy Cleanup:**
-  * Removed OS folder-launch routes and buttons from **Money Shot**.
-  * Jailed all previously un-jailed read/write paths (`handle_load_stack`, `handle_load_dna_char`, `handle_delete_dna_char`, **Choreographer** cache/source preview routes, **Copycat** reference filenames, and **Puppeteer** staging routes) with strict `realpath` + `commonpath` containment and traversal rejection.
-  * **Puppeteer** staging folders can no longer be placed outside ComfyUI: staging is now permanently jailed to `ComfyUI/user/ssg_suite/staging/` (auto-created with `{SFW,NSFW}/{dwpose,canny,lineart,depth}/` and `README_STAGING.txt`), and any previously created external staging folders are no longer accessible.
-  * **Choreographer** cleanup: removed the legacy arbitrary-path `Active Path / Clip` input (videos now load strictly via the ComfyUI `input/` drag-and-drop/dropdown or the jailed cached clip library, with a read-only active cached clip badge), and stopped storing/returning original `source_path` disk paths in clip metadata or preview route lookups.
-
----
-
-## What's New (v4.0.5 — Hotfix)
-
-**v4.0.5** is a targeted hotfix for documentation rendering:
-
-* **Document Viewer header images:** Fixed module header images not rendering at the top of manuals in the Document Viewer.
-
----
-
-## What's New (v4.0.4 — Hotfix)
-
-**v4.0.4** is a targeted hotfix aligning mobile sampling defaults with the core pack:
-
-* **SSG Mobile HMB parity:** Aligned SSG Mobile's Hold My Beer hires scaling and regional blending defaults with the core pack.
-
----
-
-## What's New (v4.0.3 — Hotfix)
-
-**v4.0.3** is a minor maintenance update keeping the ecosystem aligned across desktop and mobile:
-
-* **SSG Mobile parity:** Brought SSG Mobile in line with the current pack features.
-* **UI polish:** Included a couple of minor UI fixes.
-
----
-
-## What's New (v4.0.2 — Hotfix)
-
-**v4.0.2** is a targeted hotfix tightening LoRA tag hygiene, RGBA image handling for YOLO fallbacks, and `dit_head_refiner` face mask guards:
-
-* **LoRA anchor & tag hygiene:** Filtered generic body parts, clothing, place, and nationality tags from auto-picked anchors; stripped destructive/leaking backdrop and missing-head phrases; cleaned CJK/version-noise filename fallbacks (`modules/lora_toolbox.py`, `modules/model_audition_engines/lora_parser.py`). *(Left explicit/weird filename triggers untouched in `lora_parser.py`.)*
-* **RGBA → YOLO 3-channel guard:** Added `_ensure_3ch_image()` to normalize 4-channel RGBA frames/tensors to contiguous 3-channel RGB before YOLO fallback inference (`modules/hmb_engines/segmentation.py`).
-* **Bucket 4 `dit_head_refiner` mask guard:** Preserved YOLO face confidence scores, sliced 4-channel inputs to 3ch, and added confidence (`0.35`, `0.45` without LoRAs), aspect-ratio, finite-value, and mask area guards before inpainting head regions (`data/core/ssg_dit_head_refiner.py`).
-
----
-
-## What's New (v4.0.1 — Hotfix)
-
-**v4.0.1** is a targeted hotfix resolving a global CUDA `bfloat16` autocast leak triggered when SAM3 initializes in multi-cast V8 workflows:
-
-* **Issue found:** `comfyui-rmbg`'s `Sam3TrackerPredictor.__init__` entered a global `torch.autocast("cuda", dtype=torch.bfloat16)` context without ever exiting it. Once any multi-cast V8 job initialized SAM3, `torch.is_autocast_enabled("cuda")` stayed stuck `True` (`bfloat16`) for the rest of the ComfyUI session—causing subsequent `ideogram_4.6_dev_INT8` (and other precision-sensitive) renders to break into shattered static due to `bfloat16` losing precision on large positional indices.
-* **Fix applied:** Wrapped `build_sam3_image_model(...)` inside `_init_sam3_predictor()` in `modules/mug_shot.py` to save the prior CUDA autocast enabled state/dtype, exit and clear any leaked `bf16_context` on `model.tracker` or `model.inst_interactive_predictor.model` in a `finally` block, and restore the prior autocast state/dtype (even if init raises). Keeps `comfyui-rmbg` untouched and verified clean via live smoke test (`qwen_image_2.1` 4c V8 + SAM3 load followed immediately by solo `ideogram_4.6_dev_INT8` job 77).
+* **Self-Contained Cleanup:** Removed legacy external integration hooks and environment-variable overrides so the pack stays strictly standalone.
+* **Cleaner Local Logging:** Standardized internal logging to ComfyUI's `user/ssg_suite/logs` directory.
+* **Mobile & Assistant Polish:** Streamlined mobile queue endpoints and Smart Assistant unload handling for standalone setups.
+* **Docs & Layout Cleanup:** Reorganized release notes into a single brief summary up top with full changelogs moved to **Version History** at the bottom.
 
 ---
 
@@ -219,3 +126,88 @@ Pack 2 runs **100% native on ComfyUI** with zero extra Python requirements—onl
 
 **License:** MIT License  
 Designed and engineered by **SgtSauv**.
+
+---
+
+## Version History
+
+### v4.1.4
+* Removed legacy external notification and lockfile hooks so all background modules remain strictly self-contained within ComfyUI.
+* Removed external log directory environment-variable routing in `__init__.py` in favor of ComfyUI's standard `user/ssg_suite/logs` path.
+* Simplified mobile route handlers and UI state by removing unused external VRAM-lock endpoints, checks, and status banners.
+* Streamlined Smart Assistant's queue-swap unloading to rely purely on its built-in local Ollama/VRAM management (preserving the 95% local VRAM cutoff).
+* Updated documentation and manuals to reflect standalone-only behavior.
+
+### v4.1.3
+**v4.1.3** adds the `3:2 (Classic Horizontal)` aspect ratio card and applies `policy-v0.10` security and Registry compliance hardening across backend routes and downloaders:
+
+* **`3:2 (Classic Horizontal)` Aspect Ratio Card:** Added `aspect_3_2` to `data/decks/deck_global_canvas.json`, synced with the **Lip Service** node-face `FRAMING_OPTIONS` dropdown (`web/js/engines/ssg_lip_service_helpers.js`), `FALLBACK_FRAMING_CARDS` (`modules/lip_service_engines/theme_roller.py`), and `_SELECTOR_SYNONYM_RULES["framing_ratios"]` (`modules/assistant_engines/prompt_compiler_engine.py`).
+* **Masked Voice API Key (`modules/smart_assistant.py`, `web/js/engines/ssg_smart_assistant_modal.js`):** Omitted plaintext `voice_api_key` from `get_state_payload()` HTTP and WebSocket state responses (exposing `voice_api_key_set: bool` instead), preserved saved keys when blank or masked values are submitted, and updated the settings modal input placeholder accordingly.
+* **Origin-Checked Voice Bearer Attachment & SSRF Guard (`modules/assistant_engines/http_routes.py`, `modules/assistant_engines/ollama_client.py`):** Added `http`/`https` validation and cloud metadata / link-local blocking (while continuing to allow `127.0.0.1`, `localhost`, private LAN, and Tailscale ranges) across Ollama and Voice endpoints, and restricted stored `voice_api_key` attachment to requests whose origin (`scheme`, `hostname`, `port`) matches the saved `voice_server_url`.
+* **Civitai Download Hardening (`data/core/ssg_civitai_sidecar.py`, `modules/lora_toolbox.py`):** Validated preview downloads against `https://` `civitai.com` / `civitai.red` domains (and subdomains), stripped `Authorization` headers on cross-origin redirects via a shared opener, and consolidated `civitai_api_key` lookup behind `get_civitai_api_key()`.
+* **Model & Detector Download Allowlists (`modules/mug_shot.py`, `modules/catfishin_engines/detectors.py`, `modules/choreographer_engines/detectors.py`):** Enforced an initial `https://huggingface.co/` / `https://github.com/` URL prefix check right before issuing `_stream_download_file` requests (leaving server CDN redirects unaffected).
+
+### v4.1.2
+**v4.1.2** is a Registry & policy cleanup release removing hardcoded local paths, subprocess/shell fallbacks, and inline handlers:
+
+* **Registry Metadata (`pyproject.toml`):** Bumped version to `4.1.2` and removed duplicate lowercase `[tool.comfy]` keys (`publisher_id`, `display_name`), keeping canonical `PublisherId` and `DisplayName`.
+* **Dynamic LoRA Manager Examples Lookup (`data/core/ssg_civitai_sidecar.py`):** Removed hardcoded drive-letter example-folder fallbacks in favor of dynamic discovery from LoRA Manager's configured `example_images_path` / settings files plus an optional `SSG_LM_EXAMPLES_DIR` environment variable override.
+* **No Subprocess VRAM Fallback (`modules/assistant_engines/assistant_helpers.py`, `modules/choreographer.py`):** Removed the external GPU CLI subprocess fallback in favor of `torch.cuda.mem_get_info()` only, removed unused `subprocess` imports, and added explicit `realpath` + `commonpath` validation before `shutil.rmtree` in assistant log cleanup.
+* **Local Path Cleanup (`__init__.py`):** Removed personal hardcoded Windows drive paths in favor of standard ComfyUI `user/ssg_suite/` paths.
+* **Frontend Hygiene (`data/web_apps/mobile/surgical_sweep_ui.js`, `web/js/ssg_mug_shot.js`):** Replaced the inline error handler attribute on mobile Surgical Sweep thumbnails with a delegated capture-phase `error` listener, and replaced the Mugshot `pip install` command snippet with plain-English installation guidance.
+
+### v4.1.1
+**v4.1.1** is a targeted frontend security hardening release eliminating unescaped dynamic HTML interpolation and inline event handlers across 11 UI modules:
+
+* **LoRA Inspector (`ssg_lora_inspector.js`):** Escaped external Civitai/sidecar metadata fields (`base_model`, `primary_anchor`, `civitai_version_id`, `civitai_id`, `hash`, `seed`, folder/file names, and LoRA stems) with a full 5-character `escapeHtml()` helper and rendered prompt/negative metadata via `document.createTextNode()`.
+* **Lip Service Studio (`ssg_lip_service_studio.js`):** Rendered positive, negative, and regional prompt previews with `document.createTextNode()` and escaped DNA character actor names.
+* **Copycat, Catfishin' Studio & Hold My Beer (`ssg_copycat.js`, `ssg_catfishin_studio.js`, `ssg_hold_my_beer_modal.js`):** Replaced raw `<img>` string interpolation with DOM `createElement("img")`, escaped image URLs and model option values/badges, and built fallback `<option>` elements safely via the DOM API.
+* **LoRA Audition, Smart Assistant, Tree Explorer & Token Telemetry (`ssg_lora_audition.js`, `ssg_smart_assistant.js`, `ssg_smart_assistant_modal.js`, `ssg_tree_explorer.js`, `ssg_token_telemetry_engine.js`):** Replaced dynamic `innerHTML` sinks with `createElement` + `textContent` / `createTextNode` for cluster headers, card subtitles, error messages, terminal log entries, modal titles, and tooltip labels.
+* **Surgical Sweep Modal (`ssg_surgical_sweep_modal.js`):** Removed the inline `onerror` attribute on sidecar thumbnails and attached a JS `addEventListener("error", ...)` handler instead.
+
+### v4.1.0
+**v4.1.0** introduces calibrated wide-shot face detailing, UNet/SDXL regional character LoRA weight capping with per-hash overrides, and tightened path-containment security across module routes:
+
+* **Model Matrix `face_denoise_wide` & `default_negative` Hygiene:**
+  * Added calibrated `face_denoise_wide` auto-step-up for wide and 3+ cast shots in **Catfishin'** and **Money Shot** sidecars (respecting manual locks).
+  * Added dialect-calibrated `default_negative` baseline strings for `DUAL`-conditioning **Lip Service** prompts (`SINGLE`/DiT models stay empty).
+* **DiT Head+Hair Refiner & Tighter Face/Eye Detection:**
+  * Wired `resolve_effective_face_denoise()` into the **DiT Head+Hair Refiner** so multi-cast DiT renders apply `face_denoise_wide` properly.
+  * Raised `locate_face_bboxes()` default confidence to `0.45` (with aspect-ratio filtering) and tightened eye/other detailer confidence to `0.40` / `0.38`.
+* **UNet/SDXL Regional Character LoRA Weight Cap & Per-Hash Overrides:**
+  * Added automatic multi-cast regional character LoRA tier caps (`1 -> untouched / 0.90`, `2 -> 0.85`, `3 -> 0.75`, `4+ -> 0.65`) scoped strictly to UNet/SDXL families (DiT, Flux, Krea, Moss, SD3/3.5, Lumina, AuraFlow, Qwen, Chroma, and Z-Image remain uncapped).
+  * Added SHA-256 per-hash override persistence (`lora_weight_overrides.json`), API endpoints, dismissible **LoRA Toolbox** notice banner, `CAP` header pill, interactive stacking feedback, and one-click `Reset to Auto`.
+* **Security & Registry Policy Cleanup:**
+  * Removed OS folder-launch routes and buttons from **Money Shot**.
+  * Jailed all previously un-jailed read/write paths (`handle_load_stack`, `handle_load_dna_char`, `handle_delete_dna_char`, **Choreographer** cache/source preview routes, **Copycat** reference filenames, and **Puppeteer** staging routes) with strict `realpath` + `commonpath` containment and traversal rejection.
+  * **Puppeteer** staging folders can no longer be placed outside ComfyUI: staging is now permanently jailed to `ComfyUI/user/ssg_suite/staging/` (auto-created with `{SFW,NSFW}/{dwpose,canny,lineart,depth}/` and `README_STAGING.txt`), and any previously created external staging folders are no longer accessible.
+  * **Choreographer** cleanup: removed the legacy arbitrary-path `Active Path / Clip` input (videos now load strictly via the ComfyUI `input/` drag-and-drop/dropdown or the jailed cached clip library, with a read-only active cached clip badge), and stopped storing/returning original `source_path` disk paths in clip metadata or preview route lookups.
+
+### v4.0.5
+**v4.0.5** is a targeted hotfix for documentation rendering:
+
+* **Document Viewer header images:** Fixed module header images not rendering at the top of manuals in the Document Viewer.
+
+### v4.0.4
+**v4.0.4** is a targeted hotfix aligning mobile sampling defaults with the core pack:
+
+* **SSG Mobile HMB parity:** Aligned SSG Mobile's Hold My Beer hires scaling and regional blending defaults with the core pack.
+
+### v4.0.3
+**v4.0.3** is a minor maintenance update keeping the ecosystem aligned across desktop and mobile:
+
+* **SSG Mobile parity:** Brought SSG Mobile in line with the current pack features.
+* **UI polish:** Included a couple of minor UI fixes.
+
+### v4.0.2
+**v4.0.2** is a targeted hotfix tightening LoRA tag hygiene, RGBA image handling for YOLO fallbacks, and `dit_head_refiner` face mask guards:
+
+* **LoRA anchor & tag hygiene:** Filtered generic body parts, clothing, place, and nationality tags from auto-picked anchors; stripped destructive/leaking backdrop and missing-head phrases; cleaned CJK/version-noise filename fallbacks (`modules/lora_toolbox.py`, `modules/model_audition_engines/lora_parser.py`). *(Left explicit/weird filename triggers untouched in `lora_parser.py`.)*
+* **RGBA → YOLO 3-channel guard:** Added `_ensure_3ch_image()` to normalize 4-channel RGBA frames/tensors to contiguous 3-channel RGB before YOLO fallback inference (`modules/hmb_engines/segmentation.py`).
+* **Bucket 4 `dit_head_refiner` mask guard:** Preserved YOLO face confidence scores, sliced 4-channel inputs to 3ch, and added confidence (`0.35`, `0.45` without LoRAs), aspect-ratio, finite-value, and mask area guards before inpainting head regions (`data/core/ssg_dit_head_refiner.py`).
+
+### v4.0.1
+**v4.0.1** is a targeted hotfix resolving a global CUDA `bfloat16` autocast leak triggered when SAM3 initializes in multi-cast V8 workflows:
+
+* **Issue found:** `comfyui-rmbg`'s `Sam3TrackerPredictor.__init__` entered a global `torch.autocast("cuda", dtype=torch.bfloat16)` context without ever exiting it. Once any multi-cast V8 job initialized SAM3, `torch.is_autocast_enabled("cuda")` stayed stuck `True` (`bfloat16`) for the rest of the ComfyUI session—causing subsequent `ideogram_4.6_dev_INT8` (and other precision-sensitive) renders to break into shattered static due to `bfloat16` losing precision on large positional indices.
+* **Fix applied:** Wrapped `build_sam3_image_model(...)` inside `_init_sam3_predictor()` in `modules/mug_shot.py` to save the prior CUDA autocast enabled state/dtype, exit and clear any leaked `bf16_context` on `model.tracker` or `model.inst_interactive_predictor.model` in a `finally` block, and restore the prior autocast state/dtype (even if init raises). Keeps `comfyui-rmbg` untouched and verified clean via live smoke test (`qwen_image_2.1` 4c V8 + SAM3 load followed immediately by solo `ideogram_4.6_dev_INT8` job 77).

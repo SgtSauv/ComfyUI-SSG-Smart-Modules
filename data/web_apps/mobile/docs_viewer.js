@@ -291,7 +291,7 @@ function renderMobileTelemetry(contentEl, benchmarks) {
 }
 
 function renderMobileBuildLog(contentEl, item) {
-  const BREAKDOWN_RE = /(?:logs\/|D:\/SSG_Logs\/)([a-z0-9_]+)\.md$/i;
+  const BREAKDOWN_RE = /logs\/([a-z0-9_]+)\.md$/i;
   const MASTER_RE = /SSG_V4_COMPLETE_BUILD_LOG\.md$/i;
 
   const bindLinks = (el) => {

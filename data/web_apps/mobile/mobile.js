@@ -53,50 +53,6 @@ let GALLERY_FOLDER = "ALL";
 let LIGHTBOX_LIST = [];
 let LIGHTBOX_IDX = 0;
 let ACTIVE_TREE_MODAL = null;
-let OVERSEER_VRAM_LOCK = { locked: false, model: "", vram_mb: 0 };
-
-function applyOverseerVramLock(lockInfo) {
-  const locked = Boolean(lockInfo && lockInfo.locked);
-  const model = String(lockInfo?.model || "Ollama LLM").trim() || "Ollama LLM";
-  OVERSEER_VRAM_LOCK = { locked, model, vram_mb: Number(lockInfo?.vram_mb || 0) };
-
-  let banner = document.getElementById("ssgVramLockBanner");
-  if (!banner) {
-    const topbar = document.querySelector(".ssg-topbar");
-    if (topbar && topbar.parentNode) {
-      banner = document.createElement("div");
-      banner.id = "ssgVramLockBanner";
-      banner.className = "ssg-vram-lock-banner";
-      banner.setAttribute("role", "alert");
-      banner.hidden = true;
-      topbar.parentNode.insertBefore(banner, topbar.nextSibling);
-    }
-  }
-  if (banner) {
-    banner.hidden = !locked;
-    if (locked) {
-      banner.innerHTML = `<span class="ssg-vram-lock-dot" aria-hidden="true"></span><span>OVERSEER IN VRAM (${esc(model)}) — COMFYUI LOCKED (Unload VRAM in Overseer :8097 to render)</span>`;
-    }
-  }
-  const genBtn = document.getElementById("generateBtn");
-  if (genBtn) {
-    genBtn.disabled = locked;
-    genBtn.title = locked ? `ComfyUI locked while Overseer holds ${model} in VRAM` : "";
-  }
-}
-
-async function checkOverseerVramLock(forceRefresh = false) {
-  try {
-    const url = forceRefresh ? "/ssg/mobile/vram_lock?refresh=1" : "/ssg/mobile/vram_lock";
-    const res = await fetch(url, { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      applyOverseerVramLock(data);
-      return data;
-    }
-  } catch (_) {}
-  return OVERSEER_VRAM_LOCK;
-}
 
 function randomSeed() {
   const arr = new Uint32Array(2);
@@ -2597,11 +2553,6 @@ function setMobileRunningVisual(running, remainingCount = ACTIVE_PROMPTS.size) {
 
 async function submitQueueBatch() {
   if (!BOOT) return;
-  const lockCheck = await checkOverseerVramLock(true);
-  if (lockCheck?.locked) {
-    showToast(`ComfyUI locked while Overseer holds ${lockCheck.model || "LLM"} in VRAM.`, true);
-    return;
-  }
   if (!STATE.omnibus.model_name || STATE.omnibus.model_name === "None") {
     showToast("Select a model in Omnibus first.", true);
     switchTab("omnibus");
@@ -2629,11 +2580,6 @@ async function submitQueueBatch() {
         }),
       });
       const json = await res.json();
-      if (res.status === 423 || json?.overseer_vram_lock?.locked) {
-        if (json?.overseer_vram_lock) applyOverseerVramLock(json.overseer_vram_lock);
-        else await checkOverseerVramLock(true);
-        throw new Error(json.error?.message || json.error || "ComfyUI locked by SSG Overseer VRAM.");
-      }
       if (!res.ok || json.error) {
         throw new Error(json.error?.message || json.error || `HTTP ${res.status}`);
       }
@@ -2651,7 +2597,7 @@ async function submitQueueBatch() {
     else setMobileRunningVisual(true, ACTIVE_PROMPTS.size);
     showToast(`Queue failed: ${err.message}`, true);
   } finally {
-    genBtn.disabled = Boolean(OVERSEER_VRAM_LOCK.locked);
+    genBtn.disabled = false;
   }
 }
 
@@ -2991,9 +2937,6 @@ async function bootstrapMobileStudio() {
       throw new Error("/ssg/mobile/bootstrap: Empty or malformed payload");
     }
     BOOT = bootData;
-    if (bootData.overseer_vram_lock) {
-      applyOverseerVramLock(bootData.overseer_vram_lock);
-    }
 
     STATE.omnibus.model_name = "None";
     STATE.omnibus.clip_name1 = "None";
@@ -3078,18 +3021,14 @@ async function initApp() {
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseMobileWs();
-    else { resumeMobileWs(); checkOverseerVramLock(true); }
-  });
-  window.addEventListener("focus", () => {
-    if (!document.hidden) checkOverseerVramLock(true);
+    else resumeMobileWs();
   });
   window.addEventListener("pagehide", pauseMobileWs);
   window.addEventListener("pageshow", () => {
-    if (!document.hidden) { resumeMobileWs(); checkOverseerVramLock(true); }
+    if (!document.hidden) resumeMobileWs();
   });
 
   syncMobileQueueStatus();
-  checkOverseerVramLock();
   if (!document.hidden) connectWebSocket();
   else pauseMobileWs();
 

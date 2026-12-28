@@ -1178,7 +1178,7 @@ function installAssistantWebSocketHooks() {
         }).catch(() => {});
     });
 
-    // Overseer Phone-as-a-Mic Bridge Remote Chat Echo
+    // Remote Voice Bridge Chat Echo
     api.addEventListener("ssg_assistant_remote_chat", async (ev) => {
         const d = ev?.detail;
         if (!d) return;

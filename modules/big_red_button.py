@@ -50,26 +50,6 @@ from . import catfishin as mod_catfish
 from . import spit_shine as mod_spit
 from . import money_shot as mod_money
 
-from .brb_engines.ntfy_alerts import (
-    BRB_SUBFOLDER,
-    _PACK_ROOT,
-    _COMFY_APP_ROOT,
-    _BRB_NTFY_KEYS,
-    _BRB_BATCH_LOCK,
-    _BRB_BATCH_TRACKER,
-    _read_json_dict_silent,
-    _parse_optional_bool,
-    _resolve_brb_ntfy_config,
-    _sanitize_ntfy_header_value,
-    _build_brb_ntfy_request,
-    _dispatch_brb_ntfy_async,
-    _get_remaining_brb_queue_count,
-    _format_brb_duration,
-    _reset_brb_batch_tracker,
-    _record_brb_batch_completion,
-    _notify_brb_failure,
-)
-
 from .brb_engines.lora_bias import (
     MAX_PREFERRED_SWEEP_LORAS,
     build_matrix_sweep_character_lora_catalog,
@@ -82,6 +62,7 @@ from .brb_engines.lora_bias import (
     toggle_preferred_sweep_lora,
 )
 from .brb_engines.matrix_sweep import (
+    BRB_SUBFOLDER,
     CANVAS_SWEEP_SUBFOLDER,
     _MATRIX_SWEEP_BASE_MEDIUMS,
     MOBILE_APPS_SUBFOLDER,
@@ -90,7 +71,6 @@ from .brb_engines.matrix_sweep import (
     _SAFE_STEM_RE,
     _MODEL_FILE_EXT_RE,
     _compute_matrix_sweep_counts,
-    _notify_matrix_sweep_summary,
     _strip_model_file_ext,
     _sanitize_model_stem,
     _next_session_filename,
@@ -111,6 +91,7 @@ from .brb_engines.matrix_sweep import (
     finalize_matrix_sweep_job,
     execute_matrix_sweep_job,
 )
+from .brb_engines.sweep_review_video import _parse_optional_bool
 from .brb_engines.pipeline_steps import (
     _select_landscape_resolution_for_crowd,
     _pick_best_upscaler,
@@ -213,7 +194,7 @@ Open the (?) Document Viewer in ComfyUI (or visit /ssg/docs on your phone)
 and select "The Big Red Button" for the full guide, including:
 - How the 8-stage randomized pipeline works under the hood
 - Batch runs & mobile /ssg/brb access
-- Unlocking unfiltered (SFW + NSFW) rolls, model family filters & ntfy alerts
+- Unlocking unfiltered (SFW + NSFW) rolls & model family filters
 - Hidden Dev Mode (Matrix Sweep) triggers for Desktop & Mobile
 
 By the way — we've noticed you still have another sealed file waiting to
@@ -418,11 +399,6 @@ def _save_brb_state(updates: dict) -> dict:
     persisted["allowed_model_families"] = list(state.get("allowed_model_families") or [])
     persisted["known_model_families"] = list(state.get("known_model_families") or [])
 
-    if isinstance(existing_raw, dict):
-        for ntfy_key in _BRB_NTFY_KEYS:
-            if ntfy_key in existing_raw:
-                persisted[ntfy_key] = existing_raw[ntfy_key]
-
     if isinstance(updates, dict):
         if "initialized" in updates:
             state["initialized"] = bool(updates["initialized"])
@@ -459,12 +435,6 @@ def _save_brb_state(updates: dict) -> dict:
         if "known_model_families" in updates and isinstance(updates["known_model_families"], list):
             state["known_model_families"] = _normalize_family_key_list(updates["known_model_families"])
             persisted["known_model_families"] = list(state["known_model_families"])
-        for ntfy_key in _BRB_NTFY_KEYS:
-            if ntfy_key in updates:
-                if updates[ntfy_key] is None:
-                    persisted.pop(ntfy_key, None)
-                else:
-                    persisted[ntfy_key] = updates[ntfy_key]
 
     if parse_error:
         print(
@@ -543,7 +513,6 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
                 plan["status"] = "CANCELLED"
                 plan["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 _write_matrix_sweep_summary(plan)
-                _notify_matrix_sweep_summary(plan, cancelled=True)
             cancelled = _clear_sweep_plan()
             return web.json_response({"success": True, "cancelled": bool(cancelled)})
         except Exception as e:
@@ -2427,9 +2396,6 @@ class TheBigRedButton:
                 err_msg = (
                     f"[The Big Red Button] Aborting direct model override '{explicit_model}': [{badge}] {reason}"
                 )
-                if _get_remaining_brb_queue_count() <= 0:
-                    _reset_brb_batch_tracker()
-                _notify_brb_failure("Pre-Load Compatibility Gate", f"[{badge}] {reason}")
                 raise RuntimeError(err_msg)
 
         req_ctx = _extract_runtime_request_context(
@@ -2577,17 +2543,6 @@ class TheBigRedButton:
                 )
                 if is_first_init:
                     _save_brb_state({"initialized": True})
-                family_label = str(
-                    getattr(cand.get("spec"), "display_name", None) or cand.get("family_key") or "unknown"
-                ).strip()
-                _record_brb_batch_completion(
-                    model_stem=cand["stem"],
-                    family_label=family_label,
-                    cast_count=cast_count,
-                    elapsed_seconds=elapsed,
-                    png_filename=png_filename,
-                    run_started_at=t_start,
-                )
                 return {
                     "ui": {
                         "images": [
@@ -2604,12 +2559,8 @@ class TheBigRedButton:
             except Exception as exc:
                 interrupt_exc = getattr(mm, "InterruptProcessingException", None)
                 if interrupt_exc is not None and isinstance(exc, interrupt_exc):
-                    _reset_brb_batch_tracker()
                     raise
-                if _get_remaining_brb_queue_count() <= 0:
-                    _reset_brb_batch_tracker()
                 prefixed_msg = _log_and_format_brb_exception(current_stage, exc)
-                _notify_brb_failure(current_stage, f"{type(exc).__name__}: {exc}")
                 raise RuntimeError(prefixed_msg) from exc
             finally:
                 # Step 8: Guarantee clean VRAM/RAM purge at end of every press/batch tick

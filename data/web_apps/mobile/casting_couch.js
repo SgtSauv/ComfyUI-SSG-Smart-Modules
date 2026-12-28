@@ -30,50 +30,6 @@ let CC_QUEUE_SYNC_INFLIGHT = false;
 let CC_HISTORY_READY = false;
 let CC_POPSTATE_SKIP = 0;
 let LAST_SEQ_WALK_THEME_ID = "";
-let OVERSEER_VRAM_LOCK = { locked: false, model: "", vram_mb: 0 };
-
-function applyCcVramLock(lockInfo) {
-  const locked = Boolean(lockInfo && lockInfo.locked);
-  const model = String(lockInfo?.model || "Ollama LLM").trim() || "Ollama LLM";
-  OVERSEER_VRAM_LOCK = { locked, model, vram_mb: Number(lockInfo?.vram_mb || 0) };
-
-  let banner = document.getElementById("ssgVramLockBanner");
-  if (!banner) {
-    const topbar = document.querySelector(".ssg-topbar");
-    if (topbar && topbar.parentNode) {
-      banner = document.createElement("div");
-      banner.id = "ssgVramLockBanner";
-      banner.className = "ssg-vram-lock-banner";
-      banner.setAttribute("role", "alert");
-      banner.hidden = true;
-      topbar.parentNode.insertBefore(banner, topbar.nextSibling);
-    }
-  }
-  if (banner) {
-    banner.hidden = !locked;
-    if (locked) {
-      banner.innerHTML = `<span class="ssg-vram-lock-dot" aria-hidden="true"></span><span>OVERSEER IN VRAM (${esc(model)}) — COMFYUI LOCKED (Unload VRAM in Overseer :8097 to render)</span>`;
-    }
-  }
-  const btn = document.getElementById("ccLaunchBtn");
-  if (btn) {
-    btn.disabled = locked;
-    btn.title = locked ? `ComfyUI locked while Overseer holds ${model} in VRAM` : "";
-  }
-}
-
-async function checkCcVramLock(forceRefresh = false) {
-  try {
-    const url = forceRefresh ? "/ssg/mobile/vram_lock?refresh=1" : "/ssg/mobile/vram_lock";
-    const res = await fetch(url, { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      applyCcVramLock(data);
-      return data;
-    }
-  } catch (_) {}
-  return OVERSEER_VRAM_LOCK;
-}
 
 const CONTENT_RATING_CYCLE = ["SFW Only", "Both", "NSFW"];
 const CAST_PAIRING_CYCLE = ["Auto/Any", "Hetero", "Yuri", "BL", "Futa"];
@@ -1064,11 +1020,6 @@ async function launchCastingBatch() {
     showToast("Catalog still loading…", true);
     return;
   }
-  const lockCheck = await checkCcVramLock(true);
-  if (lockCheck?.locked) {
-    showToast(`ComfyUI locked while Overseer holds ${lockCheck.model || "LLM"} in VRAM.`, true);
-    return;
-  }
   const btn = document.getElementById("ccLaunchBtn");
   if (btn) btn.disabled = true;
   try {
@@ -1080,11 +1031,6 @@ async function launchCastingBatch() {
       body: JSON.stringify(payload),
     });
     const data = await res.json();
-    if (res.status === 423 || data?.overseer_vram_lock?.locked) {
-      if (data?.overseer_vram_lock) applyCcVramLock(data.overseer_vram_lock);
-      else await checkCcVramLock(true);
-      throw new Error(data?.error?.message || data?.error || "ComfyUI locked by SSG Overseer VRAM.");
-    }
     if (!res.ok || data?.status === "error") {
       throw new Error(data?.error?.message || data?.error || `HTTP ${res.status}`);
     }
@@ -1107,7 +1053,7 @@ async function launchCastingBatch() {
     }
     showToast(`Queue failed: ${err.message}`, true);
   } finally {
-    if (btn) btn.disabled = Boolean(OVERSEER_VRAM_LOCK.locked);
+    if (btn) btn.disabled = false;
   }
 }
 
@@ -1715,7 +1661,6 @@ async function loadCatalog() {
     const data = await res.json();
     if (data?.status !== "success") throw new Error(data?.error || "Catalog error");
     CATALOG = data;
-    if (data?.overseer_vram_lock) applyCcVramLock(data.overseer_vram_lock);
     if (loader) loader.hidden = true;
     document.getElementById("ccPanelSetup").hidden = ACTIVE_VIEW === "gallery";
     renderSetupSummaries();
@@ -1832,18 +1777,14 @@ function initCastingCouchApp() {
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseWs();
-    else { resumeWs(); checkCcVramLock(true); }
-  });
-  window.addEventListener("focus", () => {
-    if (!document.hidden) checkCcVramLock(true);
+    else resumeWs();
   });
   window.addEventListener("pagehide", pauseWs);
   window.addEventListener("pageshow", () => {
-    if (!document.hidden) { resumeWs(); checkCcVramLock(true); }
+    if (!document.hidden) resumeWs();
   });
 
   syncQueueStatus();
-  checkCcVramLock();
   if (!document.hidden) connectWs();
   else pauseWs();
 

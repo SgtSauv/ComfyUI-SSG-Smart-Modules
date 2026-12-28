@@ -74,7 +74,7 @@ Casting Couch is purpose-built for phone browsers (including Add-to-Home-Screen 
   * Session Outputs & `.txt` Executive Reports: `ComfyUI/output/mobile_apps/Casting_Couch/<YYYY-MM-DD>/<session>/`
   * Shared Build-a-Bae DNA Characters: `ComfyUI/user/ssg_suite/dna_chars/`
   * Incremental Mobile Catalog Cache: `ComfyUI/user/ssg_suite/telemetry/mobile_catalog_cache.json`
-* **Relative API Routes:** `/ssg/casting_couch`, `/ssg/casting_couch/catalog`, `/ssg/casting_couch/queue`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/mobile/queue_status`, `/ssg/mobile/vram_lock`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/manifest_casting_couch.json`.
+* **Relative API Routes:** `/ssg/casting_couch`, `/ssg/casting_couch/catalog`, `/ssg/casting_couch/queue`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/mobile/queue_status`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/manifest_casting_couch.json`.
 * **Key Limits & Defaults:**
   * Execution Architecture: Strictly mobile web app (no ComfyUI canvas node); isolated headless **Bus Lane 99** (`casting_couch` queue scope).
   * Batch Stepper Range: `1`–`20` renders per launch (sequential-walk themes auto-match scenario count up to `20`).

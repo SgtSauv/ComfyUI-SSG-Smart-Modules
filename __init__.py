@@ -40,7 +40,6 @@ install_safe_stdio_guard()
 
 from .data.core.ssg_model_matrix import get_all_specs_dict
 from .data.core.ssg_prompt_core import SSG_MODULE_REGISTRY, get_user_ssg_dir
-from .data.core.ssg_vram_lock import format_vram_lock_error, get_overseer_vram_lock
 
 # Guarantee dynamic API route discovery for Copycat
 try:
@@ -562,7 +561,6 @@ try:
                 return web.FileResponse(docs_html_path, headers={"Cache-Control": "no-store"})
         return web.json_response(build_docs_payload())
 
-    SSG_EXTERNAL_LOGS_DIR = os.environ.get("SSG_EXTERNAL_LOGS_DIR", "").strip()
     _BUILD_LOG_GROUP_RE = re.compile(r"^[a-z0-9_]+$")
 
     async def handle_get_build_log_group(request):
@@ -570,8 +568,8 @@ try:
         if not _BUILD_LOG_GROUP_RE.match(group):
             return web.json_response({"error": "Invalid build log group"}, status=400)
 
-        logs_dir_cfg = os.environ.get("SSG_EXTERNAL_LOGS_DIR", SSG_EXTERNAL_LOGS_DIR).strip()
-        if not logs_dir_cfg or not os.path.isdir(logs_dir_cfg):
+        logs_dir_cfg = os.path.join(get_user_ssg_dir(), "logs")
+        if not os.path.isdir(logs_dir_cfg):
             return web.json_response({"error": f"Build log group '{group}' not found"}, status=404)
 
         logs_root = os.path.realpath(logs_dir_cfg)
@@ -830,10 +828,10 @@ except Exception as e:
     print(f"{AW_BLUE}[SSG Modules Warning]{AW_RESET} Could not register SSG API routes: {e}")
 
 # ==========================================================================
-# 2B. EXCLUSIVE VRAM LOCKOUT GATE (SSG OVERSEER :8097 <-> COMFYUI /prompt)
+# 2B. SMART ASSISTANT DESIGN-MODE AUTO-SWAP HOOK (COMFYUI /prompt)
 # ==========================================================================
 
-_ssg_vram_prompt_gate_registered = False
+_ssg_assistant_swap_hook_registered = False
 
 
 def _trigger_assistant_design_mode_queue_swap():
@@ -849,48 +847,21 @@ def _trigger_assistant_design_mode_queue_swap():
         return {"swapped": False}
 
 
-def ssg_overseer_vram_prompt_guard(json_data):
+def ssg_assistant_queue_swap_guard(json_data):
     """
-    PromptServer on_prompt_handler gate: auto-swaps Smart Assistant Design Mode -> Run Mode
-    on queue if enabled, then blocks incoming /prompt submissions only if Overseer / Ollama
-    still holds a model resident in VRAM.
+    PromptServer on_prompt_handler hook: auto-swaps Smart Assistant Design Mode -> Run Mode
+    on queue if enabled.
     """
     _trigger_assistant_design_mode_queue_swap()
-    lock_info = get_overseer_vram_lock()
-    if lock_info.get("locked"):
-        err_msg = format_vram_lock_error(lock_info)
-        if isinstance(json_data, dict):
-            json_data["prompt"] = {
-                "__ssg_overseer_vram_lock__": {
-                    "class_type": err_msg,
-                    "inputs": {},
-                }
-            }
-        raise RuntimeError(err_msg)
     return json_data
 
 
 @web.middleware
-async def _ssg_overseer_vram_lock_middleware(request, handler):
+async def _ssg_assistant_queue_swap_middleware(request, handler):
     if request.method == "POST" and request.path in ("/prompt", "/api/prompt"):
         import asyncio
         swap_res = await asyncio.to_thread(_trigger_assistant_design_mode_queue_swap)
         did_swap = bool((swap_res or {}).get("swapped"))
-        lock_info = get_overseer_vram_lock(force_refresh=did_swap)
-        if lock_info.get("locked"):
-            err_msg = format_vram_lock_error(lock_info)
-            return web.json_response(
-                {
-                    "error": {
-                        "type": "overseer_vram_locked",
-                        "message": err_msg,
-                        "details": err_msg,
-                        "extra_info": lock_info,
-                    },
-                    "node_errors": {},
-                },
-                status=423,
-            )
         try:
             response = await handler(request)
         except Exception:
@@ -914,9 +885,9 @@ async def _ssg_overseer_vram_lock_middleware(request, handler):
     return await handler(request)
 
 
-def register_overseer_vram_prompt_gate():
-    global _ssg_vram_prompt_gate_registered
-    if _ssg_vram_prompt_gate_registered:
+def register_assistant_queue_swap_hook():
+    global _ssg_assistant_swap_hook_registered
+    if _ssg_assistant_swap_hook_registered:
         return
     try:
         server_inst = getattr(server, "PromptServer", None)
@@ -925,17 +896,17 @@ def register_overseer_vram_prompt_gate():
             return
         add_handler = getattr(inst, "add_on_prompt_handler", None)
         if callable(add_handler):
-            add_handler(ssg_overseer_vram_prompt_guard)
+            add_handler(ssg_assistant_queue_swap_guard)
         app = getattr(inst, "app", None)
         if app is not None and not getattr(app, "frozen", False):
-            if _ssg_overseer_vram_lock_middleware not in app.middlewares:
-                app.middlewares.append(_ssg_overseer_vram_lock_middleware)
-        _ssg_vram_prompt_gate_registered = True
+            if _ssg_assistant_queue_swap_middleware not in app.middlewares:
+                app.middlewares.append(_ssg_assistant_queue_swap_middleware)
+        _ssg_assistant_swap_hook_registered = True
     except Exception as e:
-        print(f"{AW_BLUE}[SSG VRAM Gate Warning]{AW_RESET} Could not register Overseer VRAM prompt gate: {e}")
+        print(f"{AW_BLUE}[SSG Smart Assistant Warning]{AW_RESET} Could not register queue swap hook: {e}")
 
 
-register_overseer_vram_prompt_gate()
+register_assistant_queue_swap_hook()
 
 def seed_default_example_input_image(src_path=None, input_dir=None):
     """

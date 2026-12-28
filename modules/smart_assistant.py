@@ -52,18 +52,6 @@ except ImportError:
     from data.core.ssg_prompt_core import SSG_BACKEND_BUS, get_user_ssg_dir, parse_bus_lane
 
 try:
-    from ssg_vram_lock import get_overseer_vram_lock, invalidate_vram_lock_cache
-except ImportError:
-    try:
-        from data.core.ssg_vram_lock import get_overseer_vram_lock, invalidate_vram_lock_cache
-    except ImportError:
-        def get_overseer_vram_lock(**_kwargs):
-            return {"locked": False, "model": "", "vram_mb": 0, "reason": "Idle"}
-
-        def invalidate_vram_lock_cache():
-            return None
-
-try:
     from .assistant_asset_index import AssistantAssetIndex, get_asset_index
 except ImportError:
     try:
@@ -565,7 +553,7 @@ class SmartAssistantSupervisor:
         """
         Enforces the 95% VRAM hard cutoff.
         When live VRAM >= VRAM_HARD_CUTOFF_PCT:
-        - Immediately unloads all resident Ollama models (keep_alive: 0) & clears Overseer lock.
+        - Immediately unloads all resident Ollama models (keep_alive: 0).
         - Forces assistant_mode back to 'run' (never reloads 8B/design_model).
         - Logs at most ONE concise note per state transition into cutoff.
         Returns (cutoff_active, vram_pct).
@@ -586,13 +574,10 @@ class SmartAssistantSupervisor:
                 self._save_persisted_config()
             ollama_url = str(cfg.get("ollama_url") or "http://127.0.0.1:11434")
             design_model = str(cfg.get("design_model") or "").strip()
-            overseer_url = str(cfg.get("voice_server_url") or "")
 
         OllamaCpuClient.unload_design_model_for_queue(
             ollama_url=ollama_url,
             model_name=design_model,
-            use_overseer_bridge=True,
-            overseer_url=overseer_url,
         )
         if not was_cutoff:
             self.emit_event(
@@ -920,12 +905,9 @@ class SmartAssistantSupervisor:
         prev_mode = str(cfg.get("assistant_mode") or "run").strip().lower()
         unload_res = None
         if target_mode == "run" and unload_on_run and design_model and prev_mode == "design":
-            use_ov = str(cfg.get("voice_provider") or "").strip() == "companion_bridge"
             unload_res = OllamaCpuClient.unload_design_model_for_queue(
                 ollama_url=str(cfg.get("ollama_url") or "http://127.0.0.1:11434"),
                 model_name=design_model,
-                use_overseer_bridge=use_ov,
-                overseer_url=str(cfg.get("voice_server_url") or ""),
             )
         with self._lock:
             if target_mode == "design":
@@ -957,7 +939,6 @@ class SmartAssistantSupervisor:
             self._banner_state, self._banner_level = self._compute_idle_banner()
         self._broadcast_state()
         ollama_url = str(cfg.get("ollama_url") or "http://127.0.0.1:11434")
-        overseer_url = str(cfg.get("voice_server_url") or "")
         design_model = str(cfg.get("design_model") or "").strip()
         is_design = str(cfg.get("assistant_mode") or "run").strip().lower() == "design" and bool(design_model)
 
@@ -982,17 +963,15 @@ class SmartAssistantSupervisor:
                 "message": res.get("message", ""),
             }
 
-        # Even if not in Design Mode (e.g. Overseer or manual VRAM model is loaded), verify & unload Ollama VRAM
+        # Even if not in Design Mode (e.g. a manual VRAM model is loaded), verify & unload Ollama VRAM
         resident = OllamaCpuClient._query_ps_vram_models(ollama_url, timeout=1.0)
         if not resident:
             return {"swapped": False, "mode": "run", "reason": "vram_already_clear"}
         unload_res = OllamaCpuClient.unload_design_model_for_queue(
             ollama_url=ollama_url,
             model_name=resident[0],
-            use_overseer_bridge=True,
-            overseer_url=overseer_url,
         )
-        if unload_res.get("ollama_unloaded") or unload_res.get("overseer_notified"):
+        if unload_res.get("ollama_unloaded"):
             self.emit_event(
                 "VRAM",
                 f"Unloaded Ollama VRAM ({', '.join(unload_res.get('unloaded_models') or resident)}) for ComfyUI generation.",
@@ -1119,8 +1098,6 @@ class SmartAssistantSupervisor:
             if (not _skip_design_unload) and was_design and (not now_design or not now_active):
                 unload_design_target = prev_design_model
                 ollama_url_snapshot = str(self._config.get("ollama_url") or "http://127.0.0.1:11434")
-                use_ov_bridge = str(self._config.get("voice_provider") or "").strip() == "companion_bridge"
-                ov_url = str(self._config.get("voice_server_url") or "")
             self._banner_state, self._banner_level = self._compute_idle_banner()
             if persist:
                 self._save_persisted_config()
@@ -1129,8 +1106,6 @@ class SmartAssistantSupervisor:
             OllamaCpuClient.unload_design_model_for_queue(
                 ollama_url=ollama_url_snapshot,
                 model_name=unload_design_target,
-                use_overseer_bridge=use_ov_bridge,
-                overseer_url=ov_url,
             )
 
         if was_active and not now_active:
@@ -1550,7 +1525,7 @@ class SmartAssistantSupervisor:
             force_small=bool(force_small),
         )
         src_low = str(source or "copilot").strip().lower()
-        is_remote = src_low in ("overseer_bridge", "mobile_voice", "remote", "voice_relay")
+        is_remote = src_low in ("mobile_voice", "remote", "voice_relay")
         if is_remote and clean_user:
             self.emit_event("PHONE", f"\"{clean_user}\"", lane=lane, write_log=False)
 
@@ -2579,11 +2554,11 @@ class SmartAssistantSupervisor:
 
         plan["spoken_reply"] = sanitize_spoken_reply(plan.get("spoken_reply") or plan.get("reply") or "")
         src_low = str(source or "copilot").strip().lower()
-        is_remote = src_low in ("overseer_bridge", "mobile_voice", "remote", "voice_relay")
+        is_remote = src_low in ("mobile_voice", "remote", "voice_relay")
         if is_remote and cmd:
             self.emit_event("PHONE", f"\"{cmd}\"", lane=lane, write_log=False)
 
-        tag = "VOICE CMD" if ("voice" in src_low or "overseer" in src_low) else "COMMAND"
+        tag = "VOICE CMD" if "voice" in src_low else "COMMAND"
         summary = f"[{plan.get('intent', 'cmd').upper()}] ({source}) \"{cmd}\" -> {plan.get('reply', '')}"
         with self._lock:
             self._logger.append_event(

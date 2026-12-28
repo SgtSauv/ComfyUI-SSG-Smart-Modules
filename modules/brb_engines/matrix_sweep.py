@@ -30,17 +30,13 @@ from .lora_bias import (
     load_preferred_sweep_loras as _load_preferred_sweep_loras,
     resolve_sweep_lora_bias_config as _resolve_sweep_lora_bias_config,
 )
-from .ntfy_alerts import (
-    BRB_SUBFOLDER,
-    _dispatch_brb_ntfy_async,
-    _format_brb_duration,
-)
 from .sweep_review_video import (
     build_sweep_review_video,
     is_sweep_review_video_enabled,
 )
 
 
+BRB_SUBFOLDER = "The Big Red Button"
 CANVAS_SWEEP_SUBFOLDER = "Matrix_Sweep"
 _MATRIX_SWEEP_BASE_MEDIUMS = (
     "medium_photorealistic",
@@ -145,36 +141,6 @@ def _compute_matrix_sweep_counts(plan: dict) -> dict:
         "skipped": skipped,
         "elapsed": total_elapsed,
     }
-
-
-def _notify_matrix_sweep_summary(plan: dict, cancelled: bool = False):
-    counts = _compute_matrix_sweep_counts(plan)
-    total = counts["total"]
-    completed = counts["completed"]
-    passed = counts["passed"]
-    failed = counts["failed"]
-    skipped = counts["skipped"]
-    elapsed_str = _format_brb_duration(counts["elapsed"])
-    subfolder = str((plan or {}).get("sweep_subfolder") or BRB_SUBFOLDER)
-    mode_name = "Surgical Sweep" if bool((plan or {}).get("surgical_mode")) else "Matrix Sweep"
-
-    if cancelled:
-        status_label = str((plan or {}).get("status") or "CANCELLED").upper()
-        title = f"The Big Red Button - {mode_name} {status_label.title()}"
-        message = (
-            f"{mode_name} {status_label.lower()} ({completed}/{total} completed): "
-            f"{passed} passed, {failed} failed, {skipped} skipped in {elapsed_str}.\n"
-            f"Folder: {subfolder}"
-        )
-        return _dispatch_brb_ntfy_async(title, message, is_error=True)
-
-    title = f"The Big Red Button - {mode_name} Complete"
-    message = (
-        f"{mode_name} finished ({completed}/{total} runs): "
-        f"{passed} passed, {failed} failed, {skipped} skipped in {elapsed_str}.\n"
-        f"Folder: {subfolder}"
-    )
-    return _dispatch_brb_ntfy_async(title, message, is_error=(failed > 0))
 
 
 def _strip_model_file_ext(name: str) -> str:
@@ -898,7 +864,6 @@ def finalize_matrix_sweep_job(plan: dict, jobs: list, job_idx: int) -> None:
                     build_sweep_review_video(sweep_dir)
         except Exception as e:
             print(f"[The Big Red Button] Warning generating sweep review video: {e}")
-        _notify_matrix_sweep_summary(plan, cancelled=False)
     else:
         plan["status"] = "IN PROGRESS"
         _save_sweep_plan(plan)
@@ -1116,7 +1081,6 @@ def execute_matrix_sweep_job(node, plan: dict):
                     plan["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                     _write_matrix_sweep_summary(plan)
                     _clear_sweep_plan()
-                    _notify_matrix_sweep_summary(plan, cancelled=True)
                     raise
                 elapsed = time.perf_counter() - t_start
                 err_text = " ".join(str(err).split())[:300]

@@ -2,7 +2,7 @@
 # SSG SMART MODULES ECOSYSTEM (V4 ARCHITECTURE)
 # Designation: SgtSauv & Gemini (Joint Architecture)
 # File: modules/assistant_engines/pilot_tools.py
-# Status: Umbrella Pilot Tool schemas & executor (standalone / zero-Overseer).
+# Status: Umbrella Pilot Tool schemas & executor (standalone).
 # ==========================================================================
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ def _get_assistant_supervisor():
 
 
 # ==========================================================================
-# 3B-3. THE 5 UMBRELLA PILOT TOOLS (STANDALONE / ZERO-OVERSEER)
+# 3B-3. THE 5 UMBRELLA PILOT TOOLS (STANDALONE)
 # ==========================================================================
 
 PILOT_TOOL_SCHEMAS: List[Dict[str, Any]] = [
@@ -280,7 +280,7 @@ _MODULE_ALIAS_MAP: Dict[str, str] = {
 
 class PilotToolExecutor:
     """
-    Executes the 5-6 tight umbrella pilot tools cleanly without requiring SSG Overseer (:8097).
+    Executes the 5-6 tight umbrella pilot tools cleanly in standalone mode.
     Parses both native Ollama `tool_calls` and JSON `{"tool": "...", "args": {...}}` blocks.
     """
 

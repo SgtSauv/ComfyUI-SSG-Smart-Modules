@@ -10,7 +10,18 @@ import shutil
 import subprocess
 import tempfile
 
-from .ntfy_alerts import _parse_optional_bool
+def _parse_optional_bool(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return bool(value)
+    if isinstance(value, str):
+        clean = value.strip().lower()
+        if clean in ("1", "true", "yes", "on", "y"):
+            return True
+        if clean in ("0", "false", "no", "off", "n", ""):
+            return False
+    return bool(value)
 
 
 SWEEP_REVIEW_FILENAME = "_sweep_review.mp4"

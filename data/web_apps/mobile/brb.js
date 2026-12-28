@@ -61,51 +61,6 @@ let LB_IDX = 0;
 let ACTIVE_VIEW = "button";
 let READY_BANNER_ON_END = null;
 let BRB_LB_ZOOM = null;
-let OVERSEER_VRAM_LOCK = { locked: false, model: "", vram_mb: 0 };
-
-function applyBrbVramLock(lockInfo) {
-  const locked = Boolean(lockInfo && lockInfo.locked);
-  const model = String(lockInfo?.model || "Ollama LLM").trim() || "Ollama LLM";
-  OVERSEER_VRAM_LOCK = { locked, model, vram_mb: Number(lockInfo?.vram_mb || 0) };
-
-  let banner = document.getElementById("ssgVramLockBanner");
-  if (!banner) {
-    const topbar = document.querySelector(".ssg-topbar");
-    if (topbar && topbar.parentNode) {
-      banner = document.createElement("div");
-      banner.id = "ssgVramLockBanner";
-      banner.className = "ssg-vram-lock-banner";
-      banner.setAttribute("role", "alert");
-      banner.hidden = true;
-      topbar.parentNode.insertBefore(banner, topbar.nextSibling);
-    }
-  }
-  if (banner) {
-    banner.hidden = !locked;
-    if (locked) {
-      banner.innerHTML = `<span class="ssg-vram-lock-dot" aria-hidden="true"></span><span>OVERSEER IN VRAM (${esc(model)}) — COMFYUI LOCKED (Unload VRAM in Overseer :8097 to render)</span>`;
-    }
-  }
-  const dome = document.getElementById("brbDome");
-  if (dome) {
-    dome.disabled = locked;
-    dome.classList.toggle("is-vram-locked", locked);
-    dome.title = locked ? `ComfyUI locked while Overseer holds ${model} in VRAM` : "";
-  }
-}
-
-async function checkBrbVramLock(forceRefresh = false) {
-  try {
-    const url = forceRefresh ? "/ssg/mobile/vram_lock?refresh=1" : "/ssg/mobile/vram_lock";
-    const res = await fetch(url, { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      applyBrbVramLock(data);
-      return data;
-    }
-  } catch (_) {}
-  return OVERSEER_VRAM_LOCK;
-}
 
 function showToast(msg, isErr = false) {
   const stack = document.getElementById("brbToasts");
@@ -555,11 +510,6 @@ async function queueBrbBatch(count, { isSweep = false, isSurgical = false, sessi
         }),
       });
       const json = await res.json();
-      if (res.status === 423 || json?.overseer_vram_lock?.locked) {
-        if (json?.overseer_vram_lock) applyBrbVramLock(json.overseer_vram_lock);
-        else await checkBrbVramLock(true);
-        throw new Error(json.error?.message || json.error || "ComfyUI locked by SSG Overseer VRAM.");
-      }
       if (!res.ok || json.error) {
         throw new Error(json.error?.message || json.error || `HTTP ${res.status}`);
       }
@@ -671,11 +621,6 @@ function handleBrandHeaderTap() {
 
 async function handleButtonPress() {
   if (BUSY_FLASHING || SWEEP_MODE) return;
-  const lockCheck = await checkBrbVramLock(true);
-  if (lockCheck?.locked) {
-    showToast(`ComfyUI locked while Overseer holds ${lockCheck.model || "LLM"} in VRAM.`, true);
-    return;
-  }
 
   if (SWEEP_ARMED) {
     SWEEP_ARMED = false;
@@ -1475,7 +1420,6 @@ function initBrbApp() {
       }
     },
     onBack: () => switchTab("button"),
-    checkVramLock: checkBrbVramLock,
     showToast,
     onLaunchSurgicalSweep: async (armData) => {
       const totalRuns = Math.max(0, Number(armData?.total_runs || 0));
@@ -1583,19 +1527,15 @@ function initBrbApp() {
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseBrbWs();
-    else { resumeBrbWs(); checkBrbVramLock(true); }
-  });
-  window.addEventListener("focus", () => {
-    if (!document.hidden) checkBrbVramLock(true);
+    else resumeBrbWs();
   });
   window.addEventListener("pagehide", pauseBrbWs);
   window.addEventListener("pageshow", () => {
-    if (!document.hidden) { resumeBrbWs(); checkBrbVramLock(true); }
+    if (!document.hidden) resumeBrbWs();
   });
 
   fetchBrbState();
   fetchBrbSweepPrefSummary();
-  checkBrbVramLock();
   syncBrbBatchLock();
   syncBrbSweepPrefBtn();
   syncBrbQueueStatus();

@@ -34,7 +34,7 @@ export const SSG_STACK_COLORS = Object.freeze({
         dimBg: "rgba(0, 229, 255, 0.05)"
     },
     regional: {
-        // Maid orchid-purple (from Mission Control desktop.css .term-title-overseer / .persona-maid)
+        // Orchid-purple accent
         hex: "#e879f9",
         rgb: "217, 70, 239",
         bannerBg: "rgba(217, 70, 239, 0.12)",

@@ -275,7 +275,6 @@ export function createMobileSurgicalController({
   getSessionSubpath,
   onBack,
   onLaunchSurgicalSweep,
-  checkVramLock,
   showToast,
 }) {
   const state = {
@@ -463,13 +462,6 @@ export function createMobileSurgicalController({
     if (!state.queue.length) {
       notify("Add at least one edited shot to the Surgical Queue first.", true);
       return;
-    }
-    if (typeof checkVramLock === "function") {
-      const lockCheck = await checkVramLock(true);
-      if (lockCheck?.locked) {
-        notify(`ComfyUI locked while Overseer holds ${lockCheck.model || "LLM"} in VRAM.`, true);
-        return;
-      }
     }
     state.arming = true;
     state.error = "";

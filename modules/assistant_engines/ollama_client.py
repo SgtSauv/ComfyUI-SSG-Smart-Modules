@@ -19,18 +19,6 @@ import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlsplit
 
-try:
-    from ssg_vram_lock import get_overseer_vram_lock, invalidate_vram_lock_cache
-except ImportError:
-    try:
-        from data.core.ssg_vram_lock import get_overseer_vram_lock, invalidate_vram_lock_cache
-    except ImportError:
-        def get_overseer_vram_lock(**_kwargs):
-            return {"locked": False, "model": "", "vram_mb": 0, "reason": "Idle"}
-
-        def invalidate_vram_lock_cache():
-            return None
-
 from .assistant_helpers import (
     RECOMMENDED_OLLAMA_MODEL,
     VRAM_HARD_CUTOFF_PCT,
@@ -348,10 +336,6 @@ class OllamaCpuClient:
                 ok = 200 <= resp.status < 300
         except Exception as exc:
             return {"ok": False, "model": clean_model, "error": str(exc)}
-        try:
-            invalidate_vram_lock_cache()
-        except Exception:
-            pass
         return {"ok": ok, "model": clean_model}
 
     @classmethod
@@ -359,17 +343,14 @@ class OllamaCpuClient:
         cls,
         ollama_url: str,
         model_name: str = "",
-        use_overseer_bridge: bool = True,
-        overseer_url: str = "",
         timeout: float = 3.5,
     ) -> Dict[str, Any]:
-        """Releases ALL VRAM-resident Ollama models (keep_alive: 0) and clears Overseer VRAM lock."""
+        """Releases ALL VRAM-resident Ollama models (keep_alive: 0)."""
         t0 = time.perf_counter()
         clean_model = str(model_name or "").strip()
         resident_before = cls._query_ps_vram_models(ollama_url, timeout=1.2)
         targets: List[str] = ([clean_model] if clean_model else []) + [m for m in resident_before if m != clean_model]
         unloaded_models: List[str] = []
-        overseer_notified = False
         ollama_error = None
         try:
             base = cls._base_url(ollama_url)
@@ -380,7 +361,6 @@ class OllamaCpuClient:
                 "previous_vram_model": "",
                 "unloaded_models": [],
                 "ollama_unloaded": False,
-                "overseer_notified": False,
                 "error": str(exc),
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
             }
@@ -403,43 +383,19 @@ class OllamaCpuClient:
                 except Exception as exc:
                     ollama_error = str(exc)
 
-        try:
-            ov_base = cls._base_url(overseer_url or "http://127.0.0.1:8097")
-        except ValueError as exc:
-            ov_base = ""
-            ollama_error = ollama_error or str(exc)
-        for ep in ("/api/vram/unload", "/api/ollama/unload") if ov_base else ():
-            try:
-                req = urllib.request.Request(
-                    f"{ov_base}{ep}",
-                    data=json.dumps({"model": clean_model, "keep_alive": 0, "reason": "comfyui_queue_swap"}).encode("utf-8"),
-                    headers={"Content-Type": "application/json"}, method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=1.5) as resp:
-                    resp.read()
-                    overseer_notified = True
-                    break
-            except Exception:
-                continue
-
         if targets:
             deadline = time.monotonic() + 2.5
             while time.monotonic() < deadline and cls._query_ps_vram_models(ollama_url, timeout=0.6):
                 time.sleep(0.2)
 
-        try:
-            invalidate_vram_lock_cache()
-        except Exception:
-            pass
         gc.collect()
         prev_vram = resident_before[0] if resident_before else clean_model
         return {
-            "ok": bool(unloaded_models or overseer_notified or not targets),
+            "ok": bool(unloaded_models or not targets),
             "model": clean_model or prev_vram,
             "previous_vram_model": prev_vram,
             "unloaded_models": unloaded_models,
             "ollama_unloaded": bool(unloaded_models),
-            "overseer_notified": overseer_notified,
             "error": ollama_error,
             "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
         }
@@ -572,7 +528,6 @@ class OllamaCpuClient:
                 cls.unload_design_model_for_queue(
                     ollama_url=ollama_url,
                     model_name=str(model_name or "").strip(),
-                    use_overseer_bridge=True,
                 )
                 return {
                     "ok": False,

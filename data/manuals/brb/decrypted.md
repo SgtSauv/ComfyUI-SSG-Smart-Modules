@@ -51,11 +51,10 @@ Both interfaces execute the exact same full-rig 7-module pipeline on isolated **
 
 * **Standalone Phone Access:** Start ComfyUI with network listening enabled (for example with `--listen` over your LAN or Tailscale) and open `/ssg/brb` on your phone browser—no desktop canvas tab needs to be open, and it supports Add-to-Home-Screen installation.
 * **Touch Controls & Surprise Gallery:** Smash the dome, queue batches (`1`–`20`), toggle the completion **`Chime`**, cancel runs with **`Cancel`**, start fresh dated session folders by closing and re-opening the app, and inspect renders + `.txt` Executive Reports inside the pinch-zoom **Surprise Gallery** (`ComfyUI/output/mobile_apps/BRB/<YYYY-MM-DD>/<session>/`).
-* **Optional VRAM Lockout Guard:** Automatically disables the dome and displays a clear red banner if an optional external VRAM-lock guard is configured and reports an LLM holding GPU VRAM *(inactive by default; no external app required)*.
 
 ---
 
-## Customization, Disclaimers & Push Alerts (`big_red_button_state.json`)
+## Customization & Disclaimers (`big_red_button_state.json`)
 
 Both the desktop canvas node and `/ssg/brb` share `ComfyUI/user/ssg_suite/telemetry/big_red_button_state.json`:
 
@@ -67,8 +66,6 @@ Both the desktop canvas node and `/ssg/brb` share `ComfyUI/user/ssg_suite/teleme
   * Delete any family key you want skipped during normal random rolls from `"allowed_model_families"` and save. Future Model Matrix image families append cleanly without re-adding families you removed.
 * **Dispensary Drop-In (`dispensary_drop_animation`):**
   * Defaults to `false`. Set `"dispensary_drop_animation": true` in `big_red_button_state.json` and save if you want The Big Red Button to drop in when grabbed from the node dispensary.
-* **Lock-Screen Push Alerts (`ntfy`):**
-  * Set `"ntfy_topic": "your-private-topic"`, `"ntfy_enabled": true`, and optionally `"ntfy_server_url"` (defaults to the public `ntfy.sh` service, or point to your own self-hosted ntfy server), `"ntfy_token"`, and `"ntfy_click_url"` to receive phone alerts when a single surprise, full batch, or Matrix Sweep finishes—or immediately if a stage fails.
 
 ---
 
@@ -135,14 +132,14 @@ Before kicking off a Matrix Sweep, keep the full scope in mind:
 ## Technical Reference
 
 * **Storage & Output Paths:**
-  * Shared State, Allowlist & ntfy Config: `ComfyUI/user/ssg_suite/telemetry/big_red_button_state.json`
+  * Shared State & Allowlist: `ComfyUI/user/ssg_suite/telemetry/big_red_button_state.json`
   * Active Matrix Sweep Plan State: `ComfyUI/user/ssg_suite/telemetry/brb_matrix_sweep_plan.json`
   * Matrix Sweep Preferred Character LoRAs: `ComfyUI/user/ssg_suite/telemetry/matrix_sweep_preferred_loras.json`
   * Desktop BRB Outputs & Executive Reports: `ComfyUI/output/The Big Red Button/`
   * Desktop Matrix Sweep Outputs & Summary: `ComfyUI/output/Matrix_Sweep/` (`MATRIX_SWEEP_SUMMARY.txt`)
   * Mobile BRB Outputs: `ComfyUI/output/mobile_apps/BRB/<YYYY-MM-DD>/<session>/`
   * Mobile Matrix Sweep Outputs & Summary: `ComfyUI/output/mobile_apps/Matrix_Sweep/<YYYY-MM-DD>/<session>/` (`MATRIX_SWEEP_SUMMARY.txt`)
-* **Relative API Routes:** `/ssg/brb`, `/ssg/brb/state`, `/ssg/brb/reaper_avatar`, `/ssg/brb/open_output_folder`, `/ssg/brb/arm_matrix_sweep`, `/ssg/brb/cancel_matrix_sweep`, `/ssg/brb/matrix_sweep_preferences`, `/ssg/brb/matrix_sweep_character_loras`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/mobile/queue_status`, `/ssg/mobile/vram_lock`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/manifest_brb.json`.
+* **Relative API Routes:** `/ssg/brb`, `/ssg/brb/state`, `/ssg/brb/reaper_avatar`, `/ssg/brb/open_output_folder`, `/ssg/brb/arm_matrix_sweep`, `/ssg/brb/cancel_matrix_sweep`, `/ssg/brb/matrix_sweep_preferences`, `/ssg/brb/matrix_sweep_character_loras`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/mobile/queue_status`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/manifest_brb.json`.
 * **Key Limits & Defaults:**
   * Execution Isolation: Dedicated **Bus Lane 99** (`0` inputs, `0` outputs on canvas node); never connects to desktop `B1`–`B5` lanes.
   * Batch Limits: Desktop canvas `1`–`50`; Mobile `/ssg/brb` `1`–`20`; Matrix Sweep batch cap `200` (auto-sized to `2 × installed eligible families`, up to `84`).

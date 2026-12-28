@@ -43,10 +43,6 @@ try:
     from ssg_prompt_core import get_user_ssg_dir as _core_get_user_ssg_dir
 except ImportError:
     from .ssg_prompt_core import get_user_ssg_dir as _core_get_user_ssg_dir
-try:
-    from ssg_vram_lock import format_vram_lock_error, get_overseer_vram_lock
-except ImportError:
-    from .ssg_vram_lock import format_vram_lock_error, get_overseer_vram_lock
 
 CURRENT_CORE_DIR = os.path.dirname(os.path.abspath(__file__))
 PACK_ROOT_DIR = os.path.abspath(os.path.join(CURRENT_CORE_DIR, "..", ".."))
@@ -1288,7 +1284,6 @@ def build_bootstrap_payload(force_refresh: bool = False) -> dict:
         "catfishin_matrix_fallbacks": catfish_fallbacks,
         "model_pairings": model_pairings,
         "module_defaults": module_defaults,
-        "overseer_vram_lock": get_overseer_vram_lock(),
     }
     _update_mobile_catalog_cache_snapshot("bootstrap_payload", payload)
     return payload
@@ -1808,7 +1803,7 @@ def register_mobile_api_routes():
                 and cached_payload is not None
                 and (now - _BOOTSTRAP_CACHE_STATE["ts"]) < BOOTSTRAP_CACHE_TTL_SEC
             ):
-                return web.json_response({**cached_payload, "overseer_vram_lock": get_overseer_vram_lock()})
+                return web.json_response(cached_payload)
 
             lock = _get_bootstrap_lock()
             async with lock:
@@ -1819,7 +1814,7 @@ def register_mobile_api_routes():
                     and cached_payload is not None
                     and (now - _BOOTSTRAP_CACHE_STATE["ts"]) < BOOTSTRAP_CACHE_TTL_SEC
                 ):
-                    return web.json_response({**cached_payload, "overseer_vram_lock": get_overseer_vram_lock()})
+                    return web.json_response(cached_payload)
 
                 payload = await asyncio.to_thread(build_bootstrap_payload, force_refresh)
                 _BOOTSTRAP_CACHE_STATE["payload"] = payload
@@ -1945,27 +1940,7 @@ def register_mobile_api_routes():
         except Exception as e:
             return web.json_response({"status": "error", "error": str(e)}, status=500)
 
-    async def handle_mobile_vram_lock(request):
-        try:
-            force_refresh = str(request.query.get("refresh", "") or "").strip().lower() in ("1", "true", "yes")
-            lock_info = await asyncio.to_thread(get_overseer_vram_lock, force_refresh)
-            return web.json_response(lock_info)
-        except Exception as e:
-            return web.json_response({"locked": False, "model": "", "vram_mb": 0, "reason": str(e)}, status=500)
-
     async def handle_casting_couch_queue(request):
-        lock_info = await asyncio.to_thread(get_overseer_vram_lock)
-        if lock_info.get("locked"):
-            err_msg = format_vram_lock_error(lock_info)
-            return web.json_response(
-                {
-                    "status": "error",
-                    "error": err_msg,
-                    "overseer_vram_lock": lock_info,
-                },
-                status=423,
-            )
-
         try:
             body = await request.json()
             if not isinstance(body, dict):
@@ -2080,7 +2055,6 @@ def register_mobile_api_routes():
     routes.add_get("/ssg/mobile/icons/{filename}", handle_mobile_icon)
     routes.add_get("/ssg/mobile/assets/{filename}", handle_mobile_asset)
     routes.add_get("/ssg/mobile/queue_status", handle_mobile_queue_status)
-    routes.add_get("/ssg/mobile/vram_lock", handle_mobile_vram_lock)
     routes.add_get("/ssg/mobile/bootstrap", handle_mobile_bootstrap)
     routes.add_get("/ssg/mobile/model_defaults", handle_mobile_model_defaults)
     routes.add_get("/ssg/mobile/gallery", handle_mobile_gallery)
