@@ -1096,7 +1096,11 @@ class SmartAssistantSupervisor:
                     self._config[k] = str(v).strip().lower()
                 elif k == "voice_provider" and str(v).strip() in VOICE_PROVIDER_OPTIONS:
                     self._config[k] = str(v).strip()
-                elif k in ("voice_server_url", "voice_api_key", "voice_name"):
+                elif k == "voice_api_key":
+                    raw_key = str(v or "").strip()
+                    if raw_key and not all(ch in ("•", "*", "●") for ch in raw_key):
+                        self._config[k] = raw_key
+                elif k in ("voice_server_url", "voice_name"):
                     self._config[k] = str(v or "").strip()
                 elif isinstance(DEFAULT_ASSISTANT_CONFIG[k], bool):
                     self._config[k] = bool(v)
@@ -1274,6 +1278,10 @@ class SmartAssistantSupervisor:
         relay_url, relay_source = _detect_mobile_voice_relay_url(request=request)
         with self._lock:
             cfg = dict(self._config)
+            voice_api_key_set = bool(str(cfg.get("voice_api_key") or "").strip())
+            cfg_public = dict(cfg)
+            cfg_public.pop("voice_api_key", None)
+            cfg_public["voice_api_key_set"] = voice_api_key_set
             active_llm = self.resolve_active_llm_params(allow_design_vram=True, prefer_remote=True, respect_fallback=True)
             is_design = active_llm["mode"] == "design"
             active_size = extract_model_size_tag(
@@ -1281,7 +1289,8 @@ class SmartAssistantSupervisor:
                 fallback=("VRAM" if is_design else "CPU"),
             )
             return {
-                "config": cfg,
+                "config": cfg_public,
+                "voice_api_key_set": voice_api_key_set,
                 "active": bool(cfg.get("active", False)),
                 "armed": bool(cfg.get("armed", True)),
                 "assistant_mode": active_llm["mode"],

@@ -62,6 +62,7 @@ export const FRAMING_OPTIONS = [
     "2:3 (Classic Vertical)",
     "9:16 (Tall Vertical)",
     "4:3 (Academy)",
+    "3:2 (Classic Horizontal)",
     "16:9 (Widescreen)",
     "1.85:1 (Theatrical Flat)",
     "2.39:1 (Anamorphic Scope)",

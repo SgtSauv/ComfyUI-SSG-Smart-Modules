@@ -40,11 +40,6 @@ _BRB_NTFY_KEYS = (
     "ntfy_token",
     "ntfy_click_url",
 )
-_BRB_PHONE_CONTROLS_CONFIG_CANDIDATES = (
-    os.path.abspath(os.path.join(_COMFY_APP_ROOT, "..", "..", "SSG_Phone_Controls", "phone_controls_config.json")),
-    os.path.abspath(os.path.join(_PACK_ROOT, "..", "..", "SSG_Phone_Controls", "phone_controls_config.json")),
-    os.path.abspath(os.path.join(_PACK_ROOT, "..", "..", "..", "SSG_Phone_Controls", "phone_controls_config.json")),
-)
 
 _BRB_BATCH_LOCK = threading.Lock()
 _BRB_BATCH_TRACKER = {
@@ -109,7 +104,8 @@ def _parse_optional_bool(value) -> bool:
 def _resolve_brb_ntfy_config(state_path: str = None, phone_config_paths=None):
     """
     Resolve optional ntfy alert configuration from big_red_button_state.json
-    overrides first, then probe SSG Phone Controls config for any unset fields.
+    overrides first, then read an external config file only when
+    SSG_PHONE_CONTROLS_CONFIG is explicitly set (or passed via phone_config_paths).
     Returns None when ntfy is disabled or no topic is configured.
     """
     target_state_path = _resolve_default_brb_state_file() if state_path is None else state_path
@@ -117,11 +113,7 @@ def _resolve_brb_ntfy_config(state_path: str = None, phone_config_paths=None):
 
     if phone_config_paths is None:
         env_phone_cfg = os.environ.get("SSG_PHONE_CONTROLS_CONFIG", "").strip()
-        phone_candidates = (
-            (env_phone_cfg, *_BRB_PHONE_CONTROLS_CONFIG_CANDIDATES)
-            if env_phone_cfg
-            else _BRB_PHONE_CONTROLS_CONFIG_CANDIDATES
-        )
+        phone_candidates = (env_phone_cfg,) if env_phone_cfg else ()
     else:
         phone_candidates = phone_config_paths
     phone_data = {}

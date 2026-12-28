@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.1.2 for ComfyUI
+# SSG Smart Modules V4.1.3 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -35,6 +35,19 @@
 * **Theme Deck & Generator Overhaul:** We are doing a complete overhaul of the generator's theme decks and how the generator processes random rolls—moving to a much cleaner, more capable system.
 * **Puppeteer & Copycat Fine-Tuning:** Both the **Puppeteer** and **Copycat** nodes are actively being fine-tuned.
 * **Upcoming Puppeteer Pose Packs:** Separate downloadable pose packs for **Puppeteer** are planned as soon as time allows.
+
+---
+
+## What's New in V4.1.3
+
+**V4.1.3** adds the `3:2 (Classic Horizontal)` aspect ratio card and applies `policy-v0.10` security and Registry compliance hardening across backend routes and downloaders:
+
+* **`3:2 (Classic Horizontal)` Aspect Ratio Card:** Added `aspect_3_2` to `data/decks/deck_global_canvas.json`, synced with the **Lip Service** node-face `FRAMING_OPTIONS` dropdown (`web/js/engines/ssg_lip_service_helpers.js`), `FALLBACK_FRAMING_CARDS` (`modules/lip_service_engines/theme_roller.py`), and `_SELECTOR_SYNONYM_RULES["framing_ratios"]` (`modules/assistant_engines/prompt_compiler_engine.py`).
+* **Masked Voice API Key (`modules/smart_assistant.py`, `web/js/engines/ssg_smart_assistant_modal.js`):** Omitted plaintext `voice_api_key` from `get_state_payload()` HTTP and WebSocket state responses (exposing `voice_api_key_set: bool` instead), preserved saved keys when blank or masked values are submitted, and updated the settings modal input placeholder accordingly.
+* **Origin-Checked Voice Bearer Attachment & SSRF Guard (`modules/assistant_engines/http_routes.py`, `modules/assistant_engines/ollama_client.py`):** Added `http`/`https` validation and cloud metadata / link-local blocking (while continuing to allow `127.0.0.1`, `localhost`, private LAN, and Tailscale ranges) across Ollama and Voice endpoints, and restricted stored `voice_api_key` attachment to requests whose origin (`scheme`, `hostname`, `port`) matches the saved `voice_server_url`.
+* **Civitai Download Hardening (`data/core/ssg_civitai_sidecar.py`, `modules/lora_toolbox.py`):** Validated preview downloads against `https://` `civitai.com` / `civitai.red` domains (and subdomains), stripped `Authorization` headers on cross-origin redirects via a shared opener, and consolidated `civitai_api_key` lookup behind `get_civitai_api_key()`.
+* **Model & Detector Download Allowlists (`modules/mug_shot.py`, `modules/catfishin_engines/detectors.py`, `modules/choreographer_engines/detectors.py`):** Enforced an initial `https://huggingface.co/` / `https://github.com/` URL prefix check right before issuing `_stream_download_file` requests (leaving server CDN redirects unaffected).
+* **Tightened `ntfy_alerts` Config Discovery (`modules/brb_engines/ntfy_alerts.py`):** Removed unconditional probing of relative `SSG_Phone_Controls/phone_controls_config.json` paths; external config files are now read only when `SSG_PHONE_CONTROLS_CONFIG` is explicitly set, preferring `user/ssg_suite/telemetry/big_red_button_state.json`.
 
 ---
 

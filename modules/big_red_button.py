@@ -55,7 +55,6 @@ from .brb_engines.ntfy_alerts import (
     _PACK_ROOT,
     _COMFY_APP_ROOT,
     _BRB_NTFY_KEYS,
-    _BRB_PHONE_CONTROLS_CONFIG_CANDIDATES,
     _BRB_BATCH_LOCK,
     _BRB_BATCH_TRACKER,
     _read_json_dict_silent,

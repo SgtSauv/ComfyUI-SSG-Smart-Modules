@@ -360,6 +360,8 @@ def _stream_download_file(url: str, dest_path: str, chunk_size: int = 1048576) -
     tmp_path = f"{dest_path}.part"
     try:
         os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+        if not isinstance(url, str) or not url.startswith(("https://huggingface.co/", "https://github.com/")):
+            raise ValueError(f"Download URL is not on the allowed HuggingFace/GitHub host list: {url}")
         req = urllib.request.Request(
             url,
             headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}

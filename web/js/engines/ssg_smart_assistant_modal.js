@@ -769,7 +769,7 @@ export function renderAssistantSettingsTab(ctx, container) {
     const vNameIn = document.createElement("input");
     vNameIn.className = "ssg-sa-input"; vNameIn.style.width = "88px"; vNameIn.placeholder = "alloy"; vNameIn.value = cfg.voice_name || "alloy";
     const vKeyIn = document.createElement("input");
-    vKeyIn.className = "ssg-sa-input"; vKeyIn.type = "password"; vKeyIn.style.width = "130px"; vKeyIn.placeholder = "Optional API Key"; vKeyIn.value = cfg.voice_api_key || "";
+    vKeyIn.className = "ssg-sa-input"; vKeyIn.type = "password"; vKeyIn.style.width = "130px"; vKeyIn.placeholder = (cfg.voice_api_key_set || getState().voice_api_key_set) ? "•••••••• (saved)" : "Optional API Key"; vKeyIn.value = "";
     vMetaWrap.append(vNameIn, vKeyIn);
     vMetaRow.appendChild(vMetaWrap);
 
@@ -843,14 +843,24 @@ export function renderAssistantSettingsTab(ctx, container) {
     };
     vUrlIn.onchange = () => postBackendConfig({ voice_server_url: vUrlIn.value.trim() });
     vNameIn.onchange = () => postBackendConfig({ voice_name: vNameIn.value.trim() || "alloy" });
-    vKeyIn.onchange = () => postBackendConfig({ voice_api_key: vKeyIn.value.trim() });
+    vKeyIn.onchange = () => {
+        const typedKey = vKeyIn.value.trim();
+        if (typedKey) {
+            postBackendConfig({ voice_api_key: typedKey });
+            vKeyIn.value = "";
+            vKeyIn.placeholder = "•••••••• (saved)";
+        }
+    };
     vAutoCb.onchange = () => postBackendConfig({ voice_auto_reply: vAutoCb.checked });
     vPingBtn.onclick = async () => {
         vStatus.style.color = AW_CYAN; vStatus.textContent = "Pinging configured voice endpoint...";
         try {
+            const pingBody = { voice_provider: provSel.value, voice_server_url: vUrlIn.value.trim() };
+            const typedKey = vKeyIn.value.trim();
+            if (typedKey) pingBody.voice_api_key = typedKey;
             const r = await fetch("/ssg/assistant/voice/ping", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ voice_provider: provSel.value, voice_server_url: vUrlIn.value.trim(), voice_api_key: vKeyIn.value.trim() })
+                body: JSON.stringify(pingBody)
             });
             const d = await r.json();
             vStatus.style.color = d.ok ? AW_EMERALD : AW_RED;

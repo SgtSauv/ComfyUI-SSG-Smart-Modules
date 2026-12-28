@@ -81,6 +81,7 @@ _SELECTOR_SYNONYM_RULES: Dict[str, List[Tuple[str, str]]] = {
         (r"\b2\s*:\s*3\b", "aspect_2_3"),
         (r"\b9\s*:\s*16\b", "aspect_9_16"),
         (r"\b4\s*:\s*3\b", "aspect_4_3"),
+        (r"\b3\s*:\s*2\b", "aspect_3_2"),
         (r"\b16\s*:\s*9\b", "aspect_16_9"),
         (r"\b1\.85\s*:\s*1\b", "aspect_1_85_1"),
         (r"\b2\.39\s*:\s*1\b", "aspect_2_39_1"),

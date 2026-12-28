@@ -84,6 +84,7 @@ FALLBACK_FRAMING_CARDS = [
     {"card_id": "aspect_2_3", "label": "2:3 (Classic Vertical)", "aspect_ratio": "2:3", "tokens": {"prose": "", "natural": "", "danbooru": ""}},
     {"card_id": "aspect_9_16", "label": "9:16 (Tall Vertical)", "aspect_ratio": "9:16", "tokens": {"prose": "", "natural": "", "danbooru": ""}},
     {"card_id": "aspect_4_3", "label": "4:3 (Academy)", "aspect_ratio": "4:3", "tokens": {"prose": "", "natural": "", "danbooru": ""}},
+    {"card_id": "aspect_3_2", "label": "3:2 (Classic Horizontal)", "aspect_ratio": "3:2", "tokens": {"prose": "", "natural": "", "danbooru": ""}},
     {"card_id": "aspect_16_9", "label": "16:9 (Widescreen)", "aspect_ratio": "16:9", "tokens": {"prose": "", "natural": "", "danbooru": ""}},
     {"card_id": "aspect_1_85_1", "label": "1.85:1 (Theatrical Flat)", "aspect_ratio": "1.85:1", "tokens": {"prose": "", "natural": "", "danbooru": ""}},
     {"card_id": "aspect_2_39_1", "label": "2.39:1 (Anamorphic Scope)", "aspect_ratio": "2.39:1", "tokens": {"prose": "", "natural": "", "danbooru": ""}},

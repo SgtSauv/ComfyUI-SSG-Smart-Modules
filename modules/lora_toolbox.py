@@ -31,12 +31,16 @@ from ssg_prompt_core import (
     SSG_BACKEND_BUS,
 )
 from ssg_civitai_sidecar import (
+    build_civitai_opener,
     compute_file_sha256 as _shared_compute_file_sha256,
     ensure_civitai_sidecar_on_run,
+    get_civitai_api_key,
+    get_civitai_domain,
     get_lora_manager_settings as _shared_get_lora_manager_settings,
     get_lora_manager_folder_roots,
     get_lora_manager_examples_dirs,
     get_lora_manager_allowed_media_roots,
+    is_allowed_civitai_url,
     is_path_within_roots,
     find_lora_manager_db_record,
     find_local_preview_media,
@@ -1494,7 +1498,7 @@ try:
             return web.json_response({"error": "Failed to compute file SHA256"}, status=500)
 
         lm_settings = get_lora_manager_settings()
-        domain = "civitai.red" if provider == "civitai_red" or lm_settings.get("civitai_host") == "civitai.red" else "civitai.com"
+        domain = get_civitai_domain(provider=provider, lm_settings=lm_settings)
         api_url = f"https://{domain}/api/v1/model-versions/by-hash/{model_hash}"
 
         headers = {
@@ -1502,14 +1506,16 @@ try:
             "Accept": "application/json"
         }
 
-        api_key = lm_settings.get("civitai_api_key")
+        api_key = get_civitai_api_key(lm_settings)
         if api_key:
             headers["Authorization"] = f"Bearer {api_key}"
+
+        civitai_opener = build_civitai_opener()
 
         try:
             def fetch_remote():
                 req = urllib.request.Request(api_url, headers=headers)
-                with urllib.request.urlopen(req, timeout=12) as resp:
+                with civitai_opener.open(req, timeout=12) as resp:
                     if resp.status == 200:
                         return json.loads(resp.read().decode("utf-8"))
                     return None
@@ -1527,7 +1533,10 @@ try:
 
                 images = civ_data.get("images", [])
                 primary_image_url = images[0].get("url") if images else None
-                if primary_image_url:
+                if primary_image_url and isinstance(primary_image_url, str):
+                    primary_image_url = primary_image_url.strip()
+                    if domain == "civitai.red" and "://image.civitai.com/" in primary_image_url:
+                        primary_image_url = primary_image_url.replace("://image.civitai.com/", "://image.civitai.red/", 1)
                     parsed_url = urlparse(primary_image_url)
                     ext = os.path.splitext(parsed_url.path)[1].lower()
                     if not ext or ext not in [".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".webm"]:
@@ -1537,9 +1546,12 @@ try:
 
                     def download_img():
                         try:
+                            if not is_allowed_civitai_url(primary_image_url):
+                                print(f"{AW_BLUE}[SSG LoRA Fetch]{AW_RESET} Blocked non-Civitai preview URL: {primary_image_url}")
+                                return
                             if not os.path.exists(preview_target):
                                 img_req = urllib.request.Request(primary_image_url, headers=headers)
-                                with urllib.request.urlopen(img_req, timeout=12) as img_resp:
+                                with civitai_opener.open(img_req, timeout=12) as img_resp:
                                     with open(preview_target, "wb") as f_img:
                                         f_img.write(img_resp.read())
                         except Exception as e:

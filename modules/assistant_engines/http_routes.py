@@ -32,11 +32,44 @@ from .assistant_helpers import (
     load_lip_service_chip_catalog,
 )
 from .mobile_voice_ui import build_mobile_voice_relay_html
-from .ollama_client import OllamaCpuClient, VoiceBridgeClient
+from .ollama_client import OllamaCpuClient, VoiceBridgeClient, url_origin, validate_http_endpoint_url
 from .pilot_tools import PilotToolExecutor, get_active_pilot_tool_schemas
 from .prompt_compiler_engine import compile_prompt_bundle
 from .prompt_translator import PromptTranslator
 from .ref_sheet_engine import RefSheetHelper, get_ref_sheets_root
+
+
+_MASKED_SECRET_CHARS = frozenset(("•", "*", "●"))
+
+
+def _is_masked_or_empty_secret(val: Any) -> bool:
+    clean = str(val or "").strip()
+    if not clean:
+        return True
+    return all(ch in _MASKED_SECRET_CHARS for ch in clean)
+
+
+def _resolve_origin_matched_voice_key(
+    request_url: str,
+    saved_url: str,
+    saved_key: str,
+    explicit_key: Any = None,
+    has_explicit_key: bool = False,
+) -> str:
+    """
+    Returns an explicit non-empty/non-masked API key if provided, otherwise
+    attaches the saved voice_api_key ONLY when request_url origin
+    (scheme, hostname, effective port) matches the saved voice_server_url origin.
+    """
+    if has_explicit_key and not _is_masked_or_empty_secret(explicit_key):
+        return str(explicit_key).strip()
+    if not saved_key:
+        return ""
+    req_origin = url_origin(request_url)
+    saved_origin = url_origin(saved_url)
+    if req_origin is not None and saved_origin is not None and req_origin == saved_origin:
+        return saved_key
+    return ""
 
 
 def bind_assistant_routes(
@@ -74,6 +107,10 @@ def bind_assistant_routes(
                 return web.json_response({"reachable": False, "models": [], "error": "No URL configured"})
         else:
             url = str(cfg.get("ollama_url") or "http://127.0.0.1:11434").strip()
+        try:
+            url = validate_http_endpoint_url(url)
+        except ValueError as exc:
+            return web.json_response({"reachable": False, "models": [], "error": str(exc)}, status=400)
         return web.json_response(await asyncio.to_thread(OllamaCpuClient.list_models, ollama_url=url))
 
     async def handle_ping_ollama(request):
@@ -89,6 +126,11 @@ def bind_assistant_routes(
             target_url = str(body.get("ollama_url") or "").strip()
         else:
             target_url = str(cfg.get("remote_ollama_url") or "").strip() if is_remote else str(cfg.get("ollama_url") or "http://127.0.0.1:11434").strip()
+        if target_url:
+            try:
+                target_url = validate_http_endpoint_url(target_url)
+            except ValueError as exc:
+                return web.json_response({"ok": False, "reachable": False, "error": str(exc), "message": str(exc), "models": []}, status=400)
         if "ollama_model" in body:
             target_model = str(body.get("ollama_model") or "").strip()
         else:
@@ -125,6 +167,10 @@ def bind_assistant_routes(
         sup = get_assistant_supervisor()
         cfg = sup.get_config()
         url = str(body.get("ollama_url") or cfg.get("ollama_url") or "http://127.0.0.1:11434").strip()
+        try:
+            url = validate_http_endpoint_url(url)
+        except ValueError as exc:
+            return web.json_response({"ok": False, "model": "", "error": str(exc), "message": str(exc), "models": []}, status=400)
         model = str(body.get("model") or body.get("ollama_model") or RECOMMENDED_OLLAMA_MODEL).strip() or RECOMMENDED_OLLAMA_MODEL
         set_default = bool(body.get("set_default", True))
         target_field = str(body.get("target_field") or "ollama_model").strip()
@@ -245,12 +291,26 @@ def bind_assistant_routes(
             body = await request.json()
         except Exception:
             return web.json_response({"ok": False, "error": "Invalid JSON body"}, status=400)
+        body = body if isinstance(body, dict) else {}
         cfg = get_assistant_supervisor().get_config()
-        text = str((body or {}).get("text") or "").strip()
-        provider = str((body or {}).get("voice_provider") or cfg.get("voice_provider") or "browser").strip()
-        url = str((body or {}).get("voice_server_url") if "voice_server_url" in (body or {}) else (cfg.get("voice_server_url") or "")).strip()
-        voice_name = str((body or {}).get("voice_name") or cfg.get("voice_name") or "alloy").strip()
-        api_key = str((body or {}).get("voice_api_key") if "voice_api_key" in (body or {}) else (cfg.get("voice_api_key") or "")).strip()
+        text = str(body.get("text") or "").strip()
+        provider = str(body.get("voice_provider") or cfg.get("voice_provider") or "browser").strip()
+        saved_url = str(cfg.get("voice_server_url") or "").strip()
+        url = str(body.get("voice_server_url") if "voice_server_url" in body else saved_url).strip()
+        if provider != "browser" and url:
+            try:
+                url = validate_http_endpoint_url(url)
+            except ValueError as exc:
+                return web.json_response({"ok": False, "provider": provider, "error": str(exc)}, status=400)
+        voice_name = str(body.get("voice_name") or cfg.get("voice_name") or "alloy").strip()
+        saved_key = str(cfg.get("voice_api_key") or "").strip()
+        api_key = _resolve_origin_matched_voice_key(
+            request_url=url,
+            saved_url=saved_url,
+            saved_key=saved_key,
+            explicit_key=body.get("voice_api_key"),
+            has_explicit_key="voice_api_key" in body,
+        )
         ok, audio_bytes, ctype, meta = await asyncio.to_thread(
             VoiceBridgeClient.synthesize_tts,
             text=text, provider=provider, url=url, voice_name=voice_name, api_key=api_key,
@@ -262,8 +322,9 @@ def bind_assistant_routes(
     async def handle_voice_stt(request):
         cfg = get_assistant_supervisor().get_config()
         provider = str(cfg.get("voice_provider") or "browser").strip()
-        url = str(cfg.get("voice_server_url") or "").strip()
-        api_key = str(cfg.get("voice_api_key") or "").strip()
+        saved_url = str(cfg.get("voice_server_url") or "").strip()
+        url = saved_url
+        saved_key = str(cfg.get("voice_api_key") or "").strip()
         audio_bytes, filename, mime_type = b"", "voice.webm", "audio/webm"
         ctype = str(request.content_type or "").lower()
         if "multipart/" in ctype:
@@ -285,16 +346,27 @@ def bind_assistant_routes(
                 body = await request.json()
             except Exception:
                 body = {}
-            b64 = str((body or {}).get("audio_b64") or "").strip()
+            body = body if isinstance(body, dict) else {}
+            b64 = str(body.get("audio_b64") or "").strip()
             if b64:
                 try:
                     audio_bytes = base64.b64decode(b64)
                 except Exception:
                     audio_bytes = b""
-            filename = str((body or {}).get("filename") or filename)
-            mime_type = str((body or {}).get("mime_type") or mime_type)
-            provider = str((body or {}).get("voice_provider") or provider)
-            url = str((body or {}).get("voice_server_url") or url)
+            filename = str(body.get("filename") or filename)
+            mime_type = str(body.get("mime_type") or mime_type)
+            provider = str(body.get("voice_provider") or provider)
+            url = str(body.get("voice_server_url") or url).strip()
+        if provider != "browser" and url:
+            try:
+                url = validate_http_endpoint_url(url)
+            except ValueError as exc:
+                return web.json_response({"ok": False, "text": "", "provider": provider, "error": str(exc)}, status=400)
+        api_key = _resolve_origin_matched_voice_key(
+            request_url=url,
+            saved_url=saved_url,
+            saved_key=saved_key,
+        )
         return web.json_response(await asyncio.to_thread(
             VoiceBridgeClient.transcribe_stt,
             audio_bytes=audio_bytes, filename=filename, mime_type=mime_type,
@@ -306,12 +378,29 @@ def bind_assistant_routes(
             body = await request.json()
         except Exception:
             body = {}
+        body = body if isinstance(body, dict) else {}
         cfg = get_assistant_supervisor().get_config()
+        provider = str(body.get("voice_provider") or cfg.get("voice_provider") or "browser").strip()
+        saved_url = str(cfg.get("voice_server_url") or "").strip()
+        url = str(body.get("voice_server_url") if "voice_server_url" in body else saved_url).strip()
+        if provider != "browser" and url:
+            try:
+                url = validate_http_endpoint_url(url)
+            except ValueError as exc:
+                return web.json_response({"ok": False, "provider": provider, "url": url, "latency_ms": 0.0, "message": str(exc)}, status=400)
+        saved_key = str(cfg.get("voice_api_key") or "").strip()
+        api_key = _resolve_origin_matched_voice_key(
+            request_url=url,
+            saved_url=saved_url,
+            saved_key=saved_key,
+            explicit_key=body.get("voice_api_key"),
+            has_explicit_key="voice_api_key" in body,
+        )
         res = await asyncio.to_thread(
             VoiceBridgeClient.ping,
-            provider=str((body or {}).get("voice_provider") or cfg.get("voice_provider") or "browser"),
-            url=str((body or {}).get("voice_server_url") if "voice_server_url" in (body or {}) else (cfg.get("voice_server_url") or "")),
-            api_key=str((body or {}).get("voice_api_key") if "voice_api_key" in (body or {}) else (cfg.get("voice_api_key") or "")),
+            provider=provider,
+            url=url,
+            api_key=api_key,
         )
         return web.json_response(res)
 

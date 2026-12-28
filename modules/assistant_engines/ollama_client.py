@@ -9,12 +9,15 @@ from __future__ import annotations
 
 import base64
 import gc
+import ipaddress
 import json
 import os
+import socket
 import time
 import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlsplit
 
 try:
     from ssg_vram_lock import get_overseer_vram_lock, invalidate_vram_lock_cache
@@ -36,6 +39,102 @@ from .assistant_helpers import (
 )
 
 # ==========================================================================
+# 1B. ENDPOINT URL VALIDATION (HTTP/HTTPS + CLOUD METADATA SSRF GUARD)
+# ==========================================================================
+
+_BLOCKED_METADATA_HOSTS = frozenset({
+    "metadata.google.internal",
+    "metadata.goog",
+    "metadata.azure.internal",
+    "instance-data",
+})
+
+_BLOCKED_METADATA_IPS = frozenset({
+    ipaddress.ip_address("169.254.169.254"),
+    ipaddress.ip_address("169.254.170.2"),
+    ipaddress.ip_address("169.254.169.253"),
+    ipaddress.ip_address("100.100.100.200"),
+    ipaddress.ip_address("fd00:ec2::254"),
+})
+
+
+def _is_blocked_metadata_ip(ip_obj: ipaddress._BaseAddress) -> bool:
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
+        ip_obj = ip_obj.ipv4_mapped
+    return ip_obj in _BLOCKED_METADATA_IPS or bool(ip_obj.is_link_local)
+
+
+def url_origin(url: str) -> Optional[Tuple[str, str, int]]:
+    """Returns normalized (scheme, hostname, effective_port) for http(s) URLs, else None."""
+    clean = str(url or "").strip()
+    if not clean:
+        return None
+    try:
+        parsed = urlsplit(clean)
+        port = parsed.port
+    except Exception:
+        return None
+    scheme = (parsed.scheme or "").lower()
+    host = (parsed.hostname or "").strip().lower().rstrip(".")
+    if scheme not in ("http", "https") or not host:
+        return None
+    if port is None:
+        port = 443 if scheme == "https" else 80
+    return (scheme, host, port)
+
+
+def validate_http_endpoint_url(url: str, *, allow_empty: bool = False) -> str:
+    """
+    Validates an Ollama or Voice endpoint URL:
+      - Requires explicit http:// or https:// scheme.
+      - Allows loopback (127.0.0.1, localhost), private LAN, and Tailscale ranges.
+      - Blocks cloud metadata / link-local endpoints (169.254.x.x, fe80::/10, metadata.google.internal, etc.).
+    Returns normalized URL without trailing slash, or raises ValueError.
+    """
+    clean = str(url or "").strip().rstrip("/")
+    if not clean:
+        if allow_empty:
+            return ""
+        raise ValueError("Endpoint URL is empty.")
+    try:
+        parsed = urlsplit(clean)
+        _ = parsed.port
+    except Exception as exc:
+        raise ValueError(f"Invalid endpoint URL: {exc}") from exc
+    scheme = (parsed.scheme or "").lower()
+    if scheme not in ("http", "https"):
+        raise ValueError("Endpoint URL must use http:// or https://.")
+    host = (parsed.hostname or "").strip().lower().rstrip(".")
+    if not host:
+        raise ValueError("Endpoint URL is missing a hostname.")
+    if host in _BLOCKED_METADATA_HOSTS:
+        raise ValueError(f"Blocked metadata endpoint host: {host}")
+    try:
+        ip_obj = ipaddress.ip_address(host)
+    except ValueError:
+        ip_obj = None
+    if ip_obj is not None:
+        if _is_blocked_metadata_ip(ip_obj):
+            raise ValueError(f"Blocked metadata or link-local IP address: {host}")
+    else:
+        try:
+            infos = socket.getaddrinfo(host, None)
+        except OSError:
+            infos = []
+        for info in infos:
+            addr = info[4][0] if info and len(info) > 4 and info[4] else ""
+            if not addr:
+                continue
+            try:
+                resolved_ip = ipaddress.ip_address(addr.split("%", 1)[0])
+            except ValueError:
+                continue
+            if _is_blocked_metadata_ip(resolved_ip):
+                raise ValueError(f"Blocked host resolving to metadata or link-local IP: {host}")
+    return clean
+
+
+# ==========================================================================
 # 2. ZERO-VRAM CPU / SYSTEM-RAM OLLAMA CLIENT
 # ==========================================================================
 
@@ -49,10 +148,10 @@ class OllamaCpuClient:
 
     @staticmethod
     def _base_url(url: str) -> str:
-        clean = str(url or "http://127.0.0.1:11434").strip().rstrip("/")
-        if not clean.startswith(("http://", "https://")):
-            clean = "http://" + clean
-        return clean
+        raw = str(url or "http://127.0.0.1:11434").strip()
+        if not raw:
+            raw = "http://127.0.0.1:11434"
+        return validate_http_endpoint_url(raw)
 
     @staticmethod
     def resolve_num_thread(cpu_thread_mode: str = "physical") -> int:
@@ -91,9 +190,9 @@ class OllamaCpuClient:
 
     @classmethod
     def list_models(cls, ollama_url: str = "http://127.0.0.1:11434", timeout: float = 3.0) -> Dict[str, Any]:
-        url = f"{cls._base_url(ollama_url)}/api/tags"
-        req = urllib.request.Request(url, method="GET")
         try:
+            url = f"{cls._base_url(ollama_url)}/api/tags"
+            req = urllib.request.Request(url, method="GET")
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8", errors="replace"))
             raw_models = data.get("models") if isinstance(data, dict) else []
@@ -154,10 +253,10 @@ class OllamaCpuClient:
                 "error": "No model specified.", "models": [],
             }
         t0 = time.perf_counter()
-        url = f"{cls._base_url(ollama_url)}/api/pull"
-        body = json.dumps({"name": chosen, "stream": False}).encode("utf-8")
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
         try:
+            url = f"{cls._base_url(ollama_url)}/api/pull"
+            body = json.dumps({"name": chosen, "stream": False}).encode("utf-8")
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read().decode("utf-8", errors="replace").strip()
             status_msg = "success"
@@ -195,10 +294,10 @@ class OllamaCpuClient:
     def unload_and_sweep(cls, ollama_url: str, model_name: str = "", ram_sweep: bool = True) -> bool:
         unloaded = False
         if model_name:
-            url = f"{cls._base_url(ollama_url)}/api/generate"
-            body = json.dumps({"model": model_name, "prompt": "", "keep_alive": 0}).encode("utf-8")
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
             try:
+                url = f"{cls._base_url(ollama_url)}/api/generate"
+                body = json.dumps({"model": model_name, "prompt": "", "keep_alive": 0}).encode("utf-8")
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
                 with urllib.request.urlopen(req, timeout=2.0):
                     unloaded = True
             except Exception:
@@ -210,9 +309,9 @@ class OllamaCpuClient:
     @classmethod
     def _query_ps_vram_models(cls, ollama_url: str, timeout: float = 1.5) -> List[str]:
         """Returns list of Ollama model names currently resident in GPU VRAM."""
-        url = f"{cls._base_url(ollama_url)}/api/ps"
-        req = urllib.request.Request(url, method="GET")
         try:
+            url = f"{cls._base_url(ollama_url)}/api/ps"
+            req = urllib.request.Request(url, method="GET")
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 if resp.status != 200:
                     return []
@@ -237,13 +336,13 @@ class OllamaCpuClient:
         clean_model = str(model_name or "").strip()
         if not clean_model:
             return {"ok": False, "model": "", "error": "No model specified"}
-        url = f"{cls._base_url(ollama_url)}/api/generate"
-        body = json.dumps({
-            "model": clean_model, "prompt": "",
-            "keep_alive": keep_alive if keep_alive is not None else "5m", "stream": False,
-        }).encode("utf-8")
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
         try:
+            url = f"{cls._base_url(ollama_url)}/api/generate"
+            body = json.dumps({
+                "model": clean_model, "prompt": "",
+                "keep_alive": keep_alive if keep_alive is not None else "5m", "stream": False,
+            }).encode("utf-8")
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 resp.read()
                 ok = 200 <= resp.status < 300
@@ -272,7 +371,19 @@ class OllamaCpuClient:
         unloaded_models: List[str] = []
         overseer_notified = False
         ollama_error = None
-        base = cls._base_url(ollama_url)
+        try:
+            base = cls._base_url(ollama_url)
+        except ValueError as exc:
+            return {
+                "ok": False,
+                "model": clean_model,
+                "previous_vram_model": "",
+                "unloaded_models": [],
+                "ollama_unloaded": False,
+                "overseer_notified": False,
+                "error": str(exc),
+                "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            }
 
         for target in targets:
             for ep, payload in (
@@ -292,8 +403,12 @@ class OllamaCpuClient:
                 except Exception as exc:
                     ollama_error = str(exc)
 
-        ov_base = cls._base_url(overseer_url or "http://127.0.0.1:8097")
-        for ep in ("/api/vram/unload", "/api/ollama/unload"):
+        try:
+            ov_base = cls._base_url(overseer_url or "http://127.0.0.1:8097")
+        except ValueError as exc:
+            ov_base = ""
+            ollama_error = ollama_error or str(exc)
+        for ep in ("/api/vram/unload", "/api/ollama/unload") if ov_base else ():
             try:
                 req = urllib.request.Request(
                     f"{ov_base}{ep}",
@@ -394,14 +509,14 @@ class OllamaCpuClient:
             "keep_alive": "5m" if is_remote else (0 if ram_sweep else "2m"),
             "options": opts,
         }
-        url = f"{cls._base_url(ollama_url)}/api/generate"
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
         try:
+            url = f"{cls._base_url(ollama_url)}/api/generate"
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
             with urllib.request.urlopen(req, timeout=25.0) as resp:
                 data = json.loads(resp.read().decode("utf-8", errors="replace"))
             reply = str(data.get("response") or "").strip()
@@ -501,7 +616,20 @@ class OllamaCpuClient:
             payload["tools"] = tools
         if think is not None:
             payload["think"] = bool(think)
-        url = f"{cls._base_url(ollama_url)}/api/chat"
+        try:
+            url = f"{cls._base_url(ollama_url)}/api/chat"
+        except ValueError as exc:
+            return {
+                "ok": False,
+                "model": chosen,
+                "content": "",
+                "tool_calls": [],
+                "use_gpu": eff_gpu,
+                "done_reason": "",
+                "truncated": False,
+                "options": opts,
+                "error": str(exc),
+            }
 
         def _post_chat(body_dict: Dict[str, Any]) -> Dict[str, Any]:
             req = urllib.request.Request(
@@ -605,9 +733,9 @@ class VoiceBridgeClient:
         clean = str(url or "").strip().rstrip("/")
         if not clean and provider == "companion_bridge":
             clean = cls.DEFAULT_COMPANION_URL
-        if clean and not clean.startswith(("http://", "https://")):
-            clean = "http://" + clean
-        return clean
+        if not clean:
+            return ""
+        return validate_http_endpoint_url(clean)
 
     @classmethod
     def ping(cls, provider: str = "browser", url: str = "", api_key: str = "") -> Dict[str, Any]:
@@ -620,7 +748,10 @@ class VoiceBridgeClient:
                 "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
                 "message": "Browser Built-In Voice ready (zero external server required).",
             }
-        base = cls.resolve_base_url(prov, url)
+        try:
+            base = cls.resolve_base_url(prov, url)
+        except ValueError as exc:
+            return {"ok": False, "provider": prov, "url": str(url or "").strip(), "latency_ms": 0.0, "message": str(exc)}
         if not base:
             return {"ok": False, "provider": prov, "url": "", "latency_ms": 0.0, "message": "Voice Server URL is empty."}
         headers = {"Accept": "application/json"}
@@ -667,7 +798,13 @@ class VoiceBridgeClient:
             return True, None, "application/json", {
                 "ok": True, "provider": "browser", "use_browser_tts": True, "text": clean_text,
             }
-        base = cls.resolve_base_url(prov, url)
+        try:
+            base = cls.resolve_base_url(prov, url)
+        except ValueError as exc:
+            return False, None, "application/json", {
+                "ok": False, "provider": prov, "use_browser_tts": True,
+                "error": str(exc), "text": clean_text,
+            }
         if not base:
             return False, None, "application/json", {
                 "ok": False, "provider": prov, "use_browser_tts": True,
@@ -720,7 +857,10 @@ class VoiceBridgeClient:
             return {"ok": False, "text": "", "provider": prov, "error": "Empty audio payload"}
         if prov == "browser":
             return {"ok": False, "text": "", "provider": "browser", "error": "Browser provider performs STT client-side."}
-        base = cls.resolve_base_url(prov, url)
+        try:
+            base = cls.resolve_base_url(prov, url)
+        except ValueError as exc:
+            return {"ok": False, "text": "", "provider": prov, "error": str(exc)}
         if not base:
             return {"ok": False, "text": "", "provider": prov, "error": "No voice server URL configured."}
         boundary = f"----SSGVoiceBoundary{int(time.time() * 1000)}"

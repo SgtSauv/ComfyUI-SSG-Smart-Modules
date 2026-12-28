@@ -292,6 +292,65 @@ def is_path_within_roots(target_path: str, allowed_roots: list) -> bool:
     return False
 
 
+_ALLOWED_CIVITAI_DOMAINS = ("civitai.com", "civitai.red")
+
+
+def _url_origin(url: str):
+    """Returns (scheme, hostname, effective_port) for http(s) URLs, else None."""
+    try:
+        parsed = urlparse(str(url or "").strip())
+    except Exception:
+        return None
+    scheme = (parsed.scheme or "").lower()
+    host = (parsed.hostname or "").strip().lower().rstrip(".")
+    if scheme not in ("http", "https") or not host:
+        return None
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    if port is None:
+        port = 443 if scheme == "https" else 80
+    return (scheme, host, port)
+
+
+def is_allowed_civitai_url(url: str) -> bool:
+    """Allows only HTTPS URLs targeting civitai.com / civitai.red or their subdomains."""
+    origin = _url_origin(url)
+    if not origin:
+        return False
+    scheme, host, _ = origin
+    if scheme != "https":
+        return False
+    return any(host == d or host.endswith(f".{d}") for d in _ALLOWED_CIVITAI_DOMAINS)
+
+
+class _StripAuthOnCrossOriginRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Removes Authorization headers whenever urllib follows a cross-origin redirect."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is None:
+            return None
+        old_origin = _url_origin(req.full_url)
+        new_origin = _url_origin(new_req.full_url)
+        if new_origin is None:
+            raise urllib.error.HTTPError(
+                newurl, code, f"Blocked redirect to unsupported URL scheme: {newurl}", headers, fp
+            )
+        if old_origin != new_origin:
+            for hdr_dict in (new_req.headers, new_req.unredirected_hdrs):
+                for key in list(hdr_dict.keys()):
+                    if key.lower() == "authorization":
+                        hdr_dict.pop(key, None)
+        return new_req
+
+
+def build_civitai_opener():
+    """Builds a urllib opener that strips Authorization headers on cross-origin redirects."""
+    return urllib.request.build_opener(_StripAuthOnCrossOriginRedirectHandler())
+
+
 def get_civitai_domain(provider: str = "civitai", lm_settings: dict = None) -> str:
     clean_provider = str(provider or "").strip().lower()
     if clean_provider in ("civitai_red", "civitai.red"):
@@ -305,16 +364,22 @@ def get_civitai_domain(provider: str = "civitai", lm_settings: dict = None) -> s
     return "civitai.com"
 
 
+def get_civitai_api_key(lm_settings: dict = None) -> str:
+    """Single shared reader for the optional Civitai API key from LoRA Manager settings."""
+    if lm_settings is None:
+        lm_settings = get_lora_manager_settings()
+    if isinstance(lm_settings, dict):
+        return str(lm_settings.get("civitai_api_key") or "").strip()
+    return ""
+
+
 def _build_civitai_headers(lm_settings: dict = None, accept: str = "application/json") -> dict:
     headers = {"User-Agent": _USER_AGENT}
     if accept:
         headers["Accept"] = accept
-    if lm_settings is None:
-        lm_settings = get_lora_manager_settings()
-    if isinstance(lm_settings, dict):
-        api_key = str(lm_settings.get("civitai_api_key") or "").strip()
-        if api_key:
-            headers["Authorization"] = f"Bearer {api_key}"
+    api_key = get_civitai_api_key(lm_settings=lm_settings)
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
     return headers
 
 
@@ -591,7 +656,7 @@ def fetch_civitai_version_by_hash(file_hash: str, provider: str = "civitai", tim
 
     try:
         req = urllib.request.Request(api_url, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with build_civitai_opener().open(req, timeout=timeout) as resp:
             status = getattr(resp, "status", 200)
             if status == 200:
                 raw_body = resp.read().decode("utf-8", errors="ignore")
@@ -655,10 +720,14 @@ def download_civitai_preview_media(
     if not force and os.path.isfile(preview_target):
         return preview_target
 
+    if not is_allowed_civitai_url(primary_url):
+        print(f"{AW_BLUE}[SSG Civitai Sidecar]{AW_RESET} Preview download blocked for non-Civitai URL: {primary_url}")
+        return None
+
     headers = _build_civitai_headers(lm_settings=lm_settings, accept="*/*")
     try:
         req = urllib.request.Request(primary_url, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with build_civitai_opener().open(req, timeout=timeout) as resp:
             raw_bytes = resp.read()
         if raw_bytes and _atomic_write_bytes(preview_target, raw_bytes):
             return preview_target
