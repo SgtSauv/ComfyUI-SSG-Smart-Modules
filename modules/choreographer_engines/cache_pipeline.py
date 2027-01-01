@@ -69,25 +69,27 @@ def _has_unsafe_path_segments(raw: str) -> bool:
 
 
 def resolve_cache_root(custom_cache_dir: Optional[str] = None) -> str:
+    """
+    Permanently jails Choreographer's cache root to
+    ComfyUI/user/ssg_suite/choreographer_cache/. Any external or traversal
+    `custom_cache_dir` override is ignored with a warning.
+    """
+    default_root = os.path.realpath(get_default_cache_root())
     raw = str(custom_cache_dir or "").strip()
     if raw:
         if _has_unsafe_path_segments(raw):
-            print(f"[SSG Choreographer Warning] Rejected unsafe custom cache dir '{raw}', falling back to default.")
+            print(f"[SSG Choreographer Warning] Rejected unsafe custom cache dir '{raw}', using jailed default root.")
         else:
             expanded = os.path.realpath(os.path.abspath(os.path.expanduser(raw)))
             allowed_roots = _get_allowed_cache_roots()
-            if _is_path_within_any_root(expanded, allowed_roots):
-                try:
-                    os.makedirs(expanded, exist_ok=True)
-                    return expanded
-                except Exception as e:
-                    print(f"[SSG Choreographer Warning] Invalid custom cache dir '{raw}', falling back to default: {e}")
-            else:
+            if not (
+                _is_path_within_any_root(expanded, allowed_roots)
+                and os.path.normcase(expanded) == os.path.normcase(default_root)
+            ):
                 print(
-                    f"[SSG Choreographer Warning] Custom cache dir '{raw}' is outside allowed ComfyUI "
-                    "user/output/temp roots, falling back to default."
+                    f"[SSG Choreographer Warning] Ignored custom cache dir '{raw}' outside "
+                    "jailed user/ssg_suite/choreographer_cache/ root."
                 )
-    default_root = get_default_cache_root()
     os.makedirs(default_root, exist_ok=True)
     return default_root
 
@@ -226,16 +228,43 @@ def list_cached_clips(custom_cache_dir: Optional[str] = None) -> List[Dict[str, 
 
 
 def delete_cached_clip(clip_hash: str, custom_cache_dir: Optional[str] = None) -> Tuple[bool, str]:
-    cache_root = resolve_cache_root(custom_cache_dir)
+    root_real = os.path.realpath(get_default_cache_root())
+    raw_custom = str(custom_cache_dir or "").strip()
+    if raw_custom:
+        if _has_unsafe_path_segments(raw_custom):
+            return False, "External cache_dir overrides are not allowed"
+        expanded_custom = os.path.realpath(os.path.abspath(os.path.expanduser(raw_custom)))
+        if os.path.normcase(expanded_custom) != os.path.normcase(root_real):
+            return False, "External cache_dir overrides are not allowed"
+
     clean_id = str(clip_hash or "").strip()
-    if not clean_id or "\x00" in clean_id or "/" in clean_id or "\\" in clean_id or ".." in clean_id:
+    if (
+        not clean_id
+        or clean_id in (".", "..")
+        or "\x00" in clean_id
+        or "/" in clean_id
+        or "\\" in clean_id
+        or ".." in clean_id
+    ):
         return False, "Invalid clip_hash"
-    root_real = os.path.realpath(cache_root)
-    target_real = os.path.realpath(os.path.join(root_real, clean_id))
-    if not _is_path_within_root(root_real, target_real) or os.path.normcase(target_real) == os.path.normcase(root_real):
+
+    raw_target = os.path.join(root_real, clean_id)
+    if os.path.islink(raw_target):
+        return False, "Refused to delete symlink cache entry"
+
+    target_real = os.path.realpath(raw_target)
+    if (
+        not _is_path_within_root(root_real, target_real)
+        or os.path.normcase(target_real) == os.path.normcase(root_real)
+    ):
         return False, "Unsafe cache path"
     if not os.path.isdir(target_real):
         return False, f"Clip '{clean_id}' not found"
+
+    meta_path = os.path.join(target_real, "metadata.json")
+    if os.path.islink(meta_path) or not os.path.isfile(meta_path):
+        return False, "Target directory is not a valid Choreographer clip cache"
+
     shutil.rmtree(target_real)
     return True, clean_id
 

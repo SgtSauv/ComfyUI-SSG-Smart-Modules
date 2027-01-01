@@ -1,0 +1,3675 @@
+{
+  "schema_version": 2,
+  "theme_id": "neon_rave_club",
+  "label": "Underground Neon Rave Club",
+  "rating": "NSFW",
+  "category": "Nightlife & Stage",
+  "environments": [
+    {
+      "id": "laser_warehouse_floor",
+      "label": "Laser Warehouse Floor",
+      "weather": [
+        "indoor",
+        "hot"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.15,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "blurred silhouettes of club dancers packed across the distant dark warehouse floor out of focus",
+        "booru": "background crowd, dancers"
+      },
+      "engine_defaults": {
+        "ratio": "2:3",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A vast underground warehouse dance floor crisscrossed by overhead steel lighting trusses, glowing floor grid lines, dark polished concrete, and dense swirling theatrical fog, {lighting}, {mood}, {fx}.",
+      "scene_booru": "warehouse rave floor, laser beams, neon grid, fog, lighting truss, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "floor_solo_strut",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "daring",
+              "euphoric"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing boldly centered on the glowing warehouse floor grid with hip shifted outward and shoulders gleaming under sweeping beams, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, rave floor, laser beams, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_solo_arms_up",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "euphoric",
+              "pleasure",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Arching gracefully beneath crisscrossing cyan truss beams with both wrists lifted overhead and chest angled forward, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, arms up, lasers, warehouse, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_solo_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "teasing",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching low on thick platform soles amidst ankle-deep fog with one palm resting calmly on the glossy floor grid, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "crouching, fog, rave, neon grid, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_solo_back_look",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "playful",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused left facing the distant hazy main truss turning head sharply back over one neon-lit shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, looking back, rave, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_solo_kneel_fog",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "aroused",
+              "submissive",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright inside swirling floor fog with spine gently arched and lifted face catching vivid overhead rays, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, warehouse fog, laser lights, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_solo_prop_pose",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "playful",
+              "euphoric",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right mid-stride beneath hot magenta wash lifting one elbow cleanly toward shoulder height, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, right, neon rave, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "floor_duo_grid",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left over glowing neon floor grid, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, rave, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right angled inward through thick fog, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, fog, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_duo_kneel_stand",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left amid swirling magenta club haze, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, rave, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right with bold lifted chin under beams, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, lasers, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground sharply rimmed in cyan, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, neon, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper back beneath overhead truss, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, warehouse, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_duo_back_pair",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left looking back over neon-lit shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, looking back, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right hands dropped loosely at hips, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, rave, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "floor_trio_lasers",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left rimmed bright in cyan beam, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, lasers, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered boldly over glowing grid, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, rave, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right angled casually inward, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, warehouse, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left inside swirling theatrical floor fog, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, fog, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back under magenta truss, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, neon, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground chin lifted boldly, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, rave, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "floor_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left lit in electric blue, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center over glowing grid, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center bathed in magenta, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right angled back toward center, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "floor_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left across foggy dark concrete, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center deeper in laser fan, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center beneath steel truss, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground poised upright, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fogged_vip_balcony",
+      "label": "Fogged VIP Balcony",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.2,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "blurred silhouettes of distant club guests scattered along the hazy floor far below out of focus",
+        "booru": "distant background clubbers"
+      },
+      "engine_defaults": {
+        "ratio": "2:3",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "An elevated industrial steel VIP balcony lined with a neon-tube handrail and dark mesh skirting, overlooking a pulsing fog-filled warehouse void with a low padded bench along the rear wall, {lighting}, {mood}, {fx}.",
+      "scene_booru": "vip balcony, neon railing, warehouse fog, steel balcony, club, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "vipb_solo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "teasing",
+              "daring",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning smoothly over the glowing neon-tube balcony handrail with forearms resting cleanly along steel and back arched softly, standing fully behind the waist-high handrail with it crossing horizontally across the hips and lower legs hidden behind it, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning on railing, neon balcony, fog, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "dominant",
+              "daring"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall back-to-rail framed against swirling violet laser haze rising from below with hands gripping the glowing bar behind waist, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, neon rail, backlit, warehouse, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_solo_bench",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "calm",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated lazily along the low padded rear balcony bench with one knee drawn smoothly up and elbow rested along the neon rim, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, bench, balcony, neon, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_solo_look",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left gripping the steel corner stanchion while turning head sharply back over one illuminated shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, looking back, balcony, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "aroused",
+              "submissive",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling directly beside the lower mesh balcony skirting peering out through dense glowing fog with lifted chin, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, balcony railing, fog, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_solo_strut",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "euphoric",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right along the grated steel walkway with hip shifted boldly toward the glowing club void below, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, right, hand on hip, balcony, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "vipb_duo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left along glowing neon balcony rail, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "leaning, left, railing, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside steel corner post, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, balcony, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_duo_bench",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left across padded rear balcony bench, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, bench, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right silhouetted by fog below, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, right, backlit, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground resting hand on rail, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, balcony, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper back near dark wall, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, warehouse, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_duo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left beside lower balcony mesh, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, balcony, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right poised calmly at rail corner, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, neon rail, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "vipb_trio_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside steel balcony corner, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, balcony, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning centered on glowing neon handrail, standing completely on the floor in front of the waist-high handrail, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "leaning, center, railing, standing on floor, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right on low rear padded bench, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, bench, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left over grated steel walkway, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, balcony, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back against club fog, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, fog, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground looking back, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "vipb_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left leaning on corner post, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center along neon rail, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center angled inward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right along padded bench end, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vipb_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left near mesh skirting, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center by rail rim, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center near wall strip, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground relaxed stance, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uv_mural_wall",
+      "label": "UV Body-Paint Mural Wall",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "blurred neon silhouettes of dancers drifting along the far edge of the warehouse floor out of focus",
+        "booru": "distant background dancers"
+      },
+      "engine_defaults": {
+        "ratio": "2:3",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A raw dark concrete warehouse wall splashed with bold fluorescent ultraviolet graffiti murals, linear blacklight tubes mounted high overhead, and glossy dark concrete floor reflecting vivid magenta and cyan, {lighting}, {mood}, {fx}.",
+      "scene_booru": "uv mural wall, fluorescent graffiti, blacklight, dark concrete, neon club, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "mural_solo_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "daring",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning smoothly back against glowing ultraviolet graffiti concrete with one boot propped flat behind and chin lifted boldly, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning against wall, uv mural, neon, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_solo_palms",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "aroused",
+              "sensual",
+              "daring"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Facing the fluorescent painted concrete pressing both open palms high overhead with curved spine illuminated in vivid magenta blacklight, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "hands on wall, arched back, uv light, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_solo_look",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left parallel to glowing neon mural lines glancing hotly back over one painted shoulder toward camera, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, looking back, uv mural, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_solo_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "playful",
+              "confident",
+              "euphoric"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching low before luminous graffiti streaks resting both wrists loosely across knees in sharp blacklight contrast, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, uv light, concrete wall, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right on dark reflective concrete beneath overhead ultraviolet tubes with straight spine and poised upturned face, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, right, uv light, warehouse, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_solo_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "dominant",
+              "confident",
+              "free"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered beside neon painted wing lines with arms easy at sides and hip tilted cleanly into electric blue rim, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, fluorescent mural, blacklight, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "mural_duo_wall",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against glowing fluorescent mural, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "leaning, left, mural, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside neon painted border, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, uv wall, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_duo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left over dark glossy club floor, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, uv light, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right back braced on painted wall, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, concrete wall, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground lit brightly in UV, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, neon, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper along long painted wall, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, mural, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_duo_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left cleanly beneath neon graffiti, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "crouching, left, mural, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right facing front relaxed arms, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, rave, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "mural_trio_wall",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against bright UV concrete, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, mural, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered against glowing centerpiece art, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, uv wall, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right angled inward toward center, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, neon, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left across reflective club floor, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, floor, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back flush to painted wall, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, mural, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground glancing back boldly, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "mural_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against concrete mural edge, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center glowing in magenta, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center glowing in cyan, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right resting palm on wall, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mural_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left on glossy floor edge, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center by UV tube wall, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center along bright paint, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground confident stance, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dj_booth_platform",
+      "label": "Raised DJ Booth Platform",
+      "weather": [
+        "indoor",
+        "hot"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.15,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "blurred silhouettes of cheering rave dancers gathered far below the raised platform out of focus",
+        "booru": "background crowd, rave"
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A raised steel DJ booth platform crowded with illuminated turntables, glowing mixer consoles, towering matte black bass subwoofer stacks, and dramatic laser beams cutting across the safety rail, {lighting}, {mood}, {fx}.",
+      "scene_booru": "dj booth, turntables, bass speakers, raised platform, laser lights, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "dj_solo_console",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "euphoric",
+              "dominant"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning forward behind the glowing turntable console with both palms resting lightly near illuminated mixer edges and lifted chin, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "dj booth, leaning on desk, glowing decks, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_solo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "teasing",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning boldly sideways against the steel booth safety rail backlit by laser sheets cutting across dense stage haze, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, dj booth rail, backlit lasers, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_solo_speaker",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "playful",
+              "dominant",
+              "euphoric"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched left casually on top edge of a towering matte black subwoofer cabinet with one knee drawn upward cleanly, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting on speaker, left, neon club, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_solo_deck_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "teasing",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways along the edge of the illuminated booth platform framing dark boots against swirling floor fog below, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting, stage edge, dj booth, lasers, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "confident",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right facing out over the glowing mixer decks while looking hotly back across one lit shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, right, looking back, dj booth, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "aroused",
+              "submissive",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling tall directly beside the rumbling matte speaker stack with straight spine and poised upturned face in neon rays, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, speakers, dj platform, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "dj_duo_decks",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left beside illuminated mixer decks, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "leaning, left, dj deck, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right gripping steel booth rail, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, railing, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_duo_speaker",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left atop matte subwoofer stack, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, speaker, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right framed sharply by laser rays, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, right, lasers, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside deck corner, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, dj booth, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper back against bass bins, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, speakers, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_duo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched left on glowing platform edge, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "sitting, left, stage edge, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right beside cable trunk box, wearing {outfit_2}, {expression_2}.",
+                "booru": "kneeling, right, dj booth, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "dj_trio_booth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside tall speaker stack, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, speakers, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered behind glowing DJ console, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, dj deck, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right perched on bass cabinet, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, speaker, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left across dark grated deck, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, platform, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back under bright lasers, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, lasers, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground hand on rail, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, rail, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "dj_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside subwoofer tower, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center behind mixer decks, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center glowing in cyan, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right on black speaker box, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dj_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left near booth deck edge, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center framed by lasers, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center by deck truss, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground relaxed hip, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bass_cage_alcove",
+      "label": "Metal Bass-Cage Alcove",
+      "weather": [
+        "indoor",
+        "hot"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "2:3",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A secluded warehouse side alcove fenced in matte black chain-link mesh beside towering stacked bass bins, dense fog pooling across dark concrete, and narrow vertical violet light strips, {lighting}, {mood}, {fx}.",
+      "scene_booru": "metal cage alcove, chain-link mesh, bass speakers, fog, violet neon, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "cage_solo_mesh",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "dominant",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing close to the black chain-link cage wall gripping two diamond links overhead with arched spine under violet rim light, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, chain-link fence, arched back, neon, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_solo_speaker",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "teasing",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning back casually against a towering matte bass bin with one platform sole braced flat against the speaker grille, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning on speaker, rave alcove, fog, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright inside swirling alcove fog gripping the cold steel base frame cleanly with lifted expectant chin, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, chain-link cage, fog, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "daring",
+              "shy"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left facing out through black wire mesh glancing hotly back over one glistening violet-rimmed shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, looking back, cage mesh, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_solo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "playful",
+              "confident",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right atop a low matte road-case crate beside stacked speakers with knees parted slightly and easy smirk, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, right, flight case, speakers, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_solo_door",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "dominant",
+              "daring",
+              "intense"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused centered in the swung-open steel cage gate resting one forearm cleanly across the overhead frame bar, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, open cage door, neon light, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "cage_duo_mesh",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Gripping left chain-link mesh wall boldly, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, cage fence, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning right against tall black bass bin, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "leaning, right, speaker, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_duo_crate",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left atop dark metal road-case crate, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, flight case, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right in dense glowing violet fog, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, right, fog, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside open cage frame, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, cage, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper back silhouetted in fog, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, backlit, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_duo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left palms flat on dark wire mesh, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, hands on fence, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms loose beside speaker edge, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, speakers, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "cage_trio_alcove",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against black chain-link mesh, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, fence, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered on foggy alcove concrete, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, center, fog, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right resting hand on tall bass bin, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, speaker, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left foreground on low flight case, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, crate, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back inside vertical neon frame, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, neon, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground looking back over shoulder, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "cage_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left gripping wire fence corner, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center in violet glow, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center atop flight case, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning on speaker stack, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cage_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left across swirling alcove fog, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center by steel mesh gate, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center near stacked bins, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground poised upright, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "neon_stair_nook",
+      "label": "Violet Neon Stair Nook",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.2,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "2:3",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A tight industrial warehouse stair nook featuring grated metal treads, a glowing violet LED handrail, dark concrete stairwell walls, and deep club shadows tucked off the main dance floor, {lighting}, {mood}, {fx}.",
+      "scene_booru": "neon stairs, metal steps, violet handrail, dark concrete, rave club, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "nstair_solo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "teasing",
+              "daring",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning smoothly sideways against the glowing violet LED handrail with one knee relaxed forward along grated steel treads, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning on rail, neon stairs, violet light, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_solo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "aroused",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered across narrow dark metal stairs with knees angled gently apart and heels one riser lower, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting on stairs, metal steps, neon, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_solo_wall",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "dominant",
+              "daring"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Back resting flat against cool concrete stairwell wall beneath violet glow with chin lifted and relaxed posture, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "against wall, neon stairwell, club, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_solo_look",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "shy",
+              "teasing",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused left two treads above the landing gripping the glowing pipe rail while glancing back sharply over shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing on stairs, left, looking back, neon, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling directly atop the flat steel landing plate bathed in saturated violet tube light with poised spine, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, metal landing, neon club, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_solo_prop",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "euphoric",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside the lower corner stanchion with hip shifted neatly toward glowing violet steps, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, right, neon stairs, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "nstair_duo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left along glowing violet handrail, standing completely on the floor in front of the waist-high handrail, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "leaning, left, handrail, standing on floor, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right braced on concrete nook wall, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, wall, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_duo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left across grated steel stair riser, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, stairs, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right on flat metal landing plate, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, right, landing, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside lower rail post, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, stairs, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right three treads higher in violet rim, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, neon, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_duo_wall",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced left palms flat against concrete wall, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, concrete wall, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right on upper riser chin lifted, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, stairs, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "nstair_trio_nook",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against concrete corner wall, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, wall, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered on bottom metal stair tread, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "sitting, center, stairs, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right hand resting on glowing rail, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, rail, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left across flat steel landing, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, landing, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered mid-flight in violet strip light, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, stairs, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground looking back, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "nstair_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside stairwell post, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center across lower tread, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center glowing violet, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning on steel rail, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "nstair_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left on steel landing plate, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center halfway up flight, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center against wall, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched on bottom riser, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "glow_bar_rail",
+      "label": "Glow Bottle Bar Rail",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.2,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "blurred silhouettes of club patrons passing softly behind the glowing bar counter out of focus",
+        "booru": "background patrons, nightclub"
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "cowboy",
+          "full_body"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A sleek underground rave bar backed by glowing backlit shelves of colorful neon bottles, a glossy dark acrylic counter, a brushed chrome foot rail, and swirling warehouse fog beyond, {lighting}, {mood}, {fx}.",
+      "scene_booru": "nightclub bar, neon bottles, glowing bar counter, chrome rail, fog, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "gbar_solo_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "teasing",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing casually against the glowing acrylic bar lip with one elbow propped smoothly back and hip tilted outward, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on bar, neon bottles, club, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_solo_stool",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "calm",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways on a high sleek chrome barstool with knees angled neatly toward camera and ankles hooked cleanly, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting on barstool, glowing bar, neon, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_solo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "confident",
+              "euphoric"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting one platform sole along the brushed chrome bar footrail leaning slightly forward toward camera with lifted chin, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, foot on rail, neon bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused left facing glowing multicolored bottle racks glancing hotly back over one illuminated shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, looking back, bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_solo_top",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "aroused",
+              "dominant"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched boldly along the illuminated acrylic counter edge with hands braced lightly behind hips against neon backlight, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting on bar, glowing counter, nightclub, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_solo_sip",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "playful",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside the glowing bottle display corner with relaxed posture and bright nightclub smile, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, right, neon bar, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "gbar_duo_stools",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on tall chrome barstool, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "sitting, left, barstool, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right leaning hip on glowing bar edge, standing on the patron side with feet planted on the floor in front of the waist-high counter edge, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, bar, standing on floor, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_duo_counter",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left elbows rested on acrylic bar, standing on the patron side with feet planted on the floor in front of the waist-high counter edge, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "leaning, left, bar counter, standing on floor, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right perched along illuminated bar top, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "sitting, right, bar, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside chrome footrail, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, bar, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper back near bottle racks, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, neon bottles, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_duo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left glancing back over shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, looking back, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right crossed ankles on high stool, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, barstool, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "gbar_trio_bar",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on tall chrome barstool, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, barstool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered leaning back on bar lip, standing on the patron side with feet planted on the floor in front of the waist-high counter edge, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, bar, standing on floor, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right perched near corner rail, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, barstool, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside neon bottles, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "standing, left, bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back behind acrylic counter, standing on the behind-counter side with feet planted on the floor and lower legs hidden below the counter edge, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, bar, behind counter, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground resting hand on edge, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, bar, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "gbar_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside outer bar post, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center on tall barstool, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center angled inward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning on acrylic lip, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gbar_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left near bar footrail, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center by glowing shelves, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center by bottle rack, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched high on stool, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, sitting on stool, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "back_wall_couches",
+      "label": "Fogged Back-Wall Couches",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "50mm_f2",
+          "35mm_f2.8"
+        ]
+      },
+      "scene_prose": "Low black leather lounge couches lined along the raw warehouse back wall, underlined by a recessed magenta LED floor strip, low acrylic side tables, and drifting club fog, {lighting}, {mood}, {fx}.",
+      "scene_booru": "club couches, black leather sofa, neon floor strip, fog, dark warehouse, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "bwc_solo_rec",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "pleasure",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining wide across the low black leather couch with one knee bent upward and arched back in soft neon glow, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "reclining, leather couch, neon club, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_solo_arm",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "teasing",
+              "confident",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways along the couch cushion with one long leg draped lazily over the padded leather armrest, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting, leg over armrest, couch, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright centered atop the deep dark leather seat cushion with straight spine and palms resting calmly on thighs, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, leather sofa, neon, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left paused behind the low backrest resting palms across leather rim while looking warmly inward, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, behind couch, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_solo_floor",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "aroused",
+              "submissive",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right on hazy dark concrete directly ahead of the sofa lip resting forearms smoothly on seat edge, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "kneeling, right, leaning on couch, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_solo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated relaxed leaning deep into padded cushions with crossed ankles and easy neon-lit grin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, leather couch, club glow, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "bwc_duo_ends",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left end of leather couch legs crossed, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, couch, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining right end propped smoothly on elbow, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "reclining, right, couch, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_duo_floor",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left in fog ahead of sofa lip, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, fog, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right commanding atop dark leather seat, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "sitting, right, couch, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left leaning chin softly on palm, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, couch, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right deeper behind low backrest, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, neon wall, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_duo_arm",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside glowing floor LED strip, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, neon, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right atop padded couch cushion, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, right, couch, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "bwc_trio_sofa",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left arm resting across leather lip, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, couch, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered atop plush middle cushion, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, center, couch, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right relaxed against padded corner, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, couch, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining left edge of couch propped on elbow, full-body reclining lengthwise across the seat cushions with head in normal proportion to torso, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "reclining, left, couch, full body, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back behind low sofa wall, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, warehouse, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right foreground facing inward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, couch, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "bwc_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside low side table, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center across leather sofa, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center leaning slightly forward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right against raw concrete wall, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bwc_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left across foggy dark concrete, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center behind couch back, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center glowing in magenta, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched neatly on armrest, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "vars": {
+    "garment_adj": {
+      "prose": [
+        "iridescent",
+        "electric cyan",
+        "hot magenta",
+        "ultraviolet",
+        "chrome-silver",
+        "acid lime",
+        "matte black",
+        "cobalt",
+        "holographic",
+        "violet",
+        "ice-blue",
+        "crimson"
+      ],
+      "booru": [
+        "iridescent",
+        "cyan",
+        "magenta",
+        "purple",
+        "silver",
+        "lime green",
+        "black",
+        "cobalt",
+        "holographic",
+        "violet",
+        "light blue",
+        "crimson"
+      ]
+    },
+    "wardrobe": [
+      {
+        "id": "mesh_crop_f",
+        "slot": "top",
+        "gender": "female",
+        "tags": [
+          "top",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a sheer open-knit {adj} mesh crop top clinging across the ribs",
+        "booru": "{adj} mesh crop top"
+      },
+      {
+        "id": "harness_bralette_f",
+        "slot": "top",
+        "gender": "female",
+        "tags": [
+          "top",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a strapped {adj} synthetic rave bralette ringed in tiny metal O-rings",
+        "booru": "{adj} strappy bralette"
+      },
+      {
+        "id": "mesh_tank_m",
+        "slot": "top",
+        "gender": "male",
+        "tags": [
+          "top",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a sleeveless {adj} athletic mesh tank exposing broad shoulders",
+        "booru": "{adj} mesh tank"
+      },
+      {
+        "id": "cyber_shirt_m",
+        "slot": "top",
+        "gender": "male",
+        "tags": [
+          "top",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a sleek zip-front {adj} technical rave shirt left halfway open",
+        "booru": "{adj} open shirt"
+      },
+      {
+        "id": "booty_shorts_f",
+        "slot": "bottom",
+        "gender": "female",
+        "tags": [
+          "bottom",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "low-slung glossy {adj} micro booty shorts hugging the hips",
+        "booru": "{adj} booty shorts"
+      },
+      {
+        "id": "pleated_rave_skirt_f",
+        "slot": "bottom",
+        "gender": "female",
+        "tags": [
+          "bottom",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a brief {adj} pleated club mini skirt trimmed with reflective piping",
+        "booru": "{adj} mini skirt"
+      },
+      {
+        "id": "strapped_pants_m",
+        "slot": "bottom",
+        "gender": "male",
+        "tags": [
+          "bottom",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "tapered {adj} cargo rave pants accented with dangling buckle straps",
+        "booru": "{adj} strapped pants"
+      },
+      {
+        "id": "rave_shorts_u",
+        "slot": "bottom",
+        "gender": "unisex",
+        "tags": [
+          "bottom",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "compact athletic {adj} nylon club shorts fitted low on the waist",
+        "booru": "{adj} shorts"
+      },
+      {
+        "id": "mini_club_dress_f",
+        "slot": "one_piece",
+        "gender": "female",
+        "tags": [
+          "one_piece",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a sculpted reflective {adj} sleeveless club mini dress",
+        "booru": "{adj} mini dress"
+      },
+      {
+        "id": "cutout_bodysuit_f",
+        "slot": "one_piece",
+        "gender": "female",
+        "tags": [
+          "one_piece",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a high-cut {adj} stretch rave bodysuit traced with glowing seam piping",
+        "booru": "{adj} bodysuit"
+      },
+      {
+        "id": "strapped_bikini_f",
+        "slot": "lingerie",
+        "gender": "female",
+        "tags": [
+          "lingerie",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a multi-strap {adj} glossy rave bikini set wrapping hips and ribs",
+        "booru": "{adj} strappy bikini"
+      },
+      {
+        "id": "uv_mesh_set_f",
+        "slot": "lingerie",
+        "gender": "female",
+        "tags": [
+          "lingerie",
+          "hot",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a UV-reactive {adj} fishnet bralette and high-cut club thong",
+        "booru": "{adj} fishnet lingerie"
+      },
+      {
+        "id": "cyber_jacket_u",
+        "slot": "outerwear",
+        "gender": "unisex",
+        "tags": [
+          "outerwear",
+          "cool",
+          "indoor_ok"
+        ],
+        "prose": "a cropped reflective {adj} technical rave jacket worn unzipped",
+        "booru": "{adj} open jacket"
+      },
+      {
+        "id": "mesh_robe_u",
+        "slot": "outerwear",
+        "gender": "unisex",
+        "tags": [
+          "outerwear",
+          "loose",
+          "warm",
+          "indoor_ok"
+        ],
+        "prose": "a flowing translucent {adj} mesh duster coat drifting wide open",
+        "booru": "{adj} mesh coat"
+      },
+      {
+        "id": "choker_bare_f",
+        "slot": "bare_minimal",
+        "gender": "female",
+        "tags": [
+          "bare_minimal",
+          "bare",
+          "hot",
+          "indoor_ok"
+        ],
+        "prose": "only a glowing neon collar choker and platform boots on bare skin",
+        "booru": "nude, glow choker, boots"
+      },
+      {
+        "id": "paint_bare_u",
+        "slot": "bare_minimal",
+        "gender": "unisex",
+        "tags": [
+          "bare_minimal",
+          "bare",
+          "hot",
+          "indoor_ok"
+        ],
+        "prose": "only swirling ultraviolet paint patterns and a wrist cuff on bare skin",
+        "booru": "nude, body paint, wristband"
+      },
+      {
+        "id": "chain_bare_m",
+        "slot": "bare_minimal",
+        "gender": "male",
+        "tags": [
+          "bare_minimal",
+          "bare",
+          "hot",
+          "indoor_ok"
+        ],
+        "prose": "only a gleaming thick metal throat chain and ankle cuff on bare skin",
+        "booru": "nude, chain necklace, anklet"
+      },
+      {
+        "id": "platform_boots_u",
+        "slot": "footwear",
+        "gender": "unisex",
+        "tags": [
+          "footwear",
+          "indoor_ok"
+        ],
+        "prose": "chunky lace-up {adj} platform club boots with tall lug soles",
+        "booru": "{adj} platform boots"
+      },
+      {
+        "id": "high_top_sneakers_u",
+        "slot": "footwear",
+        "gender": "unisex",
+        "tags": [
+          "footwear",
+          "indoor_ok"
+        ],
+        "prose": "sleek reflective {adj} high-top dance sneakers with glowing laces",
+        "booru": "{adj} sneakers"
+      },
+      {
+        "id": "glow_choker_f",
+        "slot": "accessories",
+        "gender": "female",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a slim {adj} LED-lit throat choker gleaming in dark club haze",
+        "booru": "{adj} choker"
+      },
+      {
+        "id": "arm_warmers_u",
+        "slot": "accessories",
+        "gender": "unisex",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "fitted ribbed {adj} knit rave arm warmers ending cleanly at mid-bicep",
+        "booru": "{adj} arm warmers"
+      }
+    ],
+    "garment_state": [
+      {
+        "id": "worn",
+        "prose": "fitted slick and catching laser highlights cleanly",
+        "booru": ""
+      },
+      {
+        "id": "open",
+        "prose": "unzipped and parted wide down the center",
+        "booru": "open clothes"
+      },
+      {
+        "id": "lifted",
+        "prose": "hem hiked cleanly high above the hips",
+        "booru": "clothes lift"
+      },
+      {
+        "id": "pulled_aside",
+        "prose": "strap slid aside to expose bare skin",
+        "booru": "clothes aside"
+      },
+      {
+        "id": "wet",
+        "prose": "damp with warm club sheen and clinging closely",
+        "booru": "wet clothes"
+      },
+      {
+        "id": "torn",
+        "prose": "ripped cleanly along delicate mesh trim",
+        "booru": "torn clothes"
+      },
+      {
+        "id": "removed",
+        "prose": "slipped completely away leaving bare skin",
+        "booru": "nude"
+      }
+    ],
+    "facial_expressions": [
+      {
+        "id": "laser_smirk",
+        "tags": [
+          "confident",
+          "daring",
+          "teasing"
+        ],
+        "prose": "a sharp neon-lit smirk with lifted chin and gleaming focused eyes",
+        "booru": "smirk, confident, seductive"
+      },
+      {
+        "id": "euphoric_grin",
+        "tags": [
+          "euphoric",
+          "playful",
+          "cheerful"
+        ],
+        "prose": "bright wide eyes, flushed cheeks, and a radiant euphoric rave grin",
+        "booru": "grin, blush, excited"
+      },
+      {
+        "id": "uv_sultry",
+        "tags": [
+          "sensual",
+          "aroused",
+          "teasing"
+        ],
+        "prose": "heavy-lidded sultry eyes framed by softly parted glossy lips",
+        "booru": "heavy-lidded, parted lips, blush"
+      },
+      {
+        "id": "bass_trance",
+        "tags": [
+          "pleasure",
+          "aroused",
+          "calm"
+        ],
+        "prose": "head tipped slightly back with half-shut eyes and warm flushed skin",
+        "booru": "half-closed eyes, pleasure, blush"
+      },
+      {
+        "id": "club_dominant",
+        "tags": [
+          "dominant",
+          "confident",
+          "intense"
+        ],
+        "prose": "a bold commanding glare with arched eyebrow and knowing smirk",
+        "booru": "dominant, raised eyebrow, smirk"
+      },
+      {
+        "id": "shy_neon_peek",
+        "tags": [
+          "shy",
+          "teasing",
+          "playful"
+        ],
+        "prose": "soft rosy blush under lowered lashes and a coy upward glance",
+        "booru": "blush, shy, soft smile"
+      },
+      {
+        "id": "intense_drop",
+        "tags": [
+          "intense",
+          "aroused",
+          "daring"
+        ],
+        "prose": "locked heated eyes, parted jaw, and glowing flush along cheekbones",
+        "booru": "intense gaze, parted lips, blush"
+      },
+      {
+        "id": "playful_wink",
+        "tags": [
+          "playful",
+          "teasing",
+          "cheerful"
+        ],
+        "prose": "sparkling mischievous eyes paired with an easy crooked smile",
+        "booru": "smile, playful, teasing"
+      },
+      {
+        "id": "submissive_glow",
+        "tags": [
+          "submissive",
+          "aroused",
+          "pleasure"
+        ],
+        "prose": "soft upturned eyes catching violet rim light with parted lips",
+        "booru": "upturned eyes, parted lips, blush"
+      },
+      {
+        "id": "cool_booth",
+        "tags": [
+          "calm",
+          "confident",
+          "dominant"
+        ],
+        "prose": "cool composed features under sweeping laser light and level brows",
+        "booru": "calm, serious, composed"
+      },
+      {
+        "id": "laughing_haze",
+        "tags": [
+          "cheerful",
+          "euphoric",
+          "playful"
+        ],
+        "prose": "an open carefree laugh lit brightly by overhead neon trusses",
+        "booru": "laughing, open mouth, happy"
+      },
+      {
+        "id": "afterglow_chill",
+        "tags": [
+          "calm",
+          "pleasure",
+          "sensual"
+        ],
+        "prose": "drowsy satisfied eyes resting softly over glowing damp cheeks",
+        "booru": "relaxed smile, blush, soft gaze"
+      }
+    ],
+    "gaze_orientation": [
+      {
+        "id": "laser_lens",
+        "prose": "locking bold hypnotic eye contact straight into the camera",
+        "booru": "looking at viewer"
+      },
+      {
+        "id": "over_shoulder",
+        "prose": "glancing hotly back over one paint-streaked bare shoulder",
+        "booru": "looking back"
+      },
+      {
+        "id": "up_lasers",
+        "prose": "eyes tilted upward toward sweeping overhead laser beams",
+        "booru": "looking up"
+      },
+      {
+        "id": "down_grid",
+        "prose": "gaze lowered coyly beneath lashes toward the glowing floor grid",
+        "booru": "looking down"
+      },
+      {
+        "id": "side_left",
+        "prose": "turned sharply watching the left neon truss edge",
+        "booru": "looking left"
+      },
+      {
+        "id": "side_right",
+        "prose": "glancing smoothly toward the right fogged balcony rail",
+        "booru": "looking right"
+      },
+      {
+        "id": "profile_bass",
+        "prose": "staring languidly sideways in crisp ultraviolet profile",
+        "booru": "looking to the side"
+      },
+      {
+        "id": "past_crowd",
+        "prose": "gaze drifting carelessly outward past the blurred dance floor",
+        "booru": "looking away"
+      }
+    ],
+    "props": {
+      "chance": 0.55,
+      "items": [
+        {
+          "id": "glow_sticks",
+          "tags": [
+            "hand_prop",
+            "rave"
+          ],
+          "prose": "holding a pair of glowing neon light sticks crossed lightly near waist",
+          "booru": "holding glowsticks"
+        },
+        {
+          "id": "holo_fan",
+          "tags": [
+            "hand_prop",
+            "rave"
+          ],
+          "prose": "holding a snapped-open iridescent folding rave fan with ribbon tassel",
+          "booru": "holding folding fan"
+        },
+        {
+          "id": "uv_paint_stick",
+          "tags": [
+            "hand_prop",
+            "rave"
+          ],
+          "prose": "holding a slim glowing ultraviolet body-paint stick between two fingers",
+          "booru": "holding paint stick"
+        },
+        {
+          "id": "water_bottle",
+          "tags": [
+            "hand_prop",
+            "rave"
+          ],
+          "prose": "holding a clear plastic club water bottle catching cyan neon reflections",
+          "booru": "holding water bottle"
+        },
+        {
+          "id": "led_headphones",
+          "tags": [
+            "hand_prop",
+            "dj"
+          ],
+          "prose": "draping glowing neon-rimmed DJ headphones casually around the neck",
+          "booru": "headphones around neck"
+        },
+        {
+          "id": "light_baton",
+          "tags": [
+            "hand_prop",
+            "rave"
+          ],
+          "prose": "gripping a slender luminous light baton angled cleanly beside one hip",
+          "booru": "holding light stick"
+        },
+        {
+          "id": "neon_drink_can",
+          "tags": [
+            "hand_prop",
+            "bar"
+          ],
+          "prose": "holding a slim metallic neon energy can with a dark bent straw",
+          "booru": "holding drink can"
+        },
+        {
+          "id": "dj_mixer_decks",
+          "tags": [
+            "surface_prop",
+            "dj"
+          ],
+          "prose": "beside illuminated DJ turntables and glowing mixer faders on the booth console",
+          "booru": "dj deck, glowing knobs"
+        }
+      ]
+    },
+    "lighting": [
+      {
+        "id": "cyan_laser_cut",
+        "prose": "razor-sharp cyan laser beams slicing diagonally through dense warehouse haze",
+        "booru": "cyan laser beams, volumetric light"
+      },
+      {
+        "id": "magenta_uv_wash",
+        "prose": "deep magenta ultraviolet glow igniting neon body paint against dark concrete",
+        "booru": "uv light, magenta neon, dark shadows"
+      },
+      {
+        "id": "fog_diffused_neon",
+        "prose": "thick theatrical fog diffusing cyan, hot pink, and electric violet washes",
+        "booru": "diffused neon, fog glow, colorful club"
+      },
+      {
+        "id": "electric_blue_rim",
+        "prose": "punchy electric-blue rim light carving gleaming contours off matte black steel",
+        "booru": "electric blue rim light, high contrast"
+      },
+      {
+        "id": "violet_strobe_freeze",
+        "prose": "saturated violet spot wash freezing sharp silhouettes above dark flooring",
+        "booru": "violet lighting, spotlight, nightclub"
+      },
+      {
+        "id": "amber_alcove_accent",
+        "prose": "a low warm amber practical light edged tightly against cool neon spill",
+        "booru": "amber and neon contrast, dim light"
+      },
+      {
+        "id": "lime_pink_split",
+        "prose": "acid lime laser lines balancing saturated pink truss lights left and right",
+        "booru": "green and pink neon, rave lights"
+      }
+    ],
+    "mood": [
+      {
+        "id": "electric_euphoria",
+        "prose": "electric underground euphoria glowing beneath towering steel trusses",
+        "booru": "energetic, euphoric rave mood"
+      },
+      {
+        "id": "hazy_decadence",
+        "prose": "sultry warehouse decadence drenched in ultraviolet bounce and fog",
+        "booru": "sultry, neon club atmosphere"
+      },
+      {
+        "id": "hypnotic_pulse",
+        "prose": "hypnotic late-night intensity suspended inside crisp geometric lasers",
+        "booru": "intense, hypnotic club mood"
+      },
+      {
+        "id": "alcove_secrecy",
+        "prose": "secluded fog-softened intimacy tucked behind black cage mesh",
+        "booru": "intimate, moody alcove"
+      },
+      {
+        "id": "bold_afterhours",
+        "prose": "fearless unapologetic after-hours energy shining over dark concrete",
+        "booru": "bold, daring nightlife mood"
+      },
+      {
+        "id": "neon_trance",
+        "prose": "dreamy sensory calm drifting across low cushioned lounge shadows",
+        "booru": "moody, dreamy neon glow"
+      },
+      {
+        "id": "stage_command",
+        "prose": "commanding high-energy focus glowing straight behind the booth console",
+        "booru": "confident, energetic stage mood"
+      }
+    ],
+    "fx": [
+      {
+        "id": "dense_club_fog",
+        "prose": "thick low-hanging theatrical fog pooling steadily around ankles and rails",
+        "booru": "thick fog, atmospheric haze"
+      },
+      {
+        "id": "laser_volumetrics",
+        "prose": "crisp fan-shaped laser sheets hanging sharply suspended in smoky air",
+        "booru": "laser beams, light rays"
+      },
+      {
+        "id": "uv_paint_bloom",
+        "prose": "vivid fluorescent body-paint streaks glowing brightly in black light",
+        "booru": "glowing paint, soft bloom"
+      },
+      {
+        "id": "neon_floor_gloss",
+        "prose": "elongated magenta and cyan neon streaks reflecting off glossy dark floors",
+        "booru": "floor reflections, glossy sheen"
+      },
+      {
+        "id": "lens_glint_truss",
+        "prose": "tiny sharp specular star glints catching metal trusses and glossy boots",
+        "booru": "specular highlights, lens glint"
+      },
+      {
+        "id": "deep_concrete_falloff",
+        "prose": "steep shadowed vignette tucking outer warehouse walls into pitch black",
+        "booru": "deep shadows, high contrast"
+      },
+      {
+        "id": "haze_bokeh_spots",
+        "prose": "dense glowing bokeh discs floating far behind through blurred club lamps",
+        "booru": "bokeh, club lights"
+      }
+    ],
+    "color_palette": [
+      {
+        "id": "cyan_magenta_obsidian",
+        "prose": "electric cyan lasers, hot magenta wash, and pitch-black obsidian",
+        "booru": "cyan, magenta, black"
+      },
+      {
+        "id": "violet_pink_indigo",
+        "prose": "ultraviolet purple, neon blush pink, and deep indigo concrete",
+        "booru": "violet, pink, indigo"
+      },
+      {
+        "id": "lime_cyan_charcoal",
+        "prose": "acid lime laser lines, ice cyan haze, and industrial charcoal grey",
+        "booru": "lime green, cyan, dark grey"
+      },
+      {
+        "id": "blue_crimson_chrome",
+        "prose": "cobalt strobe blue, neon crimson bounce, and bright brushed chrome",
+        "booru": "blue, crimson, silver"
+      },
+      {
+        "id": "amber_violet_onyx",
+        "prose": "low amber practical light, deep violet fog, and matte onyx steel",
+        "booru": "amber, violet, black"
+      },
+      {
+        "id": "teal_rose_slate",
+        "prose": "vivid club teal, glowing neon rose, and cool slate concrete",
+        "booru": "teal, rose pink, grey"
+      },
+      {
+        "id": "gold_magenta_night",
+        "prose": "warm champagne bottle glow, hot magenta edge, and ink-black void",
+        "booru": "gold, magenta, black"
+      }
+    ]
+  }
+}

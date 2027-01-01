@@ -16,7 +16,7 @@ The Big Red Button guards its Easter egg behind a 3-press Reaper unlock sequence
 1. **Press 1 (Strike 1):** The bezel flashes cyan **3 times** and the Reaper appears with a playful first warning.
 2. **Press 2 (Strike 2):** The bezel flashes cyan **2 times** and the Reaper delivers one last chance to walk away.
 3. **Press 3 (Activation):** The dome fires your very first full-rig surprise render! Once that run completes:
-   * The Reaper Finale modal appears (including a one-click **`📂 Open Output / The Big Red Button`** button on desktop) confirming this classified manual is decrypted.
+   * The Reaper Finale modal appears confirming this classified manual is decrypted.
    * The compact **Batch** counter appears beneath the dome (`1`–`50` on desktop; `1`–`20` on mobile).
    * The **`BRB`** chip inside the **SSG Smart HUD** node dispensary unlocks permanently for one-click spawning.
 
@@ -139,7 +139,7 @@ Before kicking off a Matrix Sweep, keep the full scope in mind:
   * Desktop Matrix Sweep Outputs & Summary: `ComfyUI/output/Matrix_Sweep/` (`MATRIX_SWEEP_SUMMARY.txt`)
   * Mobile BRB Outputs: `ComfyUI/output/mobile_apps/BRB/<YYYY-MM-DD>/<session>/`
   * Mobile Matrix Sweep Outputs & Summary: `ComfyUI/output/mobile_apps/Matrix_Sweep/<YYYY-MM-DD>/<session>/` (`MATRIX_SWEEP_SUMMARY.txt`)
-* **Relative API Routes:** `/ssg/brb`, `/ssg/brb/state`, `/ssg/brb/reaper_avatar`, `/ssg/brb/open_output_folder`, `/ssg/brb/arm_matrix_sweep`, `/ssg/brb/cancel_matrix_sweep`, `/ssg/brb/matrix_sweep_preferences`, `/ssg/brb/matrix_sweep_character_loras`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/mobile/queue_status`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/manifest_brb.json`.
+* **Relative API Routes:** `/ssg/brb`, `/ssg/brb/state`, `/ssg/brb/reaper_avatar`, `/ssg/brb/arm_matrix_sweep`, `/ssg/brb/cancel_matrix_sweep`, `/ssg/brb/matrix_sweep_preferences`, `/ssg/brb/matrix_sweep_character_loras`, `/ssg/mobile/session`, `/ssg/mobile/session/new`, `/ssg/mobile/queue_status`, `/ssg/mobile/gallery`, `/ssg/mobile/image`, `/ssg/mobile/report`, `/ssg/mobile/manifest_brb.json`.
 * **Key Limits & Defaults:**
   * Execution Isolation: Dedicated **Bus Lane 99** (`0` inputs, `0` outputs on canvas node); never connects to desktop `B1`–`B5` lanes.
   * Batch Limits: Desktop canvas `1`–`50`; Mobile `/ssg/brb` `1`–`20`; Matrix Sweep batch cap `200` (auto-sized to `2 × installed eligible families`, up to `84`).

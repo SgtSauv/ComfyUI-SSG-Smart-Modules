@@ -581,12 +581,23 @@ def is_pony_dialect(dialect="STANDARD") -> bool:
     return canonical == "score_syntax"
 
 
+def uses_compact_booru_fields(dialect="STANDARD") -> bool:
+    """
+    Returns True for dialects that should pull compact 'booru' / 'scene_booru'
+    fields from V2 theme decks (danbooru_tags, score_syntax, hybrid_prose_tags)
+    to respect CLIP 77-token chunk budgets without forcing Pony score syntax
+    or anime-only defaults on SDXL/hybrid families.
+    """
+    canonical = resolve_target_dialect(dialect)
+    return canonical in ("danbooru_tags", "score_syntax", "hybrid_prose_tags")
+
+
 def extract_theme_entry_text(entry, dialect="STANDARD") -> str:
     """
     Extracts dual-dialect text from theme JSON items or role entries.
-    Routes CLIP-tag families (BOORU/ILLUSTRIOUS/NOOBAI/PONY/ANIME) to 'booru'
-    (falling back to 'danbooru'/'tags'), and DiT/natural families to 'prose'
-    (falling back to 'natural').
+    Routes CLIP-tag and hybrid SDXL families (BOORU/ILLUSTRIOUS/NOOBAI/PONY/ANIME/
+    hybrid_prose_tags) to 'booru' (falling back to 'danbooru'/'tags'), and
+    DiT/natural families to 'prose' (falling back to 'natural').
     """
     if entry is None:
         return ""
@@ -595,7 +606,7 @@ def extract_theme_entry_text(entry, dialect="STANDARD") -> str:
     if not isinstance(entry, dict):
         return str(entry).strip()
 
-    if is_booru_dialect(dialect):
+    if uses_compact_booru_fields(dialect):
         order = ("booru", "danbooru", "tags", "prompt", "prose", "natural")
     else:
         order = ("prose", "natural", "prompt", "booru", "danbooru", "tags")
@@ -912,19 +923,23 @@ def get_theme_packs():
         for filepath in sorted(glob.glob(os.path.join(stock_theme_dir, "*.json"))):
             try:
                 theme_key = os.path.splitext(os.path.basename(filepath))[0].lower()
+                if theme_key.startswith("prototype_"):
+                    continue
                 with open(filepath, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     data["theme_id"] = data.get("theme_id") or theme_key
 
-                    raw_sv = data.get("schema_version", 1)
+                    raw_sv = data.get("schema_version")
                     if isinstance(raw_sv, bool):
-                        schema_ver = 1
+                        schema_ver = 0
                     else:
                         try:
                             schema_ver = int(raw_sv)
                         except (TypeError, ValueError):
-                            schema_ver = 1
-                    data["schema_version"] = schema_ver
+                            schema_ver = 0
+                    if schema_ver != 2:
+                        continue
+                    data["schema_version"] = 2
 
                     rating = str(data.get("rating", "")).upper()
                     is_nsfw_bool = bool(
@@ -937,17 +952,15 @@ def get_theme_packs():
             except Exception as e:
                 print(f"[SSG Prompt Core Error] Failed reading theme {filepath}: {e}")
 
-    # Preserve V1 theme_id ownership when V1 and V2 packs coexist with the same id.
-    raw_entries.sort(key=lambda pair: (0 if pair[1].get("schema_version", 1) == 1 else 1, pair[0]))
+    raw_entries.sort(key=lambda pair: pair[0])
     seen_theme_ids = set()
     for theme_key, data in raw_entries:
         tid = str(data.get("theme_id") or theme_key).strip()
-        if tid in seen_theme_ids:
-            data["_base_theme_id"] = tid
-            tid = theme_key
-            data["theme_id"] = tid
-        seen_theme_ids.add(tid)
-        themes[theme_key] = data
+        tid_key = tid.lower()
+        if tid_key in seen_theme_ids:
+            continue
+        seen_theme_ids.add(tid_key)
+        themes[tid_key] = data
 
     return list(themes.values())
 

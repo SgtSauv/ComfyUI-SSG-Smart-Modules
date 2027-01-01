@@ -108,7 +108,7 @@ function escapeHtml(text) {
 function sanitizeHref(rawUrl) {
     const trimmed = String(rawUrl || "").trim();
     if (!trimmed) return null;
-    if (trimmed.startsWith("#") || trimmed.startsWith("/")) return trimmed;
+    if (trimmed.startsWith("#") || (trimmed.startsWith("/") && !trimmed.startsWith("//"))) return trimmed;
     const lower = trimmed.toLowerCase();
     if (lower.startsWith("https://") || lower.startsWith("http://") || lower.startsWith("mailto:")) {
         return trimmed;

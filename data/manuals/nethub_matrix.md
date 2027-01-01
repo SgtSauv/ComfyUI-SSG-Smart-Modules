@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Image Runtimes (45 Families)
+## 1. Image Runtimes (46 Families)
 
 <details class=ssg-docs-details>
 <summary><strong>SD 1.5 (<code>sd15</code>)</strong></summary>
@@ -392,7 +392,7 @@
 * **VAE / Latent:** SD 1.5 / SDXL VAE (4-ch) · 8x / 4-ch · **Weighting:** No · **LoRA Key:** `pixart`
 * **Sampling Defaults:** **Resolutions:** 512x512, 1024x1024 · **Sampler / Sched:** `dpmpp_2m` / `karras` · **CFG:** 4.0 – 5.0 (4.5) · **Steps:** 20 – 28 (20)
 * **Patcher & Detail:** **Shift / Emb. Guid:** None (`None`) / None · **Denoise (Unmask/Mask):** 0.30 / 0.70 · **Face Detail:** 0.20 / 24px / 3.5
-* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
+* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported · **Regional:** **Bucket 7 (`dit_niche_soft`)** — global-first cohesion, soft cosine feathering, reduced regional strength, no hard vertical splits
 
 </details>
 
@@ -462,7 +462,7 @@
 * **VAE / Latent:** FLUX.2 VAE (32-ch / 128-ch packed, FP32) · 16x / 128-ch · **Weighting:** No · **LoRA Key:** `moss_image`
 * **Sampling Defaults:** **Resolutions:** 1024x1024, 896x1152, 1152x896, 832x1216, 1216x832, 768x1344, 1344x768, 1280x768, 768x1280, 1536x640 · **Sampler / Sched:** `er_sde` / `simple` · **CFG:** 2.5 – 4.0 (3.0) · **Steps:** 25 – 50 (25)
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 3.0
-* **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported (MoGe-3 / Native Box)
+* **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported (MoGe-3 / Native Box) · **Regional:** **Bucket 7 (`dit_niche_soft`)** — global-first cohesion, soft cosine feathering, reduced regional strength, no hard vertical splits
 
 </details>
 
@@ -476,7 +476,7 @@
 * **VAE / Latent:** FLUX.2 VAE (32-ch / 128-ch packed, FP32) · 16x / 128-ch · **Weighting:** No · **LoRA Key:** `moss_image`
 * **Sampling Defaults:** **Resolutions:** 1024x1024, 896x1152, 1152x896, 832x1216, 1216x832, 768x1344, 1344x768, 1280x768, 768x1280, 1536x640 · **Sampler / Sched:** `euler` / `simple` · **CFG:** 1.0 – 1.0 (1.0) · **Steps:** 4 – 8 (8)
 * **Patcher & Detail:** **Shift / Emb. Guid:** 5.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.20 / 0.50 · **Face Detail:** 0.17 / 24px / 1.0
-* **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported
+* **Routing:** **Copycat:** **G2: `native_dit_ref`** (VAE Ref Latents) · **ControlNet:** Unsupported · **Regional:** **Bucket 5 (`solo_duo_only`)** — distilled/turbo step cap (checked before Bucket 7)
 
 </details>
 
@@ -546,7 +546,7 @@
 * **VAE / Latent:** FLUX.2 VAE (32-ch / 128-ch packed) · 16x / 128-ch · **Weighting:** No · **LoRA Key:** `ernie_image`
 * **Sampling Defaults:** **Resolutions:** 1024x1024, 896x1152, 1152x896, 832x1216, 1216x832, 768x1344, 1344x768, 1280x768, 768x1280, 1536x640 · **Sampler / Sched:** `euler` / `simple` · **CFG:** 2.5 – 5.5 (4.0) · **Steps:** 20 – 50 (30)
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.25 / 0.72 · **Face Detail:** 0.20 / 24px / 3.2
-* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
+* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported · **Regional:** **Bucket 7 (`dit_niche_soft`)** — global-first cohesion, soft cosine feathering, reduced regional strength, no hard vertical splits
 
 </details>
 
@@ -560,7 +560,7 @@
 * **VAE / Latent:** FLUX.2 VAE (32-ch / 128-ch packed) · 16x / 128-ch · **Weighting:** No · **LoRA Key:** `ernie_image`
 * **Sampling Defaults:** **Resolutions:** 1024x1024, 896x1152, 1152x896, 832x1216, 1216x832, 768x1344, 1344x768, 1280x768, 768x1280, 1536x640 · **Sampler / Sched:** `euler` / `simple` · **CFG:** 1.0 – 1.0 (1.0) · **Steps:** 6 – 10 (8)
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.22 / 0.55 · **Face Detail:** 0.17 / 24px / 1.0
-* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported
+* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported · **Regional:** **Bucket 5 (`solo_duo_only`)** — distilled/turbo step cap (checked before Bucket 7)
 
 </details>
 
@@ -574,7 +574,7 @@
 * **VAE / Latent:** Qwen-Image VAE (`qwen_image_vae.safetensors`) · 8x / 16-ch (5D) · **Weighting:** No · **LoRA Key:** `anima`
 * **Sampling Defaults:** **Resolutions:** 1024x1024, 896x1152, 1152x896, 832x1216, 1216x832, 768x1344, 1344x768, 1280x1280 · **Sampler / Sched:** `er_sde` / `simple` · **CFG:** 4.0 – 5.0 (4.0) · **Steps:** 30 – 50 (30)
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.18 / 24px / 3.2
-* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Anima-LLLite`: Pose/Depth/LineArt/Scribble)
+* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Anima-LLLite`: Pose/Depth/LineArt/Scribble) · **Regional:** **Bucket 7 (`dit_niche_soft`)** — global-first cohesion, soft cosine feathering, reduced regional strength, no hard vertical splits
 
 </details>
 
@@ -588,7 +588,7 @@
 * **VAE / Latent:** Qwen-Image VAE (`qwen_image_vae.safetensors`) · 8x / 16-ch (5D) · **Weighting:** No · **LoRA Key:** `anima`
 * **Sampling Defaults:** **Resolutions:** 1024x1024, 896x1152, 1152x896, 832x1216, 1216x832, 768x1344, 1344x768 · **Sampler / Sched:** `euler` / `simple` · **CFG:** 1.0 – 1.0 (1.0) · **Steps:** 8 – 12 (10)
 * **Patcher & Detail:** **Shift / Emb. Guid:** 3.0 (`None` native) / None · **Denoise (Unmask/Mask):** 0.22 / 0.55 · **Face Detail:** 0.17 / 24px / 1.0
-* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Anima-LLLite`: Pose/Depth/LineArt/Scribble)
+* **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Discrete (`Anima-LLLite`: Pose/Depth/LineArt/Scribble) · **Regional:** **Bucket 5 (`solo_duo_only`)** — distilled/turbo step cap (checked before Bucket 7)
 
 </details>
 
@@ -631,6 +631,20 @@
 * **Sampling Defaults:** **Resolutions:** 1024x1024, 896x1152, 1152x896, 832x1216, 1216x832, 768x1344, 1344x768, 1024x1536, 1536x1024 · **Sampler / Sched:** `res_multistep` / `simple` · **CFG:** 4.0 – 5.5 (4.5) · **Steps:** 20 – 30 (28)
 * **Patcher & Detail:** **Shift / Emb. Guid:** 6.0 (`auraflow`) / None · **Denoise (Unmask/Mask):** 0.28 / 0.70 · **Face Detail:** 0.18 / 24px / 3.5
 * **Routing:** **Copycat:** **G4: `bypass`** (Auto-Bypass) · **ControlNet:** Unsupported (Native XML Layout Tags)
+
+</details>
+
+---
+
+<details class=ssg-docs-details>
+<summary><strong>NetaYume (<code>netayume</code>)</strong></summary>
+
+* **Format / Topology:** Not in matrix *(regional classifier entry only)* · **Encoders:** Not in matrix · **Conditioning:** Not in matrix · **Dialect:** Not in matrix
+* **Text Encoders:** **CLIP 1:** Not in matrix · **CLIP 2/3:** Not in matrix
+* **VAE / Latent:** Not in matrix · **Weighting:** Not in matrix · **LoRA Key:** Not in matrix
+* **Sampling Defaults:** **Resolutions:** Not in matrix · **Sampler / Sched:** Not in matrix · **CFG:** Not in matrix · **Steps:** Not in matrix
+* **Patcher & Detail:** **Shift / Emb. Guid:** Not in matrix · **Denoise (Unmask/Mask):** Not in matrix · **Face Detail:** Not in matrix
+* **Routing:** **Copycat:** Not in matrix · **ControlNet:** Not in matrix · **Regional:** **Bucket 7 (`dit_niche_soft`)** — global-first cohesion, soft cosine feathering, reduced regional strength, no hard vertical splits *(matched via `netayume`, `neta_yume`, `neta-yume`)*
 
 </details>
 

@@ -412,7 +412,7 @@ class SSGCatfishin:
 
                 "steps": ("INT", {"default": 6, "min": 1, "max": 50, "step": 1}),
                 "cfg": ("FLOAT", {"default": 3.0, "min": 1.0, "max": 20.0, "step": 0.1}),
-                "denoise": ("FLOAT", {"default": 0.22, "min": 0.05, "max": 1.0, "step": 0.01}),
+                "denoise": ("FLOAT", {"default": 0.28, "min": 0.05, "max": 1.0, "step": 0.01}),
                 "sampler_name": (comfy.samplers.KSampler.SAMPLERS, {"default": "euler"}),
                 "scheduler": (available_schedulers, {"default": "simple"}),
                 "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff, "control_after_generate": True}),
@@ -673,8 +673,8 @@ class SSGCatfishin:
             apply_guidance_fn=self._apply_embedded_guidance,
         )
 
-    def _resolve_dit_context(self, lane, parsed_salon_cfg=None):
-        return _engine_resolve_dit_context(lane, parsed_salon_cfg=parsed_salon_cfg)
+    def _resolve_dit_context(self, lane, parsed_salon_cfg=None, model=None):
+        return _engine_resolve_dit_context(lane, parsed_salon_cfg=parsed_salon_cfg, model=model)
 
     def _apply_model_sampling_patchers(
         self,
@@ -763,7 +763,7 @@ class SSGCatfishin:
         self, image=None, model=None, clip=None, vae=None, bypass=False,
         yolo_model="AUTO", max_faces=4, face_order="largest_first",
         guide_size=1024, bbox_crop_factor=2.8, bbox_dilation=8, feather=24,
-        steps=6, cfg=3.0, denoise=0.22, sampler_name="euler", scheduler="simple", seed=0,
+        steps=6, cfg=3.0, denoise=0.28, sampler_name="euler", scheduler="simple", seed=0,
         compiled_positive="", compiled_negative="", salon_config="{}", target_socket="None",
         seed_in=None, unique_id=None, min_face_size=48, **kwargs
     ):
@@ -807,7 +807,7 @@ class SSGCatfishin:
 
         # ── 1. INGEST TELEMETRY & CONTRACT RESOLUTION ──
         effective_telemetry = SSG_BACKEND_BUS.get(lane, {}).get("prompting", {})
-        dit_ctx = self._resolve_dit_context(lane, parsed_salon_cfg)
+        dit_ctx = self._resolve_dit_context(lane, parsed_salon_cfg, model=model)
 
         is_standalone = str(target_socket or "").strip() in ("", "None", "No Sockets Available", "Unbound")
         lane_lora_info = {}

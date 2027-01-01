@@ -1,0 +1,4336 @@
+{
+  "schema_version": 2,
+  "theme_id": "motorsport_pit",
+  "label": "Formula Racing Pit Lane & Garage",
+  "rating": "SFW",
+  "category": "Action & Nature",
+  "environments": [
+    {
+      "id": "illuminated_formula_pit_garage",
+      "label": "Illuminated Formula Pit Box Garage",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.15,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant blurred pit mechanics inspecting far tool carts along backlit walls",
+        "booru": "background pit crew"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "28mm_f4",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a spotless high-tech formula team pit garage centered around a sleek open-wheel carbon-fiber race car beneath articulated overhead air-hose booms, backlit wall panels, and heated slick tire stacks, {lighting}, {mood}, {fx}.",
+      "scene_booru": "formula racing garage, open-wheel race car, backlit panels, overhead hoses, tire stacks, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "garage_solo_wing_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "analytical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching cleanly beside the low carbon-fiber front wing inspecting multi-element aero flaps with razor-sharp focus, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, race car wing, garage, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_solo_tire_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually with one shoulder against a tall heated stack of slick tires holding calm confident poise, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, tire stack, pit garage, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_solo_wheel_hold",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright right beside the open cockpit halo holding a multi-dial carbon steering wheel level at chest height, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, formula car, steering wheel, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_solo_mat_stretch",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "focused",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated neatly on a rubberized floor mat in the quiet rear garage bay calmly stretching one shoulder across the chest, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, rubber mat, stretching, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_solo_tablet_audit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "analytical",
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing square beside glossy white sponsorship wall panels scrolling steadily across live telemetry curves, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, holding tablet, garage, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_solo_visor_pause",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing near the open pit-box roller frame tucking a glossy painted helmet securely beneath one forearm, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, helmet under arm, pit garage, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "garage_duo_debrief",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "analytical",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside the race car sidepod gesturing cleanly with one hand mid-debrief on corner balance, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, gesturing, garage, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right listening intensely while checking live sector traces on a rugged display, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, tablet, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_duo_wing_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left right beside the low carbon front nosecone confirming flap clearance calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, race car, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right angled slightly down beside the front axle studying aero symmetry intently, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, looking down, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_duo_setup_clash",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "skeptical",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left pitched sharply inward tapping a pit display screen with stern knitted brow, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, frustrated, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms locked tightly beside slick tire stacks offering a dry skeptical squint, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_duo_tire_laugh",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed left on stacked racing slicks sharing an easy bright grin, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, tire stack, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right uncapping a matte team hydration bottle with wide relieved laugh, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, laughing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "garage_trio_strategy",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "analytical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside the carbon race car nosecone intently, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered firmly outlining cornering feedback beneath overhead hoses, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside anodized tool chests nodding analytically, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_trio_quali_ready",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "determined"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left gripping a heavy wheel gun ready beside slick stacks, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind framing the gleaming open-wheel car, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right pulling racing gloves tight over wrists, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "garage_quad_pit_team",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside heated tire blankets ready, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching mid-left inspecting front suspension linkages, wearing {outfit_2}, {expression_2}.",
+                "booru": "crouching, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right checking live lap delta traces, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped cleanly near glossy sponsor walls, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "garage_quad_post_quali",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "cheerful",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against rolling tool drawers grinning warmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left offering a crisp thumbs-up beside tires, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right exhaling calm relief with helmet held, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right folding arms proudly near overhead booms, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pit_wall_telemetry_command_stand",
+      "label": "Pit Wall Telemetry Command Stand",
+      "weather": [
+        "clear",
+        "rain",
+        "fog"
+      ],
+      "time_of_day": [
+        "day",
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.35,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "blurred distant grandstand tiers and pit-crew silhouettes beyond tall catch fencing",
+        "booru": "background racetrack crowd"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "medium",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "50mm_f2.8"
+        ]
+      },
+      "scene_prose": "At an elevated trackside pit-wall command gantry packed with multi-screen live telemetry monitors, carbon-shell strategist seats, coiled headset cords, and tall catch fencing overlooking the main asphalt straight, {lighting}, {mood}, {fx}.",
+      "scene_booru": "racetrack pit wall, telemetry monitors, carbon chairs, catch fencing, asphalt track, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "wall_solo_mic_adjust",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "analytical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated squarely in a padded carbon pit-wall chair adjusting a boom comms mic cleanly beside glowing timing monitors, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, pit wall, headset, monitors, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_solo_screen_point",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "analytical",
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning slightly forward between bright sector-split displays tapping one steady finger against tire degradation curves, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning forward, pointing at screen, telemetry, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_solo_board_lift",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "determined",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright right along the pit-wall catch-fence slot raising a slotted aluminum lap-gap board squarely trackside, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, holding pit board, racetrack, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_solo_rail_watch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting both forearms lightly along the concrete pit-wall parapet watching cleanly down the broad straightaway, standing completely on the floor in front of the waist-high parapet, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on wall, looking away, racetrack, standing on floor, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_solo_stand_stern",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "stern",
+              "skeptical",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing stiffly behind the strategist row with arms crossed firmly beneath blinking weather-radar monitors, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, crossed arms, pit wall, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_solo_chair_cheer",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated twisted proudly back in the gantry chair lifting one clenched celebratory fist toward glowing timing screens, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, fist pump, pit wall, grinning, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "wall_duo_strategy_call",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "intense"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left beside timing monitors pointing sharply toward tire-wear graphs on glass, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, pointing screen, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right keying the boom comms microphone firmly with taut focused intensity, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, headset, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_duo_radar_dispute",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "skeptical",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left leaning past glowing rain-radar readouts with stern knitted brows, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, stern, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right angled upward gesturing skeptically beneath team headset cups, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, skeptical, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_duo_flag_cheer",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left along the gantry rail raising both palms cheerfully toward bright floodlights, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, cheering, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right grinning widely pulling comms ear-cup neatly off one temple, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, smiling, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_duo_board_watch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside catch fencing bracing a slotted aluminum lap sign flat, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, pit board, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right scanning straight down pit exit with hands clasped neatly at the waist, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, trackside, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "wall_trio_command_row",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left studying live sector curves in focused calm, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, monitors, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered leaning forward speaking cleanly into headset mic, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, center, headset, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right checking shifting weather charts alertly, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, pit wall, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_trio_finish_line",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left leaning forward over concrete parapet cheering, standing fully behind the waist-high parapet with it crossing horizontally across the hips and lower legs hidden behind it, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, cheering, behind railing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly back holding up timing tablet proudly, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right smiling widely along catch-fence bracing, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "wall_quad_strategists",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left watching bright timing graphs carefully, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left pressing headset softly to one ear, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-right pointing steadily across live weather charts, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning sternly over the concrete rail, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "wall_quad_victory_wall",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left raising one fist happily along fencing, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left laughing widely beneath glowing LEDs, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right applauding lightly beside monitors, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right holding a neon pit board proud, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "asphalt_pit_lane_tire_bay",
+      "label": "Asphalt Pit Lane Tire Bay",
+      "weather": [
+        "clear",
+        "rain",
+        "fog"
+      ],
+      "time_of_day": [
+        "day",
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.3,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant blurred pit-lane crews waiting beside far painted team boxes",
+        "booru": "background pit crews"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "28mm_f4",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "Along the wide asphalt apron of a grand prix pit lane striped with bold painted stop-box markings, stacked racing slick tires, coiled wheel-gun booms, and concrete pit-wall timing gantries overhead, {lighting}, {mood}, {fx}.",
+      "scene_booru": "motorsport pit lane, painted pit box, stacked slick tires, timing gantry, concrete pit wall, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "lane_solo_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly straight down painted pit-lane markings with helmet tucked under one forearm and calm pre-race determination, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, pit lane, focused, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_solo_gun_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "intense"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching solidly on one knee inside the painted white stop box holding an anodized wheel impact gun primed beside stacked slicks, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, pit stop, wheel gun, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_solo_tire_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually atop a squat pair of fresh grooved tires resting elbows comfortably across knees between sessions, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting on tire, pit lane, relaxed, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_solo_pressure_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "analytical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling cleanly beside a warm uncovered racing slick checking sidewall valve pressure steadily with a braided gauge hose, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "kneeling, tire stack, inspecting, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_solo_sleeve_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing paused beside the open concrete apron adjusting a weatherproof parka collar firmly against brisk trackside air, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, pit lane, coat, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_solo_wave_box",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely beside bold painted stop lines lifting one open palm clearly forward in crisp pit-box signal, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, waving, pit box, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "lane_duo_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left along crisp painted tarmac stripes sharing a calm competitive smirk, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "walking, left, pit lane, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Matching steady stride right holding helmet or gloves cleanly down at the flank, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "walking, right, pit lane, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_duo_crew_ready",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "intense"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left poised alert beside heated slick-tire racks awaiting radio cues, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, tire rack, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right flashing a crisp compound hand signal beneath overhead booms, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, hand signal, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_duo_wet_debate",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "skeptical",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Pointing downward left toward dark asphalt sheen with raised skeptical brow, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing down, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms folded tight beside spare tires holding firm unyielding stare, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_duo_tire_break",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on stacked racing slicks exhaling satisfied post-practice relief, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, tire, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning right against the concrete pit wall grinning broadly over a water bottle, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "leaning, right, pit wall, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "lane_trio_box_ready",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left along painted white stop marks holding steady focus, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered framing overhead gantry timing lights, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching right beside stacked slick tires alertly, wearing {outfit_3}, {expression_3}.",
+                "booru": "crouching, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_trio_lane_stride",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left beside painted team striping, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Centered slightly further back framing tall catch fencing, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Pacing steadily right lifting one confident chin, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "lane_quad_pit_crew",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside stacked slick tires alert, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching mid-left on painted stop-box lines ready, wearing {outfit_2}, {expression_2}.",
+                "booru": "crouching, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching mid-right holding steady crouched posture, wearing {outfit_3}, {expression_3}.",
+                "booru": "crouching, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped cleanly near the pit wall, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lane_quad_lineup",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left grinning proudly hands on hips, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left angled inward beneath gantry booms, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right with arms folded over racing suit, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right beside bright painted pit striping, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "carbon_chassis_assembly_bay",
+      "label": "Carbon-Fiber Chassis Assembly Bay",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "softly blurred engineers working near distant spare wing racks and mirror floors",
+        "booru": "background engineers"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "medium",
+          "full_body"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "50mm_f2.8"
+        ]
+      },
+      "scene_prose": "Inside a gleaming motorsport engineering bay displaying wall-mounted carbon-fiber front wings, red anodized rolling tool cabinets, precision torque wrenches, diagnostic screens, and polished epoxy flooring, {lighting}, {mood}, {fx}.",
+      "scene_booru": "motorsport workshop, carbon front wings, red tool chest, diagnostic monitors, polished floor, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "chassis_solo_chest_tablet",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "analytical",
+              "focused",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight beside an anodized red rolling tool cabinet tapping steadily across suspension load curves on a tablet, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, tool chest, tablet, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_solo_wing_mount",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "impressed",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing sideways beside wall-mounted carbon front wings running eyes cleanly down intricate curved endplates, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, inspecting wing, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_solo_bench_laptop",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "analytical",
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning both forearms lightly over a sleek open laptop resting flat atop polished red tool drawers, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, laptop, tool chest, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_solo_stool_wrench",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "focused",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually on a wheeled black shop stool checking crisp torque click settings in calm steady hands, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, stool, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_solo_wheel_inspect",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "confident",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing square beneath clean white LED ceiling strips holding a multi-button steering wheel tilted slightly to inspect paddles, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, steering wheel, garage, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_solo_cabinet_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning one hip casually against glossy epoxy-side shelving with arms crossed over crisp sponsor stitching, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, crossed arms, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "chassis_duo_laptop_compare",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "analytical",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left across the open laptop atop red tool drawers tracking corner apex speeds, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, laptop, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right closely beside the cabinet edge examining brake traces with keen focus, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, looking at screen, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_duo_aero_argument",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "skeptical",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left gesturing firmly upward toward wall-racked carbon flaps with stern frown, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing up, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms folded tight holding a skeptical raised-eyebrow glare, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_duo_break_grin",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a low rolling workshop stool chuckling warmly beside tool trays, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, stool, left, laughing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right propped lightly near gleaming wing stands cradling a drink bottle, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "leaning, right, bottle, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_duo_wing_align",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left holding steady alignment markers beneath spare carbon nosecones, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, workshop, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right confirming measurements calmly off a handheld carbon tablet, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, tablet, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "chassis_trio_engineering",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "analytical",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside racked carbon front wings intently, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered over an open laptop on red tool drawers, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, center, laptop, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding diagnostic pad with calm analytical nod, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_trio_bay_break",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a rolling stool smiling easily, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind framing crisp wing racks, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right laughing comfortably near diagnostic carts, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "chassis_quad_design_team",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "analytical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left near carbon spare rack mounts, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning mid-left over glowing engineering monitors, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right checking aero drawings calmly, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped cleanly near red tool cabinets, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "chassis_quad_shift_end",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "proud",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed far left beside glossy epoxy walls, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left on black shop stool smiling tiredly, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right folding arms proud across team polo, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right resting one wrist calmly on tool drawers, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "paddock_hospitality_glass_lounge",
+      "label": "Paddock Hospitality Glass Lounge",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.15,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "softly blurred VIP guests and espresso stewards across minimalist lounge sofas",
+        "booru": "background suite guests"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "medium",
+          "full_body"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "50mm_f2.8"
+        ]
+      },
+      "scene_prose": "Inside an elevated glass-walled motorsport paddock hospitality suite overlooking pit lane below, furnished with minimalist team lounge seating, sleek livery display panels, glass trophy shelves, and espresso counters, {lighting}, {mood}, {fx}.",
+      "scene_booru": "motorsport paddock lounge, glass balcony overlooking circuit, modern sofa, trophy display, espresso bar, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "lounge_solo_balcony_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "confident",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting both forearms lightly along the glass paddock balcony rail looking calmly down across the circuit straight below, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on glass railing, paddock suite, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_solo_sofa_sit",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "warm",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated relaxed inside a sleek low charcoal lounge sofa with one ankle crossed smoothly over the knee and calm bearing, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, modern sofa, suite, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_solo_trophy_admire",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "calm",
+              "impressed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing poised beside illuminated glass trophy shelves with hands clasped loosely behind the waist inspecting gleaming silver cups, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, trophy display, glass shelf, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_solo_glass_profile",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight beside floor-to-ceiling tinted windows framed cleanly against distant track grandstands with chin lifted, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, tall window, looking out, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_solo_espresso_bar",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "cheerful",
+              "warm",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing neatly beside the minimalist stone espresso counter holding relaxed warm posture beneath crisp team livery emblems, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, cafe counter, modern lounge, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_solo_sunglass_check",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Pausing near the open glass balcony sliding door tucking one fingertip gently onto sunglasses across the brow, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, glass door, sunglasses, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "lounge_duo_balcony_chat",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left forearms on the glass balcony rail looking smoothly down over pit lane, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, glass railing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right turned comfortably inward sharing a bright easy laugh beside the suite view, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, laughing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_duo_contract_talk",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "serious",
+              "skeptical",
+              "analytical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left upright across minimalist leather lounge cushions holding steady poised posture, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, sofa, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right leaning slightly forward tapping one skeptical brow above a slim tablet, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "sitting, right, tablet, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_duo_trophy_pride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "impressed",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside lit championship cup shelves resting one hand proud on hip, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, trophy, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right nodding warmly with relaxed approving smirk beneath livery panels, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, smirk, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_duo_suite_tension",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "stern",
+              "argument",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left jaw set firmly beside tinted glass framing pit exit far beneath, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, stern, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms folded tightly near the stone espresso bar holding cool unyielding glare, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "lounge_trio_suite_view",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left gently along the glass terrace railing, standing completely on the floor in front of the waist-high railing, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, standing on floor, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered framing sweeping circuit glass views behind, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside lit silver trophy cases smiling warmly, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_trio_sofa_talk",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left relaxed across minimalist suite seating, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind near stone espresso counters, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right leaning comfortably inward with easy smile, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "lounge_quad_vip_gather",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside livery display walls smiling calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left along sleek low lounge sofas, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-right resting comfortably near glass panels, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped cleanly near trophy shelves, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lounge_quad_balcony_line",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left overlooking pit straight calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning mid-left forearms across glass terrace rail, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning mid-right angled inward beneath bright livery logos, wearing {outfit_3}, {expression_3}.",
+                "booru": "leaning, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right lifting a confident relaxed grin, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "grandstand_starting_grid_asphalt",
+      "label": "Grandstand Starting Grid Asphalt",
+      "weather": [
+        "clear",
+        "rain",
+        "fog"
+      ],
+      "time_of_day": [
+        "day",
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.3,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "blurred packed spectator grandstands rising steeply behind concrete barriers",
+        "booru": "packed grandstands, crowd"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "28mm_f4",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "Across the broad rubber-streaked starting straight of a grand prix circuit lined with painted white grid slots, towering spectator grandstands, concrete pit barriers, and overhead starting light gantries, {lighting}, {mood}, {fx}.",
+      "scene_booru": "formula starting grid, painted grid slots, towering grandstands, red gantry lights, asphalt track, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "grid_solo_glove_fasten",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "determined",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely inside a painted white grid box pulling fireproof gloves tight over wrists beneath glowing overhead start lamps, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, starting grid, adjusting gloves, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_helmet_pose",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall and still framed dead center along rubber-darkened straight tarmac tucking a painted helmet securely beneath one forearm, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, starting grid, helmet under arm, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_gantry_look",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "serious",
+              "focused",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused inside grid position lines tilting chin sharply upward toward towering red starting light pods with calm focus, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, looking up, racetrack, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_crouch_tarmac",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "analytical",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching low on one knee pressing open fingertips flat against the starting straight asphalt testing surface grip calmly, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, touching ground, racetrack, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_stride_straight",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud",
+              "determined"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly straight down painted white center grid lines toward towering grandstands ahead with fearless bearing, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, racetrack, heroic, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_crowd_wave",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing buoyant beside painted pole-position brackets lifting one proud palm cleanly toward distant packed grandstands, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, waving, racetrack, proud, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "grid_duo_depth_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground on dark starting-grid tarmac glancing back cleanly with fierce competitive resolve, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, looking back, grid, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Approaching steadily right midground across painted grid slots giving an encouraging calm nod, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, right, racetrack, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_duo_rivals_square",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "stern",
+              "skeptical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left squarely over pole markings flashing a cool unbothered smirk with arms relaxed, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, smirk, racetrack, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms folded firmly beneath towering start lights meeting with stern unbroken stare, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_duo_weather_check",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "analytical",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left glancing upward across shifting sky pulling a waterproof shell collar firmly shut, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, looking up, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching right checking dark asphalt surface grip calmly beside painted markings, wearing {outfit_2}, {expression_2}.",
+                "booru": "crouching, right, racetrack, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_duo_pregrid_laugh",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left relaxed beside painted barrier lines grinning widely beneath team cap brim, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, grinning, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding racing gloves near hip laughing heartily toward grandstands, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, laughing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "grid_trio_team_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding down the left painted grid lane with sharp focus, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leading squarely down center tarmac beneath red gantry lamps, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, center, heroic, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Pacing steady right holding helmet cleanly beneath arm, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_trio_pre_lights",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside concrete pit wall barrier calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Centered slightly further down painted grid lines framing grandstands, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right lifting one cheerful salute toward spectators, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "grid_quad_grid_lineup",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside concrete pit barrier arms folded, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left squarely along painted white grid box, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right proud chin raised toward start gantry, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right holding painted helmet neatly lowered, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_quad_arrival_march",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking far left pulling driving gloves tight on wrists, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking mid-left wearing focused determined gaze ahead, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking mid-right with easy competitive smirk, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking far right holding carbon tablet close at flank, wearing {outfit_4}, {expression_4}.",
+                "booru": "walking, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tire_warmer_service_alley",
+      "label": "Tire-Warmer Service Alley",
+      "weather": [
+        "clear",
+        "rain",
+        "fog"
+      ],
+      "time_of_day": [
+        "day",
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.35,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant blurred mechanics wheeling equipment cases between parked team haulers",
+        "booru": "background paddock crew"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Inside the busy paddock service corridor behind team garages lined with wheeled tire racks wrapped in glowing thermal blankets, aluminum flight cases, coiled power leads, and towering transporter trailers, {lighting}, {mood}, {fx}.",
+      "scene_booru": "backstage paddock alley, tire racks, thermal blankets, flight cases, team transporter trucks, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "alley_solo_case_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "cheerful",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually atop a brushed aluminum equipment flight case unwinding with relaxed shoulders and easy relieved grin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, flight case, paddock alley, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_solo_rack_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "confident",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning one shoulder easily against tall wheeled slick-tire racks wrapped in glowing thermal blankets, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, tire rack, paddock, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_solo_bottle_drink",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright between massive team transporter doors raising a matte hydration bottle cleanly toward relaxed lips, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, drinking water bottle, paddock, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_solo_cable_check",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching beside coiled thick black tire-warmer power cables verifying glowing plug indicators steadily, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, inspecting cables, paddock, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_solo_alley_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking steadily forward down the narrow backstage corridor glancing sharply back over one shoulder, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking, looking back, paddock alley, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_solo_hood_adjust",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "neutral"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused just beneath towering trailer eaves tugging a weatherproof jacket zipper neatly up beneath the chin, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, adjusting jacket, paddock, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "alley_duo_case_rest",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left atop a wheeled team transport case smiling tiredly after the checkered flag, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, flight case, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right on an adjacent equipment trunk leaning slightly inward with enthusiastic grin, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, flight case, right, grin, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_duo_blanket_check",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside tall glowing tire blankets tapping live temp readings on a tablet, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, tablet, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching right checking power cord couplers cleanly along the wheeled steel frame, wearing {outfit_2}, {expression_2}.",
+                "booru": "crouching, right, tire rack, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_duo_backstage_dispute",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left braced sharply against trailer siding pointing sternly beside furrowed brows, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms folded tight holding a tense glare near flight cases, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, glare, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_duo_post_race_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Strolling left along backstage concrete relaxed with helmet tucked loosely under forearm, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, relaxed, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking right beside glowing stacks laughing heartily toward the rear garage door, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, right, laughing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "alley_trio_case_break",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on aluminum transport cases resting comfortably, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind beside wheeled tire racks, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right leaning relaxed against another trunk grinning, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_trio_corridor_walk",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left beside glowing power cords, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leading firmly down center service corridor between trailers, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Pacing steady right checking handheld clipboard notes, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "alley_quad_crew_rest",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "warm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against giant team hauler doors calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left across brushed aluminum cases smiling, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-right resting forearms comfortably on knees, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped cleanly near tire-warmer racks, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "alley_quad_pack_up",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside strapped gear cases checking gauges, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left rolling jacket cuffs up calmly, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching mid-right checking wheeled rack latches closely, wearing {outfit_3}, {expression_3}.",
+                "booru": "crouching, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right holding a heavy impact gun lowered, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "championship_podium_trophy_terrace",
+      "label": "Championship Podium & Trophy Terrace",
+      "weather": [
+        "clear",
+        "rain",
+        "fog"
+      ],
+      "time_of_day": [
+        "day",
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.15,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "softly blurred cheering team crowds and grandstands packed far beneath the terrace",
+        "booru": "background cheering crowd"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Atop an elevated grand prix podium terrace overlooking the main straight, furnished with crisp numbered winner steps, checkered graphic backdrop walls, gleaming silver championship cups, and hanging race banners, {lighting}, {mood}, {fx}.",
+      "scene_booru": "racing podium terrace, numbered winner steps, checkered wall, silver trophies, banners, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "podium_solo_victory_wave",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing proudly atop the center winner step raising one hand high toward cheering grandstands far below, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, winner podium, raised arm, cheering, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_solo_fist_pump",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "laughing",
+              "proud",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Planted triumphantly before checkered backdrop graphics driving both fists high overhead in ecstatic celebration, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, podium, both arms up, ecstatic, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_solo_trophy_stand",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "confident",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing dignified beside a gleaming silver championship cup on its pedestal with one calm hand resting along the base rim, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, trophy pedestal, proud smile, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_solo_rail_lean",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "warm",
+              "tired",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed forearms across the polished terrace balcony overlooking the circuit straight taking in the post-race roar, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on railing, podium terrace, smiling, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_solo_cap_salute",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "proud",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight on the numbered step lifting one fingertip cheerfully off a curved team cap brim in cool winner salute, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, podium, salute, cap, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_solo_step_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually across the wide numbered top step resting elbows lightly on knees with quiet triumphant smile, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting on podium step, tired smile, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "podium_duo_salute",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left on the numbered terrace step raising one cheering hand bright toward fans, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, podium, cheering, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right celebrating joyfully beside checkered banners with ecstatic wide grin, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, podium, grinning, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_duo_trophy_admire",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "proud",
+              "warm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left leaning proudly near gleaming silver championship cups resting hand calmly on hip, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, trophy, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right clapping gently beneath waving race banners smiling warmly, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, clapping, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_duo_balcony_relief",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "tired",
+              "warm",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left along the front terrace barrier exhaling earned relief with bright calm gaze, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, railing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right smiling wryly beside painted team graphics holding a water bottle, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, smirk, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_duo_step_banter",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "laughing",
+              "skeptical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left on the higher step flashing a cheeky triumphant smirk, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, smirk, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right arms folded playfully raising one skeptical brow with slight grin, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "podium_trio_winners",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left on step two smiling proudly hands raised, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, podium, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered highest on top step cheering triumphantly, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, podium, cheering, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right on step three grinning widely waving one hand, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, podium, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_trio_terrace_view",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "warm",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left gently across the front balcony parapet, standing completely on the floor in front of the waist-high parapet, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, standing on floor, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered behind beside checkered backdrop walls, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right smiling warm beside gleaming silver trophies, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "podium_quad_team_photo",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside checkered walls raising one fist, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left grinning widely near silver trophies, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right applauding proudly above numbered steps, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right beaming brightly leaning by terrace rail, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "podium_quad_post_flag",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "proud",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left smiling relaxed near banners, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left across wide podium steps resting calmly, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right resting one hand proud on hip, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right waving happily toward packed grandstands, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, waving, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "vars": {
+    "garment_adj": {
+      "prose": [
+        "crimson",
+        "cobalt-blue",
+        "ivory-white",
+        "emerald-green",
+        "charcoal",
+        "navy-blue",
+        "papaya-orange",
+        "silver-grey",
+        "jet-black",
+        "burgundy",
+        "electric-cyan",
+        "pearl-white"
+      ],
+      "booru": [
+        "red",
+        "cobalt blue",
+        "white",
+        "emerald green",
+        "charcoal",
+        "navy blue",
+        "orange",
+        "silver",
+        "black",
+        "burgundy",
+        "cyan",
+        "pearl white"
+      ]
+    },
+    "wardrobe": [
+      {
+        "id": "team_polo_lanyard",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a crisp {adj} motorsport team polo shirt with sponsor stripes and lanyard",
+        "booru": "{adj} polo shirt, lanyard",
+        "gender": "unisex"
+      },
+      {
+        "id": "waist_tied_suit_tee",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "hot",
+          "warm"
+        ],
+        "prose": "a fitted team tee under an unzipped {adj} racing suit tied at the waist",
+        "booru": "{adj} waist-tied racing suit, t-shirt",
+        "gender": "female"
+      },
+      {
+        "id": "waist_tied_suit_polo",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "hot",
+          "warm"
+        ],
+        "prose": "a crisp polo tucked into an unzipped {adj} driving suit knotted at the waist",
+        "booru": "{adj} waist-tied racing suit, polo shirt",
+        "gender": "male"
+      },
+      {
+        "id": "pit_utility_vest",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a structured {adj} sponsor-patched pit vest worn over a dark long-sleeve layer",
+        "booru": "{adj} utility vest, long sleeves",
+        "gender": "unisex"
+      },
+      {
+        "id": "track_hoodie_top",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a tailored {adj} paddock zip hoodie with contrast piping and team crest",
+        "booru": "{adj} hoodie, motorsport",
+        "gender": "unisex"
+      },
+      {
+        "id": "cargo_pit_pants",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "warm",
+          "cold"
+        ],
+        "prose": "technical {adj} cargo trousers with articulated knees and zip pockets",
+        "booru": "{adj} cargo pants",
+        "gender": "unisex"
+      },
+      {
+        "id": "tailored_paddock_slacks",
+        "slot": "bottom",
+        "tags": [
+          "fitted",
+          "bottom",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "neatly tapered {adj} team slacks pressed crisp above paddock trainers",
+        "booru": "{adj} tailored pants",
+        "gender": "unisex"
+      },
+      {
+        "id": "track_joggers",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "athletic {adj} tapered track joggers with zip cuffs and reflective stripes",
+        "booru": "{adj} track pants",
+        "gender": "unisex"
+      },
+      {
+        "id": "nomex_racing_suit",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm",
+          "cold"
+        ],
+        "prose": "a tailored {adj} fireproof Nomex racing suit with quilted shoulders and badges",
+        "booru": "{adj} racing suit, sponsor patches",
+        "gender": "unisex"
+      },
+      {
+        "id": "pit_crew_overalls",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm",
+          "cold"
+        ],
+        "prose": "reinforced {adj} pit-crew impact overalls with knee pads and tool loops",
+        "booru": "{adj} pit crew overalls, knee pads",
+        "gender": "unisex"
+      },
+      {
+        "id": "garage_coveralls_one",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "sleek full-length {adj} technician coveralls with rolled forearm cuffs",
+        "booru": "{adj} coveralls, rolled sleeves",
+        "gender": "unisex"
+      },
+      {
+        "id": "paddock_linen_suit",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a sharp tailored {adj} hospitality blazer suit for suite terraces",
+        "booru": "{adj} tailored suit, blazer",
+        "gender": "female"
+      },
+      {
+        "id": "team_softshell_jacket",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "cold",
+          "indoor_ok"
+        ],
+        "prose": "a windproof {adj} motorsport softshell jacket with crisp chest stripes",
+        "booru": "{adj} softshell jacket",
+        "gender": "unisex"
+      },
+      {
+        "id": "rain_delay_parka",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "rain",
+          "snow",
+          "cold"
+        ],
+        "prose": "a seam-sealed knee-length {adj} rain parka with reflective striping",
+        "booru": "{adj} waterproof parka",
+        "gender": "unisex"
+      },
+      {
+        "id": "heritage_leather_jacket",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "cold"
+        ],
+        "prose": "a vintage striped {adj} hide racing jacket with snap collar and patches",
+        "booru": "{adj} leather jacket, stripes",
+        "gender": "unisex"
+      },
+      {
+        "id": "pit_comms_headset",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok",
+          "rain",
+          "cold"
+        ],
+        "prose": "a lightweight carbon pit-wall comms headset with angled boom microphone",
+        "booru": "headset, comms mic",
+        "gender": "unisex"
+      },
+      {
+        "id": "team_baseball_cap",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a curved-brim {adj} embroidered team cap angled crisply above the eyes",
+        "booru": "{adj} baseball cap",
+        "gender": "unisex"
+      },
+      {
+        "id": "aviator_sunglasses",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "tinted dark trackside sunglasses perched neatly on the bridge or crown",
+        "booru": "sunglasses",
+        "gender": "unisex"
+      },
+      {
+        "id": "suede_racing_boots",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "lightweight high-top {adj} suede driving boots laced snugly over the ankles",
+        "booru": "{adj} racing boots",
+        "gender": "unisex"
+      },
+      {
+        "id": "composite_pit_boots",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "rain",
+          "cold"
+        ],
+        "prose": "rugged non-slip composite-toe pit safety boots with thick treaded soles",
+        "booru": "safety boots, combat boots",
+        "gender": "unisex"
+      },
+      {
+        "id": "sporty_pit_trainers",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "sleek cushioned trackside sneakers striped with subtle team trim",
+        "booru": "athletic sneakers",
+        "gender": "unisex"
+      },
+      {
+        "id": "nomex_driving_gloves",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "grip-stitched fireproof driving gloves with Velcro wrist cuffs",
+        "booru": "racing gloves",
+        "gender": "unisex"
+      },
+      {
+        "id": "paddock_pass_lanyard",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a printed team lanyard holding VIP pit-lane access credentials",
+        "booru": "lanyard, id badge",
+        "gender": "unisex"
+      },
+      {
+        "id": "driver_chronograph",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a brushed titanium chronograph wristwatch strapped firmly over one wrist",
+        "booru": "wristwatch",
+        "gender": "unisex"
+      }
+    ],
+    "facial_expressions": [
+      {
+        "id": "qualifying_focus",
+        "tags": [
+          "focused",
+          "serious",
+          "determined"
+        ],
+        "prose": "razor-sharp qualifying focus with narrowed eyes and calm firmly set jaw",
+        "booru": "focused, serious, determined"
+      },
+      {
+        "id": "podium_ecstatic_grin",
+        "tags": [
+          "cheerful",
+          "proud",
+          "laughing"
+        ],
+        "prose": "an ecstatic wide podium grin with sparkling crinkled eyes and proud lifted chin",
+        "booru": "wide grin, ecstatic, happy"
+      },
+      {
+        "id": "confident_grid_smirk",
+        "tags": [
+          "confident",
+          "proud",
+          "cheerful"
+        ],
+        "prose": "a cool competitive half-smirk beneath relaxed brows before lights out",
+        "booru": "confident smirk, calm"
+      },
+      {
+        "id": "engineer_analytical",
+        "tags": [
+          "focused",
+          "curious",
+          "neutral"
+        ],
+        "prose": "analytical concentration with level brows studying subtle sector-split numbers",
+        "booru": "analytical, focused, calm"
+      },
+      {
+        "id": "pit_stop_urgency",
+        "tags": [
+          "serious",
+          "surprised",
+          "stern"
+        ],
+        "prose": "sharp alert eyes and tense parted jaw braced mid-countdown for tire service",
+        "booru": "intense, alert, open mouth"
+      },
+      {
+        "id": "frustrated_dnf_scowl",
+        "tags": [
+          "frustrated",
+          "angry",
+          "argument"
+        ],
+        "prose": "tight frustrated scowl with knitted brows and clenched jaw after lost grip",
+        "booru": "annoyed, furrowed brow, glare"
+      },
+      {
+        "id": "post_race_relief",
+        "tags": [
+          "tired",
+          "warm",
+          "cheerful"
+        ],
+        "prose": "earned post-race exhaustion softened by glistening temples and a warm relieved smile",
+        "booru": "tired smile, relieved, sweat"
+      },
+      {
+        "id": "teammate_laugh",
+        "tags": [
+          "laughing",
+          "cheerful",
+          "warm"
+        ],
+        "prose": "a bright hearty paddock laugh with head tipped slightly back",
+        "booru": "laughing, open mouth"
+      },
+      {
+        "id": "stern_principal",
+        "tags": [
+          "stern",
+          "serious",
+          "argument"
+        ],
+        "prose": "commanding team-principal authority with piercing gaze and flat firm mouth",
+        "booru": "stern, serious, closed mouth"
+      },
+      {
+        "id": "skeptical_telemetry",
+        "tags": [
+          "skeptical",
+          "curious",
+          "argument"
+        ],
+        "prose": "a dry skeptical squint with one arched eyebrow questioning brake traces",
+        "booru": "raised eyebrow, skeptical"
+      },
+      {
+        "id": "calm_neutral",
+        "tags": [
+          "neutral",
+          "calm"
+        ],
+        "prose": "steady pre-session poise with rested clear eyes and relaxed lips",
+        "booru": "neutral expression, calm"
+      },
+      {
+        "id": "impressed_nod",
+        "tags": [
+          "proud",
+          "impressed",
+          "cheerful"
+        ],
+        "prose": "lifted eyebrows and an approving slight grin acknowledging a crisp lap time",
+        "booru": "impressed, slight smile"
+      }
+    ],
+    "gaze_orientation": [
+      {
+        "id": "at_viewer",
+        "prose": "looking cleanly straight toward the camera",
+        "booru": "looking at viewer"
+      },
+      {
+        "id": "down_at_telemetry",
+        "prose": "eyes lowered sharply onto lap-time graphs or aero flaps",
+        "booru": "looking down"
+      },
+      {
+        "id": "down_pit_lane",
+        "prose": "scanning straight down painted pit-lane markings",
+        "booru": "looking away"
+      },
+      {
+        "id": "toward_left_box",
+        "prose": "glancing watchfully toward the left garage bay",
+        "booru": "looking left"
+      },
+      {
+        "id": "toward_right_box",
+        "prose": "glancing alertly toward the right pit box wall",
+        "booru": "looking right"
+      },
+      {
+        "id": "up_at_gantry",
+        "prose": "looking upward toward start lights and overhead timing boards",
+        "booru": "looking up"
+      },
+      {
+        "id": "over_shoulder",
+        "prose": "looking back over one shoulder before strapping in",
+        "booru": "looking back"
+      },
+      {
+        "id": "across_straight",
+        "prose": "watching level across the broad asphalt straightaway",
+        "booru": "looking to the side"
+      },
+      {
+        "id": "toward_wheel",
+        "prose": "eyes fixed steadily onto front tire or steering dials",
+        "booru": "looking down, focused"
+      }
+    ],
+    "props": {
+      "chance": 0.6,
+      "items": [
+        {
+          "id": "carbon_racing_helmet",
+          "tags": [
+            "hand_prop",
+            "driver"
+          ],
+          "prose": "tucking a glossy painted carbon-fiber full-face racing helmet cleanly under one arm",
+          "booru": "holding helmet under arm"
+        },
+        {
+          "id": "pneumatic_wheel_gun",
+          "tags": [
+            "hand_prop",
+            "crew"
+          ],
+          "prose": "gripping a heavy anodized motorsport pneumatic wheel-nut impact gun",
+          "booru": "holding power tool, wheel gun"
+        },
+        {
+          "id": "telemetry_tablet",
+          "tags": [
+            "hand_prop",
+            "engineer"
+          ],
+          "prose": "holding a carbon-framed pit tablet glowing with live sector splits and tire curves",
+          "booru": "holding tablet, glowing screen"
+        },
+        {
+          "id": "pit_board_sign",
+          "tags": [
+            "hand_prop",
+            "pit_wall"
+          ],
+          "prose": "holding a slotted aluminum pit board displaying bright neon lap-gap digits",
+          "booru": "holding sign, pit board"
+        },
+        {
+          "id": "fireproof_gloves_held",
+          "tags": [
+            "hand_prop",
+            "driver"
+          ],
+          "prose": "holding a folded pair of grip-stitched fireproof driving gloves near the hip",
+          "booru": "holding gloves"
+        },
+        {
+          "id": "tire_pressure_gauge",
+          "tags": [
+            "hand_prop",
+            "crew"
+          ],
+          "prose": "holding a digital motorsport tire-pressure gauge linked by braided steel hose",
+          "booru": "holding pressure gauge"
+        },
+        {
+          "id": "team_hydration_bottle",
+          "tags": [
+            "hand_prop",
+            "break"
+          ],
+          "prose": "holding a matte team-branded insulated motorsport drink bottle with straw spout",
+          "booru": "holding water bottle"
+        },
+        {
+          "id": "formula_steering_wheel",
+          "tags": [
+            "hand_prop",
+            "garage"
+          ],
+          "prose": "holding a multi-dial carbon formula steering wheel with lit shift-indicator LEDs",
+          "booru": "holding steering wheel"
+        },
+        {
+          "id": "slick_tire_stack_surface",
+          "tags": [
+            "surface_prop",
+            "pit_lane"
+          ],
+          "prose": "beside a tall heated stack of glossy racing slick tires wrapped in thermal blankets",
+          "booru": "stack of racing tires"
+        },
+        {
+          "id": "tool_cabinet_surface",
+          "tags": [
+            "surface_prop",
+            "workshop"
+          ],
+          "prose": "next to an anodized red rolling tool cabinet topped with torque wrenches and laptop",
+          "booru": "red tool chest, laptop"
+        }
+      ]
+    },
+    "lighting": [
+      {
+        "id": "pit_garage_led_array",
+        "prose": "uniform ultra-clean overhead LED panel arrays casting sharp specular lines across glossy bodywork",
+        "booru": "bright white LED lighting, crisp floor reflections"
+      },
+      {
+        "id": "golden_sunset_straight",
+        "prose": "low golden-amber sunset light sweeping straight down asphalt catching tire haze in warm rim glow",
+        "booru": "golden hour sunset, warm rim lighting"
+      },
+      {
+        "id": "night_circuit_floodlights",
+        "prose": "powerful stadium floodlight towers blazing against pitch-black sky lighting vivid team colors",
+        "booru": "night floodlights, high contrast, vivid colors"
+      },
+      {
+        "id": "wet_overcast_reflections",
+        "prose": "moody storm-cloud daylight balancing glowing garage interiors against reflective dark puddles",
+        "booru": "overcast light, wet asphalt reflections"
+      },
+      {
+        "id": "qualifying_midday_sun",
+        "prose": "crisp clear high-noon sunlight sharpening bold livery reds, blues, and grounded tarmac shadows",
+        "booru": "bright midday sun, clear daylight"
+      },
+      {
+        "id": "telemetry_blue_twilight",
+        "prose": "deep twilight indigo sky balanced with crisp cyan and amber glow spilling from pit-wall screens",
+        "booru": "twilight, cyan monitor light, blue and amber"
+      },
+      {
+        "id": "dawn_paddock_mist",
+        "prose": "cool early-morning pale gold light creeping low across transporter trailers and pit aprons",
+        "booru": "cool dawn light, soft morning glow"
+      },
+      {
+        "id": "podium_spot_shimmer",
+        "prose": "festive bright stadium spotlights illuminating checkered walls, silver trophies, and confetti air",
+        "booru": "bright spotlights, celebration lighting"
+      }
+    ],
+    "mood": [
+      {
+        "id": "qualifying_adrenaline",
+        "prose": "high-precision qualifying tension coiled around tenths of a second and clean lines",
+        "booru": "tense, competitive atmosphere"
+      },
+      {
+        "id": "pit_crew_clockwork",
+        "prose": "crisp synchronized teamwork humming beneath coiled air booms and ready slick stacks",
+        "booru": "focused, energetic teamwork"
+      },
+      {
+        "id": "championship_triumph",
+        "prose": "soaring podium victory elation echoing across gleaming silver cups and grandstands",
+        "booru": "triumphant, celebratory mood"
+      },
+      {
+        "id": "engineering_precision",
+        "prose": "cool analytical engineering focus surrounded by mirror floors and carbon weave",
+        "booru": "sleek, technical mood"
+      },
+      {
+        "id": "rivalry_grid_edge",
+        "prose": "sharp competitive edge pulsing quietly across warm asphalt and painted grid boxes",
+        "booru": "intense, confident mood"
+      },
+      {
+        "id": "post_race_exhale",
+        "prose": "satisfied post-flag calm soaking into shaded service alleys and folding cases",
+        "booru": "relaxed, relieved atmosphere"
+      },
+      {
+        "id": "wet_weather_gamble",
+        "prose": "charged strategic suspense hanging over shifting skies and compound choices",
+        "booru": "dramatic, tense mood"
+      },
+      {
+        "id": "vip_paddock_glamour",
+        "prose": "polished grand prix hospitality sheen overlooking roaring pit straight action below",
+        "booru": "refined, modern atmosphere"
+      }
+    ],
+    "fx": [
+      {
+        "id": "asphalt_heat_haze",
+        "prose": "subtle shimmering heat haze curling softly off sun-warmed track tarmac and exhaust decks",
+        "booru": "heat haze, shimmering air"
+      },
+      {
+        "id": "rain_spray_mist",
+        "prose": "fine damp rain streaks angling across pit lanes leaving crisp wet sheen on tarmac",
+        "booru": "rain, wet asphalt"
+      },
+      {
+        "id": "tire_blanket_steam",
+        "prose": "faint curling wisps of warm thermal vapor drifting off newly uncovered racing slicks",
+        "booru": "light steam, vapor"
+      },
+      {
+        "id": "sunset_dust_glint",
+        "prose": "tiny sunlit rubber specks and airborne dust glowing gold through low straightaway beams",
+        "booru": "dust particles, sunlit haze"
+      },
+      {
+        "id": "floodlight_flare",
+        "prose": "crisp subtle lens flares catching tall overhead light towers and painted helmet visors",
+        "booru": "lens flare, bright light glint"
+      },
+      {
+        "id": "cold_morning_breath",
+        "prose": "delicate faint wisps of visible breath drifting across brisk early-session pit air",
+        "booru": "visible breath, cool air"
+      },
+      {
+        "id": "spray_confetti_air",
+        "prose": "sparse glittering foil specks and celebratory mist drifting near the podium backdrop",
+        "booru": "confetti, sparkles"
+      },
+      {
+        "id": "carbon_specular_glint",
+        "prose": "razor-clean pinpoints of bright reflection tracing glossy helmets and wing flaps",
+        "booru": "sharp reflections, glossy highlights"
+      }
+    ],
+    "color_palette": [
+      {
+        "id": "crimson_white_carbon",
+        "prose": "scarlet livery red, spotless garage white, and glossy woven carbon black",
+        "booru": "red, white, black"
+      },
+      {
+        "id": "cobalt_silver_asphalt",
+        "prose": "championship cobalt blue, brushed alloy silver, and rubbered charcoal tarmac",
+        "booru": "cobalt blue, silver, dark grey"
+      },
+      {
+        "id": "emerald_lime_slate",
+        "prose": "British racing green, razor-bright lime piping, and slate-grey pit concrete",
+        "booru": "emerald green, lime green, grey"
+      },
+      {
+        "id": "papaya_graphite_cyan",
+        "prose": "bold papaya orange, dark graphite aero plates, and luminous telemetry cyan",
+        "booru": "orange, charcoal, cyan"
+      },
+      {
+        "id": "ivory_gold_midnight",
+        "prose": "spotless ivory race fabric, metallic trophy gold, and deep night-sky navy",
+        "booru": "white, gold, navy blue"
+      },
+      {
+        "id": "burgundy_titanium_amber",
+        "prose": "rich team burgundy, brushed titanium tools, and golden sunset backlight",
+        "booru": "burgundy, silver, amber"
+      },
+      {
+        "id": "checkered_steel_neon",
+        "prose": "crisp checkered monochrome, cool steel grey, and neon lap-board yellow",
+        "booru": "black and white, grey, yellow"
+      }
+    ]
+  }
+}

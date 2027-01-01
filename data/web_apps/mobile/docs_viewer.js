@@ -14,6 +14,24 @@ function escHtml(val) {
     .replace(/'/g, "&#39;");
 }
 
+function unescapeAttrEntities(val) {
+  return String(val ?? "")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+function sanitizeHref(rawUrl) {
+  const trimmed = String(rawUrl || "").trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("#") || (trimmed.startsWith("/") && !trimmed.startsWith("//"))) return trimmed;
+  const lower = trimmed.toLowerCase();
+  if (lower.startsWith("https://") || lower.startsWith("http://") || lower.startsWith("mailto:")) {
+    return trimmed;
+  }
+  return null;
+}
+
 function fmtOverrideVal(val) {
   if (val === null || val === undefined) return "—";
   if (typeof val === "boolean") return val ? "ON (true)" : "OFF (false)";
@@ -60,7 +78,7 @@ export function renderMobileMarkdown(mdText, extensionFolder = "ComfyUI-SSG-Smar
   if (!mdText) return "<p>No documentation found.</p>";
 
   let text = String(mdText).replace(/\r\n/g, "\n");
-  text = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  text = escHtml(text);
 
   const codeBlocks = [];
   text = text.replace(/```([a-zA-Z0-9_-]*)[ \t]*\n([\s\S]*?)```/g, (_, _lang, code) => {
@@ -77,34 +95,54 @@ export function renderMobileMarkdown(mdText, extensionFolder = "ComfyUI-SSG-Smar
   });
 
   text = text.replace(/\$\\rightarrow\$/g, "→").replace(/\\rightarrow/g, "→");
+  const safeExtFolder = String(extensionFolder || "ComfyUI-SSG-Smart-Suite").replace(/[^a-zA-Z0-9._-]/g, "");
   const rewriteImgSrc = (src) => {
-    let s = String(src || "").trim();
-    if (!/^https?:|^data:/i.test(s)) s = `/extensions/${extensionFolder}/${s.replace(/^(\.\/|\/)?(web\/)?/, "")}`;
-    return s;
+    let s = unescapeAttrEntities(src).trim();
+    if (!s) return null;
+    const lower = s.toLowerCase();
+    if (lower.startsWith("https://") || lower.startsWith("http://") || /^data:image\/(?:png|jpeg|jpg|gif|webp);base64,/i.test(s)) {
+      return escHtml(s);
+    }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(s) || s.startsWith("//")) {
+      return null;
+    }
+    s = `/extensions/${safeExtFolder}/${s.replace(/^(\.\/|\/)?(web\/)?/, "")}`;
+    return escHtml(s);
   };
   const renderEscapedImg = (attrs) => {
-    const srcM = attrs.match(/\bsrc=(?:"([^"]*)"|'([^']*)')/i);
-    const altM = attrs.match(/\balt=(?:"([^"]*)"|'([^']*)')/i);
+    const srcM = attrs.match(/\bsrc=(?:&quot;(.*?)&quot;|&#39;(.*?)&#39;)/i);
+    const altM = attrs.match(/\balt=(?:&quot;(.*?)&quot;|&#39;(.*?)&#39;)/i);
     const s = rewriteImgSrc(srcM ? (srcM[1] ?? srcM[2] ?? "") : "");
-    const alt = altM ? (altM[1] ?? altM[2] ?? "") : "";
+    if (!s) return "";
+    const alt = escHtml(unescapeAttrEntities(altM ? (altM[1] ?? altM[2] ?? "") : ""));
     return `<img src="${s}" alt="${alt}" class="ssg-md-img" />`;
   };
   text = text.replace(
-    /^&lt;p\s+align="center"&gt;[ \t]*&lt;img\s+([^&]*?)\/?&gt;[ \t]*&lt;\/p&gt;[ \t]*$/gim,
-    (_, attrs) => `<p style="text-align:center;margin:8px 0 14px 0;">${renderEscapedImg(attrs)}</p>`
+    /^&lt;p\s+align=(?:&quot;|&#39;)center(?:&quot;|&#39;)&gt;[ \t]*&lt;img\s+((?:(?!&gt;)[^\n])*?)\/?&gt;[ \t]*&lt;\/p&gt;[ \t]*$/gim,
+    (_, attrs) => {
+      const imgHtml = renderEscapedImg(attrs);
+      return imgHtml ? `<p style="text-align:center;margin:8px 0 14px 0;">${imgHtml}</p>` : "";
+    }
   );
-  text = text.replace(/&lt;img\s+([^&]*?)\/?&gt;/gi, (_, attrs) => renderEscapedImg(attrs));
+  text = text.replace(/&lt;img\s+((?:(?!&gt;)[^\n])*?)\/?&gt;/gi, (_, attrs) => renderEscapedImg(attrs));
   text = text.replace(/\[!\[(.*?)\]\((.*?)\)\]\((.*?)\)/g, (_, alt, imgSrc, targetUrl) => {
     const s = rewriteImgSrc(imgSrc);
-    return `<a href="${targetUrl.trim()}" target="_blank" rel="noopener noreferrer"><img src="${s}" alt="${alt}" class="ssg-md-img" /></a>`;
+    const safeHref = sanitizeHref(unescapeAttrEntities(targetUrl));
+    const imgHtml = s ? `<img src="${s}" alt="${alt}" class="ssg-md-img" />` : alt;
+    if (!safeHref) return imgHtml;
+    return `<a href="${escHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${imgHtml}</a>`;
   });
   text = text.replace(/!\[(.*?)\]\((.*?)\)/g, (_, alt, src) => {
     const s = rewriteImgSrc(src);
+    if (!s) return alt;
     return `<img src="${s}" alt="${alt}" class="ssg-md-img" />`;
   });
-  text = text.replace(/\[(.*?)\]\((.*?)\)/g, (_, label, url) =>
-    `<a href="${url.trim()}" target="_blank" rel="noopener noreferrer" class="ssg-md-link">${label}</a>`
-  );
+  text = text.replace(/\[(.*?)\]\((.*?)\)/g, (_, label, url) => {
+    const safeHref = sanitizeHref(unescapeAttrEntities(url));
+    if (!safeHref) return label;
+    const attrs = /^https?:\/\//i.test(safeHref) ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `<a href="${escHtml(safeHref)}"${attrs} class="ssg-md-link">${label}</a>`;
+  });
   text = text.replace(/((?:^(?:&gt;|>)[ \t]?[^\n]*(?:\n|$))+)/gm, (bqMatch) => {
     const lines = bqMatch.trim().split("\n").map(l => l.replace(/^(?:&gt;|>)[ \t]?/, "").trim()).filter(Boolean);
     return `<blockquote class="ssg-md-quote">${lines.map(l => `<p>${l}</p>`).join("")}</blockquote>\n`;
@@ -128,7 +166,7 @@ export function renderMobileMarkdown(mdText, extensionFolder = "ComfyUI-SSG-Smar
   text = text.replace(/\*(?!\s)([^*\n]+?)(?<!\s)\*/g, "<em>$1</em>");
   text = text.replace(/^[ \t]*(?:[-*]|\d+\.)[ \t]+.*(?:\n[ \t]*(?:[-*]|\d+\.)[ \t]+.*)*/gm, renderListsMd);
   text = text.replace(
-    /^&lt;p align="center"&gt;&lt;span style="color:#DC2626"&gt;([^\n]*?)&lt;\/span&gt;&lt;\/p&gt;[ \t]*$/gm,
+    /^&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot;color:#DC2626&quot;&gt;([^\n]*?)&lt;\/span&gt;&lt;\/p&gt;[ \t]*$/gm,
     '<p style="text-align:center;color:#DC2626;font-family:monospace;opacity:0.85;margin:14px 0 4px 0;">$1</p>'
   );
   text = text.split(/\n{2,}/).map(block => {

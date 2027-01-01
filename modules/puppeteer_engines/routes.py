@@ -48,6 +48,8 @@ from .controlnet_catalog import (
 # ==============================================================================
 
 _PUPPETEER_ROUTES_REGISTERED = False
+MAX_PUPPETEER_UPLOAD_BYTES = 50 * 1024 * 1024  # 50 MB
+ALLOWED_PUPPETEER_UPLOAD_EXTS = frozenset({".png", ".jpg", ".jpeg", ".webp", ".bmp"})
 
 
 async def _handle_puppeteer_poses(request):
@@ -91,7 +93,8 @@ async def _handle_puppeteer_thumb(request):
             }
         )
     except Exception as e:
-        return web.Response(status=500, text=f"Thumbnail render error: {e}")
+        print(f"[SSG Puppeteer Error] Thumbnail render error: {e}")
+        return web.Response(status=500, text="Thumbnail render failed.")
 
 async def _handle_puppeteer_asset(request):
     name = request.query.get("name", "").strip()
@@ -115,8 +118,32 @@ async def _handle_puppeteer_upload_pose(request):
                 break
             if part.name in ("file", "image"):
                 if part.filename:
-                    filename = part.filename
-                file_bytes = await part.read(decode=False)
+                    filename = os.path.basename(str(part.filename))
+                    _, raw_ext = os.path.splitext(filename)
+                    clean_ext = raw_ext.lower()
+                    if clean_ext not in ALLOWED_PUPPETEER_UPLOAD_EXTS:
+                        return web.json_response(
+                            {
+                                "status": "error",
+                                "error": (
+                                    f"Unsupported image extension '{clean_ext or '(none)'}'. "
+                                    f"Allowed: {', '.join(sorted(ALLOWED_PUPPETEER_UPLOAD_EXTS))}"
+                                ),
+                            },
+                            status=400,
+                        )
+                chunks = bytearray()
+                while True:
+                    chunk = await part.read_chunk(1048576)
+                    if not chunk:
+                        break
+                    if len(chunks) + len(chunk) > MAX_PUPPETEER_UPLOAD_BYTES:
+                        return web.json_response(
+                            {"status": "error", "error": "Uploaded image exceeds maximum allowed size (50 MB)."},
+                            status=413,
+                        )
+                    chunks.extend(chunk)
+                file_bytes = bytes(chunks)
             elif part.name in ("convert_mode", "modality"):
                 convert_mode = (await part.text()).strip().lower()
             elif part.name == "tier":
@@ -136,7 +163,8 @@ async def _handle_puppeteer_upload_pose(request):
             "modality": res.get("modality", convert_mode),
         })
     except Exception as e:
-        return web.json_response({"status": "error", "error": str(e)}, status=500)
+        print(f"[SSG Puppeteer Error] Pose upload failed: {e}")
+        return web.json_response({"status": "error", "error": "Failed to process uploaded pose."}, status=500)
 
 async def _handle_puppeteer_batch_convert_user_folders(request):
     try:
@@ -150,7 +178,8 @@ async def _handle_puppeteer_batch_convert_user_folders(request):
         summary["user_poses_dir"] = user_poses_dir
         return web.json_response(summary)
     except Exception as e:
-        return web.json_response({"status": "error", "error": str(e)}, status=500)
+        print(f"[SSG Puppeteer Error] Batch pose conversion failed: {e}")
+        return web.json_response({"status": "error", "error": "Batch pose conversion failed."}, status=500)
 
 async def _handle_puppeteer_scan_controlnets(request):
     raw_family = request.query.get("family", "sdxl_base").strip().lower()
@@ -170,7 +199,8 @@ async def _handle_puppeteer_save_controlnet_memory(request):
         res = save_puppeteer_controlnet_memory(model_name, family_key, controlnet_name)
         return web.json_response({"status": "success", **res})
     except Exception as e:
-        return web.json_response({"status": "error", "error": str(e)}, status=500)
+        print(f"[SSG Puppeteer Error] Failed saving ControlNet memory: {e}")
+        return web.json_response({"status": "error", "error": "Failed to save ControlNet memory."}, status=500)
 
 async def _handle_puppeteer_download_controlnet(request):
     try:
@@ -253,8 +283,9 @@ async def _handle_puppeteer_download_controlnet(request):
             "error": None,
         })
     except Exception as e:
+        print(f"[SSG Puppeteer Error] ControlNet download failed for {filename}: {e}")
         return web.json_response(
-            {"ok": False, "filename": filename, "path": dest_path, "bytes": 0, "already_installed": False, "error": str(e)},
+            {"ok": False, "filename": filename, "path": dest_path, "bytes": 0, "already_installed": False, "error": "ControlNet download failed."},
             status=502,
         )
 
@@ -287,7 +318,8 @@ async def _handle_puppeteer_convert_staging_folder(request):
         status_code = 200 if res.get("status") == "success" else int(res.get("http_status", 400))
         return web.json_response(res, status=status_code)
     except Exception as e:
-        return web.json_response({"status": "error", "error": str(e)}, status=500)
+        print(f"[SSG Puppeteer Error] Staging conversion failed: {e}")
+        return web.json_response({"status": "error", "error": "Staging folder conversion failed."}, status=500)
 
 
 def register_puppeteer_routes() -> bool:

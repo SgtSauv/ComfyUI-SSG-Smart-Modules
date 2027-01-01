@@ -110,7 +110,6 @@ SSG Money Shot works as a complete, drop-in output vault at the end of any stand
 * **Output Locations:**
   * Disk Save Mode (`SAVE`): `ComfyUI/output/<subfolder>/<prefix_subdirs>/`
   * Preview-Only Mode (`PREV`): ComfyUI temporary directory (no permanent files or `.txt` sidecars written)
-* **Relative API Routes:** `/ssg/open_output_folder` (opens the active target folder in the OS file explorer).
 * **Key Limits & Defaults:**
   * Default Filename Prefix: `SSG_%model%_%date:yyyyMMdd%` (empty subfolder by default; auto-appends `_00001` sequence counter when `%counter%` is omitted).
   * Default Export Format: `PNG` (`Compression` `0`–`9`, default `4`); `WEBP` & `JPEG` `Quality` `10`–`100` (default `90`), with optional `Lossless` mode for `WEBP`.

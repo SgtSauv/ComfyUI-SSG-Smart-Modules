@@ -15,6 +15,35 @@ import comfy.utils
 from ssg_prompt_core import SSG_BACKEND_BUS
 from ssg_model_matrix import get_model_family_spec
 
+try:
+    from ..puppeteer_engines.controlnet_catalog import _detect_family_from_model_object
+except ImportError:
+    try:
+        from puppeteer_engines.controlnet_catalog import _detect_family_from_model_object
+    except ImportError:
+        _detect_family_from_model_object = None
+
+
+def _read_live_model_sampling_shift(model):
+    """Reads existing model_sampling.shift from a live ComfyUI ModelPatcher if present."""
+    if model is None:
+        return None
+    ms_obj = None
+    if hasattr(model, "get_model_object"):
+        try:
+            ms_obj = model.get_model_object("model_sampling")
+        except Exception:
+            ms_obj = None
+    if ms_obj is None:
+        ms_obj = getattr(getattr(model, "model", None), "model_sampling", None)
+    raw_shift = getattr(ms_obj, "shift", None)
+    if raw_shift is None:
+        return None
+    try:
+        return float(raw_shift)
+    except (TypeError, ValueError):
+        return None
+
 def resolve_lora_path(lora_file):
     if not lora_file or lora_file == "None":
         return None
@@ -107,7 +136,7 @@ def prepare_dit_conditioning(pos_cond, neg_cond, spec, emb_guidance: float = 0.0
 
     return pos_cond, neg_cond
 
-def resolve_dit_context(lane, parsed_salon_cfg=None):
+def resolve_dit_context(lane, parsed_salon_cfg=None, model=None):
     bus_lane_state = SSG_BACKEND_BUS.get(lane, {})
     bus_model_info = bus_lane_state.get("model", {}) if isinstance(bus_lane_state, dict) else {}
     bus_sampling_info = bus_lane_state.get("sampling", {}) if isinstance(bus_lane_state, dict) else {}
@@ -122,8 +151,13 @@ def resolve_dit_context(lane, parsed_salon_cfg=None):
         (bus_model_info.get("family_key") if isinstance(bus_model_info, dict) else None)
         or (bus_sampling_info.get("target_model") if isinstance(bus_sampling_info, dict) else None)
         or arch_override
-        or "sdxl_base"
     )
+    if not family_key and model is not None and callable(_detect_family_from_model_object):
+        sniffed_family = _detect_family_from_model_object(model)
+        if sniffed_family:
+            family_key = sniffed_family
+    if not family_key:
+        family_key = "sdxl_base"
     spec = get_model_family_spec(family_key)
 
     sampling_matches_family = (
@@ -133,7 +167,11 @@ def resolve_dit_context(lane, parsed_salon_cfg=None):
     if sampling_matches_family and bus_sampling_info.get("flowmatch_shift") is not None:
         flow_shift = float(bus_sampling_info.get("flowmatch_shift") or 0.0)
     else:
-        flow_shift = float(getattr(spec, "flowmatch_shift", 0.0) or 0.0)
+        live_shift = _read_live_model_sampling_shift(model)
+        if live_shift is not None:
+            flow_shift = live_shift
+        else:
+            flow_shift = float(getattr(spec, "flowmatch_shift", 0.0) or 0.0)
 
     if sampling_matches_family and bus_sampling_info.get("embedded_guidance") is not None:
         emb_guidance = float(bus_sampling_info.get("embedded_guidance") or 0.0)

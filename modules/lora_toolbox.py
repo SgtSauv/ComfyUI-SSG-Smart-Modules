@@ -169,59 +169,23 @@ SSG_BUS_SCHEMA = {
 }
 
 # ==========================================================================
-# 2. DYNAMIC COMFYUI-LORA-MANAGER CONFIG INGESTION ENGINE
+# 2. PACK 2 CIVITAI SETTINGS READER (user/ssg_suite/ + ENV ONLY)
 # ==========================================================================
 
-_CACHED_LM_SETTINGS = None
-_CACHED_LM_SETTINGS_PATH = None
-_CACHED_LM_SETTINGS_MTIME = None
+ALLOWED_PREVIEW_MEDIA_EXTS = frozenset({
+    ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".mp4", ".webm", ".mov",
+})
+
 
 def get_lora_manager_settings():
-    global _CACHED_LM_SETTINGS, _CACHED_LM_SETTINGS_PATH, _CACHED_LM_SETTINGS_MTIME
-
-    base_comfy = folder_paths.base_path
-    candidate_paths = [
-        os.path.join(base_comfy, "custom_nodes", "comfyui-lora-manager", "settings.json"),
-        os.path.join(base_comfy, "custom_nodes", "ComfyUI-Lora-Manager", "settings.json"),
-        os.path.join(base_comfy, "user", "default", "ComfyUI-Lora-Manager", "settings.json"),
-        os.path.join(base_comfy, "user", "default", "comfyui-lora-manager", "settings.json")
-    ]
-
-    found_path = None
-    for c_path in candidate_paths:
-        if os.path.exists(c_path):
-            found_path = c_path
-            break
-
-    if found_path is not None:
-        try:
-            cur_mtime = os.path.getmtime(found_path)
-        except OSError:
-            cur_mtime = None
-
-        if (
-            _CACHED_LM_SETTINGS is not None
-            and _CACHED_LM_SETTINGS_PATH == found_path
-            and _CACHED_LM_SETTINGS_MTIME == cur_mtime
-        ):
-            return _CACHED_LM_SETTINGS
-
-        try:
-            with open(found_path, "r", encoding="utf-8", errors="ignore") as f:
-                data = json.load(f)
-                if isinstance(data, dict):
-                    _CACHED_LM_SETTINGS = data
-                    _CACHED_LM_SETTINGS_PATH = found_path
-                    _CACHED_LM_SETTINGS_MTIME = cur_mtime
-                    print(f"{AW_BLUE}[SSG LoRA Ingestion]{AW_RESET} Bound to LoRA Manager settings at {found_path}")
-                    return _CACHED_LM_SETTINGS
-        except Exception as e:
-            print(f"{AW_BLUE}[SSG LoRA Ingestion Warning]{AW_RESET} Error parsing {found_path}: {e}")
-
-    _CACHED_LM_SETTINGS = {}
-    _CACHED_LM_SETTINGS_PATH = None
-    _CACHED_LM_SETTINGS_MTIME = None
-    return _CACHED_LM_SETTINGS
+    """
+    Compatibility reader delegating to Pack 2's own ComfyUI/user/ssg_suite/ settings.
+    Never probes sibling custom-node directories or settings.json files.
+    """
+    try:
+        return _shared_get_lora_manager_settings()
+    except Exception:
+        return {}
 
 # ==========================================================================
 # 3. CENTRIFUGAL CLASSIFIERS & PROVENANCE EXTRACTION ENGINE
@@ -1570,18 +1534,18 @@ try:
         except urllib.error.HTTPError as e:
             return web.json_response({"error": f"{domain} HTTP {e.code}: Model not found by hash"}, status=e.code)
         except Exception as e:
-            return web.json_response({"error": f"Query to {domain} failed: {str(e)}"}, status=500)
+            print(f"{AW_BLUE}[SSG LoRA Fetch Error]{AW_RESET} Query to {domain} failed: {e}")
+            return web.json_response({"error": f"Query to {domain} failed."}, status=500)
 
     async def handle_lora_preview_serve(request):
         raw_path = request.query.get("path")
-        if not raw_path:
+        if not raw_path or "\x00" in raw_path:
             return web.Response(status=404)
 
         unquoted = urllib.request.unquote(raw_path)
+        if "\x00" in unquoted:
+            return web.Response(status=400)
         real_path = os.path.realpath(unquoted)
-
-        if not os.path.exists(real_path) or not os.path.isfile(real_path):
-            return web.Response(status=404)
 
         allowed_roots = list(get_all_lora_search_roots())
         allowed_roots.extend(get_lm_examples_directories())
@@ -1589,6 +1553,12 @@ try:
 
         if not is_path_within_roots(real_path, allowed_roots):
             return web.Response(status=403)
+
+        if os.path.splitext(real_path)[1].lower() not in ALLOWED_PREVIEW_MEDIA_EXTS:
+            return web.Response(status=403)
+
+        if not os.path.isfile(real_path):
+            return web.Response(status=404)
 
         return web.FileResponse(real_path)
 
@@ -1636,7 +1606,8 @@ try:
                 "loras": results
             })
         except Exception as e:
-            return web.json_response({"status": "error", "message": str(e)}, status=500)
+            print(f"{AW_BLUE}[SSG LoRA Toolbox Error]{AW_RESET} Failed listing filtered LoRAs: {e}")
+            return web.json_response({"status": "error", "message": "Failed to list LoRAs."}, status=500)
 
     async def handle_lora_physical_tags_save(request):
         """
@@ -1690,7 +1661,8 @@ try:
                 json.dump(existing_data, f, indent=2)
             os.replace(tmp_path, meta_path)
         except Exception as e:
-            return web.json_response({"error": f"Failed writing metadata sidecar: {e}"}, status=500)
+            print(f"{AW_BLUE}[SSG LoRA Toolbox Error]{AW_RESET} Failed writing physical tags sidecar: {e}")
+            return web.json_response({"error": "Failed writing metadata sidecar."}, status=500)
 
         return web.json_response({
             "status": "success",
@@ -1708,7 +1680,8 @@ try:
                 "overrides": overrides,
             })
         except Exception as e:
-            return web.json_response({"status": "error", "message": str(e)}, status=500)
+            print(f"{AW_BLUE}[SSG LoRA Toolbox Error]{AW_RESET} Failed listing weight overrides: {e}")
+            return web.json_response({"status": "error", "message": "Failed to load weight overrides."}, status=500)
 
     async def handle_lora_weight_override_save(request):
         """Persist or clear a per-LoRA-hash weight override in user/ssg_suite/."""
@@ -1764,9 +1737,112 @@ try:
             "override": saved,
         })
 
+    async def handle_lora_notes_save(request):
+        """
+        Persists user notes (e.g. gender overrides like 'male' / '1boy') into
+        the LoRA's sibling <stem>.metadata.json sidecar, preserving all existing
+        Civitai metadata fields intact.
+        """
+        try:
+            body = await request.json()
+        except Exception:
+            return web.json_response({"error": "Invalid JSON body"}, status=400)
+
+        lora_name = str(body.get("lora_name") or body.get("name") or "").strip()
+        raw_file_path = str(body.get("file_path") or "").strip()
+        raw_notes = body.get("notes", "")
+        if raw_notes is None:
+            raw_notes = ""
+        if not isinstance(raw_notes, str):
+            raw_notes = str(raw_notes)
+        clean_notes = raw_notes.strip()[:2000]
+
+        if not lora_name and not raw_file_path:
+            return web.json_response({"error": "Missing lora_name or file_path"}, status=400)
+        if lora_name == "None":
+            return web.json_response({"error": "Invalid lora_name"}, status=400)
+
+        if lora_name:
+            candidate_path = find_actual_lora_path(lora_name)
+        else:
+            candidate_path = raw_file_path
+
+        if not candidate_path:
+            return web.json_response({"error": "LoRA not found on disk"}, status=404)
+
+        real_lora_path = os.path.realpath(candidate_path)
+        allowed_roots = [os.path.realpath(r) for r in get_all_lora_search_roots() if r]
+        if not allowed_roots:
+            return web.json_response({"error": "No configured LoRA roots"}, status=500)
+
+        def _is_within_allowed_roots(target_path):
+            norm_target = os.path.normcase(os.path.realpath(target_path))
+            for root in allowed_roots:
+                norm_root = os.path.normcase(root)
+                try:
+                    if os.path.commonpath([norm_target, norm_root]) == norm_root:
+                        return True
+                except ValueError:
+                    continue
+            return False
+
+        if not _is_within_allowed_roots(real_lora_path):
+            return web.json_response({"error": "Access denied: path outside configured LoRA roots"}, status=403)
+
+        if not os.path.exists(real_lora_path) or not os.path.isfile(real_lora_path):
+            return web.json_response({"error": "LoRA not found on disk"}, status=404)
+
+        base_stem, _ = os.path.splitext(real_lora_path)
+        meta_path = os.path.realpath(f"{base_stem}.metadata.json")
+        if not _is_within_allowed_roots(meta_path):
+            return web.json_response({"error": "Access denied: sidecar path outside configured LoRA roots"}, status=403)
+
+        existing_data = {}
+        if os.path.exists(meta_path):
+            try:
+                with open(meta_path, "r", encoding="utf-8", errors="ignore") as f:
+                    loaded = json.load(f)
+                    if isinstance(loaded, dict):
+                        existing_data = loaded
+            except Exception:
+                existing_data = {}
+
+        existing_data["notes"] = clean_notes
+        try:
+            tmp_path = f"{meta_path}.tmp"
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                json.dump(existing_data, f, indent=2)
+            os.replace(tmp_path, meta_path)
+        except Exception as e:
+            print(f"{AW_BLUE}[SSG LoRA Toolbox Error]{AW_RESET} Failed writing user notes sidecar: {e}")
+            return web.json_response({"error": "Failed writing metadata sidecar."}, status=500)
+
+        try:
+            reset_lora_metadata_cache()
+        except Exception:
+            pass
+
+        updated_provenance = None
+        lookup_id = lora_name or os.path.basename(real_lora_path)
+        try:
+            refreshed = resolve_local_metadata(lookup_id)
+            if isinstance(refreshed, dict):
+                updated_provenance = refreshed.get("provenance")
+        except Exception:
+            pass
+
+        resp = {
+            "status": "success",
+            "notes": clean_notes,
+        }
+        if updated_provenance is not None:
+            resp["provenance"] = updated_provenance
+        return web.json_response(resp)
+
     routes.add_get("/ssg/lora/metadata", handle_lora_metadata)
     routes.add_post("/ssg/lora/civitai", handle_lora_civitai_fetch)
     routes.add_post("/ssg/lora/physical_tags", handle_lora_physical_tags_save)
+    routes.add_post("/api/ssg/lora/notes", handle_lora_notes_save)
     routes.add_get("/ssg/lora/weight_overrides", handle_lora_weight_overrides_list)
     routes.add_post("/ssg/lora/weight_override", handle_lora_weight_override_save)
     routes.add_get("/ssg/lora/preview", handle_lora_preview_serve)

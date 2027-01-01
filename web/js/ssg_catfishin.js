@@ -719,7 +719,7 @@ function configureFaceDetailerChassis(node) {
                     : (isSingleCond ? 1.0 : Math.min(Number(spec.baseline_cfg ?? 3.5), 3.8));
                 const resolvedFaceDenoise = (spec.face_denoise !== undefined && spec.face_denoise !== null)
                     ? Number(spec.face_denoise)
-                    : 0.22;
+                    : 0.28;
                 const resolvedFaceFeather = (spec.face_feather !== undefined && spec.face_feather !== null)
                     ? Math.round(Number(spec.face_feather))
                     : 24;
@@ -756,7 +756,7 @@ function configureFaceDetailerChassis(node) {
                             if (mem.sampler_name) setW("sampler_name", mem.sampler_name);
                             if (mem.scheduler) setW("scheduler", mem.scheduler);
                             const st = getNormalizedState(node);
-                            const baseFaceD = Number(spec.face_denoise ?? 0.22);
+                            const baseFaceD = Number(spec.face_denoise ?? 0.28);
                             st.face_denoise_manual = (
                                 mem.denoise !== undefined &&
                                 Math.abs(Number(mem.denoise) - baseFaceD) > 0.025

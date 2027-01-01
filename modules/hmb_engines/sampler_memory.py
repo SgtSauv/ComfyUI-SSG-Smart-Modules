@@ -117,7 +117,7 @@ def _resolve_spec_for_sampler_memory(model_name: str, family_key: str = None):
 
 
 def _is_native_hires_dit(family_key: str, spec=None) -> bool:
-    """Returns True for native high-res Bucket 4 DiT families (incl. krea2_raw / krea2_turbo)."""
+    """Returns True for native high-res Bucket 4 & Bucket 7 DiT families (incl. krea2_raw / krea2_turbo)."""
     fk = str(family_key or "").strip().lower()
     if fk.startswith("krea2"):
         return True
@@ -127,7 +127,7 @@ def _is_native_hires_dit(family_key: str, spec=None) -> bool:
     if _is_unet_architecture(fk, resolved_spec):
         return False
     binfo = classify_model_regional_bucket(fk, resolved_spec)
-    if int(binfo.get("bucket", 0)) == 4:
+    if int(binfo.get("bucket", 0)) in (4, 7):
         return True
     if resolved_spec is not None and int(getattr(resolved_spec, "latent_channels", 4) or 4) >= 16:
         return True
@@ -356,7 +356,8 @@ def register_sampler_memory_routes() -> bool:
                 save_sampler_memory(model_name, fields, family_key=family_key, is_regional=is_reg)
                 return web.json_response({"success": True, "is_regional": is_reg})
             except Exception as e:
-                return web.json_response({"success": False, "error": str(e)}, status=500)
+                print(f"[SSG HMB Error] Failed saving sampler memory: {e}")
+                return web.json_response({"success": False, "error": "Failed to save sampler memory."}, status=500)
 
         async def _handle_hmb_sampler_reset(request):
             try:
@@ -369,7 +370,8 @@ def register_sampler_memory_routes() -> bool:
                 ok = reset_sampler_memory(model_name, is_regional=is_reg)
                 return web.json_response({"success": ok, "is_regional": is_reg})
             except Exception as e:
-                return web.json_response({"success": False, "error": str(e)}, status=500)
+                print(f"[SSG HMB Error] Failed resetting sampler memory: {e}")
+                return web.json_response({"success": False, "error": "Failed to reset sampler memory."}, status=500)
 
         _hmb_routes.add_get("/ssg/hmb/sampler_memory/load", _handle_hmb_sampler_load)
         _hmb_routes.add_post("/ssg/hmb/sampler_memory/save", _handle_hmb_sampler_save)

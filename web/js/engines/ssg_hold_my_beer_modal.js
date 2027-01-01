@@ -18,6 +18,15 @@ import {
 
 const SSG_COLOR_ICE_BLUE = "#38bdf8";
 
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 let _modalStylesInjected = false;
 
 export function ensureHmbModalStyles() {
@@ -408,43 +417,43 @@ export function renderHmbOverviewTab(ctx, container) {
     table.innerHTML = `
         <tr>
             <td class="ssg-matrix-spec-label">Architecture Key:</td>
-            <td class="ssg-matrix-spec-value" style="color:${AW_BLUE};">${spec.family_key || ctx.state.target_model}</td>
+            <td class="ssg-matrix-spec-value" style="color:${AW_BLUE};">${escapeHtml(spec.family_key || ctx.state.target_model)}</td>
         </tr>
         <tr>
             <td class="ssg-matrix-spec-label">Baseline Sampler:</td>
-            <td class="ssg-matrix-spec-value">${spec.baseline_sampler}</td>
+            <td class="ssg-matrix-spec-value">${escapeHtml(spec.baseline_sampler)}</td>
         </tr>
         <tr>
             <td class="ssg-matrix-spec-label">Baseline Scheduler:</td>
-            <td class="ssg-matrix-spec-value">${spec.baseline_scheduler}</td>
+            <td class="ssg-matrix-spec-value">${escapeHtml(spec.baseline_scheduler)}</td>
         </tr>
         <tr>
             <td class="ssg-matrix-spec-label">Baseline CFG:</td>
-            <td class="ssg-matrix-spec-value" style="color:${AW_EMERALD};">${baseCfg} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Range: ${minCfg} - ${maxCfg})</span></td>
+            <td class="ssg-matrix-spec-value" style="color:${AW_EMERALD};">${escapeHtml(baseCfg)} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Range: ${escapeHtml(minCfg)} - ${escapeHtml(maxCfg)})</span></td>
         </tr>
         <tr>
             <td class="ssg-matrix-spec-label">Baseline Steps:</td>
-            <td class="ssg-matrix-spec-value" style="color:${AW_EMERALD};">${baseSteps} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Range: ${minSteps} - ${maxSteps})</span></td>
+            <td class="ssg-matrix-spec-value" style="color:${AW_EMERALD};">${escapeHtml(baseSteps)} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Range: ${escapeHtml(minSteps)} - ${escapeHtml(maxSteps)})</span></td>
         </tr>
         <tr>
             <td class="ssg-matrix-spec-label">Img2Img Denoise (Unmasked):</td>
-            <td class="ssg-matrix-spec-value" style="color:${SSG_COLOR_ICE_BLUE};">${unmaskedDenoise} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Full-Frame Ingest Mode)</span></td>
+            <td class="ssg-matrix-spec-value" style="color:${SSG_COLOR_ICE_BLUE};">${escapeHtml(unmaskedDenoise)} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Full-Frame Ingest Mode)</span></td>
         </tr>
         <tr>
             <td class="ssg-matrix-spec-label">Inpaint Denoise (Masked):</td>
-            <td class="ssg-matrix-spec-value" style="color:${SSG_COLOR_ICE_BLUE};">${maskedDenoise} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Active Mask Gating Mode)</span></td>
+            <td class="ssg-matrix-spec-value" style="color:${SSG_COLOR_ICE_BLUE};">${escapeHtml(maskedDenoise)} <span style="color:${AW_TEXT_MUTED}; font-size:9px;">(Active Mask Gating Mode)</span></td>
         </tr>
         <tr>
                 <td class="ssg-matrix-spec-label">FlowMatch Shift:</td>
-                <td class="ssg-matrix-spec-value" style="color:${spec.flowmatch_shift ? AW_EMERALD : AW_TEXT_MUTED};">${spec.flowmatch_shift ? Number(spec.flowmatch_shift).toFixed(2) : "None (Standard Diffusion)"}</td>
+                <td class="ssg-matrix-spec-value" style="color:${spec.flowmatch_shift ? AW_EMERALD : AW_TEXT_MUTED};">${spec.flowmatch_shift ? escapeHtml(Number(spec.flowmatch_shift).toFixed(2)) : "None (Standard Diffusion)"}</td>
             </tr>
             <tr>
                 <td class="ssg-matrix-spec-label">Embedded Guidance:</td>
-                <td class="ssg-matrix-spec-value" style="color:${spec.embedded_guidance ? AW_EMERALD : AW_TEXT_MUTED};">${spec.embedded_guidance ? Number(spec.embedded_guidance).toFixed(1) : "None (External CFG)"}</td>
+                <td class="ssg-matrix-spec-value" style="color:${spec.embedded_guidance ? AW_EMERALD : AW_TEXT_MUTED};">${spec.embedded_guidance ? escapeHtml(Number(spec.embedded_guidance).toFixed(1)) : "None (External CFG)"}</td>
             </tr>
             <tr>
                 <td class="ssg-matrix-spec-label">Latent Channels / Scale:</td>
-                <td class="ssg-matrix-spec-value">${spec.latent_channels} ch (${spec.latent_scale})</td>
+                <td class="ssg-matrix-spec-value">${escapeHtml(spec.latent_channels)} ch (${escapeHtml(spec.latent_scale)})</td>
             </tr>
             <tr>
                 <td class="ssg-matrix-spec-label">Prompt Weighting:</td>
@@ -460,7 +469,11 @@ export function renderHmbOverviewTab(ctx, container) {
         notes.style.color = AW_TEXT_MUTED;
         notes.style.marginTop = "8px";
         notes.style.lineHeight = "1.4";
-        notes.innerHTML = `<b style="color:#FFFFFF;">Guidance:</b> ${spec.guidance_notes}`;
+        const notesLbl = document.createElement("b");
+        notesLbl.style.color = "#FFFFFF";
+        notesLbl.textContent = "Guidance: ";
+        notes.appendChild(notesLbl);
+        notes.appendChild(document.createTextNode(String(spec.guidance_notes)));
         specCard.appendChild(notes);
     }
     grid.appendChild(specCard);

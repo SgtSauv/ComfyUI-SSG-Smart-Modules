@@ -1,4 +1,4 @@
-# SSG Smart Modules V4.1.4 for ComfyUI
+# SSG Smart Modules V4.2.0 for ComfyUI
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/SgtSauv/ComfyUI-SSG-Smart-Modules)
 [![Civitai](https://img.shields.io/badge/Civitai-Model_Page-0080FF?logo=civitai)](https://civitai.com/models/3093652/comfyui-ssg-smart-modules)
@@ -38,12 +38,14 @@
 
 ---
 
-## What's New in V4.1.4
+## What's New in V4.2.0
 
-* **Self-Contained Cleanup:** Removed legacy external integration hooks and environment-variable overrides so the pack stays strictly standalone.
-* **Cleaner Local Logging:** Standardized internal logging to ComfyUI's `user/ssg_suite/logs` directory.
-* **Mobile & Assistant Polish:** Streamlined mobile queue endpoints and Smart Assistant unload handling for standalone setups.
-* **Docs & Layout Cleanup:** Reorganized release notes into a single brief summary up top with full changelogs moved to **Version History** at the bottom.
+* **V2 Theme Deck Cutover & Spatial Anchoring:** Replaced legacy V1 theme decks with **104 V2 theme cards**, added spatial-plane anchoring across cards and the stage solver, and added a non-fatal V2 theme validation guardrail.
+* **Bucket 7 Niche DiT Regional Routing:** Added global-first soft regional routing (`dit_niche_soft`) for niche/oddball DiTs (`Anima`, `ERNIE Image`, `MOSS Image`, `PixArt-Sigma`, `NetaYume`) while keeping distilled/turbo variants in Bucket 5.
+* **Pipeline, Prompt & Detailer Tuning:** Added `hybrid_prose_tags` compact booru routing, safe `CLIPType.SDXL` lookup, calibrated **Catfishin'** face/eye denoise defaults (`0.28`) with live model shift detection, and medium-aware **Spit Shine** upscaler auto-selection.
+* **LoRA User Notes & Batch Sweep Caps:** Added a **LoRA Inspector** user-notes editor with gender-override sniffer priority, plus a per-family cap of **8** preferred Character LoRAs for automated batch sweeps with strict no-resume-on-stop isolation.
+* **Registry & Security Hardening:** Standardized `/api/ssg/...` routes, removed external network CLI subprocess calls, jailed **Mugshot** image/folder paths, enforced **Copycat** upload limits (allowlist + 50 MB cap), hardened Markdown/DOM escaping, and routed Civitai lookups through redirect-safe Bearer-stripping openers.
+* **Civitai API Key Migration:** Pack 2 no longer reads `civitai_api_key` from `ComfyUI-Lora-Manager` settings. For authenticated Civitai lookups, set the `CIVITAI_API_KEY` environment variable or add `{"civitai_api_key": "YOUR_KEY"}` to `ComfyUI/user/ssg_suite/civitai_settings.json` (anonymous public lookups continue working without a key).
 
 ---
 
@@ -130,6 +132,30 @@ Designed and engineered by **SgtSauv**.
 ---
 
 ## Version History
+
+### v4.2.0
+* **V2 Theme Deck Cutover, Spatial Anchoring & Dead V1 Cleanup:**
+  * Replaced all legacy V1 theme JSONs with **104 V2 theme cards** (`data/themes/*_v2.json`), updated `.gitignore` so V2 theme packs and `modules/lip_service_engines/theme_roller_v2.py` are tracked cleanly while local dev tooling is excluded, wired `ssg_prompt_core.get_theme_packs()` to load schema v2 themes exclusively, and removed dead V1 theme roller helpers/branches from `modules/lip_service_engines/theme_roller.py` (with coupled import cleanup in `modules/lip_service_engines/__init__.py` and `modules/lip_service.py`) while keeping Freestyle canvas rolling intact.
+  * Added **spatial-plane anchoring** across V2 theme cards (prop/plane/proportion phrasing) with V2 role-plane stagger checks in `modules/lip_service_engines/geometry_helpers.py`, plus a non-fatal V2 theme validation guardrail.
+* **Bucket 7 (`dit_niche_soft`) Regional Routing (`data/core/ssg_model_matrix.py`, `data/core/ssg_regional_engine.py`, `modules/hold_my_beer.py`):**
+  * Expanded deterministic regional routing to **Buckets 1–7**, introducing **Bucket 7 (`dit_niche_soft`)** global-first soft regional conditioning for niche/oddball DiT families (`anima`, `ernie`/`ernie_image`, `moss`/`moss_image`, `pixart`/`pixart_sigma`, and `netayume`), excluding `animatediff`/`animagine` false positives. Distilled/turbo variants remain in **Bucket 5** (solo/duo).
+  * Applied higher global environment bleed floors, softer regional weights, earlier cutoffs, wide cosine feathering without hard vertical midpoint splitting, and gentler V8 inpaint denoise/dilation/feather bounds for Bucket 7 runs.
+* **Pipeline, Prompt & Detailer Tuning:**
+  * **`hybrid_prose_tags` Compact Booru Routing:** Added `uses_compact_booru_fields()` (`data/core/ssg_prompt_core.py`, `modules/lip_service_engines/filter_engines.py`) so `hybrid_prose_tags` pulls compact `booru` / `scene_booru` fields from V2 theme decks.
+  * **Safe `CLIPType.SDXL` Lookup (`modules/model_omnibus.py`):** Used `getattr(..., "SDXL", STABLE_DIFFUSION)` for compatibility across ComfyUI versions.
+  * **Prompt Compilation & Stage Solver:** Refined non-spatial side-noun detection, clean outfit-tail stripping in concise posture summaries, V2 staggered plane resolution with safe fallback, and clause-boundary trimming (`dialect_formatters.py`, `geometry_helpers.py`).
+  * **Catfishin' Denoise & Live Model Guardrails:** Calibrated base `face_denoise` defaults to `0.28` across matrix families and detailer defaults, added live `model_sampling.shift` inspection and model-object family sniffing fallback when bus metadata is absent, and added a Symbiosis expression fallback guardrail when regional manifests are empty.
+  * **Medium-Aware Upscaler Auto-Select (`modules/spit_shine.py`):** Added `classify_upscaler_medium()` and `resolve_best_upscaler()` to select installed upscalers strictly by base generation medium (`anime`, `photoreal`, or `default` for 3D/CGI/painterly) with `2x-AnimeSharpV4` / `4x-AnimeSharp` / `RealESRGAN_x2` priority tiers.
+  * **LoRA User-Notes Editor & Sniffer Priority:** Added an inline **User Notes** modal in **LoRA Inspector** backed by `/api/ssg/lora/notes` (persisted to sidecar metadata, up to 2,000 characters), allowing explicit gender terms (`male`, `1boy`, `female`, `1girl`, etc.) to override missing or misdetected gender tags during sniffing.
+  * **Per-Family Preferred LoRA Cap:** Changed the automated batch sweep preferred Character LoRA cap to **8 per model family** (with per-family counts, clear UI feedback, and popularity fallback when empty).
+* **Batch Sweep Strict Isolation & No-Resume-on-Stop:** Isolated automated batch sweep runs from standard workflows and ensured stop, interrupt, restart, or error events cancel cleanly without auto-resuming, logging `ABORTED` / `CANCELLED` state transitions.
+* **API Route Prefix Cleanup & Subprocess Removal:** Standardized internal HTTP endpoints under `/api/ssg/...` and removed legacy unprefixed route decorators to eliminate ComfyUI deprecation warnings. Removed external network-CLI subprocess discovery and `import subprocess` from `modules/smart_assistant.py`, deriving external HTTPS base URLs strictly from validated `X-Forwarded-Proto` / `Host` request headers.
+* **Filesystem Path Confinement (`modules/mug_shot.py`):** Added `os.path.realpath` + `os.path.commonpath` path jailing across folder batch walks (confined to ComfyUI `input/` and `user/ssg_suite/`), single-image loading, `/ssg/mugshot/auto_segment`, and `/ssg/mugshot/sam2_point` (confined to `input/`, `temp/`, and `output/`, returning HTTP 403 when outside allowed roots).
+* **Upload Validation (`data/core/ssg_copycat_routes.py`):** Enforced an image extension allowlist (`.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`; HTTP 400 on disallowed types), a chunked 50 MB upload cap (HTTP 413), and strict `realpath` + `commonpath` confinement inside the Copycat raw references directory.
+* **Civitai Redirect & SQLite Hygiene (`modules/assistant_design_tools.py`, `data/core/ssg_civitai_sidecar.py`):** Routed Civitai ID lookups through shared `get_civitai_api_key()`, `is_allowed_civitai_url()`, and `build_civitai_opener()` helpers so Bearer headers are stripped on cross-origin redirects, and double-quoted/escaped validated SQLite table identifiers in LoRA metadata queries.
+* **Civitai API Key Configuration Migration:** Pack 2 no longer reads `civitai_api_key` from `ComfyUI-Lora-Manager` settings. Users who need authenticated Civitai lookups should set the `CIVITAI_API_KEY` environment variable or place `{"civitai_api_key": "YOUR_KEY"}` in `ComfyUI/user/ssg_suite/civitai_settings.json`. Anonymous public Civitai lookups continue working normally when no key is set.
+* **Frontend XSS, URL & Placeholder Hardening:** Upgraded `data/web_apps/mobile/docs_viewer.js` with full 5-character HTML escaping and strict `href`/`src` scheme sanitization (blocking `javascript:`, `data:text/html`, and protocol-relative URLs). Escaped dynamic fields and sanitized links/DOM nodes in `web/js/ssg_copycat.js`, `web/js/engines/ssg_hold_my_beer_modal.js`, `web/js/ssg_spit_shine.js`, and `web/js/engines/ssg_catfishin_studio.js`. Replaced sample absolute-path and LAN IP placeholders in `data/web_apps/studio/studio.js` and `web/js/engines/ssg_smart_assistant_modal.js` with neutral relative/`localhost` examples.
+* **Client-Safe HTTP 500 Responses & Module Splits:** Replaced raw exception text in HTTP 500 JSON responses with server-side error logging and generic client-safe messages across core and module route handlers. Canonicalized `ssg_prompt_core` import binding in `__init__.py` and split prompt generation helpers into standalone modules (`pass0_composer.py`, `ssg_generator_helpers.js`).
 
 ### v4.1.4
 * Removed legacy external notification and lockfile hooks so all background modules remain strictly self-contained within ComfyUI.

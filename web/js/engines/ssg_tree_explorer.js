@@ -639,6 +639,7 @@ export function renderTreePreviewPane(previewPane, fullPath, fileName, meta, var
         const isPref = Boolean(prefToggle.checked);
         const count = Number(prefToggle.count || 0);
         const maxItems = Number(prefToggle.maxItems || 8);
+        const famLabel = String(prefToggle.familyLabel || "").trim();
         const isAtCap = !isPref && count >= maxItems;
         const card = document.createElement("div");
         card.className = `ssg-tree-pref-card${isPref ? " is-preferred" : ""}${prefToggle.feedback ? " is-limit-hit" : ""}`;
@@ -660,6 +661,7 @@ export function renderTreePreviewPane(previewPane, fullPath, fileName, meta, var
         const pill = document.createElement("span");
         pill.className = "ssg-tree-pref-count-pill";
         pill.textContent = `${count}/${maxItems}`;
+        if (famLabel) pill.title = `${count} of ${maxItems} preferred for ${famLabel}`;
 
         row.append(left, pill);
         cb.addEventListener("change", (e) => {
@@ -668,7 +670,10 @@ export function renderTreePreviewPane(previewPane, fullPath, fileName, meta, var
         });
         card.appendChild(row);
 
-        const fbText = prefToggle.feedback || (isAtCap ? `Max ${maxItems} reached — uncheck one to add another.` : "");
+        const limitMsg = famLabel
+            ? `Max ${maxItems} preferred Character LoRAs reached for ${famLabel}.`
+            : `Max ${maxItems} preferred Character LoRAs reached — uncheck one to add another.`;
+        const fbText = prefToggle.feedback || (isAtCap ? limitMsg : "");
         if (fbText) {
             const fb = document.createElement("div");
             fb.className = "ssg-tree-pref-feedback";
@@ -765,7 +770,7 @@ function _renderPreferencePicksBar(prefPicksBar, prefCtrl, hooks) {
     if (items.length === 0) {
         const emptyHint = document.createElement("span");
         emptyHint.style.cssText = "font-size:10px;color:#94a3b8;font-family:monospace;";
-        emptyHint.textContent = `Preferred: 0/${maxItems} — browse a model family & toggle Preferred for Matrix Sweep`;
+        emptyHint.textContent = `Preferred: 0 total (up to ${maxItems} per model family) — browse a model family & toggle Preferred for Matrix Sweep`;
         prefPicksBar.appendChild(emptyHint);
         return;
     }
@@ -957,15 +962,18 @@ export function openNativeTreeExplorer(
         if (!isPrefMode || !prefCtrl) return null;
         if (!treePath) {
             return {
-                emptyHint: "Select a Character LoRA on the left to inspect its preview photo and toggle Preferred for Matrix Sweep (up to 8).",
+                emptyHint: `Select a Character LoRA on the left to inspect its preview photo and toggle Preferred for Matrix Sweep (up to ${Number(prefCtrl.maxItems || 8)} per model family).`,
             };
         }
         const items = typeof prefCtrl.getItems === "function" ? prefCtrl.getItems() : [];
         const checked = typeof prefCtrl.isPreferred === "function" ? Boolean(prefCtrl.isPreferred(treePath)) : false;
+        const famInfo = typeof prefCtrl.getFamilyInfo === "function" ? prefCtrl.getFamilyInfo(treePath) : null;
+        const famCount = typeof prefCtrl.getFamilyCount === "function" ? Number(prefCtrl.getFamilyCount(treePath) || 0) : items.length;
         return {
             preferenceToggle: {
                 checked,
-                count: items.length,
+                count: famCount,
+                familyLabel: famInfo?.label || "",
                 maxItems: Number(prefCtrl.maxItems || 8),
                 busy: prefBusy,
                 feedback: prefFeedbackText,
@@ -1042,7 +1050,15 @@ export function openNativeTreeExplorer(
             const items = typeof prefCtrl.getItems === "function" ? prefCtrl.getItems() : [];
             const maxItems = Number(prefCtrl.maxItems || 8);
             if (footerSelectionEl) {
-                footerSelectionEl.textContent = `Preferred Character LoRAs: ${items.length} / ${maxItems}`;
+                const activeFam = (activePreviewPath && typeof prefCtrl.getFamilyInfo === "function")
+                    ? prefCtrl.getFamilyInfo(activePreviewPath)
+                    : null;
+                const activeFamCount = (activePreviewPath && typeof prefCtrl.getFamilyCount === "function")
+                    ? Number(prefCtrl.getFamilyCount(activePreviewPath) || 0)
+                    : null;
+                footerSelectionEl.textContent = (activeFam && activeFamCount !== null)
+                    ? `${activeFam.label}: ${activeFamCount}/${maxItems} · Total: ${items.length}`
+                    : `Preferred Character LoRAs: ${items.length} total (${maxItems}/family)`;
                 footerSelectionEl.title = items.map(i => i.path).join("\n");
                 footerSelectionEl.classList.toggle("has-value", items.length > 0);
             }
@@ -1845,7 +1861,7 @@ export function mountFolderTreeSelector(container, config = {}) {
 
 export async function openMatrixSweepLoraPreferenceExplorer({ onPreferencesChanged = null } = {}) {
     ensureTreeExplorerStyles();
-    const res = await fetch("/ssg/brb/matrix_sweep_character_loras", { cache: "no-store" });
+    const res = await fetch("/api/ssg/brb/matrix_sweep_character_loras", { cache: "no-store" });
     if (!res.ok) throw new Error(`Failed loading Character LoRAs (HTTP ${res.status})`);
     const data = await res.json();
     const maxItems = Number(data?.max_items || 8);
@@ -1874,7 +1890,7 @@ export async function openMatrixSweepLoraPreferenceExplorer({ onPreferencesChang
     };
 
     const postPref = async (payload) => {
-        const postRes = await fetch("/ssg/brb/matrix_sweep_preferences", {
+        const postRes = await fetch("/api/ssg/brb/matrix_sweep_preferences", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
@@ -1883,9 +1899,21 @@ export async function openMatrixSweepLoraPreferenceExplorer({ onPreferencesChang
         return { ok: postRes.ok && body?.status === "success", body };
     };
 
+    const normFam = (f) => String(f || "").trim().toLowerCase() || "unknown";
     const prefController = {
         maxItems,
         getItems: () => preferredItems.slice(),
+        getFamilyInfo: (tp) => {
+            const rec = byTreePath.get(tp);
+            if (!rec) return null;
+            const key = normFam(rec.family);
+            return { key, label: rec.family_label || rec.family || "Unknown" };
+        },
+        getFamilyCount: (tp) => {
+            const rec = byTreePath.get(tp);
+            const target = normFam(rec?.family);
+            return preferredItems.filter((p) => normFam(p?.family) === target).length;
+        },
         getActualPath: (tp) => byTreePath.get(tp)?.path || tp,
         getTreePathForActual: (ap) => treePathByActualLow.get(String(ap || "").replace(/\\/g, "/").trim().toLowerCase()) || null,
         isPreferred: (tp) => {
@@ -1895,13 +1923,15 @@ export async function openMatrixSweepLoraPreferenceExplorer({ onPreferencesChang
         toggleByTreePath: async (tp) => {
             const rec = byTreePath.get(tp);
             if (!rec) return { ok: false, feedback: "Unknown Character LoRA." };
+            const famLabel = rec.family_label || rec.family || "Unknown";
             const { ok, body } = await postPref({ action: "toggle", path: rec.path, family: rec.family || "" });
-            if (!ok) return { ok: false, feedback: body?.error || `Max ${maxItems} preferred Character LoRAs reached.` };
+            if (!ok) return { ok: false, feedback: body?.error || `Max ${maxItems} preferred Character LoRAs reached for ${famLabel}.` };
             notifyChange(body.items || []);
             return { ok: true, selected: Boolean(body.selected) };
         },
         removeByActualPath: async (actualPath) => {
-            const { ok, body } = await postPref({ action: "toggle", path: actualPath, family: "" });
+            const existing = preferredItems.find((p) => String(p.path || "").toLowerCase() === String(actualPath || "").toLowerCase());
+            const { ok, body } = await postPref({ action: "toggle", path: actualPath, family: existing?.family || "" });
             if (ok) notifyChange(body.items || []);
         },
         clearAll: async () => {
@@ -1942,7 +1972,7 @@ export async function openMatrixSweepLoraPreferenceExplorer({ onPreferencesChang
 
     openNativeTreeExplorer(
         "Matrix Sweep · Character Preference",
-        `CHARACTERS ONLY · MAX ${maxItems}`,
+        `CHARACTERS ONLY · MAX ${maxItems}/FAMILY`,
         treePaths,
         () => {},
         null,

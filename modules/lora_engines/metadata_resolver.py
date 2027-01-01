@@ -897,6 +897,7 @@ def resolve_local_metadata(lora_name, compute_hash: bool = True):
         "base_model": locked_base_model,
         "arch_label": inferred_family or "",
         "description": "",
+        "notes": "",
         "hero_preview_url": None,
         "carousel_previews": [],
         "civitai_id": None,
@@ -979,6 +980,10 @@ def resolve_local_metadata(lora_name, compute_hash: bool = True):
             if lm_tips in ("{}", "[]", "null", "None"):
                 lm_tips = ""
             metadata_result["description"] = lm_notes or lm_tips
+        if not metadata_result.get("notes"):
+            lm_user_notes = lm_data.get("notes")
+            if isinstance(lm_user_notes, str) and lm_user_notes.strip():
+                metadata_result["notes"] = lm_user_notes.strip()[:2000]
 
         lm_prev_url = str(lm_data.get("preview_url") or "").strip()
         if lm_prev_url.lower().startswith(("http://", "https://")) and lm_prev_url not in seen_preview_urls:
@@ -1089,6 +1094,9 @@ def resolve_local_metadata(lora_name, compute_hash: bool = True):
                                 sidecar_description_blobs.append(d_cand)
 
                         desc = sidecar_description_blobs[0] if sidecar_description_blobs else ""
+                        sc_notes = info_data.get("notes")
+                        if isinstance(sc_notes, str):
+                            metadata_result["notes"] = sc_notes.strip()[:2000]
 
                         if c_version:
                             metadata_result["civitai_version_id"] = c_version
@@ -1379,6 +1387,53 @@ def resolve_local_metadata(lora_name, compute_hash: bool = True):
             if not any(it["tag"].strip().lower() in ("1girl", "1boy") for it in filtered_structured):
                 insert_idx = 1 if (filtered_structured and filtered_structured[0].get("is_primary_anchor")) else 0
                 filtered_structured.insert(insert_idx, {"tag": subj_tag, "count": None, "is_author": False, "is_primary_anchor": False})
+
+    # User notes priority override: explicit gender terms in sidecar "notes"
+    # (e.g. "male", "1boy", "female", "1girl") take priority over missing or
+    # ambiguous Civitai model.tags.
+    _user_notes_txt = str(metadata_result.get("notes") or "").strip()
+    if _user_notes_txt:
+        _notes_strong_m = bool(re.search(r"\b(?:1boy|2boys|3boys|4boys)\b", _user_notes_txt, re.IGNORECASE))
+        _notes_strong_f = bool(re.search(r"\b(?:1girl|2girls|3girls|4girls)\b", _user_notes_txt, re.IGNORECASE))
+        _notes_gender = None
+        if _notes_strong_m and not _notes_strong_f:
+            _notes_gender = "male"
+        elif _notes_strong_f and not _notes_strong_m:
+            _notes_gender = "female"
+        else:
+            _notes_has_m = bool(re.search(r"\b(?:1boy|2boys|3boys|4boys|boy|man|male|guy|gentleman|husbando)\b", _user_notes_txt, re.IGNORECASE))
+            _notes_has_f = bool(re.search(r"\b(?:1girl|2girls|3girls|4girls|girl|woman|female|lady|waifu)\b", _user_notes_txt, re.IGNORECASE))
+            if _notes_has_m and not _notes_has_f:
+                _notes_gender = "male"
+            elif _notes_has_f and not _notes_has_m:
+                _notes_gender = "female"
+        if _notes_gender in ("male", "female"):
+            provenance["gender"] = _notes_gender
+            provenance["gender_source"] = "user_notes"
+            if not provenance.get("is_multi"):
+                provenance["cast"] = "solo, 1boy" if _notes_gender == "male" else "solo, 1girl"
+            _want_subj = "1boy" if _notes_gender == "male" else "1girl"
+            _opp_subj = "1girl" if _notes_gender == "male" else "1boy"
+            filtered_structured = [
+                it for it in filtered_structured
+                if not (
+                    isinstance(it, dict)
+                    and str(it.get("tag") or "").strip().lower() == _opp_subj
+                    and not it.get("is_author")
+                )
+            ]
+            if not any(
+                isinstance(it, dict) and str(it.get("tag") or "").strip().lower() == _want_subj
+                for it in filtered_structured
+            ):
+                _ins_idx = 1 if (filtered_structured and filtered_structured[0].get("is_primary_anchor")) else 0
+                filtered_structured.insert(_ins_idx, {
+                    "tag": _want_subj,
+                    "count": None,
+                    "is_author": False,
+                    "is_primary_anchor": False,
+                    "source": "user_notes_override",
+                })
 
     if detected_classification == "Subject/Character" and not matches_utility_pattern and not (isinstance(primary_anchor, str) and primary_anchor.strip()):
         fallback_anchor = _lt().derive_fallback_anchor_from_stem(filename_stem)

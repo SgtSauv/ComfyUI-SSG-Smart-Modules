@@ -664,7 +664,7 @@ export function renderAssistantSettingsTab(ctx, container) {
         getState, postBackendConfig, cfg,
         cardKey: "remote_ollama", title: "REMOTE OLLAMA", hostKey: "cloud", isRemote: true,
         urlField: "remote_ollama_url", runField: "remote_ollama_model", designField: "remote_design_model",
-        defaultUrl: "", urlPlaceholder: "http://192.168.1.50:11434",
+        defaultUrl: "", urlPlaceholder: "http://localhost:11434",
         runLabel: "Run Model", designLabel: "Design Model", allowOffRun: true
     });
     settingsGrid.appendChild(remoteCardCtrl.card);

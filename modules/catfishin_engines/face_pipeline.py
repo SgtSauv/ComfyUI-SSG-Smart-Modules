@@ -112,9 +112,9 @@ def resolve_effective_face_denoise(
     if bool(cfg.get("face_denoise_manual", False)) or bool(cfg.get("face_denoise_locked", False)):
         return eff, False, "manual_lock"
     if cfg.get("face_denoise_manual") is None:
-        spec_base = float(getattr(spec, "face_denoise", 0.22) or 0.22) if spec is not None else 0.22
+        spec_base = float(getattr(spec, "face_denoise", 0.28) or 0.28) if spec is not None else 0.28
         near_matrix_base = abs(eff - spec_base) <= 0.025
-        near_factory_base = abs(eff - 0.22) <= 0.005
+        near_factory_base = abs(eff - 0.28) <= 0.005
         if not (near_matrix_base or near_factory_base):
             return eff, False, "implicit_manual_override"
 
@@ -194,7 +194,7 @@ def run_dit_head_refiner_if_needed(
             base_denoise = (
                 float(eff_denoise)
                 if eff_denoise is not None
-                else float(getattr(_spec, "face_denoise", 0.22) or 0.22)
+                else float(getattr(_spec, "face_denoise", 0.28) or 0.28)
             )
             bbox_candidates = [fb for fb in (detected_faces or []) if fb is not None] or [None]
             dit_eff_denoise = base_denoise
@@ -342,17 +342,25 @@ def run_face_crop_loop(
         norm_cy = cy / max(1, h)
         norm_bbox = (bx1 / max(1, w), by1 / max(1, h), bx2 / max(1, w), by2 / max(1, h))
 
+        dialect_low = str(active_dialect or "").strip().lower()
+        is_tag_dialect = (
+            dialect_low in ("tag_booru", "score_graph", "danbooru", "pony", "danbooru_tags", "score_syntax", "booru")
+            or "booru" in dialect_low
+            or "score" in dialect_low
+            or "pony" in dialect_low
+        )
+
         # ── 3. SPATIAL CENTROID & IOBA RESOLUTION (1-TO-1 UNIQUE BOX ASSIGNMENT) ──
         matched_box = face_to_box.get(face_idx)
         matched_macro = ""
         matched_loras = []
-        catfish_manifest = effective_telemetry.get("catfish_manifest", {})
-        symbiosis_on = bool(effective_telemetry.get("symbiosis_active", False))
+        catfish_manifest = effective_telemetry.get("catfish_manifest", {}) if isinstance(effective_telemetry, dict) else {}
+        symbiosis_on = bool(effective_telemetry.get("symbiosis_active", False)) if isinstance(effective_telemetry, dict) else False
         use_manual_micro = (_raw_micro_mode == "manual") if _raw_micro_mode in ("auto", "manual") else (not symbiosis_on)
 
         if matched_box:
             box_id = int(matched_box.get("id", 0))
-            manifest_entry = catfish_manifest.get(f"box_{box_id}", {})
+            manifest_entry = catfish_manifest.get(f"box_{box_id}", {}) if isinstance(catfish_manifest, dict) else {}
             if symbiosis_on and not use_manual_micro:
                 matched_macro = (
                     matched_box.get("macro_expression")
@@ -361,20 +369,52 @@ def run_face_crop_loop(
                 )
             matched_loras = matched_box.get("lora_stack", [])
         elif symbiosis_on and not use_manual_micro:
-            box0_entry = catfish_manifest.get("box_0", {})
+            box0_entry = catfish_manifest.get("box_0", {}) if isinstance(catfish_manifest, dict) else {}
             matched_macro = (
                 box0_entry.get("prompt")
-                or effective_telemetry.get("catfish_face_prompts", "")
+                or (effective_telemetry.get("catfish_face_prompts", "") if isinstance(effective_telemetry, dict) else "")
             )
 
+        # Hard Guardrail: when Symbiosis is active in auto mode and matched_macro is still empty,
+        # extract the matched regional box's prompt/expression slice (or upstream positive) so
+        # face_pos_str never collapses to "(None / Neutral Pass)" when expression text exists.
+        if symbiosis_on and not use_manual_micro and not str(matched_macro or "").strip():
+            _guardrail_src = ""
+            if matched_box:
+                _guardrail_src = node._resolve_box_prompt(matched_box, effective_telemetry)
+                if not _guardrail_src and isinstance(effective_telemetry, dict):
+                    _reg_zones = effective_telemetry.get("regional_zones")
+                    _mb_id = int(matched_box.get("id", 0) or 0)
+                    if isinstance(_reg_zones, dict):
+                        _zval = _reg_zones.get(_mb_id) or _reg_zones.get(str(_mb_id)) or _reg_zones.get(f"box_{_mb_id}")
+                        if isinstance(_zval, dict):
+                            _guardrail_src = str(_zval.get("prompt") or _zval.get("expression") or "").strip()
+                        elif isinstance(_zval, str):
+                            _guardrail_src = _zval.strip()
+                    elif isinstance(_reg_zones, list):
+                        for _zitem in _reg_zones:
+                            if isinstance(_zitem, dict) and int(_zitem.get("id", _zitem.get("box_id", -1)) or -1) == _mb_id:
+                                _guardrail_src = str(_zitem.get("prompt") or _zitem.get("expression") or "").strip()
+                                break
+            if not _guardrail_src and isinstance(effective_telemetry, dict):
+                _guardrail_src = str(
+                    effective_telemetry.get("catfish_face_prompts")
+                    or effective_telemetry.get("positive_prompt")
+                    or compiled_positive
+                    or ""
+                ).strip()
+            if _guardrail_src:
+                _sliced_guard = node._extract_domain_prompt_tokens(
+                    _guardrail_src, "face", is_tag_dialect=is_tag_dialect
+                )
+                matched_macro = _sliced_guard or _guardrail_src
+                _box_label = f"box_{int(matched_box.get('id', 0))}" if matched_box else "global"
+                print(
+                    f"[Catfishin' Symbiosis Guardrail] Empty catfish_manifest/macro_expression for "
+                    f"face {face_idx + 1} ({_box_label}); recovered expression tokens from regional/upstream prompt."
+                )
+
         # ── 4. COMPILE HIERARCHICAL MICRO PROMPT (7-TIER DETERMINISTIC ORDER) ──
-        dialect_low = str(active_dialect or "").strip().lower()
-        is_tag_dialect = (
-            dialect_low in ("tag_booru", "score_graph", "danbooru", "pony", "danbooru_tags", "score_syntax", "booru")
-            or "booru" in dialect_low
-            or "score" in dialect_low
-            or "pony" in dialect_low
-        )
 
         # Tier 1: Quality baseline (unconditional on tag/Booru dialects)
         tier_quality = ["masterpiece, best quality"] if is_tag_dialect else []
@@ -443,6 +483,13 @@ def run_face_crop_loop(
         if macro_expr_tokens:
             tier_expression.append(macro_expr_tokens)
             has_explicit_expr = True
+        elif matched_macro and str(matched_macro).strip():
+            # Direct expression/tag pass-through (e.g. V2 theme expressions or Symbiosis guardrail slice)
+            # that are not symbolic keys in expression_matrix.json
+            _direct_macro = node._RAW_LORA_SYNTAX_RE.sub("", str(matched_macro).strip()).strip()
+            if _direct_macro:
+                tier_expression.append(_direct_macro)
+                has_explicit_expr = True
 
         manual_micro_str, manual_optics_str, _has_manual_micro = node._extract_manual_chip_tokens(
             parsed_salon_cfg,

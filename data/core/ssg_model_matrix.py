@@ -63,7 +63,7 @@ class ModelFamilySpec:
     denoise_masked: float
     ipadapter_spec: IPAdapterSpec
     controlnet_spec: ControlNetSpec
-    face_denoise: float = 0.22
+    face_denoise: float = 0.28
     face_denoise_wide: Optional[float] = None
     face_feather: int = 24
     face_cfg: Optional[float] = None
@@ -417,6 +417,17 @@ def get_video_grid_spec(family_key: str) -> Dict[str, Any]:
 REGIONAL_STRATEGY_UNET_NATIVE = "unet_native_regional"
 REGIONAL_STRATEGY_DIT_CHEST_PIN = "dit_chest_pin"
 REGIONAL_STRATEGY_SOLO_DUO_ONLY = "solo_duo_only"
+REGIONAL_STRATEGY_DIT_NICHE_SOFT = "dit_niche_soft"
+
+REGIONAL_BUCKET_LABELS: Dict[int, str] = {
+    1: "Bucket 1 (SD 1.5/2.x UNet)",
+    2: "Bucket 2 (SDXL/Kolors UNet)",
+    3: "Bucket 3 (Pony/Illustrious UNet)",
+    4: "Bucket 4 (DiT Chest-Pin)",
+    5: "Bucket 5 (Distilled/Turbo)",
+    6: "Bucket 6 (Niche/Legacy)",
+    7: "Bucket 7 (Niche/Oddball DiT Soft)",
+}
 
 _UNET_NATIVE_KEYS = frozenset({
     "sd15", "sd2", "sdxl_base", "pony_v6",
@@ -424,12 +435,39 @@ _UNET_NATIVE_KEYS = frozenset({
 })
 
 _DIT_CHEST_PIN_EXACT_KEYS = frozenset({
-    "ideogram4", "ideogram46", "lumina2", "sana", "chroma", "anima", "ernie_image",
+    "ideogram4", "ideogram46", "lumina2", "sana", "chroma",
 })
 
 _DIT_CHEST_PIN_PREFIXES = (
     "krea2_", "flux_", "flux2_", "flux3_", "qwen_image_",
-    "anima", "ernie_image", "moss_image", "z_image_", "sd35_", "chroma",
+    "z_image_", "sd35_", "chroma",
+)
+
+_DIT_NICHE_SOFT_EXACT_KEYS = frozenset({
+    "anima",
+    "ernie", "ernie_image",
+    "moss", "moss_image", "moss_image_base",
+    "pixart", "pixart_sigma",
+    "netayume",
+})
+
+_DIT_NICHE_SOFT_PREFIXES = (
+    "anima",
+    "ernie_image", "ernie",
+    "moss_image", "moss",
+    "pixart_sigma", "pixart",
+    "netayume", "neta_yume", "neta-yume",
+)
+
+_DIT_NICHE_SOFT_TOKEN_RE = re.compile(
+    r"(?:^|[^a-z0-9])("
+    r"ernie(?:[_-]?image)?|"
+    r"moss(?:[_-]?image)?|"
+    r"pixart(?:[_-]?sigma)?|"
+    r"neta[_-]?yume|"
+    r"anima(?![a-z])"
+    r")",
+    re.IGNORECASE,
 )
 
 _DISTILLED_TOKENS = ("turbo", "lightning", "schnell", "fast")
@@ -447,12 +485,49 @@ def is_distilled_family(family_key: str, spec: Optional[ModelFamilySpec] = None)
     return False
 
 
+def is_niche_dit_family(family_key: str) -> bool:
+    """
+    Returns True for oddball / niche DiT families requiring global-first cohesion and
+    gentler regional handling (Bucket 7 / 'dit_niche_soft'):
+      - Anima (`anima`, excluding `animatediff` / `animagine`)
+      - ERNIE Image (`ernie_image`, `ernie`)
+      - MOSS / Moody-Moss Image (`moss_image`, `moss`)
+      - PixArt-Sigma (`pixart_sigma`, `pixart`)
+      - NetaYume (`netayume`)
+    Matches case-insensitively against both family keys and checkpoint filenames.
+    """
+    fk = str(family_key or "").strip().lower()
+    if not fk:
+        return False
+    if "animatediff" in fk or "animagine" in fk:
+        return False
+    if fk in _DIT_NICHE_SOFT_EXACT_KEYS:
+        return True
+    for p in _DIT_NICHE_SOFT_PREFIXES:
+        if fk.startswith(p):
+            if p == "anima" and len(fk) > 5 and fk[5].isalpha():
+                continue
+            return True
+    return bool(_DIT_NICHE_SOFT_TOKEN_RE.search(fk))
+
+
+def get_regional_bucket_label(bucket: int) -> str:
+    """Returns the canonical human-readable label for a regional routing bucket (1-7)."""
+    try:
+        b = int(bucket)
+    except (TypeError, ValueError):
+        b = 6
+    return REGIONAL_BUCKET_LABELS.get(b, REGIONAL_BUCKET_LABELS[6])
+
+
 def get_regional_bucket_info(family_key: str, spec: Optional[ModelFamilySpec] = None) -> Dict[str, Any]:
     """
-    Deterministic Bucket 1-6 regional routing classifier for Hold My Beer:
+    Deterministic Bucket 1-7 regional routing classifier for Hold My Beer:
       - Buckets 1-3 ('unet_native_regional'): non-distilled UNets (SD1.5/2, SDXL, Pony, Illustrious, Kolors).
-      - Bucket 4 ('dit_chest_pin'): non-distilled DiTs (Krea 2, FLUX.1/2/3, Qwen, Anima, ERNIE, MOSS, Z-Image, Ideogram 4 / 4.6, SD3.5, Chroma, Lumina 2, Sana).
-      - Buckets 5-6 ('solo_duo_only'): Distilled/Turbo models and video/niche/legacy families.
+      - Bucket 4 ('dit_chest_pin'): mainline non-distilled DiTs (Krea 2, FLUX.1/2/3, Qwen, Z-Image, Ideogram 4 / 4.6, SD3.5, Chroma, Lumina 2, Sana).
+      - Bucket 5 ('solo_duo_only'): Distilled/Turbo/Lightning/Schnell/Fast models (checked before Bucket 7 so turbo niche DiTs retain distilled step caps).
+      - Bucket 6 ('solo_duo_only'): Video models and unknown/legacy fallbacks.
+      - Bucket 7 ('dit_niche_soft'): Oddball/niche non-distilled DiTs (Anima, ERNIE Image, MOSS Image, PixArt-Sigma, NetaYume) routed with global-first cohesion and gentle regional handling.
     """
     fk = str(family_key or "").strip().lower()
     resolved_spec = spec if spec is not None else (SSG_MODEL_MATRIX.get(fk) if fk else None)
@@ -497,6 +572,14 @@ def get_regional_bucket_info(family_key: str, spec: Optional[ModelFamilySpec] = 
             "strategy": REGIONAL_STRATEGY_UNET_NATIVE,
             "is_unet": True, "is_dit": False,
             "is_distilled": False, "supports_native_regional": True,
+        }
+
+    if is_niche_dit_family(fk):
+        return {
+            "bucket": 7, "bucket_label": REGIONAL_BUCKET_LABELS[7],
+            "strategy": REGIONAL_STRATEGY_DIT_NICHE_SOFT,
+            "is_unet": False, "is_dit": True,
+            "is_distilled": False, "supports_native_regional": False,
         }
 
     if fk in _DIT_CHEST_PIN_EXACT_KEYS or any(fk.startswith(p) for p in _DIT_CHEST_PIN_PREFIXES):
@@ -836,6 +919,8 @@ __all__ = [
     "REGIONAL_STRATEGY_UNET_NATIVE",
     "REGIONAL_STRATEGY_DIT_CHEST_PIN",
     "REGIONAL_STRATEGY_SOLO_DUO_ONLY",
+    "REGIONAL_STRATEGY_DIT_NICHE_SOFT",
+    "REGIONAL_BUCKET_LABELS",
     "get_model_family_spec",
     "get_all_specs_dict",
     "is_dual_conditioning",
@@ -850,6 +935,8 @@ __all__ = [
     "get_video_grid_spec",
     "snap_video_frame_count",
     "is_distilled_family",
+    "is_niche_dit_family",
+    "get_regional_bucket_label",
     "get_regional_bucket_info",
     "parse_native_resolution",
     "parse_aspect_ratio_float",

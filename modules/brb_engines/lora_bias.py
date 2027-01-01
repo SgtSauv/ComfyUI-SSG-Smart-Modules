@@ -79,33 +79,71 @@ def is_sweep_character_lora_folder_allowed(rel_path: str) -> bool:
     return True
 
 
+def _normalize_pref_family_key(raw_family: str) -> str:
+    fam = str(raw_family or "").strip().lower()
+    return fam if fam else "unknown"
+
+
+def count_preferred_sweep_loras_by_family(items) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    if not isinstance(items, (list, tuple)):
+        return counts
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        fam_key = _normalize_pref_family_key(item.get("family") or item.get("target_lora_key") or "")
+        counts[fam_key] = counts.get(fam_key, 0) + 1
+    return counts
+
+
+def _iter_raw_preferred_sweep_entries(raw_items):
+    """Yield (raw_path, raw_family) from flat lists or per-family dict mappings."""
+    if isinstance(raw_items, (list, tuple)):
+        for item in raw_items:
+            if isinstance(item, str):
+                yield item, ""
+            elif isinstance(item, dict):
+                raw_path = item.get("path") or item.get("lora_file") or item.get("name") or ""
+                raw_family = item.get("family") or item.get("target_lora_key") or ""
+                yield raw_path, raw_family
+    elif isinstance(raw_items, dict):
+        for fam_key, fam_entries in raw_items.items():
+            if not isinstance(fam_entries, (list, tuple)):
+                continue
+            fam_default = "" if str(fam_key or "").strip().lower() in ("", "unknown") else str(fam_key).strip().lower()
+            for item in fam_entries:
+                if isinstance(item, str):
+                    yield item, fam_default
+                elif isinstance(item, dict):
+                    raw_path = item.get("path") or item.get("lora_file") or item.get("name") or ""
+                    raw_family = item.get("family") or item.get("target_lora_key") or fam_default
+                    yield raw_path, raw_family
+
+
 def normalize_preferred_sweep_loras(
     raw_items,
     *,
     max_items: int = MAX_PREFERRED_SWEEP_LORAS,
     enforce_cap: bool = True,
 ) -> list[dict]:
-    if not isinstance(raw_items, (list, tuple)):
+    if not isinstance(raw_items, (list, tuple, dict)):
         return []
     out, seen = [], set()
-    for item in raw_items:
-        if isinstance(item, str):
-            raw_path, raw_family = item, ""
-        elif isinstance(item, dict):
-            raw_path = item.get("path") or item.get("lora_file") or item.get("name") or ""
-            raw_family = item.get("family") or item.get("target_lora_key") or ""
-        else:
-            continue
+    counts_by_family: dict[str, int] = {}
+    for raw_path, raw_family in _iter_raw_preferred_sweep_entries(raw_items):
         clean_path = str(raw_path or "").replace("\\", "/").strip().strip("/")
         if not clean_path or clean_path.lower() == "none":
             continue
         path_key = clean_path.lower()
         if path_key in seen:
             continue
+        clean_family = str(raw_family or "").strip().lower()
+        fam_key = _normalize_pref_family_key(clean_family)
+        if enforce_cap and max_items > 0 and counts_by_family.get(fam_key, 0) >= max_items:
+            continue
         seen.add(path_key)
-        out.append({"path": clean_path, "family": str(raw_family or "").strip().lower()})
-        if enforce_cap and max_items > 0 and len(out) >= max_items:
-            break
+        counts_by_family[fam_key] = counts_by_family.get(fam_key, 0) + 1
+        out.append({"path": clean_path, "family": clean_family})
     return out
 
 
@@ -120,7 +158,12 @@ def load_preferred_sweep_loras(file_path: str = None) -> list[dict]:
         print(f"[The Big Red Button] Warning reading preferred sweep LoRAs '{target}': {e}")
         return []
     if isinstance(data, dict):
-        raw_items = data.get("items")
+        if isinstance(data.get("items"), list):
+            raw_items = data["items"]
+        elif isinstance(data.get("by_family"), dict):
+            raw_items = data["by_family"]
+        else:
+            raw_items = {k: v for k, v in data.items() if isinstance(v, list)}
     elif isinstance(data, list):
         raw_items = data
     else:
@@ -135,18 +178,30 @@ def save_preferred_sweep_loras(
     strict_cap: bool = False,
 ) -> list[dict]:
     unbounded = normalize_preferred_sweep_loras(items, max_items=0, enforce_cap=False)
-    if strict_cap and len(unbounded) > MAX_PREFERRED_SWEEP_LORAS:
-        raise ValueError(
-            f"Maximum of {MAX_PREFERRED_SWEEP_LORAS} preferred Character LoRAs allowed "
-            f"(received {len(unbounded)})."
-        )
-    capped = unbounded[:MAX_PREFERRED_SWEEP_LORAS]
+    if strict_cap:
+        unbounded_counts = count_preferred_sweep_loras_by_family(unbounded)
+        for fam_key, fam_count in unbounded_counts.items():
+            if fam_count > MAX_PREFERRED_SWEEP_LORAS:
+                fam_label = resolve_sweep_family_display_label(fam_key) if fam_key != "unknown" else "Unknown"
+                raise ValueError(
+                    f"Max {MAX_PREFERRED_SWEEP_LORAS} preferred Character LoRAs allowed for {fam_label} "
+                    f"(received {fam_count})."
+                )
+    capped = normalize_preferred_sweep_loras(unbounded, max_items=MAX_PREFERRED_SWEEP_LORAS, enforce_cap=True)
+    counts_by_family = count_preferred_sweep_loras_by_family(capped)
+    by_family: dict[str, list[dict]] = {}
+    for entry in capped:
+        fam_key = _normalize_pref_family_key(entry.get("family", ""))
+        by_family.setdefault(fam_key, []).append(entry)
     target = file_path or get_preferred_sweep_loras_file()
     os.makedirs(os.path.dirname(target), exist_ok=True)
     payload = {
         "max_items": MAX_PREFERRED_SWEEP_LORAS,
+        "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
+        "counts_by_family": counts_by_family,
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "items": capped,
+        "by_family": by_family,
     }
     tmp_path = f"{target}.tmp"
     with open(tmp_path, "w", encoding="utf-8") as f:
@@ -164,29 +219,42 @@ def toggle_preferred_sweep_lora(
     if not clean_path or clean_path.lower() == "none":
         raise ValueError("Missing LoRA path.")
     clean_family = str(family or "").strip().lower()
+    fam_key = _normalize_pref_family_key(clean_family)
     current = load_preferred_sweep_loras(file_path=file_path)
     target_low = clean_path.lower()
     kept = [it for it in current if it["path"].lower() != target_low]
     if len(kept) < len(current):
         saved = save_preferred_sweep_loras(kept, file_path=file_path, strict_cap=False)
+        counts_by_family = count_preferred_sweep_loras_by_family(saved)
         return {
             "selected": False,
             "items": saved,
             "count": len(saved),
+            "counts_by_family": counts_by_family,
+            "family": clean_family,
+            "family_count": counts_by_family.get(fam_key, 0),
             "max_items": MAX_PREFERRED_SWEEP_LORAS,
+            "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
         }
-    if len(current) >= MAX_PREFERRED_SWEEP_LORAS:
+    counts_before = count_preferred_sweep_loras_by_family(current)
+    if counts_before.get(fam_key, 0) >= MAX_PREFERRED_SWEEP_LORAS:
+        fam_label = resolve_sweep_family_display_label(fam_key) if fam_key != "unknown" else "Unknown"
         raise ValueError(
-            f"Maximum of {MAX_PREFERRED_SWEEP_LORAS} preferred Character LoRAs reached. "
+            f"Max {MAX_PREFERRED_SWEEP_LORAS} preferred Character LoRAs reached for {fam_label}. "
             "Uncheck one to add another."
         )
     updated = current + [{"path": clean_path, "family": clean_family}]
     saved = save_preferred_sweep_loras(updated, file_path=file_path, strict_cap=True)
+    counts_by_family = count_preferred_sweep_loras_by_family(saved)
     return {
         "selected": True,
         "items": saved,
         "count": len(saved),
+        "counts_by_family": counts_by_family,
+        "family": clean_family,
+        "family_count": counts_by_family.get(fam_key, 0),
         "max_items": MAX_PREFERRED_SWEEP_LORAS,
+        "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
     }
 
 
@@ -907,7 +975,9 @@ def build_matrix_sweep_character_lora_catalog(
     return {
         "status": "success",
         "max_items": MAX_PREFERRED_SWEEP_LORAS,
+        "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
         "count": len(enriched_pref),
+        "counts_by_family": count_preferred_sweep_loras_by_family(preferred),
         "preferred": enriched_pref,
         "families": families,
         "items": items,

@@ -1062,6 +1062,7 @@ export function resetSlotMetadataAndTriggers(slot, stackType = "global") {
     slot.civitai_id = null;
     slot.civitai_version_id = null;
     slot.hash = null;
+    slot.notes = "";
     slot.raw_json = null;
     slot.hero_preview_url = null;
     slot.carousel_previews = [];
@@ -1165,6 +1166,13 @@ export function applyLoraMetadataToSlot(slot, meta, tierFallback = "Local Disk",
     slot.civitai_id = meta.civitai_id || null;
     slot.civitai_version_id = meta.civitai_version_id || null;
     slot.hash = meta.hash || slot.hash || null;
+    if (typeof meta.notes === "string") {
+        slot.notes = meta.notes;
+    } else if (meta.raw_json && typeof meta.raw_json.notes === "string") {
+        slot.notes = meta.raw_json.notes;
+    } else {
+        slot.notes = "";
+    }
     slot.raw_json = meta.raw_json || null;
 }
 
@@ -1281,6 +1289,132 @@ function _appendPossibleBonusTagsSection(metaCard, slot, core, triggerDeck) {
     metaCard.appendChild(section);
 }
 
+function _applySavedNotesToSlot(slot, savedNotes, provenance) {
+    slot.notes = savedNotes;
+    if (provenance && typeof provenance === "object") {
+        slot.provenance = Object.assign({}, slot.provenance, provenance);
+    }
+    if (!slot.raw_json || typeof slot.raw_json !== "object") {
+        slot.raw_json = {};
+    }
+    slot.raw_json.notes = savedNotes;
+    const cached = window.SSG_LoraMetaCache?.[slot.name];
+    if (cached) {
+        cached.notes = savedNotes;
+        if (provenance && typeof provenance === "object") {
+            cached.provenance = Object.assign({}, cached.provenance, provenance);
+        }
+        if (cached.raw_json && typeof cached.raw_json === "object") {
+            cached.raw_json.notes = savedNotes;
+        }
+    }
+}
+
+function openUserNotesModal({ slot, cleanStem, onSaved }) {
+    const backdrop = document.createElement("div");
+    backdrop.style.cssText = "position:fixed;inset:0;z-index:10050;background:rgba(3,6,12,0.72);display:flex;align-items:center;justify-content:center;padding:16px;";
+    ["pointerdown", "mousedown", "click", "wheel", "keydown", "keyup"].forEach((evt) => {
+        backdrop.addEventListener(evt, (e) => e.stopPropagation());
+    });
+
+    const dialog = document.createElement("div");
+    dialog.style.cssText = `width:min(460px,92vw);background:#0d1117;border:1px solid ${AW_BLUE};border-radius:8px;box-shadow:0 18px 48px rgba(0,0,0,0.75);padding:16px;display:flex;flex-direction:column;gap:10px;`;
+
+    const header = document.createElement("div");
+    header.style.cssText = "display:flex;flex-direction:column;gap:3px;";
+    const titleEl = document.createElement("div");
+    titleEl.style.cssText = `color:${AW_BLUE};font-size:12px;font-weight:bold;letter-spacing:0.06em;text-transform:uppercase;`;
+    titleEl.textContent = "User Notes";
+    const subEl = document.createElement("div");
+    subEl.style.cssText = "color:#94A3B8;font-size:11px;font-family:monospace;word-break:break-word;";
+    subEl.textContent = cleanStem;
+    header.append(titleEl, subEl);
+
+    const textarea = document.createElement("textarea");
+    textarea.rows = 5;
+    textarea.maxLength = 2000;
+    textarea.placeholder = "Add notes or gender overrides (e.g. male, 1boy, female, 1girl)...";
+    textarea.value = typeof slot.notes === "string"
+        ? slot.notes
+        : (slot.raw_json && typeof slot.raw_json.notes === "string" ? slot.raw_json.notes : "");
+    textarea.style.cssText = "width:100%;box-sizing:border-box;resize:vertical;min-height:96px;max-height:240px;padding:9px 10px;border-radius:6px;border:1px solid #334155;background:#07090C;color:#E2E8F0;font-size:12px;line-height:1.45;font-family:inherit;outline:none;";
+    textarea.addEventListener("focus", () => { textarea.style.borderColor = AW_BLUE; });
+    textarea.addEventListener("blur", () => { textarea.style.borderColor = "#334155"; });
+
+    const errEl = document.createElement("div");
+    errEl.style.cssText = "display:none;color:#F87171;font-size:11px;";
+
+    const btnRow = document.createElement("div");
+    btnRow.style.cssText = "display:flex;justify-content:flex-end;gap:8px;margin-top:2px;";
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "ssg-deck-chip";
+    cancelBtn.textContent = "Cancel";
+
+    const doneBtn = document.createElement("button");
+    doneBtn.type = "button";
+    doneBtn.className = "ssg-deck-chip";
+    doneBtn.textContent = "Done";
+    doneBtn.style.cssText = `border-color:${AW_BLUE};color:#FFFFFF;font-weight:bold;`;
+
+    const closePopup = () => {
+        window.removeEventListener("keydown", onEsc, true);
+        backdrop.remove();
+    };
+    const onEsc = (e) => {
+        if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            closePopup();
+        }
+    };
+    window.addEventListener("keydown", onEsc, true);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closePopup(); });
+    cancelBtn.addEventListener("click", closePopup);
+
+    doneBtn.addEventListener("click", async () => {
+        doneBtn.disabled = true;
+        cancelBtn.disabled = true;
+        errEl.style.display = "none";
+        doneBtn.textContent = "Saving...";
+        try {
+            const res = await fetch("/api/ssg/lora/notes", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ lora_name: slot.name, notes: textarea.value })
+            });
+            let data = {};
+            try { data = await res.json(); } catch (_) { }
+            if (!res.ok) {
+                errEl.textContent = data?.error || `Failed to save notes (HTTP ${res.status})`;
+                errEl.style.display = "block";
+                doneBtn.disabled = false;
+                cancelBtn.disabled = false;
+                doneBtn.textContent = "Done";
+                return;
+            }
+            const savedNotes = typeof data.notes === "string" ? data.notes : textarea.value.trim();
+            _applySavedNotesToSlot(slot, savedNotes, data.provenance);
+            if (onSaved) onSaved(savedNotes);
+            closePopup();
+        } catch (e) {
+            errEl.textContent = `Network error saving notes: ${e.message}`;
+            errEl.style.display = "block";
+            doneBtn.disabled = false;
+            cancelBtn.disabled = false;
+            doneBtn.textContent = "Done";
+        }
+    });
+
+    btnRow.append(cancelBtn, doneBtn);
+    dialog.append(header, textarea, errEl, btnRow);
+    backdrop.appendChild(dialog);
+    document.body.appendChild(backdrop);
+    textarea.focus();
+}
+
 export async function renderDedicatedLoraInspectorTab(core, container, slot, stackTypeOrRegional = "global") {
     const stackType = typeof stackTypeOrRegional === "string"
         ? stackTypeOrRegional
@@ -1304,7 +1438,8 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         || slot.base_model === "Unknown"
         || !slot.civitai_id
         || (!isManualClass && !slot._classificationSynced)
-        || !Array.isArray(slot.raw_triggers);
+        || !Array.isArray(slot.raw_triggers)
+        || slot.notes === undefined;
     if (needsMetaRefresh && slot.name && slot.name !== "None") {
         const meta = await fetchLoraMetadata(slot.name, false, core.state.civitai_provider);
         if (meta) {
@@ -1345,6 +1480,39 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
     const btnActions = document.createElement("div");
     btnActions.style.display = "flex";
     btnActions.style.gap = "8px";
+
+    let notesDisplayBlock = null;
+    let notesDisplayBody = null;
+    const syncNotesDisplay = () => {
+        if (!notesDisplayBlock || !notesDisplayBody) return;
+        const val = typeof slot.notes === "string"
+            ? slot.notes.trim()
+            : (slot.raw_json && typeof slot.raw_json.notes === "string" ? slot.raw_json.notes.trim() : "");
+        if (val) {
+            notesDisplayBody.textContent = val;
+            notesDisplayBlock.style.display = "flex";
+        } else {
+            notesDisplayBody.textContent = "";
+            notesDisplayBlock.style.display = "none";
+        }
+    };
+
+    const notesBtn = document.createElement("button");
+    notesBtn.type = "button";
+    notesBtn.className = "ssg-deck-chip";
+    notesBtn.textContent = "User Notes";
+    notesBtn.title = "Edit user notes saved in this LoRA's .metadata.json sidecar";
+    notesBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openUserNotesModal({
+            slot,
+            cleanStem,
+            onSaved: () => {
+                syncNotesDisplay();
+                core.commitState();
+            }
+        });
+    });
 
     const fetchBtn = document.createElement("button");
     fetchBtn.className = "ssg-deck-chip";
@@ -1390,6 +1558,7 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
         }
     });
 
+    btnActions.appendChild(notesBtn);
     btnActions.appendChild(fetchBtn);
     btnActions.appendChild(viewCivBtn);
 
@@ -1845,6 +2014,20 @@ export async function renderDedicatedLoraInspectorTab(core, container, slot, sta
     }, { showAllRaw: true, hostNode: core.node, source: "modal_tab" });
     metaCard.appendChild(triggerDeck);
     _appendPossibleBonusTagsSection(metaCard, slot, core, triggerDeck);
+
+    notesDisplayBlock = document.createElement("div");
+    notesDisplayBlock.className = "ssg-inspector-notes-block";
+    notesDisplayBlock.style.cssText = "margin-top:12px; padding:8px 10px; border-radius:6px; background:#090c10; border:1px solid #1e293b; display:none; flex-direction:column; gap:4px;";
+    const notesDisplayTitle = document.createElement("div");
+    notesDisplayTitle.style.cssText = `font-size:10px; font-weight:bold; letter-spacing:0.05em; color:${AW_BLUE}; text-transform:uppercase;`;
+    notesDisplayTitle.textContent = "Notes";
+    notesDisplayBody = document.createElement("div");
+    notesDisplayBody.style.cssText = "font-size:11px; color:#E2E8F0; line-height:1.45; white-space:pre-wrap; word-break:break-word;";
+    notesDisplayBlock.appendChild(notesDisplayTitle);
+    notesDisplayBlock.appendChild(notesDisplayBody);
+    syncNotesDisplay();
+    metaCard.appendChild(notesDisplayBlock);
+
     container.appendChild(metaCard);
 
     const infoCard = document.createElement("div");

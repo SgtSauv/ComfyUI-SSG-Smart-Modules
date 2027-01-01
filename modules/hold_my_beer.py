@@ -24,6 +24,7 @@ import torch.nn.functional as F
 from ssg_model_matrix import (
     ModelFamilySpec,
     REGIONAL_STRATEGY_DIT_CHEST_PIN,
+    REGIONAL_STRATEGY_DIT_NICHE_SOFT,
     REGIONAL_STRATEGY_SOLO_DUO_ONLY,
     REGIONAL_STRATEGY_UNET_NATIVE,
     SSG_MODEL_MATRIX,
@@ -60,9 +61,11 @@ from ssg_regional_engine import (
     classify_model_regional_bucket,
     cleanup_dit_single_pass_regional,
     compose_dit_spatial_conditioning,
+    compose_niche_dit_spatial_conditioning,
     compose_unet_spatial_conditioning,
     compute_adaptive_dit_dilation,
     compute_mask_overlap_ratio,
+    get_niche_dit_regional_profile,
     create_full_body_footprint_mask,
     ensure_pass0_subject_posture_lead,
     extract_reference_latents,
@@ -765,6 +768,7 @@ class SSGHoldMyBeer:
         bucket_info = classify_model_regional_bucket(family_key, spec)
         bucket_strategy = bucket_info["strategy"]
         is_unet_arch = _is_unet_architecture(family_key, spec)
+        is_niche_dit = (bucket_strategy == REGIONAL_STRATEGY_DIT_NICHE_SOFT)
 
         def _bulldog_sort_key(box_dict):
             c = box_dict.get("coords") or [0.0, 0.0, 1.0, 1.0]
@@ -829,15 +833,38 @@ class SSGHoldMyBeer:
             if (_raw_yolo_cfg is not None and not _is_auto_weight_request(_raw_yolo_cfg))
             else (_resolve_default_yolo_seg_name() or "AUTO")
         )
+        niche_dit_profile = get_niche_dit_regional_profile(cast_count=len(sorted_boxes) or 1) if is_niche_dit else None
         seg_dilation = int(deck_cfg.get("seg_dilation", 22))
-        effective_seg_dilation = seg_dilation if is_unet_arch else max(36, seg_dilation + 18)
-        _dit_seg_dilation_clamped = (not is_unet_arch and effective_seg_dilation != seg_dilation)
+        if is_unet_arch:
+            effective_seg_dilation = seg_dilation
+        elif is_niche_dit:
+            effective_seg_dilation = max(
+                int(niche_dit_profile["v8_seg_dilation_min"]),
+                min(int(niche_dit_profile["v8_seg_dilation_max"]), seg_dilation),
+            )
+        else:
+            effective_seg_dilation = max(36, seg_dilation + 18)
+        _dit_seg_dilation_clamped = (not is_unet_arch and not is_niche_dit and effective_seg_dilation != seg_dilation)
         seg_feather = int(deck_cfg.get("seg_feather", 12))
+        if is_niche_dit:
+            seg_feather = max(int(niche_dit_profile["v8_seg_feather_min"]), seg_feather)
         _matrix_reg_denoise = matrix_defaults.get("regional_denoise") if isinstance(matrix_defaults, dict) else None
-        default_reg_denoise = float(_matrix_reg_denoise) if _matrix_reg_denoise is not None else (0.85 if is_unet_arch else 0.72)
+        default_reg_denoise = (
+            float(niche_dit_profile["v8_regional_denoise_default"])
+            if is_niche_dit
+            else (float(_matrix_reg_denoise) if _matrix_reg_denoise is not None else (0.85 if is_unet_arch else 0.72))
+        )
         _raw_reg_d = float(deck_cfg.get("regional_denoise", default_reg_denoise))
         regional_denoise = max(0.20, min(1.00, _raw_reg_d))
-        if not is_unet_arch:
+        if is_niche_dit:
+            _niche_reg_d = max(
+                float(niche_dit_profile["v8_regional_denoise_min"]),
+                min(float(niche_dit_profile["v8_regional_denoise_max"]), regional_denoise),
+            )
+            if _niche_reg_d != regional_denoise:
+                record_sweep_guardrail(lane, "hold_my_beer.clamps", "niche_dit_regional_denoise_clamp", f"Clamped Bucket 7 niche DiT regional_denoise {regional_denoise:.2f} -> {_niche_reg_d:.2f}.", kind="clamp")
+            regional_denoise = _niche_reg_d
+        elif not is_unet_arch:
             _dit_reg_d = max(0.68, min(0.75, regional_denoise))
             if _dit_reg_d != regional_denoise:
                 record_sweep_guardrail(lane, "hold_my_beer.clamps", "dit_regional_denoise_clamp", f"Clamped regional_denoise {regional_denoise:.2f} -> {_dit_reg_d:.2f}.", kind="clamp")
@@ -925,6 +952,14 @@ class SSGHoldMyBeer:
                 # - Non-LoRA multi-cast runs -> clean unified multi-character global prompt (single_pass, unmasked)
                 if character_lora_count > 0:
                     engage_v8_multipass = True
+        elif bucket_strategy == REGIONAL_STRATEGY_DIT_NICHE_SOFT:
+            # Bucket 7 (Oddball/Niche DiT Soft: Anima, ERNIE, MOSS, PixArt-Sigma, NetaYume):
+            # - Global-first single-pass cohesion when no Character LoRAs are active (zero hard vertical splices).
+            # - Character LoRA runs -> gentle V8 multi-pass (soft global-first Pass 0 + reduced inpaint denoise/dilation).
+            if character_lora_count > 0:
+                engage_v8_multipass = True
+            else:
+                engage_v8_multipass = False
         else:
             # Buckets 5-6 (solo_duo_only): standard solo/duo single-pass run (no multi-cast regional passes)
             engage_v8_multipass = False
@@ -1048,12 +1083,17 @@ class SSGHoldMyBeer:
                     regional_end_percent=0.50,
                     exec_emb_guidance=exec_emb_guidance,
                     incoming_ref_latents=incoming_ref_latents,
+                    model_family=family_key,
+                    bucket_strategy=bucket_strategy,
                 )
                 pass_order_desc = " -> ".join(f"Box {int(b.get('id', 0))}(z={int(b.get('z_index', 1))})" for b, _ in lora_target_boxes)
                 print(
-                    f"{AW_BLUE}{eng_tag}{AW_RESET} Pass 0 Cast Blueprint (DiT): spatialized full-body footprints for "
-                    f"{pass0_dit_meta.get('active_box_count', len(sorted_boxes))} box(es) "
-                    f"(end_percent=0.50, 0.40 global floor, zero LoRA triggers). Scheduled LoRA order: [{pass_order_desc}]"
+                    f"{AW_BLUE}{eng_tag}{AW_RESET} Pass 0 Cast Blueprint ({'Niche DiT Soft' if is_niche_dit else 'DiT'}): "
+                    f"spatialized full-body footprints for {pass0_dit_meta.get('active_box_count', len(sorted_boxes))} box(es) "
+                    f"(end_percent={pass0_dit_meta.get('regional_end_percent', 0.50):.2f}, "
+                    f"global_floor={pass0_dit_meta.get('global_env_bleed_floor', 0.40):.2f}, "
+                    f"reg_strength={pass0_dit_meta.get('regional_mask_strength', 1.0):.2f}, zero LoRA triggers). "
+                    f"Scheduled LoRA order: [{pass_order_desc}]"
                 )
             else:
                 pass0_pos = clean_pos
@@ -1303,7 +1343,11 @@ class SSGHoldMyBeer:
                 else:
                     if not is_unet_arch:
                         box_mask_latent = self._build_feathered_bbox_mask(
-                            box_data, cur_latent_h, cur_latent_w, feather_frac=0.18, for_dit_inpaint=True
+                            box_data,
+                            cur_latent_h,
+                            cur_latent_w,
+                            feather_frac=(float(niche_dit_profile["v8_bbox_feather_frac"]) if is_niche_dit else 0.18),
+                            for_dit_inpaint=(not is_niche_dit),
                         )
                     elif is_bulldog_unet and len(sorted_boxes) >= 3:
                         record_sweep_guardrail(
@@ -1543,14 +1587,20 @@ class SSGHoldMyBeer:
                         regional_end_percent=0.50,
                         exec_emb_guidance=exec_emb_guidance,
                         incoming_ref_latents=incoming_ref_latents,
+                        model_family=family_key,
+                        bucket_strategy=bucket_strategy,
                     )
                     multipass_engine_mode = (
-                        "dit_masked_single_pass" if dit_masked_meta.get("active_box_count", 0) > 0 else "single_pass"
+                        ("dit_niche_soft_single_pass" if is_niche_dit else "dit_masked_single_pass")
+                        if dit_masked_meta.get("active_box_count", 0) > 0
+                        else "single_pass"
                     )
                     print(
-                        f"{AW_BLUE}[SSG DiT Regional]{AW_RESET} Bucket 4 single-pass masked conditioning ({family_key}): "
-                        f"{dit_masked_meta.get('active_box_count', 0)} full-body region(s), end_percent=0.50, "
-                        f"global_floor={dit_masked_meta.get('global_env_bleed_floor', 0.40):.2f}."
+                        f"{AW_BLUE}[SSG DiT Regional]{AW_RESET} {bucket_info.get('bucket_label', 'Bucket 4')} single-pass masked conditioning ({family_key}): "
+                        f"{dit_masked_meta.get('active_box_count', 0)} full-body region(s), "
+                        f"end_percent={dit_masked_meta.get('regional_end_percent', 0.50):.2f}, "
+                        f"global_floor={dit_masked_meta.get('global_env_bleed_floor', 0.40):.2f}, "
+                        f"reg_strength={dit_masked_meta.get('regional_mask_strength', 1.0):.2f}."
                     )
                 elif bucket_strategy == REGIONAL_STRATEGY_UNET_NATIVE and sorted_boxes:
                     active_pos_conditioning, native_hook_meta = self._compose_spatial_conditioning(

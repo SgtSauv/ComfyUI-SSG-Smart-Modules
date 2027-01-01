@@ -242,16 +242,18 @@ from .lip_service_engines.theme_roller import (
     _resolve_armed_pool_cards,
     _card_ratio_val,
     _extract_global_canvas_deck_cards,
-    _resolve_sequential_walk_setup,
-    _pre_roll_theme_environment,
     _filter_and_roll_framing,
     _filter_and_roll_shot_framing,
     _filter_and_roll_vantage_and_lens,
     _clamp_auto_cast_after_ratio,
     roll_procedural_theme_and_canvas,
-    _apply_theme_role_geometry,
     roll_theme_scene_and_wardrobe,
     apply_interactive_duo_aspect_guard,
+)
+
+from .lip_service_engines.pass0_composer import (
+    compose_pass0_and_global_prompts,
+    compose_global_negative_and_dialect_prompts,
 )
 
 
@@ -430,7 +432,7 @@ class SSGLipService:
         elif effective_dialect == "score_syntax":
             if not any("score_9" in p.lower() for p in pos_pills_raw):
                 pos_pills_raw = ["score_9", "score_8_up", "score_7_up"]
-        elif effective_dialect == "danbooru_tags":
+        elif effective_dialect in ("danbooru_tags", "hybrid_prose_tags"):
             pos_pills_raw = [p for p in pos_pills_raw if not p.lower().startswith("score_")]
 
         raw_user_positive = current_payload.get("positive_text") or positive_prompt or ""
@@ -993,6 +995,7 @@ class SSGLipService:
         rolled_linked_props = {}
         pre_rolled_env = None
         rolled_light_text = ""
+        rolled_fx_text = ""
         rolled_framing_label = str(locked_framing_card.get("label") or "") if isinstance(locked_framing_card, dict) else ""
         rolled_shot_framing_label = str(locked_shot_framing_card.get("label") or "") if isinstance(locked_shot_framing_card, dict) else ""
         rolled_vantage_label = locked_vantage_label
@@ -1272,10 +1275,29 @@ class SSGLipService:
                 rolled_env_text = _scene_state["rolled_env_text"]
                 rolled_env_sublocation = _scene_state["rolled_env_sublocation"]
                 rolled_light_text = _scene_state["rolled_light_text"]
+                rolled_fx_text = _scene_state.get("rolled_fx_text", "")
                 selected_scenario = _scene_state["selected_scenario"]
                 active_env_tags = _scene_state.get("active_env_tags", active_env_tags)
                 rolled_linked_props = _scene_state.get("rolled_linked_props", {})
                 ambient_cast_active = bool(_scene_state.get("ambient_cast_active", False))
+                _rolled_macro_intents = _scene_state.get("macro_intent_by_box") if isinstance(_scene_state, dict) else None
+                if isinstance(_rolled_macro_intents, dict):
+                    for _mb_key, _mb_vals in _rolled_macro_intents.items():
+                        try:
+                            _mb_idx = int(_mb_key)
+                        except (TypeError, ValueError):
+                            continue
+                        if _mb_idx not in macro_intent_by_box:
+                            macro_intent_by_box[_mb_idx] = []
+                        if isinstance(_mb_vals, (list, tuple)):
+                            for _mv in _mb_vals:
+                                _mv_s = str(_mv or "").strip()
+                                if _mv_s and _mv_s not in macro_intent_by_box[_mb_idx]:
+                                    macro_intent_by_box[_mb_idx].append(_mv_s)
+                        elif isinstance(_mb_vals, str) and _mb_vals.strip():
+                            _mv_s = _mb_vals.strip()
+                            if _mv_s not in macro_intent_by_box[_mb_idx]:
+                                macro_intent_by_box[_mb_idx].append(_mv_s)
 
             _duo_state = apply_interactive_duo_aspect_guard(
                 boxes,
@@ -1557,6 +1579,20 @@ class SSGLipService:
                         bridge_tag_by_box[0] = _futa_tok
 
         phallus_tok = _resolve_phallus_tokens_for_mode(phallus_mode, is_booru=is_booru_mode)
+        if isinstance(rolled_theme, dict):
+            try:
+                from .lip_service_engines.theme_roller_v2 import is_v2_theme as _is_v2_theme, reconcile_v2_anatomy_for_pairing as _reconcile_v2_anatomy
+                if _is_v2_theme(rolled_theme):
+                    _reconcile_v2_anatomy(
+                        pose_tokens_by_box=pose_tokens_by_box,
+                        box_tokens=box_tokens,
+                        boxes=boxes,
+                        giving_box_id=giving_box_id,
+                        phallus_mode=phallus_mode,
+                        is_booru=is_booru_mode,
+                    )
+            except Exception as _rec_err:
+                print(f"[SSG Lip Service Warning] V2 anatomy reconciliation skipped: {_rec_err}")
         for _pk in list(pose_tokens_by_box.keys()):
             pose_tokens_by_box[_pk] = [
                 _resolve_phallus_placeholder(t, phallus_tok) if isinstance(t, str) else t
@@ -2006,269 +2042,39 @@ class SSGLipService:
         # Global Box 0 carries environment, lighting, camera framing, vantage, lens, and base medium only.
         # Whenever regional boxes (1..6) are active, strip all Character LoRA triggers, primary anchors,
         # character names, and regional character descriptions from Global Box 0 / Pass 0 global prompt.
-        global_base_parts = []
-        if auto_quality and is_booru_mode and pos_pills_raw:
-            global_base_parts.append(", ".join(pos_pills_raw))
-
-        has_tall_fullbody_box = False
-        if len(boxes) >= 2:
-            for _bx in boxes:
-                _coords = _bx.get("coords")
-                if isinstance(_coords, (list, tuple)) and len(_coords) >= 4:
-                    try:
-                        if (float(_coords[3]) - float(_coords[1])) >= 0.70:
-                            has_tall_fullbody_box = True
-                            break
-                    except (TypeError, ValueError):
-                        pass
-
-        def _sanitize_global_part(raw_text):
-            if not raw_text or not str(raw_text).strip():
-                return ""
-            cleaned_ratio = _strip_ratio_tags(str(raw_text).strip())
-            if not cleaned_ratio:
-                return ""
-            if boxes or is_distant_cast_scenic:
-                cleaned_ratio = _strip_lora_and_boilerplate(
-                    cleaned_ratio,
-                    lora_payload=all_regional_loras,
-                    extra_strip_terms=all_regional_lora_terms
-                )
-            if (len(boxes) >= 2 or has_tall_fullbody_box) and cleaned_ratio:
-                cleaned_ratio = _strip_tall_box_crop_framing(cleaned_ratio)
-            return cleaned_ratio
-
-        if lora_tokens_by_box[0]:
-            _g_lora_txt = _sanitize_global_part(", ".join(lora_tokens_by_box[0]))
-            if _g_lora_txt:
-                global_base_parts.append(_g_lora_txt)
-
-        if raw_user_positive.strip():
-            _g_user_txt = _sanitize_global_part(raw_user_positive.strip())
-            if _g_user_txt:
-                global_base_parts.append(_g_user_txt)
-
-        if global_stage_prompt and not global_stage_prompt.startswith("vcard_"):
-            _g_stage_txt = _sanitize_global_part(global_stage_prompt)
-            if _g_stage_txt:
-                global_base_parts.append(_g_stage_txt)
-
-        if box_tokens[0]:
-            _g_box0_txt = _sanitize_global_part(", ".join(box_tokens[0]))
-            if _g_box0_txt:
-                global_base_parts.append(_g_box0_txt)
-
-        # Clean global environment/style for Pass 0 Global Box 0 and Seam Polish (ZERO regional character text)
-        clean_global_style = sanitize_prompt_tokens(
-            global_base_parts,
-            remove_weights=(not supports_weights),
-            deduplicate_optics=True,
+        compiled_global_positive, clean_global_style, regional_style_prompt = compose_pass0_and_global_prompts(
+            boxes=boxes,
+            is_distant_cast_scenic=is_distant_cast_scenic,
+            all_regional_loras=all_regional_loras,
+            all_regional_lora_terms=all_regional_lora_terms,
+            auto_quality=auto_quality,
+            is_booru_mode=is_booru_mode,
+            is_pony_mode=is_pony_mode,
+            supports_weights=supports_weights,
+            pos_pills_raw=pos_pills_raw,
+            lora_tokens_by_box=lora_tokens_by_box,
+            raw_user_positive=raw_user_positive,
+            global_stage_prompt=global_stage_prompt,
+            box_tokens=box_tokens,
+            regional_style_parts=regional_style_parts,
+            is_dit_arch=is_dit_arch,
+            box_gender_assignments=box_gender_assignments,
+            pass0_regional_prompts=pass0_regional_prompts,
+            manifest=manifest,
+            is_interactive_duo=is_interactive_duo,
+            bridge_tag_by_box=bridge_tag_by_box,
+            phallus_tok=phallus_tok,
+            cast_pairing=cast_pairing,
+            global_strapon_active=global_strapon_active,
+            _strapon_tok=_strapon_tok,
+            global_futa_with_female=global_futa_with_female,
+            content_rating=content_rating,
+            rolled_theme=rolled_theme,
+            rolled_env_text=rolled_env_text,
+            rolled_light_text=rolled_light_text,
+            selected_scenario=selected_scenario,
+            compiled_regional_report=compiled_regional_report,
         )
-        if is_pony_mode:
-            clean_global_style = format_pony_tags(clean_global_style, prepend_baseline=(pos_pills_raw if auto_quality else None))
-
-        # Character-safe regional style (medium + lighting + quality only; ZERO room environments or wide-angle camera tags)
-        reg_style_seed = []
-        if auto_quality and is_booru_mode and pos_pills_raw:
-            reg_style_seed.append(", ".join(pos_pills_raw))
-        reg_style_seed.extend(regional_style_parts)
-        regional_style_prompt = sanitize_prompt_tokens(
-            reg_style_seed,
-            remove_weights=(not supports_weights),
-            deduplicate_optics=True,
-        )
-        if is_pony_mode:
-            regional_style_prompt = format_pony_tags(regional_style_prompt, prepend_baseline=(pos_pills_raw if auto_quality else None))
-
-        # Architecture-aware Pass 0 Global Prompt Composition:
-        # - Multi-cast DiTs (len(boxes) >= 2, is_dit_arch): keep a concise left-to-right positional
-        #   stunt-double layout summary + isolated_global_style so single-pass DiT models receive
-        #   clear left-to-right subject placement.
-        # - Multi-cast classic UNets (len(boxes) >= 2, not is_dit_arch): hold_my_beer.py's
-        #   _compose_spatial_conditioning() already injects each box's pass0_regional_prompts[box_id]
-        #   inside its spatial attention mask (GLOBAL_ENV_BLEED_FLOOR = 0.10), so Global Box 0 carries
-        #   only _build_compact_cast_count_tag() (e.g., 2girls, 3girls) + isolated_global_style.
-        # - Solo (len(boxes) == 1): keep clean_global_style without duplicating 1girl/1boy when
-        #   pass0_regional_prompts already carries the solo subject placeholder.
-        if len(boxes) >= 2:
-            isolated_global_style = _strip_zone_specific_prop_lighting_phrases(clean_global_style) or clean_global_style
-            if is_dit_arch:
-                concise_layout = _build_concise_pass0_positional_layout(
-                    boxes,
-                    box_gender_assignments,
-                    pass0_regional_prompts=pass0_regional_prompts,
-                    raw_user_prompt=raw_user_positive,
-                    global_stage_prompt=str(manifest.get("global_prompt", "")),
-                    is_booru=is_booru_mode,
-                    interactive_duo=(is_interactive_duo and len(boxes) == 2),
-                    bridge_tag_by_box=bridge_tag_by_box,
-                    phallus_replacement=phallus_tok,
-                    cast_pairing=cast_pairing,
-                    strapon_active=global_strapon_active,
-                )
-                if concise_layout:
-                    pass0_global_parts = [concise_layout, isolated_global_style] if isolated_global_style else [concise_layout]
-                    compiled_global_positive = sanitize_prompt_tokens(pass0_global_parts, remove_weights=(not supports_weights))
-                    if is_pony_mode:
-                        compiled_global_positive = format_pony_tags(compiled_global_positive, prepend_baseline=(pos_pills_raw if auto_quality else None))
-                else:
-                    compiled_global_positive = isolated_global_style
-            else:
-                compact_cast_tag = _build_compact_cast_count_tag(
-                    boxes,
-                    box_gender_assignments,
-                    raw_user_prompt=raw_user_positive,
-                    global_stage_prompt=str(manifest.get("global_prompt", "")),
-                    is_booru=is_booru_mode,
-                    cast_pairing=cast_pairing,
-                    strapon_active=global_strapon_active,
-                )
-                if compact_cast_tag:
-                    unet_pos_parts = [compact_cast_tag, isolated_global_style] if isolated_global_style else [compact_cast_tag]
-                    compiled_global_positive = sanitize_prompt_tokens(unet_pos_parts, remove_weights=(not supports_weights))
-                    if is_pony_mode:
-                        compiled_global_positive = format_pony_tags(compiled_global_positive, prepend_baseline=(pos_pills_raw if auto_quality else None))
-                else:
-                    compiled_global_positive = isolated_global_style
-        elif len(boxes) == 1:
-            has_solo_regional = any(str(v or "").strip() for v in (pass0_regional_prompts or {}).values())
-            if has_solo_regional:
-                compiled_global_positive = clean_global_style
-            else:
-                compact_cast_tag = _build_compact_cast_count_tag(
-                    boxes,
-                    box_gender_assignments,
-                    raw_user_prompt=raw_user_positive,
-                    global_stage_prompt=str(manifest.get("global_prompt", "")),
-                    is_booru=is_booru_mode,
-                )
-                if compact_cast_tag:
-                    solo_pos_parts = [compact_cast_tag, clean_global_style] if clean_global_style else [compact_cast_tag]
-                    compiled_global_positive = sanitize_prompt_tokens(solo_pos_parts, remove_weights=(not supports_weights))
-                    if is_pony_mode:
-                        compiled_global_positive = format_pony_tags(compiled_global_positive, prepend_baseline=(pos_pills_raw if auto_quality else None))
-                else:
-                    compiled_global_positive = clean_global_style
-        else:
-            compiled_global_positive = clean_global_style
-
-        solo_bridge_tok = bridge_tag_by_box.get(0, "")
-        if len(boxes) == 0 and solo_bridge_tok:
-            if solo_bridge_tok.lower() not in (compiled_global_positive or "").lower():
-                compiled_global_positive = sanitize_prompt_tokens(
-                    [compiled_global_positive, solo_bridge_tok],
-                    remove_weights=(not supports_weights),
-                )
-                if is_pony_mode:
-                    compiled_global_positive = format_pony_tags(
-                        compiled_global_positive,
-                        prepend_baseline=(pos_pills_raw if auto_quality else None),
-                    )
-        if str(cast_pairing or "").strip() == "Yuri" and len(boxes) >= 2:
-            _yuri_head_needed = []
-            _cur_global_low = (compiled_global_positive or "").lower()
-            if is_booru_mode:
-                _girls_tok = f"{len(boxes)}girls"
-                if _girls_tok not in _cur_global_low:
-                    _yuri_head_needed.append(_girls_tok)
-                if not re.search(r"\byuri\b", _cur_global_low):
-                    _yuri_head_needed.append("yuri")
-            else:
-                _num_w = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(len(boxes), str(len(boxes)))
-                _women_tok = f"{_num_w} women"
-                if _women_tok not in _cur_global_low:
-                    _yuri_head_needed.append(_women_tok)
-                if not re.search(r"\b(?:lesbian|yuri)\b", _cur_global_low):
-                    _yuri_head_needed.append("lesbian couple" if len(boxes) == 2 else "lesbian group")
-            if _yuri_head_needed:
-                compiled_global_positive = sanitize_prompt_tokens(
-                    _yuri_head_needed + [compiled_global_positive],
-                    remove_weights=(not supports_weights),
-                )
-                if is_pony_mode:
-                    compiled_global_positive = format_pony_tags(
-                        compiled_global_positive,
-                        prepend_baseline=(pos_pills_raw if auto_quality else None),
-                    )
-        if global_strapon_active:
-            if _strapon_tok.lower() not in (compiled_global_positive or "").lower():
-                compiled_global_positive = sanitize_prompt_tokens(
-                    [compiled_global_positive, _strapon_tok],
-                    remove_weights=(not supports_weights),
-                )
-                if is_pony_mode:
-                    compiled_global_positive = format_pony_tags(
-                        compiled_global_positive,
-                        prepend_baseline=(pos_pills_raw if auto_quality else None),
-                    )
-        if global_futa_with_female and is_booru_mode:
-            if "futa with female" not in (compiled_global_positive or "").lower():
-                compiled_global_positive = sanitize_prompt_tokens(
-                    ["futa with female", compiled_global_positive],
-                    remove_weights=(not supports_weights),
-                )
-                if is_pony_mode:
-                    compiled_global_positive = format_pony_tags(
-                        compiled_global_positive,
-                        prepend_baseline=(pos_pills_raw if auto_quality else None),
-                    )
-        compiled_global_positive = _resolve_phallus_placeholder(compiled_global_positive, phallus_tok)
-        clean_global_style = _resolve_phallus_placeholder(clean_global_style, phallus_tok)
-
-        # Default Matte / Dry Skin Rule on NSFW Prompts (skipped on SFW or wet/sweat/oil/fluid scenes)
-        _rating_norm_skin = str(content_rating or "SFW Only").strip().lower()
-        _is_nsfw_skin_run = bool(
-            _rating_norm_skin in ("nsfw", "nsfw only")
-            or (
-                isinstance(rolled_theme, dict)
-                and bool(
-                    rolled_theme.get("_is_nsfw", False)
-                    or str(rolled_theme.get("rating", "")).upper() in ("NSFW", "EXPLICIT", "18+")
-                )
-            )
-        )
-        if _is_nsfw_skin_run:
-            _skin_corpus_parts = [
-                compiled_global_positive,
-                clean_global_style,
-                raw_user_positive,
-                global_stage_prompt,
-                rolled_env_text,
-                rolled_light_text,
-            ]
-            if selected_scenario is not None:
-                _skin_corpus_parts.extend(_flatten_theme_skin_corpus(selected_scenario))
-            for _bx_txt in compiled_regional_report.values():
-                if _bx_txt:
-                    _skin_corpus_parts.append(str(_bx_txt))
-            for _bt_list in box_tokens.values():
-                if _bt_list:
-                    _skin_corpus_parts.extend(str(x) for x in _bt_list if x)
-            _combined_skin_corpus = ", ".join(p for p in _skin_corpus_parts if p)
-            if _should_inject_nsfw_matte_skin(True, _combined_skin_corpus, active_theme=rolled_theme):
-                _matte_skin_tok = "dry skin, matte skin" if is_booru_mode else "dry skin, natural matte skin texture"
-                if not re.search(r"\b(?:dry\s+skin|matte\s+skin)\b", compiled_global_positive or "", re.IGNORECASE):
-                    compiled_global_positive = sanitize_prompt_tokens(
-                        [compiled_global_positive, _matte_skin_tok],
-                        remove_weights=(not supports_weights),
-                        deduplicate_optics=True,
-                    )
-                    if is_pony_mode:
-                        compiled_global_positive = format_pony_tags(
-                            compiled_global_positive,
-                            prepend_baseline=(pos_pills_raw if auto_quality else None),
-                        )
-                if not re.search(r"\b(?:dry\s+skin|matte\s+skin)\b", clean_global_style or "", re.IGNORECASE):
-                    clean_global_style = sanitize_prompt_tokens(
-                        [clean_global_style, _matte_skin_tok],
-                        remove_weights=(not supports_weights),
-                        deduplicate_optics=True,
-                    )
-                    if is_pony_mode:
-                        clean_global_style = format_pony_tags(
-                            clean_global_style,
-                            prepend_baseline=(pos_pills_raw if auto_quality else None),
-                        )
 
         # Global Slot 0
         global_lora_payload = None
@@ -2296,97 +2102,30 @@ class SSGLipService:
             nag_active_on_lane = bus_nag
         effective_cond_mode = "DUAL" if (detected_cond_mode == "DUAL" or nag_active_on_lane) else "SINGLE"
 
-        neg_parts = [raw_user_negative.strip()] if raw_user_negative.strip() else []
-        _suppress_default_neg = bool(
-            (not auto_quality)
-            or current_payload.get("disable_default_negative")
-            or current_payload.get("suppress_default_negative")
-            or parsed_config.get("disable_default_negative")
-            or parsed_config.get("suppress_default_negative")
-            or (current_payload.get("use_default_negative") is False)
-            or (parsed_config.get("use_default_negative") is False)
-        )
-        if effective_cond_mode == "DUAL" and not _suppress_default_neg:
-            neg_pills_raw = [
-                str(p).strip()
-                for p in (quality_pills.get("neg", []) if isinstance(quality_pills, dict) else [])
-                if p and not str(p).startswith("vcard_")
-            ]
-            if neg_pills_raw:
-                neg_parts = _merge_default_negative_parts(
-                    neg_parts,
-                    ", ".join(neg_pills_raw),
-                    effective_cond_mode=effective_cond_mode,
-                    suppress_default_negative=False,
-                )
-            matrix_default_neg = str(getattr(model_spec, "default_negative", "") or "").strip()
-            if matrix_default_neg:
-                neg_parts = _merge_default_negative_parts(
-                    neg_parts,
-                    matrix_default_neg,
-                    effective_cond_mode=effective_cond_mode,
-                    suppress_default_negative=False,
-                )
-        if dna_neg_tokens:
-            if len(boxes) > 1:
-                neg_parts.extend(_quarantine_multi_cast_dna_negatives(dna_neg_tokens))
-            else:
-                neg_parts.extend(dna_neg_tokens)
-        if len(boxes) >= 3:
-            neg_parts.append("extra people, extra characters, extra bodies, crowd, duplicate person, extra limbs, extra arms, extra legs")
-        if effective_cond_mode == "DUAL" and not re.search(
-            r"\b(camera|camcorder|photographer|recording)",
-            compiled_global_positive or "",
-            re.IGNORECASE,
-        ):
-            neg_parts.append("camera, camcorder, viewfinder, REC, recording overlay, timestamp")
-        compiled_global_negative = sanitize_prompt_tokens(neg_parts, remove_weights=(not supports_weights)) if effective_cond_mode == "DUAL" else ""
-
-        # Final global "sandpaper" normalization pass (leaves individual Regional Boxes intact)
-        _regional_pos_list = [
-            str(v) for v in (compiled_regional_report or {}).values()
-            if isinstance(v, str) and v.strip()
-        ]
-        compiled_global_positive, compiled_global_negative = _sandpaper_global_prompts(
-            global_positive=compiled_global_positive,
-            global_negative=compiled_global_negative,
-            regional_positives=_regional_pos_list,
-            cast_count=max(len(boxes), 1),
+        compiled_global_positive, compiled_global_negative = compose_global_negative_and_dialect_prompts(
+            compiled_global_positive=compiled_global_positive,
+            clean_global_style=clean_global_style,
+            regional_style_prompt=regional_style_prompt,
+            raw_user_negative=raw_user_negative,
+            auto_quality=auto_quality,
+            current_payload=current_payload,
+            parsed_config=parsed_config,
+            effective_cond_mode=effective_cond_mode,
+            quality_pills=quality_pills,
+            model_spec=model_spec,
+            dna_neg_tokens=dna_neg_tokens,
+            boxes=boxes,
+            supports_weights=supports_weights,
+            compiled_regional_report=compiled_regional_report,
             family_key=family_key,
+            unified_slots=unified_slots,
+            pass0_regional_prompts=pass0_regional_prompts,
+            chosen_mid=chosen_mid,
+            rolled_env_text=rolled_env_text,
+            rolled_light_text=rolled_light_text,
+            rolled_vantage_label=rolled_vantage_label,
+            rolled_lens_label=rolled_lens_label,
         )
-        if "slot_0" in unified_slots and isinstance(unified_slots["slot_0"], dict):
-            unified_slots["slot_0"]["prompt"] = compiled_global_positive
-
-        if str(family_key or "").strip().lower() in ("ideogram4", "ideogram46") and not _is_valid_json_object_str(compiled_global_positive):
-            compiled_global_positive = _format_ideogram4_json_prompt(
-                compiled_global_positive=compiled_global_positive,
-                clean_global_style=clean_global_style,
-                regional_style_prompt=regional_style_prompt,
-                boxes=boxes,
-                pass0_regional_prompts=pass0_regional_prompts,
-                compiled_regional_report=compiled_regional_report,
-                chosen_medium=chosen_mid or "",
-                env_text=rolled_env_text,
-                lighting_text=rolled_light_text,
-                lens_text=rolled_lens_label,
-            )
-            if "slot_0" in unified_slots and isinstance(unified_slots["slot_0"], dict):
-                unified_slots["slot_0"]["prompt"] = compiled_global_positive
-        elif str(family_key or "").strip().lower() == "newbie_image" and not _is_newbie_xml_formatted(compiled_global_positive):
-            compiled_global_positive = _format_newbie_xml_prompt(
-                compiled_global_positive=compiled_global_positive,
-                clean_global_style=clean_global_style,
-                regional_style_prompt=regional_style_prompt,
-                boxes=boxes,
-                pass0_regional_prompts=pass0_regional_prompts,
-                compiled_regional_report=compiled_regional_report,
-                env_text=rolled_env_text,
-                lighting_text=rolled_light_text,
-                vantage_text=rolled_vantage_label,
-                lens_text=rolled_lens_label,
-            )
-            if "slot_0" in unified_slots and isinstance(unified_slots["slot_0"], dict):
-                unified_slots["slot_0"]["prompt"] = compiled_global_positive
 
         base_neg_cond = list(encode_text_safe(clip, compiled_global_negative))
         final_pos_cond = list(encode_text_safe(clip, compiled_global_positive))
@@ -2412,6 +2151,7 @@ class SSGLipService:
             "rolled_theme_label": rolled_theme_label,
             "rolled_env_id": rolled_env_id,
             "rolled_env_sublocation": rolled_env_sublocation,
+            "rolled_fx_text": rolled_fx_text,
             "rolled_env_tags": sorted(active_env_tags.get("tags", [])) if isinstance(active_env_tags, dict) else [],
             "rolled_linked_props": {str(k): list(v) for k, v in rolled_linked_props.items()} if isinstance(rolled_linked_props, dict) else {},
             "copycat_active": copycat_bus_active,

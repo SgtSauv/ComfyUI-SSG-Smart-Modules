@@ -1045,7 +1045,7 @@ function renderMugshot(el) {
         </div>
         ${st.ingest_mode === "single"
           ? `<div class="field"><label>Input Image (ComfyUI/input)</label><select id="mugImg">${optsHtml(BOOT.input_images || [], st.image, true)}</select></div>`
-          : `<div class="field"><label>Absolute Folder Path</label><input type="text" id="mugFolder" value="${esc(st.folder_path || "")}" placeholder="D:\\Images\\Batch\\"></div>`}
+          : `<div class="field"><label>Folder Path (inside ComfyUI/input)</label><input type="text" id="mugFolder" value="${esc(st.folder_path || "")}" placeholder="batch_images"></div>`}
         <div class="field-grid-3">
           <div class="field"><label>Target Ratio</label><select id="mugRatio">${optsHtml(MUGSHOT_RATIOS, st.target_ratio)}</select></div>
           <div class="field"><label>Crop Mode</label><select id="mugCrop">${optsHtml(MUGSHOT_CROP_MODES, st.crop_mode)}</select></div>

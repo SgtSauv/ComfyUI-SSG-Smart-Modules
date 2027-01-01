@@ -15,7 +15,7 @@ export const CATFISHIN_FACTORY_DEFAULTS = {
     bbox_crop_factor: 2.8,
     bbox_dilation: 8,
     feather: 24,
-    denoise: 0.22,
+    denoise: 0.28,
     detailers: {
         eyes: { model: "Anzhc Eyes -seg-hd.pt", denoise: 0.42, crop_factor: 1.9, feather: 5, min_drop_size: 12, eye_mode: "both" },
         hands: { model: "hand_yolov9c.pt", denoise: 0.35, crop_factor: 2.5, feather: 20, min_drop_size: 24 },

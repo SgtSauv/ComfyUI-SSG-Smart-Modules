@@ -43,8 +43,10 @@ except Exception:
 
 from ssg_model_matrix import (
     ModelFamilySpec,
+    REGIONAL_STRATEGY_DIT_NICHE_SOFT,
     get_regional_bucket_info,
     is_distilled_family,
+    is_niche_dit_family,
 )
 from ssg_prompt_core import (
     migrate_box_to_anchor_xy,
@@ -457,6 +459,38 @@ def is_distilled_model(family_key, spec=None) -> bool:
 
 def classify_model_regional_bucket(family_key, spec=None) -> dict:
     return get_regional_bucket_info(family_key, spec)
+
+
+def get_niche_dit_regional_profile(cast_count: int = 2) -> dict:
+    """
+    Returns gentle, global-first regional parameters for Bucket 7 ('dit_niche_soft')
+    oddball/niche DiT families (Anima, ERNIE Image, MOSS Image, PixArt-Sigma, NetaYume):
+      - High global environment bleed floor (0.60 solo/duo, 0.68 on 3+ cast) for scene continuity.
+      - Reduced regional conditioning strength (0.55 solo/duo, 0.42 on 3+ cast) and early cutoff
+        (0.32 / 0.25) so global cohesion dominates after coarse placement.
+      - Wide cosine mask feathering (`soft_feather_mode=True`) and disabled hard vertical
+        multi-box splitting (`disable_hard_vertical_split=True`) to prevent vertical splices
+        on 3-4 character wide scenes.
+      - Gentler V8 inpaint denoise/dilation/feather ceilings when Character LoRAs require V8.
+    """
+    n_cast = max(1, int(cast_count or 1))
+    is_wide_cast = n_cast >= 3
+    return {
+        "strategy": REGIONAL_STRATEGY_DIT_NICHE_SOFT,
+        "global_env_bleed_floor": 0.68 if is_wide_cast else 0.60,
+        "regional_end_percent": 0.25 if is_wide_cast else 0.32,
+        "regional_mask_strength": 0.42 if is_wide_cast else 0.55,
+        "early_cast_anchor_strength": 0.80 if is_wide_cast else 0.70,
+        "soft_feather_mode": True,
+        "disable_hard_vertical_split": True,
+        "v8_regional_denoise_min": 0.48,
+        "v8_regional_denoise_max": 0.62,
+        "v8_regional_denoise_default": 0.58,
+        "v8_seg_dilation_min": 12,
+        "v8_seg_dilation_max": 20,
+        "v8_seg_feather_min": 24,
+        "v8_bbox_feather_frac": 0.28,
+    }
 
 
 def find_actual_lora_path(lora_name):
@@ -982,12 +1016,17 @@ def _build_normalized_box_masks(
     final_w: int,
     final_h: int,
     add_floor_span: bool = False,
+    soft_feather_mode: bool = False,
+    disable_hard_vertical_split: bool = False,
 ):
     """
     Derives full-body spatial footprints [x1, y1, x2, y2] from each box's chest-pin
     `anchor_xy` + `plane` + `stature_scale` (falling back to valid explicit `coords`
     only when `anchor_xy` is absent), renders smooth cosine-feathered full-body masks,
     applies z_index foreground priority subtraction, and renormalizes overlaps.
+    When `soft_feather_mode=True` and `disable_hard_vertical_split=True` (Bucket 7
+    oddball/niche DiT soft mode), uses wide cosine feathering and skips harsh horizontal
+    midpoint slicing so 3-4 character wide scenes blend smoothly without vertical splices.
     """
     is_crowded_cast = len(valid_boxes) >= 3
     resolved = []
@@ -995,7 +1034,11 @@ def _build_normalized_box_masks(
         box_id = int(box_data.get("id", b_idx + 1))
         x1, y1, x2, y2 = resolve_full_body_footprint(box_data)
         raw_feather = int(box_data.get("feather", 24) or 24)
-        if is_crowded_cast:
+        if soft_feather_mode:
+            # Wide cosine feathering for oddball/niche DiTs: avoids hard rectangular / vertical seams
+            feather_px = max(44, raw_feather)
+            eff_feather_frac = 0.26
+        elif is_crowded_cast:
             # Tighten inter-slot mask separation on 3- and 4-cast layouts so adjacent bodies don't swallow each other
             feather_px = max(8, min(raw_feather, 14 if len(valid_boxes) == 3 else 10))
             eff_feather_frac = 0.08 if len(valid_boxes) == 3 else 0.06
@@ -1048,7 +1091,8 @@ def _build_normalized_box_masks(
 
         # 1b. Multi-cast (2+ cast) competitive inter-slot separation: prevent horizontal overlap halos
         # from swallowing adjacent cast members or collapsing 2-cast layouts into a centered 1girl.
-        if len(resolved) >= 2:
+        # Skipped when `disable_hard_vertical_split=True` (Bucket 7 niche DiTs) to prevent vertical splices.
+        if len(resolved) >= 2 and not disable_hard_vertical_split:
             xs_grid = torch.linspace(0.0, 1.0, steps=target_w, dtype=torch.float32).view(1, 1, target_w)
             centers = [0.5 * (s["coords"][0] + s["coords"][2]) for s in resolved]
             for i, spec_i in enumerate(resolved):
@@ -1200,15 +1244,24 @@ def compose_unet_spatial_conditioning(
     include_early_cast_anchor: bool = True,
     strip_single_count_on_multicast: bool = True,
     model_family: str = None,
+    regional_mask_strength: float = 1.0,
+    soft_feather_mode: bool = False,
+    disable_hard_vertical_split: bool = False,
+    preserve_global_floor: bool = False,
+    early_cast_anchor_strength_override: float = None,
 ):
     """Single-pass ComfyUI regional CONDITIONING + native comfy.hooks LoRA isolation (Buckets 1-3)."""
     eff_end_pct = max(0.05, min(1.0, float(regional_end_percent if regional_end_percent is not None else 0.65)))
+    eff_reg_strength = max(0.10, min(1.0, float(regional_mask_strength if regional_mask_strength is not None else 1.0)))
     hook_meta = {
         "hooked_box_ids": [], "hooked_loras": [],
         "active_box_count": 0, "set_area_to_bounds": bool(set_area_to_bounds),
         "add_floor_span": bool(add_floor_span),
         "global_env_bleed_floor": float(global_env_bleed_floor),
         "regional_end_percent": eff_end_pct,
+        "regional_mask_strength": eff_reg_strength,
+        "soft_feather_mode": bool(soft_feather_mode),
+        "disable_hard_vertical_split": bool(disable_hard_vertical_split),
         "center_gutter_bridged": False,
         "early_cast_anchor_active": False,
     }
@@ -1232,7 +1285,15 @@ def compose_unet_spatial_conditioning(
     latent_w = max(8, int(final_w) // max(1, int(spatial_compression)))
 
     mask_specs = _build_normalized_box_masks(
-        valid_boxes, regional_masks, latent_h, latent_w, final_w, final_h, add_floor_span=bool(add_floor_span),
+        valid_boxes,
+        regional_masks,
+        latent_h,
+        latent_w,
+        final_w,
+        final_h,
+        add_floor_span=bool(add_floor_span),
+        soft_feather_mode=bool(soft_feather_mode),
+        disable_hard_vertical_split=bool(disable_hard_vertical_split),
     )
     active_box_specs = []
     for spec_i in mask_specs:
@@ -1279,17 +1340,19 @@ def compose_unet_spatial_conditioning(
 
     hook_meta["active_box_count"] = len(active_box_specs)
     _renormalize_box_masks(active_box_specs)
-    bleed_floor = max(0.0, min(0.65, float(global_env_bleed_floor)))
-    if len(active_box_specs) >= 3:
-        # 3-/4-cast layouts have narrow regional zones; keep global floor moderate
-        # so global conditioning does not drown out individual character slots.
-        bleed_floor = min(bleed_floor, 0.30)
-    elif is_multi_cast:
-        # Keep shared room perspective, lighting, and cast staging anchored inside character zones (~0.40 floor).
-        bleed_floor = max(bleed_floor, 0.40)
-    elif eff_end_pct < 1.0:
-        # Ensure global conditioning stays non-zero everywhere after regional step cutoff releases.
-        bleed_floor = max(bleed_floor, 0.25)
+    max_bleed_cap = 0.85 if preserve_global_floor else 0.65
+    bleed_floor = max(0.0, min(max_bleed_cap, float(global_env_bleed_floor)))
+    if not preserve_global_floor:
+        if len(active_box_specs) >= 3:
+            # 3-/4-cast layouts have narrow regional zones; keep global floor moderate
+            # so global conditioning does not drown out individual character slots.
+            bleed_floor = min(bleed_floor, 0.30)
+        elif is_multi_cast:
+            # Keep shared room perspective, lighting, and cast staging anchored inside character zones (~0.40 floor).
+            bleed_floor = max(bleed_floor, 0.40)
+        elif eff_end_pct < 1.0:
+            # Ensure global conditioning stays non-zero everywhere after regional step cutoff releases.
+            bleed_floor = max(bleed_floor, 0.25)
     hook_meta["global_env_bleed_floor"] = bleed_floor
 
     char_union = torch.zeros((1, latent_h, latent_w), dtype=torch.float32)
@@ -1328,7 +1391,10 @@ def compose_unet_spatial_conditioning(
         # formation while staying inactive during fine detail / 0.35 Hi-Res passes.
         # Scale down for 3+/4+ cast so global anchor + bleed_floor never overwhelm narrow regional boxes.
         n_cast = len(active_box_specs)
-        early_anchor_strength = 0.85 if n_cast == 2 else (0.50 if n_cast == 3 else 0.35)
+        if early_cast_anchor_strength_override is not None:
+            early_anchor_strength = max(0.10, min(1.0, float(early_cast_anchor_strength_override)))
+        else:
+            early_anchor_strength = 0.85 if n_cast == 2 else (0.50 if n_cast == 3 else 0.35)
         full_canvas_mask = torch.ones((1, latent_h, latent_w), dtype=torch.float32)
         early_anchor_cond = comfy.hooks.set_mask_for_conditioning(
             raw_global, mask=full_canvas_mask, set_cond_area="default", strength=early_anchor_strength
@@ -1393,7 +1459,7 @@ def compose_unet_spatial_conditioning(
         if box_hook_group is not None:
             reg_encoded = comfy.hooks.set_hooks_for_conditioning(reg_encoded, hooks=box_hook_group, append_hooks=True)
         reg_encoded = comfy.hooks.set_mask_for_conditioning(
-            reg_encoded, mask=spec_i["mask"], set_cond_area=cond_area_mode, strength=1.0,
+            reg_encoded, mask=spec_i["mask"], set_cond_area=cond_area_mode, strength=eff_reg_strength,
         )
         for entry in reg_encoded:
             if isinstance(entry, (list, tuple)) and len(entry) >= 1:
@@ -1407,6 +1473,82 @@ def compose_unet_spatial_conditioning(
     if incoming_ref_latents:
         composite_pos = attach_reference_latents(composite_pos, incoming_ref_latents, ref_meta=incoming_ref_meta or None)
     return composite_pos, hook_meta
+
+
+def compose_niche_dit_spatial_conditioning(
+    base_pos,
+    regional_masks,
+    telemetry,
+    clip_model,
+    final_w: int,
+    final_h: int,
+    spatial_compression: int = 8,
+    clean_global_style: str = "",
+    prompts_override=None,
+    unified_slots: dict = None,
+    set_area_to_bounds: bool = False,
+    global_env_bleed_floor: float = None,
+    regional_end_percent: float = None,
+    regional_mask_strength: float = None,
+    exec_emb_guidance: float = 0.0,
+    incoming_ref_latents: list = None,
+    model_family: str = None,
+):
+    """
+    Bucket 7 ('dit_niche_soft') global-first regional conditioning for oddball/niche
+    Image DiTs (Anima, ERNIE Image, MOSS Image, PixArt-Sigma, NetaYume):
+      - High global environment bleed floor (0.60 solo/duo, 0.68 on 3+ cast) + early
+        full-canvas cast anchor so room geometry, couches, railings, and street perspective
+        stay cohesive across the frame.
+      - Wide cosine mask feathering (`soft_feather_mode=True`) and disabled hard vertical
+        multi-box splitting (`disable_hard_vertical_split=True`) to prevent vertical splices
+        on 3-4 character wide scenes.
+      - Reduced regional conditioning strength (0.55 solo/duo, 0.42 on 3+ cast) and early
+        regional cutoff (0.32 / 0.25) so global denoising finishes anatomy and lighting cleanly.
+    """
+    raw_boxes = telemetry.get("regional_boxes", []) if isinstance(telemetry, dict) else []
+    cast_count = sum(1 for b in raw_boxes if isinstance(b, dict) and int(b.get("id", 0)) in range(1, 7))
+    profile = get_niche_dit_regional_profile(cast_count=cast_count or 1)
+
+    eff_floor = float(profile["global_env_bleed_floor"]) if global_env_bleed_floor is None else float(global_env_bleed_floor)
+    eff_end = float(profile["regional_end_percent"]) if regional_end_percent is None else float(regional_end_percent)
+    eff_strength = float(profile["regional_mask_strength"]) if regional_mask_strength is None else float(regional_mask_strength)
+
+    ref_latents = list(incoming_ref_latents) if incoming_ref_latents else extract_reference_latents(base_pos)
+    ref_meta = extract_reference_latents_meta(base_pos)
+    composite_pos, meta = compose_unet_spatial_conditioning(
+        base_pos=base_pos,
+        regional_masks=regional_masks,
+        telemetry=telemetry,
+        clip_model=clip_model,
+        final_w=final_w,
+        final_h=final_h,
+        spatial_compression=spatial_compression,
+        clean_global_style=clean_global_style,
+        prompts_override=prompts_override,
+        attach_lora_hooks=False,
+        unified_slots=unified_slots,
+        regional_lora_map=None,
+        set_area_to_bounds=bool(set_area_to_bounds),
+        global_env_bleed_floor=eff_floor,
+        add_floor_span=False,
+        regional_end_percent=eff_end,
+        include_early_cast_anchor=True,
+        strip_single_count_on_multicast=False,
+        model_family=model_family,
+        regional_mask_strength=eff_strength,
+        soft_feather_mode=True,
+        disable_hard_vertical_split=True,
+        preserve_global_floor=True,
+        early_cast_anchor_strength_override=float(profile["early_cast_anchor_strength"]),
+    )
+    if exec_emb_guidance and float(exec_emb_guidance) > 0.0:
+        composite_pos = apply_embedded_guidance(composite_pos, float(exec_emb_guidance))
+    if ref_latents:
+        composite_pos = attach_reference_latents(composite_pos, ref_latents, ref_meta=ref_meta or None)
+    meta["bucket_strategy"] = REGIONAL_STRATEGY_DIT_NICHE_SOFT
+    meta["niche_dit_soft_mode"] = True
+    return composite_pos, meta
 
 
 def compose_dit_spatial_conditioning(
@@ -1425,13 +1567,43 @@ def compose_dit_spatial_conditioning(
     regional_end_percent: float = 0.50,
     exec_emb_guidance: float = 0.0,
     incoming_ref_latents: list = None,
+    model_family: str = None,
+    bucket_strategy: str = None,
 ):
     """
-    Bucket 4 Path B (non-Krea2 Image DiTs: FLUX.1/2/3, Qwen-Image 2.1, Z-Image, MOSS,
-    ERNIE, Anima, Ideogram 4, SD 3.5, Chroma, Lumina 2, Sana) single-pass full-body
-    masked regional conditioning with 50% step cutoff + full-range global scene anchor,
-    preserving embedded_guidance and reference_latents.
+    Bucket 4 Path B (mainline non-Krea2 Image DiTs: FLUX.1/2/3, Qwen-Image 2.1, Z-Image,
+    Ideogram 4, SD 3.5, Chroma, Lumina 2, Sana) single-pass full-body masked regional
+    conditioning with 50% step cutoff + full-range global scene anchor, preserving
+    embedded_guidance and reference_latents.
+
+    Automatically delegates to `compose_niche_dit_spatial_conditioning` when
+    `bucket_strategy == REGIONAL_STRATEGY_DIT_NICHE_SOFT` or when `model_family`
+    (or telemetry's family key) classifies as a Bucket 7 oddball/niche DiT.
     """
+    eff_family = model_family
+    if not eff_family and isinstance(telemetry, dict):
+        eff_family = telemetry.get("family_key") or telemetry.get("model_family") or telemetry.get("target_model")
+    use_niche_soft = (bucket_strategy == REGIONAL_STRATEGY_DIT_NICHE_SOFT) or (
+        bucket_strategy is None and bool(eff_family) and is_niche_dit_family(str(eff_family))
+    )
+    if use_niche_soft:
+        return compose_niche_dit_spatial_conditioning(
+            base_pos=base_pos,
+            regional_masks=regional_masks,
+            telemetry=telemetry,
+            clip_model=clip_model,
+            final_w=final_w,
+            final_h=final_h,
+            spatial_compression=spatial_compression,
+            clean_global_style=clean_global_style,
+            prompts_override=prompts_override,
+            unified_slots=unified_slots,
+            set_area_to_bounds=set_area_to_bounds,
+            exec_emb_guidance=exec_emb_guidance,
+            incoming_ref_latents=incoming_ref_latents,
+            model_family=eff_family,
+        )
+
     ref_latents = list(incoming_ref_latents) if incoming_ref_latents else extract_reference_latents(base_pos)
     ref_meta = extract_reference_latents_meta(base_pos)
     composite_pos, meta = compose_unet_spatial_conditioning(
@@ -1453,6 +1625,7 @@ def compose_dit_spatial_conditioning(
         regional_end_percent=regional_end_percent,
         include_early_cast_anchor=False,
         strip_single_count_on_multicast=False,
+        model_family=eff_family,
     )
     if exec_emb_guidance and float(exec_emb_guidance) > 0.0:
         composite_pos = apply_embedded_guidance(composite_pos, float(exec_emb_guidance))

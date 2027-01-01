@@ -92,13 +92,27 @@ export function closeMobileSweepPrefExplorer({ fromHistory = false } = {}) {
   if (typeof cur.onClose === "function") cur.onClose({ fromHistory });
 }
 
+function getFamilyKey(fam) {
+  const f = String(fam || "").trim().toLowerCase();
+  return f || "unknown";
+}
+
+function getFamilyCount(preferred, fam) {
+  const target = getFamilyKey(fam);
+  let n = 0;
+  for (const p of (Array.isArray(preferred) ? preferred : [])) {
+    if (getFamilyKey(p?.family) === target) n += 1;
+  }
+  return n;
+}
+
 function renderPreviewPane(pane, item, meta, state, onToggle) {
   pane.innerHTML = "";
   if (!item) {
     const hint = document.createElement("div");
     hint.className = "ssg-empty";
     hint.style.cssText = "margin:auto 0;padding:12px 6px;font-size:12px;line-height:1.45;";
-    hint.textContent = "Tap any Character LoRA on the left to inspect its preview and toggle Preferred for Matrix Sweep (up to 8).";
+    hint.textContent = `Tap any Character LoRA on the left to inspect its preview and toggle Preferred for Matrix Sweep (up to ${state.maxItems} per model family).`;
     pane.appendChild(hint);
     return;
   }
@@ -125,7 +139,8 @@ function renderPreviewPane(pane, item, meta, state, onToggle) {
   pane.appendChild(hero);
 
   const isPref = state.prefSet.has(normPath(item.path).toLowerCase());
-  const count = state.preferred.length;
+  const famLabel = item.family_label || item.family || "Unknown";
+  const count = getFamilyCount(state.preferred, item.family);
   const isAtCap = !isPref && count >= state.maxItems;
   const card = document.createElement("div");
   card.className = `ssg-tree-pref-card${isPref ? " is-preferred" : ""}${state.feedback ? " is-limit" : ""}`;
@@ -146,11 +161,12 @@ function renderPreviewPane(pane, item, meta, state, onToggle) {
   const pill = document.createElement("span");
   pill.className = "ssg-pill ssg-pill-cyan";
   pill.textContent = `${count}/${state.maxItems}`;
+  pill.title = `${count} of ${state.maxItems} preferred for ${famLabel}`;
   row.append(left, pill);
   cb.addEventListener("change", (e) => { e.stopPropagation(); onToggle(item); });
   card.appendChild(row);
 
-  const fbMsg = state.feedback || (isAtCap ? `Max ${state.maxItems} reached — uncheck one to add another.` : "");
+  const fbMsg = state.feedback || (isAtCap ? `Max ${state.maxItems} preferred Character LoRAs reached for ${famLabel}.` : "");
   if (fbMsg) {
     const fb = document.createElement("div");
     fb.className = "ssg-tree-pref-fb";
@@ -209,7 +225,7 @@ function renderPicksBar(picksBar, clearFootBtn, state, hooks) {
     const hint = document.createElement("span");
     hint.className = "ssg-tree-scope-lbl";
     hint.style.cssText = "font-size:11px;color:#94A3B8;text-transform:none;";
-    hint.textContent = `Preferred: 0/${state.maxItems} (popularity fallback when empty)`;
+    hint.textContent = `Preferred: 0 total (up to ${state.maxItems} per model family; popularity fallback when empty)`;
     picksBar.appendChild(hint);
     return;
   }
@@ -223,7 +239,7 @@ function renderPicksBar(picksBar, clearFootBtn, state, hooks) {
     rm.type = "button";
     rm.className = "ssg-tree-pick-chip-rm";
     rm.textContent = "×";
-    rm.addEventListener("click", (e) => { e.stopPropagation(); hooks.onRemove(p.path); });
+    rm.addEventListener("click", (e) => { e.stopPropagation(); hooks.onRemove(p.path, p.family || ""); });
     chip.addEventListener("click", () => hooks.onJump(p.path));
     chip.append(nm, rm);
     picksBar.appendChild(chip);
@@ -291,7 +307,7 @@ function renderMobileTreeBranch(container, node, ctx) {
 }
 
 async function postSweepPref(payload) {
-  const postRes = await fetch("/ssg/brb/matrix_sweep_preferences", {
+  const postRes = await fetch("/api/ssg/brb/matrix_sweep_preferences", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -310,7 +326,7 @@ function buildExplorerModalEl(maxItems) {
     <div class="ssg-tree-head">
       <div class="ssg-tree-title-wrap">
         <span class="ssg-tree-title">Character Preference</span>
-        <span class="ssg-pill ssg-pill-cyan">MAX ${maxItems}</span>
+        <span class="ssg-pill ssg-pill-cyan">MAX ${Number(maxItems)}/FAMILY</span>
       </div>
       <button type="button" class="ssg-tree-close" aria-label="Close">✕</button>
     </div>
@@ -336,7 +352,7 @@ export async function openMobileSweepPrefExplorer({
   showToast = null,
 } = {}) {
   if (ACTIVE_MODAL) closeMobileSweepPrefExplorer({ fromHistory: true });
-  const res = await fetch("/ssg/brb/matrix_sweep_character_loras", { cache: "no-store" });
+  const res = await fetch("/api/ssg/brb/matrix_sweep_character_loras", { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed loading Character LoRAs (HTTP ${res.status})`);
   const data = await res.json();
   const catalogItems = Array.isArray(data?.items) ? data.items : [];
@@ -395,7 +411,8 @@ export async function openMobileSweepPrefExplorer({
     try {
       const { ok, body } = await postSweepPref({ action: "toggle", path: item.path, family: item.family || "" });
       if (!ok) {
-        state.feedback = body?.error || `Max ${state.maxItems} preferred Character LoRAs reached.`;
+        const famLabel = item.family_label || item.family || "Unknown";
+        state.feedback = body?.error || `Max ${state.maxItems} preferred Character LoRAs reached for ${famLabel}.`;
         if (typeof showToast === "function") showToast(state.feedback, true);
       } else {
         syncPreferred(body.items || []);
@@ -427,11 +444,11 @@ export async function openMobileSweepPrefExplorer({
 
   const redrawAll = () => {
     renderPicksBar(picksBar, clearFootBtn, state, {
-      onRemove: async (path) => {
+      onRemove: async (path, family = "") => {
         if (state.busy) return;
         state.busy = true;
         try {
-          const { ok, body } = await postSweepPref({ action: "toggle", path, family: "" });
+          const { ok, body } = await postSweepPref({ action: "toggle", path, family });
           if (ok) syncPreferred(body.items || []);
         } finally { state.busy = false; redrawAll(); }
       },

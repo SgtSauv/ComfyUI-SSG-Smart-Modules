@@ -1,0 +1,4321 @@
+{
+  "schema_version": 2,
+  "theme_id": "mech_hangar",
+  "label": "Mecha Hangar & Pilot Bay",
+  "rating": "SFW",
+  "category": "Sci-Fi",
+  "environments": [
+    {
+      "id": "colossal_gantry_mech_bay",
+      "label": "Colossal Gantry Mech Bay",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.2,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant ground crew in tiny safety vests working near far steel scaffolding out of focus",
+        "booru": "background mechanics"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "28mm_f4",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a soaring steel-truss mecha hangar dominated by a towering bipedal combat unit locked within multi-tier yellow maintenance gantries, heavy power umbilicals, and overhead crane beams, {lighting}, {mood}, {fx}.",
+      "scene_booru": "giant mecha hangar, armored robot, steel scaffolding, catwalks, cables, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "gantry_solo_rail_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting both forearms along a yellow gantry railing high above the deck floor looking cleanly back with calm confidence, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on railing, steel catwalk, looking back, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_solo_pillar_watch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "neutral"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning one shoulder easily against a hazard-striped hangar support beam surveying crane hooks overhead, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning against pillar, hangar, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_solo_pad_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing square beneath massive armored leg trusses comparing live pressure curves on a rugged handheld tablet, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, holding tablet, hangar, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_solo_helm_stance",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall across grated steel flooring with boots planted shoulder-width apart facing forward beneath suspended armor hulls, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, heroic pose, mecha behind, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_solo_umbilical_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching beside coiled thick black power umbilical cables inspecting bolted floor connectors with practiced steady hands, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, inspecting cables, hangar, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_solo_break_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually atop a yellow-stenciled floor bollard taking a brief quiet breather beneath towering crane gantries, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, industrial bay, relaxed, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "gantry_duo_briefing",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing on the left gesturing upward toward high gantry scaffolding with confident tilted chin, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, pointing up, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing on the right beneath suspended power cables checking crisp checklist lines, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, clipboard, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_duo_catwalk_talk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "skeptical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting both wrists along the yellow steel rail on the left with relaxed unbothered smirk, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning on railing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright beside the steel column on the right with arms folded across the chest, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_duo_argument",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "frustrated",
+              "stern",
+              "argument"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely on the left pitched slightly forward with one pointed index finger lifted beside the shoulder, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored stiffly on the right with jaw clenched and hands braced firmly at the tool belt, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, hands on hips, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_duo_deck_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "determined",
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking briskly forward on the left hangar concrete with shoulders squared beneath crane trusses, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "walking, left, hangar, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Keeping confident pace on the right along painted hazard lines gazing steadily ahead, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "walking, right, hangar, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "gantry_trio_deck_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside coiled power umbilicals with tool belt slung neatly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered boldly in front of the towering armored mecha shin plates, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right against a yellow maintenance ladder nodding calmly, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_trio_catwalk_overlook",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left across the high yellow safety rail looking downward, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, rail, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind framing colossal chest armor beyond, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right braced lightly on one hand along the grated bridge post, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "gantry_quad_squadron_front",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside a red diagnostic cart hands resting at the belt, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned mid-left with arms crossed confidently on concrete deck markings, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned mid-right gazing level ahead beneath towering gantry struts, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right angled inward propped near coiled yellow hoses, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gantry_quad_maintenance_huddle",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching far left beside ankle bolts inspecting couplings, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left angled toward the center bay floor, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right holding steady focus beside steel rails, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning near yellow scaffolding stanchions, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "elevated_cockpit_boarding_catwalk",
+      "label": "Cockpit Boarding Catwalk",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.15,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant blurred bay silhouettes moving across lower floor gantries far beneath",
+        "booru": "background crew"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Along an elevated grated steel boarding bridge extending directly toward the open illuminated cockpit hatch of a towering mecha torso high above the floor, striped with hazard paint and glowing guidance rails, {lighting}, {mood}, {fx}.",
+      "scene_booru": "elevated steel catwalk, open mecha cockpit, warning stripes, safety railings, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "cockpit_solo_embark",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "focused",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing at the edge of the open illuminated cockpit hatch glancing cleanly back over one shoulder with calm resolve, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, boarding bridge, looking back, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_solo_bridge_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually with both forearms on the striped safety railing framing the cavernous drop behind, standing fully behind the waist-high railing with it crossing horizontally across the hips and lower legs hidden behind it, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on railing, catwalk, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_solo_hatch_hand",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "determined",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping onto the hydraulic boarding plate resting one steady gloved hand against the open armor hatch frame, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, open hatch, hand on frame, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_solo_salute",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "confident",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned upright dead center along the grated walkway lifting two fingers briskly off the temple in crisp launch salute, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, catwalk, salute, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_solo_gloves_pull",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "serious",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused partway across the boarding bridge pulling a tight pilot glove cuff firmly over one wrist with level eyes, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, adjusting gloves, catwalk, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_solo_return_sigh",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping outward from the steaming open hatch with one shoulder propped briefly against the handrail post in quiet relief, standing completely on the floor in front of the waist-high handrail, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, catwalk, tired smile, standing on floor, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "cockpit_duo_sendoff",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "confident",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing foreground left along the boarding ramp turning back firmly over one shoulder before launch, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, looking back, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing midground right by the yellow railing lifting a crisp confident salute, standing completely on the floor in front of the waist-high railing, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, salute, standing on floor, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_duo_railing_banter",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "confident",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting forearms casually across the left striped railing with relaxed sly smirk, standing completely on the floor in front of the waist-high railing, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning on rail, left, smirk, standing on floor, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright right beside the hatch console flashing a bright grin, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, grin, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_duo_final_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching lightly left beside the hatch locking seam testing hydraulic seal indicators, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, inspecting, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right along the steel grate checking a glowing readout calmly, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, tablet, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_duo_bridge_clash",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "stern",
+              "frustrated",
+              "argument"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Planted left in the narrow catwalk lane jaw set and shoulders squared stiffly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, serious, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced right against the yellow guardrail with arms tightly folded across the chest, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "cockpit_trio_hatch_crew",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left along the striped guardrail with hands on belt straps, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, catwalk, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered boldly in front of the glowing emerald cockpit hatchway, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, cockpit, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside the retractable bridge frame verifying latch lights, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_trio_bridge_march",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left along grated steel plates in calm stride, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, catwalk, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Paused centered slightly behind backlit by cockpit console glow, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, backlit, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced right beside yellow railing lifting one sharp wave, standing completely on the floor in front of the waist-high railing, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, waving, standing on floor, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "cockpit_quad_launch_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside safety harness hooks at ready stance, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned mid-left facing the cavernous bay along warning stripes, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned mid-right directly before the open illuminated cockpit rim, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped casually against the steel stanchion, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cockpit_quad_post_sortie",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "cheerful",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed far left along the yellow guardrail rail, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left offering a weary relieved smile, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right wiping forehead calmly on one gloved wrist, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right turned inward grinning broadly, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heavy_armory_weapon_rack",
+      "label": "Mecha Armory & Ordnance Rack",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.1,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "a couple of armored ordnance technicians pushing distant ammo carts out of focus",
+        "booru": "background technicians"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a reinforced concrete mecha armory wing lined with colossal rail-rifle racks, ceramic-composite shoulder shields, overhead ammo hoists, and stenciled blast walls, {lighting}, {mood}, {fx}.",
+      "scene_booru": "sci-fi mech armory, giant weapon racks, armored shields, concrete pillars, warning stencils, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "armory_solo_crate_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually atop a stenciled riveted steel ordnance crate with boots resting wide and forearms braced lightly on knees, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, metal crate, armory, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_solo_rifle_admire",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "impressed",
+              "proud",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing sideways beneath towering mecha-scale rail rifle clamps gazing upward with steady impressed composure, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, looking up, weapon rack, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_solo_shield_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning one shoulder easily against a massive racked composite shield with arms folded across the chest, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, crossed arms, armory, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_solo_pad_audit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely between numbered concrete pillars auditing ordnance manifests on a glowing rugged screen, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, holding tablet, armory, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_solo_clip_inspect",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright beside heavy crate latches checking brass locking pins with both steady gloved hands, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "kneeling, inspecting crate, armory, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_solo_hoist_signal",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "stern",
+              "proud",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing wide beneath an overhead gantry chain lifting one open palm clearly upward in load clearance signal, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, raised hand, industrial bay, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "armory_duo_loadout_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside racked mecha railguns sizing up the mounted barrels with confident smirk, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, weapon rack, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside composite shield plates folding arms proudly across the vest, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_duo_crate_debrief",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a stacked aluminum ordnance crate sipping calmly from a steel mug, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, left, crate, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right braced against a stenciled concrete pillar pointing toward checklist notes, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, clipboard, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_duo_spec_dispute",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "skeptical",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left angled fiercely inward tapping a rugged tablet screen with furrowed brows, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, furrowed brow, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right planted stiffly beside steel racks returning an unimpressed glare, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, glare, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_duo_shield_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left along painted ammo lane stripes scanning wall racks steadily, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, armory, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly right balancing one hand near a buckled wrench belt, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, right, armory, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "armory_trio_ordnance_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside composite shields resting one hand on hip, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered boldly between twin rail-rifle bays with straight bearing, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right against steel crate stacks checking gauges, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_trio_load_prep",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left fastening heavy steel crate clamps with calm focus, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind looking up toward overhead hoists, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right gesturing clearance calmly beside concrete markings, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "armory_quad_weapon_bay",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left propped against a massive shield rack, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left atop a stenciled steel supply crate, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right with arms folded beneath overhead ammo chains, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right angled inward beside concrete blast pillars, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "armory_quad_inspection",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left holding an armored manifest board upright, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left attentive beneath high rifle clamps, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right scanning heavy shoulder armor latches, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right poised upright with calm level stare, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hydraulic_calibration_pit",
+      "label": "Hydraulic Calibration Pit",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "softly blurred silhouettes of mechanics coiling hoses beside distant steel workbenches",
+        "booru": "background mechanics"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "50mm_f2.8"
+        ]
+      },
+      "scene_prose": "In the busy lower maintenance pit beneath colossal articulated mecha foot and ankle actuators, packed with mobile diagnostic carts, pneumatic hoses, oil-stained concrete, and rolling tool chests, {lighting}, {mood}, {fx}.",
+      "scene_booru": "industrial workshop, giant mecha foot, hydraulic pistons, tool chests, concrete pit, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "pit_solo_piston_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching cleanly on one knee beside a colossal mecha ankle piston checking hydraulic line pressure with seasoned focus, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, inspecting machinery, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_solo_cart_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "proud",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually with one hip against a red rolling tool cabinet wiping grease calmly off knuckles, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, tool chest, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_solo_wrench_shoulder",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing planted beside heavy yellow pneumatic hoses resting one heavy chrome wrench comfortably against the shoulder, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, wrench on shoulder, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_solo_console_tap",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "curious",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright before a mobile wheeled diagnostic stand tapping crisp load-test keys with one steady hand, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, diagnostic terminal, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_solo_floor_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated cross-legged on a rubberized floor mat beside giant steel toe plates leaning back onto one palm, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, rubber mat, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_solo_upward_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "impressed",
+              "serious",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing beneath the hydraulic arch tilting chin sharply upward to inspect high leg linkages with hands planted at the waist, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, looking up, hands on hips, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "pit_duo_tandem_fix",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left beside massive ankle actuators bracing a heavy steel bolt steadily, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "crouching, left, mechanic, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside coiled pneumatic hoses reading live tolerance checks off a tablet, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, tablet, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_duo_tool_laugh",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left leaning on a rolling steel chest sharing an easy wide grin, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, grinning, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right on a low swivel workshop stool lifting a dented thermos mug, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "sitting, stool, right, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_duo_leak_argue",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "frustrated",
+              "argument",
+              "skeptical"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Pointing down left toward an oil-streaked concrete flange with exasperated knitted brow, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing down, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding arms crossed defensively beside a diagnostic cart, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_duo_gauge_compare",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Bent left across the mobile testing stand studying glowing amber graph spikes, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning forward, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right behind the opposite steel corner verifying printed schematics, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "pit_trio_actuator_crew",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left inspecting massive mecha foot seals up close, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered checking pressure readouts under glowing lights, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right leaning on rolling tool drawers smiling approvingly, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_trio_break_corner",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left atop a workshop crate stretching shoulders calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind wiping tools along the steel cart, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding a scuffed thermos mug relaxed, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "pit_quad_calibration_team",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside coiled air hoses hands on hips, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching mid-left near ankle armor plates with focused expression, wearing {outfit_2}, {expression_2}.",
+                "booru": "crouching, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right leaning slightly over a diagnostic trolley, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped cleanly against red steel tool drawers, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pit_quad_shift_wrap",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "tired",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against concrete pit steps relaxed, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left on a wheeled low mechanic stool grinning, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right folding arms comfortably across coveralls, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right holding a heavy torque wrench lowered, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pilot_briefing_ready_room",
+      "label": "Pilot Briefing Ready Room",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.15,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "a couple of off-duty pilots visible near distant wall lockers softly out of focus",
+        "booru": "background pilots"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "medium",
+          "full_body"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "50mm_f2.8"
+        ]
+      },
+      "scene_prose": "Inside a crisp squadron ready room lined with armored pilot lockers, ventilated flight-suit racks, brushed steel benches, hanging helmets, and glowing tactical wall displays tracking sortie readiness, {lighting}, {mood}, {fx}.",
+      "scene_booru": "futuristic locker room, hanging helmets, tactical monitors, steel benches, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "ready_solo_bench_recline",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "confident",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stretched comfortably along a brushed steel locker bench propped up on both elbows with relaxed calm poise, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "reclining on bench, locker room, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_solo_locker_suitup",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely beside an open armored pilot locker tightening a fitted glove wrist strap with quiet pre-sortie focus, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, open locker, adjusting gloves, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_solo_screen_study",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "serious",
+              "focused",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight before glowing wall telemetry maps with arms folded lightly beneath the chin assessing launch sectors, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, tactical screen, crossed arms, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_solo_helmet_hold",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "calm",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated forward on the steel bench with elbows braced on knees and shoulders angled softly under crisp locker lights, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, steel bench, leaning forward, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_solo_mug_pause",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning one shoulder easily against closed steel locker doors raising a scuffed metal thermos slightly toward the chin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on locker, thermos mug, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_solo_countdown_glance",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "determined",
+              "confident",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Turning swiftly away from the glowing sortie countdown board with one boot mid-step toward the exit door, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "walking, looking back, locker room, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "ready_duo_bench_break",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "tired",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclined relaxed across the left steel bench propped on elbows with satisfied post-sortie smile, wearing {outfit_1}, {expression_1}.",
+                "booru": "reclining, left, bench, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright beside open lockers on the right grinning down beside a metal coffee thermos, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, locker, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_duo_map_brief",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "stern",
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left pointing crisply toward highlighted glowing launch routes on the tactical wall screen, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing at screen, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right squared straight with hands clasped behind the back watching intently, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, serious, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_duo_locker_debate",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "skeptical",
+              "confident",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left on a locker handle raising one skeptical eyebrow mid-remark, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, raised eyebrow, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right on the bench edge leaning back with an unimpressed smirk, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, smirk, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_duo_suit_check",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left pulling a zipper collar snug beneath glowing ceiling tubes, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, adjusting suit, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right resting one gloved palm squarely against a closed locker door watching steadily, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, locker, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "ready_trio_brief_huddle",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on the steel locker bench elbows propped forward, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered framing glowing tactical wall displays behind, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, screen, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right against brushed locker panels with crossed arms, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, crossed arms, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_trio_hangout",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left casually angled inward smiling broadly, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered behind bench grabbing gear from an open locker, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, locker, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right relaxed along the bench edge leaning back, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "ready_quad_squadron_brief",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside hanging flight helmets intently, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left upright on the brushed steel bench, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-right leaning slightly forward focused on monitors, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right braced sternly by the glowing sortie screen, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ready_quad_after_mission",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "tired",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed far left against armored locker vents, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left laughing easily across the steel bench, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-right lifting a dented coffee thermos calmly, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right resting one elbow atop an open locker door, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "launch_catapult_deck",
+      "label": "Magnetic Launch Catapult Deck",
+      "weather": [
+        "clear",
+        "rain",
+        "snow",
+        "cold"
+      ],
+      "time_of_day": [
+        "day",
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.35,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant deck marshals in bright safety gear spaced along far illuminated guide rails",
+        "booru": "background deck crew"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "28mm_f4",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "On a cavernous magnetic catapult launch deck marked with illuminated rail tracks, painted hazard lines, steam vents, and towering parted steel blast doors opening onto the sky beyond, {lighting}, {mood}, {fx}.",
+      "scene_booru": "huge sci-fi launch bay, rail catapult track, massive blast doors, open sky beyond, hazard lines, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "catapult_solo_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "serious",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly down the illuminated center rail track toward parted mega-doors with squared heroic shoulders, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, launch deck, backlit, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_solo_marshal_wave",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling cleanly on one knee beside yellow painted guide stripes holding a glowing launch wand angled down-track, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "kneeling, launch deck, signal baton, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_solo_door_silhouette",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "proud",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall and still framed dead center against the bright parted blast-door opening with chin lifted into fresh air, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, backlit, open hangar door, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_solo_vent_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching beside recessed floor steam vents pulling an outer jacket collar snug against the crisp bay draft, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, launch track, coat, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_solo_salute_deck",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "stern",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Planted crisply at attention along the checkered launch threshold executing a sharp eyebrow-level salute toward the open rail, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, salute, launch bay, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_solo_look_back",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Pausing halfway out along the illuminated catapult apron turning back over one shoulder beneath soaring door frames, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, looking back, launch deck, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "catapult_duo_wingmates",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left back-angled along the painted magnetic track gazing squarely ahead, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, heroic, launch bay, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right squared firmly beside hazard markings flashing a fearless smirk, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, smirk, launch bay, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_duo_blast_walk",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "calm",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left brightly rim-lit by open blast doors behind, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, backlit, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Pacing steadily right across recessed rail grates smiling calm relief, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, right, smiling, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_duo_marshal_sync",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching left along yellow deck lines aiming one steady signal arm toward the sky aperture, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "crouching, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right braced wide against open-door draft holding a deck headset snug, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, headset, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_duo_final_words",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "serious",
+              "calm",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left angled inward jaw set firmly in quiet solemn resolve, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, serious, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right offering an encouraging slight smile with relaxed shoulders, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, soft smile, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "catapult_trio_squadron_walk",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding down the left flank beside glowing rail markers with confident smirk, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, launch deck, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leading squarely down the center magnetic catapult track toward the sky, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, center, heroic, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Pacing the right flank amid rising steam vents smiling easily, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, launch deck, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_trio_door_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside painted yellow danger bars, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Centered slightly further out bathed in open blast-door light, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, backlit, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right bracing a glowing marshaling baton at rest, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "catapult_quad_launch_line",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside heavy blast door runners, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding mid-left along recessed magnetic track plates, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding mid-right shoulders squared toward open sky beyond, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right raising a crisp clearance hand signal, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "catapult_quad_return_deck",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "tired",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left adjusting outer collar against bay wind, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left grinning with easy victorious posture, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right tired but smiling warmly inward, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right beside stacked deck cones observing calmly, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "neural_simulator_pod_bay",
+      "label": "Neural Simulator Pod Bay",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "softly blurred analysts standing behind glass observation windows above",
+        "booru": "background analysts"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "medium",
+          "full_body"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "50mm_f2.8"
+        ]
+      },
+      "scene_prose": "Inside a sleek pilot training bay housing spherical hydraulic cockpit simulator pods, curved emerald telemetry screens, bundled cable conduits, and cool brushed-steel deck panels, {lighting}, {mood}, {fx}.",
+      "scene_booru": "cockpit simulator pods, curved telemetry screens, cables, hydraulic arms, steel floor, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "sim_solo_console_tune",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing before a curved simulator telemetry console tapping luminous emerald touch readouts with steady dual-hand focus, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, glowing console, typing, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_solo_pod_exit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping downward out of a parted spherical cockpit pod resting one braced palm along the curved metal hatch rim, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "stepping out, cockpit pod, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_solo_chair_spin",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "curious",
+              "focused",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated forward in a sleek padded telemetry swivel chair with forearms propped lightly on the rim facing the glowing screens, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, swivel chair, monitors, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_solo_cable_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching cleanly beside coiled armored floor cable conduits tracing colored sensor connectors with calm steadiness, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, cables, tech bay, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_solo_pod_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually against the polished outer shell of a parked simulator sphere with helmet tucked beneath one arm, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, simulator pod, relaxed, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_solo_glass_glance",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "serious",
+              "stern",
+              "determined"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright between twin hydraulic pod struts glancing up firmly toward the dark glass observation deck above, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, looking up, sci-fi room, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "sim_duo_sync_review",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left at the glowing emerald workstation pulling up neural-sync logs across curved monitors, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, monitors, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right behind the terminal corner pointing sharply toward a maneuver spike on glass, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, pointing screen, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_duo_score_smirk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "skeptical",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against a hydraulic pod shell folding arms with an amused triumphant smirk, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, crossed arms, smirk, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right squinting skeptically over a glowing handheld score readout, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, tablet, raised eyebrow, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_duo_pod_climb",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused left atop short metal simulator steps fastening a collar strap cleanly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, cockpit step, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside the control rail holding a clipboard firmly at chest height, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, clipboard, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_duo_exhausted_laugh",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "tired",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left slumped lightly on a brushed rolling tech stool wearing a tired grin, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, stool, left, tired smile, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right laughing warmly beside blinking console strips with mug raised, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, laughing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "sim_trio_debrief_arc",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside glowing side monitors studying telemetry graphs, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, monitors, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered in front of the primary curved screen bank focused, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, center, console, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right leaning lightly near the spherical pod hatch frame, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, pod, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_trio_trial_watch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "impressed",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left with folded arms watching illuminated simulator domes, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Centered slightly behind atop steel pod stairs looking inward, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right smiling impressed over fresh test metrics, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "sim_quad_test_team",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside heavy hydraulic arm guards, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left before glowing cyan sensor graphs, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right checking pilot gear readouts calmly, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning near the open spherical hatchway, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sim_quad_bay_wrap",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "cheerful",
+              "warm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left rubbing back of neck calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated mid-left relaxed in swivel chair smiling softly, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right laughing warmly beside cable trays, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right perched cleanly beside pod railings, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "parts_fabrication_foundry",
+      "label": "Armor Fabrication Foundry",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant blurred fabricators tending automated welding booms beyond steel racks",
+        "booru": "background workers"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a cavernous armor-plating workshop where articulated industrial arms suspend fresh ceramic-composite mecha pauldrons from overhead ceiling rails above heavy steel workbenches and metal crates, {lighting}, {mood}, {fx}.",
+      "scene_booru": "industrial mecha workshop, suspended armor plates, robotic welding arms, gantry rails, metal crates, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "foundry_solo_plate_inspect",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "impressed",
+              "proud",
+              "curious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing on the foundry deck tilting head upward toward freshly riveted ceramic shoulder plating hung overhead with impressed composure, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, looking up, armor plates, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_solo_bench_rivet",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning closely across a heavy scarred steel workbench tightening flange bolts across a curved armor seam with steady wrists, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning forward, workbench, repairing, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_solo_goggles_tip",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely beside hanging hoist hooks reaching one gloved hand up to adjust brow-mounted welding goggles cleanly, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, adjusting goggles, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_solo_crate_break",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually atop stacked ribbed metal shipping crates beneath overhead steel tracks resting forearms lightly along knees, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, metal crate, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_solo_blueprint_read",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "curious",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing beside a steel shelving bay examining glowing structural schematics held steady at waist height, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, reading schematic, workshop, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_solo_torch_pose",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "confident",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored firmly with feet wide beside dark steel floor plates holding a compact plasma torch lowered neatly along the hip, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, holding tool, industrial, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "foundry_duo_bench_fix",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "proud",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left across the cluttered steel workbench lining up ceramic rivet seams with steady hands, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, workbench, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right across the metal table observing closely with appreciative warm smile, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, watching, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_duo_pauldron_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "impressed",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left gesturing up toward suspended mecha pauldrons hanging from yellow overhead rails, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing up, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right folding arms calmly beside stacked metal pallets taking in the weld quality, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_duo_seam_debate",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "skeptical",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left pointing sharply down at a scratched schematic sheet with stern knitted brows, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right propped casually on a steel crate returning an amused skeptical smirk, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, right, smirk, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_duo_shift_coffee",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "tired",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left atop riveted shipping crates relaxing broad shoulders with easy grin, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, crate, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right leaning lightly against automated welding arm rails cradling a thermos mug, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "leaning, right, thermos, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "foundry_trio_armor_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "proud",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside heavy crate stacks checking rivets calmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered boldly beneath massive suspended ceramic shoulder plating, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding diagnostic pad steady beside workbench, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_trio_break_circle",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left atop heavy steel crates smiling warmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered slightly behind wiping soot cleanly off hands, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right propped lightly near gantry chains laughing easily, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "foundry_quad_workshop_crew",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "proud"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside hanging armor hoists smiling proudly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning mid-left across steel workbench inspecting plates, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right checking tolerance notes on a rugged tablet, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right propped cleanly near robotic arm mounts, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "foundry_quad_crate_wrap",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left perched cleanly on steel shipping crates, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-left stretching relaxed shoulders calmly, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing mid-right crossing arms with satisfied smirk, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right holding a heavy torque wrench lowered, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "vars": {
+    "garment_adj": {
+      "prose": [
+        "olive-drab",
+        "slate-grey",
+        "burnt-orange",
+        "cobalt-blue",
+        "ivory-white",
+        "crimson-red",
+        "charcoal-black",
+        "weathered tan",
+        "metallic silver",
+        "navy-blue",
+        "high-vis yellow",
+        "graphite-grey"
+      ],
+      "booru": [
+        "olive green",
+        "slate grey",
+        "orange",
+        "cobalt blue",
+        "white",
+        "crimson",
+        "charcoal",
+        "tan",
+        "silver",
+        "navy blue",
+        "yellow",
+        "dark grey"
+      ]
+    },
+    "wardrobe": [
+      {
+        "id": "mechanic_tank_belt",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "hot",
+          "warm"
+        ],
+        "prose": "a ribbed cotton tank top layered under half-zipped {adj} hangar coveralls tied at the waist",
+        "booru": "{adj} waist-tied coveralls, tank top",
+        "gender": "female"
+      },
+      {
+        "id": "crew_compression_top",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a fitted {adj} thermal compression shirt with seam ribbing and unit stencils",
+        "booru": "{adj} compression shirt",
+        "gender": "unisex"
+      },
+      {
+        "id": "squadron_utility_shirt",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a buttoned {adj} hangar utility shirt with rolled forearms and division patches",
+        "booru": "{adj} collared shirt, rolled sleeves",
+        "gender": "male"
+      },
+      {
+        "id": "ordnance_safety_vest",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a reflective-striped {adj} safety rig vest worn over a dark crewneck tee",
+        "booru": "{adj} safety vest, t-shirt",
+        "gender": "unisex"
+      },
+      {
+        "id": "officer_tunic_top",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a belted {adj} division tunic with braided shoulder cords and brass buttons",
+        "booru": "{adj} military jacket, shoulder cords",
+        "gender": "unisex"
+      },
+      {
+        "id": "cargo_deck_pants",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "warm",
+          "cold"
+        ],
+        "prose": "reinforced {adj} cargo trousers with gusseted knees and deep wrench pockets",
+        "booru": "{adj} cargo pants",
+        "gender": "unisex"
+      },
+      {
+        "id": "utility_work_shorts",
+        "slot": "bottom",
+        "tags": [
+          "fitted",
+          "bottom",
+          "indoor_ok",
+          "hot",
+          "warm"
+        ],
+        "prose": "belted {adj} deck utility shorts layered above opaque dark athletic tights",
+        "booru": "{adj} shorts, black tights",
+        "gender": "female"
+      },
+      {
+        "id": "officer_pleated_skirt",
+        "slot": "bottom",
+        "tags": [
+          "fitted",
+          "bottom",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a structured knee-length pleated {adj} uniform skirt pressed crisp",
+        "booru": "{adj} pleated skirt",
+        "gender": "female"
+      },
+      {
+        "id": "neural_plugsuit",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a molded {adj} neural-link pilot suit with articulated shoulder ribs and collar ring",
+        "booru": "{adj} plugsuit, pilot bodysuit",
+        "gender": "female"
+      },
+      {
+        "id": "cockpit_flight_suit",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm",
+          "cold"
+        ],
+        "prose": "a pressurized {adj} cockpit flight suit fitted with chest G-load harness straps",
+        "booru": "{adj} flightsuit, harness",
+        "gender": "unisex"
+      },
+      {
+        "id": "hangar_coveralls_full",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm",
+          "cold"
+        ],
+        "prose": "heavy full-length {adj} mechanic coveralls banded with reflective ankle strips",
+        "booru": "{adj} coveralls, reflective stripes",
+        "gender": "unisex"
+      },
+      {
+        "id": "rigger_harness_suit",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a reinforced {adj} gantry-rigger jumpsuit buckled inside a fall-arrest harness",
+        "booru": "{adj} jumpsuit, safety harness",
+        "gender": "unisex"
+      },
+      {
+        "id": "squadron_bomber_jacket",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "rain",
+          "snow",
+          "cold"
+        ],
+        "prose": "a patched {adj} aviator bomber jacket zipped partway with knit cuffs",
+        "booru": "{adj} bomber jacket, patches",
+        "gender": "unisex"
+      },
+      {
+        "id": "engineer_lab_coat",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a knee-length {adj} systems-engineer lab coat clipped with an ID badge lanyard",
+        "booru": "{adj} lab coat, lanyard",
+        "gender": "unisex"
+      },
+      {
+        "id": "deck_rain_windbreaker",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "rain",
+          "snow",
+          "cold"
+        ],
+        "prose": "a seam-sealed {adj} launch-deck windbreaker with reflective safety banding",
+        "booru": "{adj} windbreaker",
+        "gender": "unisex"
+      },
+      {
+        "id": "welding_goggles_brow",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok",
+          "hot"
+        ],
+        "prose": "tinted industrial welding goggles pushed up cleanly across the forehead strap",
+        "booru": "goggles on head",
+        "gender": "unisex"
+      },
+      {
+        "id": "comms_headset_ear",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok",
+          "cold",
+          "rain"
+        ],
+        "prose": "heavy noise-canceling {adj} flight-deck ear defenders with a boom mic",
+        "booru": "headset, ear defenders",
+        "gender": "unisex"
+      },
+      {
+        "id": "officer_peaked_cap",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a structured {adj} hangar-division cap bearing an embroidered wing emblem",
+        "booru": "{adj} peaked cap",
+        "gender": "unisex"
+      },
+      {
+        "id": "steel_toe_work_boots",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "cold",
+          "rain",
+          "snow"
+        ],
+        "prose": "scuffed steel-toe lace-up deck boots with heavy lugged traction soles",
+        "booru": "combat boots, work boots",
+        "gender": "unisex"
+      },
+      {
+        "id": "sealed_pilot_boots",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "streamlined articulated {adj} cockpit boots contoured with shin guards",
+        "booru": "{adj} armored boots",
+        "gender": "unisex"
+      },
+      {
+        "id": "nonslip_deck_sneakers",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "low-profile non-slip reinforced hangar sneakers with pull loops",
+        "booru": "sneakers",
+        "gender": "unisex"
+      },
+      {
+        "id": "wrench_utility_belt",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a heavy buckled tool belt slung with steel spanners and clip carabiner",
+        "booru": "tool belt, wrench",
+        "gender": "unisex"
+      },
+      {
+        "id": "suede_welding_gloves",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok",
+          "hot",
+          "cold"
+        ],
+        "prose": "thick cuff-gauntlet welding gloves tucked at the hip or worn snug",
+        "booru": "work gloves",
+        "gender": "unisex"
+      },
+      {
+        "id": "security_pass_lanyard",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a woven division lanyard holding clear laminated hangar clearance badges",
+        "booru": "lanyard, id card",
+        "gender": "unisex"
+      }
+    ],
+    "facial_expressions": [
+      {
+        "id": "ace_confident_smirk",
+        "tags": [
+          "confident",
+          "cheerful",
+          "proud"
+        ],
+        "prose": "a fearless ace pilot's lopsided smirk with steady bright eyes and lifted chin",
+        "booru": "confident smirk, half smile"
+      },
+      {
+        "id": "pre_sortie_focus",
+        "tags": [
+          "serious",
+          "calm",
+          "focused"
+        ],
+        "prose": "sharp pre-sortie concentration with level brows and firmly set jaw",
+        "booru": "serious, focused, determined"
+      },
+      {
+        "id": "stern_commander",
+        "tags": [
+          "stern",
+          "serious",
+          "argument"
+        ],
+        "prose": "unyielding squadron-commander poise with narrowed eyes and crisp flat mouth",
+        "booru": "stern, serious, closed mouth"
+      },
+      {
+        "id": "mechanic_grin",
+        "tags": [
+          "cheerful",
+          "laughing",
+          "proud"
+        ],
+        "prose": "an easy grease-smudged grin with crinkled eyes and proud relaxed posture",
+        "booru": "grin, cheerful, friendly"
+      },
+      {
+        "id": "tactical_skeptic",
+        "tags": [
+          "skeptical",
+          "serious",
+          "argument"
+        ],
+        "prose": "a wry skeptical glare with one arched eyebrow and flattened lips",
+        "booru": "raised eyebrow, skeptical"
+      },
+      {
+        "id": "scramble_alarm_shout",
+        "tags": [
+          "surprised",
+          "rowdy",
+          "serious"
+        ],
+        "prose": "wide urgent eyes and parted mouth caught mid-shout during scramble readiness",
+        "booru": "shouting, wide eyes, open mouth"
+      },
+      {
+        "id": "weary_debrief_smile",
+        "tags": [
+          "tired",
+          "calm",
+          "warm"
+        ],
+        "prose": "tired post-sortie eyes softened by a quiet exhale and relieved small smile",
+        "booru": "tired smile, relaxed"
+      },
+      {
+        "id": "frustrated_scowl",
+        "tags": [
+          "frustrated",
+          "angry",
+          "argument"
+        ],
+        "prose": "a tense frustrated scowl with knitted brows and clenched jaw beside bad telemetry",
+        "booru": "annoyed, furrowed brow, glare"
+      },
+      {
+        "id": "calm_neutral",
+        "tags": [
+          "neutral",
+          "calm"
+        ],
+        "prose": "composed hangar calm with rested steady eyes and neutral relaxed lips",
+        "booru": "neutral expression, calm"
+      },
+      {
+        "id": "impressed_nod",
+        "tags": [
+          "proud",
+          "cheerful",
+          "curious"
+        ],
+        "prose": "lifted eyebrows and a subtle approving smile taking in freshly bolted armor",
+        "booru": "impressed, slight smile"
+      },
+      {
+        "id": "hearty_crew_laugh",
+        "tags": [
+          "laughing",
+          "cheerful",
+          "rowdy"
+        ],
+        "prose": "a loud open-mouthed crew laugh with head tipped slightly back",
+        "booru": "laughing, open mouth"
+      },
+      {
+        "id": "curious_readout",
+        "tags": [
+          "curious",
+          "focused",
+          "neutral"
+        ],
+        "prose": "attentive narrowed focus leaning slightly inward to verify fine schematic lines",
+        "booru": "curious, focused"
+      }
+    ],
+    "gaze_orientation": [
+      {
+        "id": "at_viewer",
+        "prose": "looking steadily straight toward the camera",
+        "booru": "looking at viewer"
+      },
+      {
+        "id": "up_at_mech",
+        "prose": "tilting head upward toward towering armored scaffolding",
+        "booru": "looking up"
+      },
+      {
+        "id": "down_at_pad",
+        "prose": "eyes lowered sharply onto handheld telemetry readouts",
+        "booru": "looking down"
+      },
+      {
+        "id": "toward_left_bay",
+        "prose": "glancing watchfully toward the left hangar wing",
+        "booru": "looking left"
+      },
+      {
+        "id": "toward_right_bay",
+        "prose": "glancing alertly toward the right gantry bay",
+        "booru": "looking right"
+      },
+      {
+        "id": "over_shoulder",
+        "prose": "looking cleanly back over one shoulder before boarding",
+        "booru": "looking back"
+      },
+      {
+        "id": "out_blast_doors",
+        "prose": "staring past parted blast doors toward the open sky",
+        "booru": "looking away"
+      },
+      {
+        "id": "across_catwalk",
+        "prose": "scanning level across the opposite steel catwalk",
+        "booru": "looking to the side"
+      },
+      {
+        "id": "down_at_actuator",
+        "prose": "studying hydraulic pistons and bolts directly below",
+        "booru": "looking down, focused"
+      }
+    ],
+    "props": {
+      "chance": 0.6,
+      "items": [
+        {
+          "id": "pilot_helmet_underarm",
+          "tags": [
+            "hand_prop",
+            "pilot"
+          ],
+          "prose": "tucking a sleek painted armored mecha pilot helmet securely beneath one forearm",
+          "booru": "holding helmet under arm"
+        },
+        {
+          "id": "heavy_torque_wrench",
+          "tags": [
+            "hand_prop",
+            "tool"
+          ],
+          "prose": "gripping a heavy chrome hydraulic torque wrench marked faintly with workshop oil",
+          "booru": "holding wrench"
+        },
+        {
+          "id": "diagnostic_tablet",
+          "tags": [
+            "hand_prop",
+            "tech"
+          ],
+          "prose": "holding a rubber-bumpered hangar tablet glowing with wireframe mecha schematics",
+          "booru": "holding tablet, glowing screen"
+        },
+        {
+          "id": "launch_signal_baton",
+          "tags": [
+            "hand_prop",
+            "deck"
+          ],
+          "prose": "holding a high-visibility glowing orange catapult launch-signaling wand",
+          "booru": "holding glowing baton"
+        },
+        {
+          "id": "portable_plasma_torch",
+          "tags": [
+            "hand_prop",
+            "tool"
+          ],
+          "prose": "holding a compact industrial plasma-arc maintenance torch with braided hose",
+          "booru": "holding welding torch"
+        },
+        {
+          "id": "sortie_clipboard",
+          "tags": [
+            "hand_prop",
+            "briefing"
+          ],
+          "prose": "holding a scuffed aluminum flight-check clipboard clipped with printed checklists",
+          "booru": "holding clipboard"
+        },
+        {
+          "id": "insulated_hangar_mug",
+          "tags": [
+            "hand_prop",
+            "break"
+          ],
+          "prose": "holding a dented stainless insulated thermos mug marked with squadron stencils",
+          "booru": "holding thermos mug"
+        },
+        {
+          "id": "data_core_cylinder",
+          "tags": [
+            "hand_prop",
+            "pilot"
+          ],
+          "prose": "holding a heavy armored cockpit black-box cylinder pulsing with an amber indicator",
+          "booru": "holding glowing cylinder"
+        },
+        {
+          "id": "tool_chest_surface",
+          "tags": [
+            "surface_prop",
+            "workshop"
+          ],
+          "prose": "beside a rolling red steel tool chest topped with calipers and hex keys",
+          "booru": "tool chest, wrenches"
+        },
+        {
+          "id": "supply_crate_surface",
+          "tags": [
+            "surface_prop",
+            "ordnance"
+          ],
+          "prose": "next to a stenciled riveted steel ordnance crate stacked neatly on the concrete floor",
+          "booru": "metal crate"
+        }
+      ]
+    },
+    "lighting": [
+      {
+        "id": "sodium_high_bay_shafts",
+        "prose": "towering high-bay sodium spotlights slicing warm golden shafts through vented coolant mist",
+        "booru": "industrial spotlights, golden beams, volumetric light"
+      },
+      {
+        "id": "welding_arc_cobalt",
+        "prose": "intense electric-blue welding arcs and sharp amber spark rim lights against shadowed steel",
+        "booru": "blue arc light, orange sparks, dramatic shadows"
+      },
+      {
+        "id": "crimson_alert_wash",
+        "prose": "deep crimson scramble beacons washing across yellow steel gantries and billowing steam",
+        "booru": "red alert lighting, dramatic contrast"
+      },
+      {
+        "id": "blast_door_daylight",
+        "prose": "brilliant cool daylight pouring through massive parted blast doors backlighting dark hulls",
+        "booru": "bright backlighting, open hangar door, cool light"
+      },
+      {
+        "id": "cockpit_emerald_hud",
+        "prose": "luminous emerald and cyan instrumentation radiating out from open hatch consoles",
+        "booru": "green and cyan glow, console light"
+      },
+      {
+        "id": "ready_room_fluorescent",
+        "prose": "crisp cool-white architectural strip lighting gleaming cleanly across brushed lockers",
+        "booru": "cool fluorescent lighting, clean white light"
+      },
+      {
+        "id": "dusk_runway_spill",
+        "prose": "deep amber-violet dusk sky bleeding across distant launch rails against warm bay lamps",
+        "booru": "dusk light, amber and blue contrast"
+      },
+      {
+        "id": "night_flood_contrast",
+        "prose": "sharp midnight exterior sky framed against bright white overhead bay floodlight arrays",
+        "booru": "night, hangar floodlights, high contrast"
+      }
+    ],
+    "mood": [
+      {
+        "id": "pre_sortie_tension",
+        "prose": "taut pre-sortie focus humming beneath armored giants and glowing launch clocks",
+        "booru": "tense, determined atmosphere"
+      },
+      {
+        "id": "veteran_crew_camaraderie",
+        "prose": "grounded hangar-crew camaraderie steeped in coffee warmth, oil grit, and earned trust",
+        "booru": "friendly, gritty camaraderie"
+      },
+      {
+        "id": "heroic_launch_resolve",
+        "prose": "soaring heroic anticipation poised at the brink of magnetic rail ignition",
+        "booru": "epic, heroic mood"
+      },
+      {
+        "id": "industrial_routine",
+        "prose": "methodical heavy-industry rhythm driven by wrenches, telemetry checks, and gantry hum",
+        "booru": "focused, industrial mood"
+      },
+      {
+        "id": "quiet_after_shift",
+        "prose": "hushed post-shift stillness echoing gently through towering empty trusswork",
+        "booru": "quiet, moody atmosphere"
+      },
+      {
+        "id": "urgent_scramble_drill",
+        "prose": "high-alert scramble urgency charged by flashing beacons and brisk deck calls",
+        "booru": "urgent, dramatic atmosphere"
+      },
+      {
+        "id": "rival_banter_edge",
+        "prose": "competitive wingmate edge balanced by sharp smirks and fearless composure",
+        "booru": "confident, competitive mood"
+      },
+      {
+        "id": "clinical_calibration",
+        "prose": "clean precision-engineering calm suited to neural-sync diagnostics and tuning",
+        "booru": "sleek, technical mood"
+      }
+    ],
+    "fx": [
+      {
+        "id": "vented_coolant_steam",
+        "prose": "dense curling ribbons of vented white coolant steam drifting around ankle pistons",
+        "booru": "steam, fog"
+      },
+      {
+        "id": "cascading_weld_sparks",
+        "prose": "sparse crisp arcs of bright amber welding sparks drifting down from upper gantries",
+        "booru": "sparks, welding sparks"
+      },
+      {
+        "id": "sunlit_hangar_haze",
+        "prose": "airy particulate haze catching diagonal high-bay spotlight cones",
+        "booru": "atmospheric haze, light shafts"
+      },
+      {
+        "id": "faint_rain_outside_deck",
+        "prose": "fine silver rain streaks angling across the distant open blast-door threshold",
+        "booru": "rain outside, wet concrete"
+      },
+      {
+        "id": "cold_breath_plumes",
+        "prose": "faint pale wisps of visible breath rising in the chilled open-bay air",
+        "booru": "visible breath, cold air"
+      },
+      {
+        "id": "snow_flurry_beyond_rail",
+        "prose": "sparse pale snowflakes drifting outside parted launch doors against glowing runway lights",
+        "booru": "snow outside"
+      },
+      {
+        "id": "beacon_mist_halo",
+        "prose": "soft colored haloes blooming around distant gantry strobes through light oil mist",
+        "booru": "light halo, mist"
+      },
+      {
+        "id": "drifting_dust_motes",
+        "prose": "tiny suspended metallic dust motes catching cool console and window shafts",
+        "booru": "dust motes, light particles"
+      }
+    ],
+    "color_palette": [
+      {
+        "id": "hazard_yellow_steel",
+        "prose": "industrial hazard yellow, gunmetal steel grey, and crisp sodium amber beams",
+        "booru": "yellow, steel grey, amber"
+      },
+      {
+        "id": "crimson_white_graphite",
+        "prose": "ace-pilot white plating, bold crimson striping, and matte graphite shadows",
+        "booru": "white, crimson, dark grey"
+      },
+      {
+        "id": "cobalt_cyan_brushed",
+        "prose": "deep cobalt flight gear, glowing cyan telemetry, and brushed aluminum sheen",
+        "booru": "cobalt blue, cyan, silver"
+      },
+      {
+        "id": "olive_tan_copper",
+        "prose": "squadron olive drab, weathered canvas tan, and glowing spark copper",
+        "booru": "olive green, tan, orange"
+      },
+      {
+        "id": "alert_red_midnight",
+        "prose": "deep crimson beacon wash, charcoal ironwork, and pale backlit fog white",
+        "booru": "red, charcoal, white"
+      },
+      {
+        "id": "emerald_slate_chrome",
+        "prose": "luminous HUD emerald, cool slate flooring, and polished actuator chrome",
+        "booru": "emerald green, slate blue, silver"
+      },
+      {
+        "id": "burnt_orange_asphalt",
+        "prose": "high-vis burnt orange, oil-stained concrete grey, and warm tungsten highlights",
+        "booru": "orange, grey, warm yellow"
+      }
+    ]
+  }
+}

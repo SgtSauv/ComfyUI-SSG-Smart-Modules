@@ -287,6 +287,26 @@ def _clear_sweep_plan() -> bool:
     return removed
 
 
+def _retire_active_sweep_plan(reason: str = "STOPPED") -> bool:
+    """
+    Cleanly log out any active/stale matrix sweep plan left on disk by updating
+    its summary status (if still ARMED / IN PROGRESS) and deleting the plan file.
+    """
+    plan = _load_sweep_plan()
+    if isinstance(plan, dict):
+        cur_status = str(plan.get("status") or "").strip().upper()
+        if plan.get("sweep_dir") and cur_status in ("", "ARMED", "IN PROGRESS"):
+            counts = _compute_matrix_sweep_counts(plan)
+            plan["completed_count"] = counts["completed"]
+            plan["passed_count"] = counts["passed"]
+            plan["failed_count"] = counts["failed"]
+            plan["skipped_count"] = counts["skipped"]
+            plan["status"] = str(reason or "STOPPED").strip().upper()
+            plan["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            _write_matrix_sweep_summary(plan)
+    return _clear_sweep_plan()
+
+
 def _is_sweep_excluded_family(family_key: str, spec) -> bool:
     fk = str(family_key or "").strip().lower()
     brb_mod = _get_brb_module()
@@ -1022,11 +1042,13 @@ def execute_matrix_sweep_job(node, plan: dict):
                 lora_report = _format_sweep_lora_report(applied_loras, cast_count, selection_info=lora_selection_info)
                 record_sweep_loras(brb_mod.BRB_LANE, applied_loras, cast_count, selection_info=lora_selection_info)
 
+                content_rating = brb_mod._resolve_brb_content_rating(brb_state) if brb_state else "SFW Only"
                 model, positive, negative, clip, exec_seed = node._run_step3_lip_service(
                     cand, model, clip, cast_count, run_seed,
-                    allow_nsfw=False,
+                    allow_nsfw=(content_rating != "SFW Only"),
                     aspect_target=aspect_target,
                     base_mediums=list(_MATRIX_SWEEP_BASE_MEDIUMS),
+                    content_rating=content_rating,
                 )
 
                 sampled_image, sampled_latent, _steps, _cfg, _sampler, _scheduler = node._run_step4_sample(
@@ -1096,6 +1118,17 @@ def execute_matrix_sweep_job(node, plan: dict):
                     "lora_report": lora_report,
                     "error": err_text,
                 })
+                sweep_aborted = True
+                plan["jobs"] = jobs
+                counts = _compute_matrix_sweep_counts(plan)
+                plan["completed_count"] = counts["completed"]
+                plan["passed_count"] = counts["passed"]
+                plan["failed_count"] = counts["failed"]
+                plan["skipped_count"] = counts["skipped"]
+                plan["status"] = "ABORTED"
+                plan["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                _write_matrix_sweep_summary(plan)
+                _clear_sweep_plan()
             finally:
                 if not sweep_aborted:
                     node._finalize_matrix_sweep_job(plan, jobs, job_idx)

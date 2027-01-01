@@ -54,6 +54,7 @@ from .brb_engines.lora_bias import (
     MAX_PREFERRED_SWEEP_LORAS,
     build_matrix_sweep_character_lora_catalog,
     compute_lora_popularity_score,
+    count_preferred_sweep_loras_by_family,
     load_preferred_sweep_loras,
     read_lora_popularity_signals,
     rank_lora_candidates_by_popularity,
@@ -80,6 +81,7 @@ from .brb_engines.matrix_sweep import (
     _load_sweep_plan,
     _save_sweep_plan,
     _clear_sweep_plan,
+    _retire_active_sweep_plan,
     _is_sweep_excluded_family,
     _pick_representative_model,
     _select_sweep_resolution,
@@ -383,6 +385,18 @@ def _is_brb_nsfw_unlocked(state: dict) -> bool:
     return "no" not in clean_val
 
 
+def _resolve_brb_content_rating(state: dict) -> str:
+    if not isinstance(state, dict) or state.get("initialized") is not True:
+        return "SFW Only"
+    raw_val = state.get("allow_nsfw", "NO")
+    clean_val = "" if raw_val is None else str(raw_val).strip().lower()
+    if "no" in clean_val:
+        return "SFW Only"
+    if clean_val in ("yes", "y", "true", "nsfw", "nsfw only"):
+        return "NSFW Only"
+    return "Both"
+
+
 def _save_brb_state(updates: dict) -> dict:
     state_file = _get_brb_state_file()
     existing_raw, parse_error = _read_brb_json_forgiving(state_file)
@@ -451,13 +465,19 @@ def _save_brb_state(updates: dict) -> dict:
 
 
 if PromptServer is not None and getattr(PromptServer, "instance", None) is not None and web is not None:
-    @PromptServer.instance.routes.get("/ssg/brb/state")
+    try:
+        if _retire_active_sweep_plan(reason="ABORTED"):
+            print("[The Big Red Button] Retired stale matrix sweep plan on startup (marked ABORTED).")
+    except Exception as _sweep_init_err:
+        print(f"[The Big Red Button] Warning retiring stale sweep plan on startup: {_sweep_init_err}")
+
+    @PromptServer.instance.routes.get("/api/ssg/brb/state")
     async def _handle_brb_get_state(request):
         payload = _load_brb_state()
         payload["output_dir"] = os.path.join(folder_paths.get_output_directory(), BRB_SUBFOLDER)
         return web.json_response(payload)
 
-    @PromptServer.instance.routes.post("/ssg/brb/state")
+    @PromptServer.instance.routes.post("/api/ssg/brb/state")
     async def _handle_brb_post_state(request):
         try:
             body = await request.json()
@@ -467,15 +487,16 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
             updated["output_dir"] = os.path.join(folder_paths.get_output_directory(), BRB_SUBFOLDER)
             return web.json_response(updated)
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to update state: {e}")
+            return web.json_response({"error": "Failed to save state."}, status=500)
 
-    @PromptServer.instance.routes.get("/ssg/brb/reaper_avatar")
+    @PromptServer.instance.routes.get("/api/ssg/brb/reaper_avatar")
     async def _handle_brb_reaper_avatar(request):
         if os.path.isfile(BRB_REAPER_AVATAR_PATH):
             return web.FileResponse(BRB_REAPER_AVATAR_PATH)
         return web.Response(status=404, text="Not found")
 
-    @PromptServer.instance.routes.post("/ssg/brb/arm_matrix_sweep")
+    @PromptServer.instance.routes.post("/api/ssg/brb/arm_matrix_sweep")
     async def _handle_brb_arm_matrix_sweep(request):
         try:
             body = {}
@@ -498,25 +519,17 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
                 "source": str(plan.get("source", source)),
             })
         except Exception as e:
-            return web.json_response({"success": False, "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to arm matrix sweep: {e}")
+            return web.json_response({"success": False, "error": "Failed to arm sweep plan."}, status=500)
 
-    @PromptServer.instance.routes.post("/ssg/brb/cancel_matrix_sweep")
+    @PromptServer.instance.routes.post("/api/ssg/brb/cancel_matrix_sweep")
     async def _handle_brb_cancel_matrix_sweep(request):
         try:
-            plan = _load_sweep_plan()
-            if isinstance(plan, dict) and plan.get("sweep_dir"):
-                counts = _compute_matrix_sweep_counts(plan)
-                plan["completed_count"] = counts["completed"]
-                plan["passed_count"] = counts["passed"]
-                plan["failed_count"] = counts["failed"]
-                plan["skipped_count"] = counts["skipped"]
-                plan["status"] = "CANCELLED"
-                plan["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                _write_matrix_sweep_summary(plan)
-            cancelled = _clear_sweep_plan()
+            cancelled = _retire_active_sweep_plan(reason="CANCELLED")
             return web.json_response({"success": True, "cancelled": bool(cancelled)})
         except Exception as e:
-            return web.json_response({"success": False, "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to cancel matrix sweep: {e}")
+            return web.json_response({"success": False, "error": "Failed to cancel sweep plan."}, status=500)
 
     def _enrich_preferred_sweep_items(items: list) -> list:
         return [
@@ -529,7 +542,7 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
             for it in (items or [])
         ]
 
-    @PromptServer.instance.routes.get("/ssg/brb/matrix_sweep_preferences")
+    @PromptServer.instance.routes.get("/api/ssg/brb/matrix_sweep_preferences")
     async def _handle_brb_get_sweep_preferences(request):
         try:
             items = load_preferred_sweep_loras()
@@ -537,13 +550,16 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
             return web.json_response({
                 "status": "success",
                 "max_items": MAX_PREFERRED_SWEEP_LORAS,
+                "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
                 "count": len(enriched),
+                "counts_by_family": count_preferred_sweep_loras_by_family(items),
                 "items": enriched,
             })
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to load sweep preferences: {e}")
+            return web.json_response({"status": "error", "error": "Failed to load sweep preferences."}, status=500)
 
-    @PromptServer.instance.routes.post("/ssg/brb/matrix_sweep_preferences")
+    @PromptServer.instance.routes.post("/api/ssg/brb/matrix_sweep_preferences")
     async def _handle_brb_post_sweep_preferences(request):
         try:
             body = await request.json()
@@ -556,7 +572,9 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
                 return web.json_response({
                     "status": "success",
                     "max_items": MAX_PREFERRED_SWEEP_LORAS,
+                    "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
                     "count": 0,
+                    "counts_by_family": {},
                     "items": enriched,
                 })
             if action == "toggle":
@@ -568,7 +586,11 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
                     "status": "success",
                     "selected": bool(res["selected"]),
                     "max_items": MAX_PREFERRED_SWEEP_LORAS,
+                    "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
                     "count": len(enriched),
+                    "counts_by_family": res.get("counts_by_family", {}),
+                    "family": res.get("family", family),
+                    "family_count": int(res.get("family_count", 0)),
                     "items": enriched,
                 })
             if "items" in body and isinstance(body["items"], list):
@@ -577,19 +599,28 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
                 return web.json_response({
                     "status": "success",
                     "max_items": MAX_PREFERRED_SWEEP_LORAS,
+                    "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
                     "count": len(enriched),
+                    "counts_by_family": count_preferred_sweep_loras_by_family(saved),
                     "items": enriched,
                 })
             return web.json_response({"status": "error", "error": "Expected 'items' list or 'action' ('toggle'|'clear')"}, status=400)
         except ValueError as ve:
             return web.json_response(
-                {"status": "error", "code": "max_limit", "error": str(ve), "max_items": MAX_PREFERRED_SWEEP_LORAS},
+                {
+                    "status": "error",
+                    "code": "max_limit",
+                    "error": str(ve),
+                    "max_items": MAX_PREFERRED_SWEEP_LORAS,
+                    "max_per_family": MAX_PREFERRED_SWEEP_LORAS,
+                },
                 status=400,
             )
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to save sweep preferences: {e}")
+            return web.json_response({"status": "error", "error": "Failed to save sweep preferences."}, status=500)
 
-    @PromptServer.instance.routes.get("/ssg/brb/matrix_sweep_character_loras")
+    @PromptServer.instance.routes.get("/api/ssg/brb/matrix_sweep_character_loras")
     async def _handle_brb_get_sweep_character_loras(request):
         try:
             import asyncio
@@ -597,9 +628,10 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
             payload = await asyncio.to_thread(build_matrix_sweep_character_lora_catalog, force_refresh)
             return web.json_response(payload)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to load character LoRA catalog: {e}")
+            return web.json_response({"status": "error", "error": "Failed to load character LoRA catalog."}, status=500)
 
-    @PromptServer.instance.routes.get("/ssg/brb/surgical/folders")
+    @PromptServer.instance.routes.get("/api/ssg/brb/surgical/folders")
     async def _handle_brb_surgical_folders(request):
         try:
             import asyncio
@@ -612,9 +644,10 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
                 "folders": folders,
             })
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to list surgical folders: {e}")
+            return web.json_response({"status": "error", "error": "Failed to list sweep folders."}, status=500)
 
-    @PromptServer.instance.routes.get("/ssg/brb/surgical/sidecars")
+    @PromptServer.instance.routes.get("/api/ssg/brb/surgical/sidecars")
     async def _handle_brb_surgical_sidecars(request):
         try:
             import asyncio
@@ -631,9 +664,10 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
         except ValueError as ve:
             return web.json_response({"status": "error", "error": str(ve)}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to list surgical sidecars: {e}")
+            return web.json_response({"status": "error", "error": "Failed to list sweep sidecars."}, status=500)
 
-    @PromptServer.instance.routes.post("/ssg/brb/surgical/parse")
+    @PromptServer.instance.routes.post("/api/ssg/brb/surgical/parse")
     async def _handle_brb_surgical_parse(request):
         try:
             import asyncio
@@ -660,9 +694,10 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
         except ValueError as ve:
             return web.json_response({"status": "error", "error": str(ve)}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to parse surgical sidecar: {e}")
+            return web.json_response({"status": "error", "error": "Failed to parse sidecar."}, status=500)
 
-    @PromptServer.instance.routes.post("/ssg/brb/surgical/arm")
+    @PromptServer.instance.routes.post("/api/ssg/brb/surgical/arm")
     async def _handle_brb_surgical_arm(request):
         try:
             import asyncio
@@ -696,7 +731,8 @@ if PromptServer is not None and getattr(PromptServer, "instance", None) is not N
         except ValueError as ve:
             return web.json_response({"success": False, "status": "error", "error": str(ve)}, status=400)
         except Exception as e:
-            return web.json_response({"success": False, "status": "error", "error": str(e)}, status=500)
+            print(f"[The Big Red Button Error] Failed to arm surgical sweep: {e}")
+            return web.json_response({"success": False, "status": "error", "error": "Failed to arm surgical sweep."}, status=500)
 
 
 @contextmanager
@@ -2360,8 +2396,8 @@ class TheBigRedButton:
             base_scheduler,
         )
 
-    def _run_step6_spit_shine(self, image):
-        return run_step6_spit_shine(image)
+    def _run_step6_spit_shine(self, image, base_medium: str = ""):
+        return run_step6_spit_shine(image, base_medium=base_medium)
 
     def _save_stealth_png_and_sidecar(
         self, final_img, output_dir: str, fallback_model: str, elapsed: float,
@@ -2402,15 +2438,30 @@ class TheBigRedButton:
             prompt=prompt, extra_pnginfo=extra_pnginfo, unique_id=unique_id, kwargs=kwargs
         )
         cc_cfg = req_ctx.get("casting_couch")
+        req_source = str(req_ctx.get("source") or "").strip().lower()
+        req_app = str(req_ctx.get("app") or "").strip().lower()
+        is_explicit_matrix_sweep = (
+            cc_cfg is None
+            and (req_source == "matrix_sweep" or req_app == "matrix_sweep")
+        )
 
-        if cc_cfg is None:
+        if is_explicit_matrix_sweep:
             sweep_plan = _load_sweep_plan()
+            sweep_status = str(sweep_plan.get("status") or "").strip().upper() if isinstance(sweep_plan, dict) else ""
             if (
                 isinstance(sweep_plan, dict)
                 and isinstance(sweep_plan.get("jobs"), list)
                 and int(sweep_plan.get("next_index", 0)) < len(sweep_plan["jobs"])
+                and sweep_status not in ("ABORTED", "STOPPED", "CANCELLED", "COMPLETED")
             ):
                 return self._execute_matrix_sweep_job(sweep_plan)
+            _retire_active_sweep_plan(reason="ABORTED")
+            return {"ui": {"images": [], "is_first_init": [False], "is_sweep": [True]}}
+
+        # Non-sweep requests must never hijack into a matrix sweep.
+        # If a stale/interrupted sweep plan is still sitting on disk, log it out and clear it.
+        if os.path.isfile(_get_brb_sweep_plan_file()):
+            _retire_active_sweep_plan(reason="ABORTED")
 
         t_start = time.perf_counter()
         state = _load_brb_state()
@@ -2425,18 +2476,18 @@ class TheBigRedButton:
             )
             use_session_naming = True
         elif req_ctx.get("session_subpath") or req_ctx.get("source") == "mobile_brb":
-            cc_rating = None
+            cc_rating = _resolve_brb_content_rating(state)
             cc_pairing = "Auto/Any"
-            allow_nsfw = _is_brb_nsfw_unlocked(state)
+            allow_nsfw = cc_rating != "SFW Only"
             allowed_families = set(state.get("allowed_model_families") or [])
             output_dir, ui_subfolder, _ = _resolve_mobile_session_output_dir(
                 "brb", session_subpath=req_ctx.get("session_subpath") or None
             )
             use_session_naming = True
         else:
-            cc_rating = None
+            cc_rating = _resolve_brb_content_rating(state)
             cc_pairing = "Auto/Any"
-            allow_nsfw = _is_brb_nsfw_unlocked(state)
+            allow_nsfw = cc_rating != "SFW Only"
             allowed_families = set(state.get("allowed_model_families") or [])
             output_dir = _ensure_brb_output_and_readme(is_first_init=is_first_init, state=state)
             ui_subfolder = BRB_SUBFOLDER

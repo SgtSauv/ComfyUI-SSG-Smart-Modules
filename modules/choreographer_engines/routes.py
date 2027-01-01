@@ -40,6 +40,9 @@ from .state_and_grid import (
 # 1. PROMPTSERVER HTTP API ROUTES (DOM MODAL & NODE-FACE PREVIEW)
 # ==============================================================================
 
+MAX_CHOREOGRAPHER_UPLOAD_BYTES = 250 * 1024 * 1024  # 250 MB
+
+
 def _is_unsafe_path_token(raw: str) -> bool:
     if not raw or "\x00" in raw:
         return True
@@ -219,12 +222,26 @@ def register_choreographer_routes() -> bool:
                             custom_dir = str(body.get("cache_dir")).strip()
                 except Exception:
                     pass
-            ok, msg = delete_cached_clip(clip_hash, custom_cache_dir=custom_dir)
+            if custom_dir:
+                jailed_root = os.path.realpath(get_default_cache_root())
+                if _is_unsafe_path_token(custom_dir):
+                    return web.json_response(
+                        {"status": "error", "error": "External cache_dir overrides are not allowed"},
+                        status=403,
+                    )
+                cand_root = os.path.realpath(os.path.abspath(os.path.expanduser(custom_dir)))
+                if os.path.normcase(cand_root) != os.path.normcase(jailed_root):
+                    return web.json_response(
+                        {"status": "error", "error": "External cache_dir overrides are not allowed"},
+                        status=403,
+                    )
+            ok, msg = delete_cached_clip(clip_hash, custom_cache_dir=None)
             if not ok:
                 return web.json_response({"status": "error", "error": msg}, status=400)
             return web.json_response({"status": "success", "deleted": msg})
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Choreographer Error] Failed deleting cached clip: {e}")
+            return web.json_response({"status": "error", "error": "Failed to delete cached clip."}, status=500)
 
     async def _handle_source_preview(request):
         clip_hash = request.query.get("clip_hash") or request.query.get("clip") or ""
@@ -306,7 +323,8 @@ def register_choreographer_routes() -> bool:
                 "detectors": discover_detector_weights(),
             })
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Choreographer Error] Failed downloading detector: {e}")
+            return web.json_response({"status": "error", "error": "Detector download failed."}, status=500)
 
     async def _handle_input_videos(request):
         return web.json_response({
@@ -319,6 +337,7 @@ def register_choreographer_routes() -> bool:
             reader = await request.multipart()
             dest_root = _get_input_video_roots()[0]
             os.makedirs(dest_root, exist_ok=True)
+            dest_root_real = os.path.realpath(dest_root)
             saved_path = None
             saved_name = None
             while True:
@@ -326,26 +345,69 @@ def register_choreographer_routes() -> bool:
                 if part is None:
                     break
                 if part.name in ("file", "video"):
-                    orig_name = os.path.basename(str(part.filename or "reference_video.mp4"))
-                    stem, ext = os.path.splitext(orig_name)
-                    if ext.lower() not in VIDEO_FILE_EXTS:
-                        ext = ".mp4"
+                    orig_name = os.path.basename(str(part.filename or ""))
+                    stem, raw_ext = os.path.splitext(orig_name)
+                    clean_ext = raw_ext.lower()
+                    if clean_ext not in VIDEO_FILE_EXTS:
+                        return web.json_response(
+                            {
+                                "status": "error",
+                                "error": (
+                                    f"Unsupported video extension '{clean_ext or '(none)'}'. "
+                                    f"Allowed: {', '.join(VIDEO_FILE_EXTS)}"
+                                ),
+                            },
+                            status=400,
+                        )
                     safe_stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", stem).strip("_") or "reference_video"
-                    cand_name = f"{safe_stem}{ext.lower()}"
-                    cand_path = os.path.join(dest_root, cand_name)
+                    cand_name = f"{safe_stem}{clean_ext}"
+                    cand_path = os.path.realpath(os.path.join(dest_root_real, cand_name))
                     n = 1
                     while os.path.exists(cand_path):
-                        cand_name = f"{safe_stem}_{n}{ext.lower()}"
-                        cand_path = os.path.join(dest_root, cand_name)
+                        cand_name = f"{safe_stem}_{n}{clean_ext}"
+                        cand_path = os.path.realpath(os.path.join(dest_root_real, cand_name))
                         n += 1
-                    tmp_path = f"{cand_path}.part"
-                    with open(tmp_path, "wb") as out_f:
-                        while True:
-                            chunk = await part.read_chunk(1048576)
-                            if not chunk:
-                                break
-                            out_f.write(chunk)
-                    os.replace(tmp_path, cand_path)
+                    tmp_path = os.path.realpath(f"{cand_path}.part")
+                    if (
+                        not _is_path_within_root(dest_root_real, cand_path)
+                        or not _is_path_within_root(dest_root_real, tmp_path)
+                        or os.path.normcase(cand_path) == os.path.normcase(dest_root_real)
+                    ):
+                        return web.json_response(
+                            {"status": "error", "error": "Invalid upload destination path."},
+                            status=400,
+                        )
+                    total_bytes = 0
+                    exceeded = False
+                    try:
+                        with open(tmp_path, "wb") as out_f:
+                            while True:
+                                chunk = await part.read_chunk(1048576)
+                                if not chunk:
+                                    break
+                                total_bytes += len(chunk)
+                                if total_bytes > MAX_CHOREOGRAPHER_UPLOAD_BYTES:
+                                    exceeded = True
+                                    break
+                                out_f.write(chunk)
+                        if exceeded:
+                            if os.path.exists(tmp_path):
+                                try:
+                                    os.remove(tmp_path)
+                                except OSError:
+                                    pass
+                            return web.json_response(
+                                {"status": "error", "error": "Uploaded video exceeds maximum allowed size (250 MB)."},
+                                status=413,
+                            )
+                        os.replace(tmp_path, cand_path)
+                    except Exception:
+                        if os.path.exists(tmp_path):
+                            try:
+                                os.remove(tmp_path)
+                            except OSError:
+                                pass
+                        raise
                     saved_path = cand_path
                     saved_name = cand_name
                     break
@@ -357,7 +419,8 @@ def register_choreographer_routes() -> bool:
                 "path": saved_path,
             })
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Choreographer Error] Failed uploading video: {e}")
+            return web.json_response({"status": "error", "error": "Failed to upload video."}, status=500)
 
     router.add_get("/ssg/choreographer/vram_budget", _handle_vram_budget)
     router.add_get("/ssg/choreographer/library", _handle_library)

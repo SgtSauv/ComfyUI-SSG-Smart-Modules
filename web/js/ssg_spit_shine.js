@@ -468,7 +468,8 @@ const SPIT_SHINE_CORE_DEFAULTS = {
     grain_size: "35mm",
     letterbox_aspect: "None",
     tile_size: 512,
-    tile_overlap: 64
+    tile_overlap: 64,
+    auto_select_upscaler: false
 };
 
 const MASTER_PHOTO_PRESETS = [
@@ -814,6 +815,7 @@ function broadcastSpitShineTelemetry(node) {
         finishing_stage: getWVal("finishing_stage", "FINISH"),
         target_scale: getWVal("target_scale", "2K"),
         upscaler_model: getWVal("upscale_model_name", "None"),
+        auto_select_upscaler: Boolean(state.auto_select_upscaler),
         blend: getWVal("blend", 1.0),
         lut_name: state.lut_name || "None",
         lut_intensity: state.lut_intensity || 0.0,
@@ -863,7 +865,8 @@ const SPIT_SHINE_PERSISTENT_DEFAULTS = {
     target_scale: "2K",
     finishing_stage: "FINISH",
     tile_size: 512,
-    tile_overlap: 64
+    tile_overlap: 64,
+    auto_select_upscaler: false
 };
 
 function saveSpitShineModuleDefaults(node, stateOverride = null, immediate = false) {
@@ -877,6 +880,7 @@ function saveSpitShineModuleDefaults(node, stateOverride = null, immediate = fal
         };
         const payload = {
             upscale_model_name: String(getW("upscale_model_name", "")),
+            auto_select_upscaler: Boolean(state.auto_select_upscaler),
             lut_name: String(state.lut_name || getW("lut_name", "None") || "None"),
             target_scale: String(getW("target_scale", SPIT_SHINE_PERSISTENT_DEFAULTS.target_scale)),
             finishing_stage: String(getW("finishing_stage", SPIT_SHINE_PERSISTENT_DEFAULTS.finishing_stage)),
@@ -934,6 +938,10 @@ async function hydrateSpitShineModuleDefaults(node) {
             }
             if (defs.tile_overlap !== undefined && defs.tile_overlap !== null) {
                 state.tile_overlap = Number(defs.tile_overlap);
+                stateChanged = true;
+            }
+            if (defs.auto_select_upscaler !== undefined && defs.auto_select_upscaler !== null) {
+                state.auto_select_upscaler = Boolean(defs.auto_select_upscaler);
                 stateChanged = true;
             }
             if (stateChanged) {
@@ -1028,6 +1036,9 @@ function openSpitShineModal(node) {
                         }
                         if (defs.tile_overlap !== undefined && defs.tile_overlap !== null) {
                             state.tile_overlap = Number(defs.tile_overlap);
+                        }
+                        if (defs.auto_select_upscaler !== undefined && defs.auto_select_upscaler !== null) {
+                            state.auto_select_upscaler = Boolean(defs.auto_select_upscaler);
                         }
                     }
                 } catch (_) {}
@@ -1260,10 +1271,10 @@ function openSpitShineModal(node) {
     scaleRow.appendChild(scaleGroup);
     engineDock.appendChild(scaleRow);
 
-    // Row 3: Model
+    // Row 3: Model + Auto-Select by Medium toggle
     const modelRow = document.createElement("div");
     modelRow.className = "ssg-spit-dock-row";
-    modelRow.title = "Super-Res Upscale Model: neural upscaler checkpoint loaded from ComfyUI/models/upscale_models/.";
+    modelRow.title = "Super-Res Upscale Model: lock a manual checkpoint or toggle Auto-Select by Medium to pick from installed upscale_models using the generation's base medium.";
     modelRow.innerHTML = `<label>Model:</label>`;
     const modelSelect = document.createElement("select");
     modelSelect.className = "ssg-deck-input-text";
@@ -1277,6 +1288,30 @@ function openSpitShineModal(node) {
         if (m === upscaleModelW?.value) opt.selected = true;
         modelSelect.appendChild(opt);
     });
+    const autoMediumBtn = document.createElement("button");
+    autoMediumBtn.type = "button";
+    autoMediumBtn.className = `ssg-deck-chip ${state.auto_select_upscaler ? "active" : ""}`;
+    autoMediumBtn.style.padding = "2px 8px";
+    autoMediumBtn.style.fontSize = "9px";
+    autoMediumBtn.style.whiteSpace = "nowrap";
+    autoMediumBtn.style.flexShrink = "0";
+    autoMediumBtn.textContent = "AUTO";
+    autoMediumBtn.title = "Auto-Select by Medium: automatically pick the best installed upscaler from upscale_models based on the generation's actual base medium (photoreal / anime / 3D / mixed), never locking model families to anime.";
+    const syncAutoMediumUI = () => {
+        const isAuto = Boolean(state.auto_select_upscaler);
+        autoMediumBtn.classList.toggle("active", isAuto);
+        modelSelect.disabled = isAuto;
+        modelSelect.style.opacity = isAuto ? "0.45" : "1.0";
+        modelSelect.style.cursor = isAuto ? "not-allowed" : "pointer";
+    };
+    autoMediumBtn.addEventListener("click", () => {
+        state.auto_select_upscaler = !Boolean(state.auto_select_upscaler);
+        syncAutoMediumUI();
+        captureCurrentToActiveSlot(state);
+        commitSpitShineState(node, state);
+        node._ssgUserEditedDefaults = true;
+        saveSpitShineModuleDefaults(node, state);
+    });
     modelSelect.addEventListener("change", (e) => {
         if (upscaleModelW) {
             upscaleModelW.value = e.target.value;
@@ -1287,6 +1322,8 @@ function openSpitShineModal(node) {
         saveSpitShineModuleDefaults(node, state);
     });
     modelRow.appendChild(modelSelect);
+    modelRow.appendChild(autoMediumBtn);
+    syncAutoMediumUI();
     engineDock.appendChild(modelRow);
 
     // Row 4: Blend
@@ -1463,7 +1500,15 @@ function openSpitShineModal(node) {
                 const btn = document.createElement("button");
                 const isSelected = (state.active_chip === preset.id);
                 btn.className = `ssg-spit-preset-btn ${isSelected ? "active" : ""}`;
-                btn.innerHTML = `<span>${preset.icon} ${preset.name}</span>${isSelected ? '<span style="color:#00e5ff; font-size:9px;">●</span>' : ''}`;
+                const lblSpan = document.createElement("span");
+                lblSpan.textContent = `${preset.icon} ${preset.name}`;
+                btn.appendChild(lblSpan);
+                if (isSelected) {
+                    const dotSpan = document.createElement("span");
+                    dotSpan.style.cssText = "color:#00e5ff; font-size:9px;";
+                    dotSpan.textContent = "●";
+                    btn.appendChild(dotSpan);
+                }
                 btn.title = `Apply ${preset.name} preset parameters`;
                 btn.addEventListener("click", () => {
                     state.active_chip = preset.id;
@@ -1511,6 +1556,8 @@ function openSpitShineModal(node) {
             state.lut_name = SPIT_SHINE_PERSISTENT_DEFAULTS.lut_name;
             state.tile_size = SPIT_SHINE_PERSISTENT_DEFAULTS.tile_size;
             state.tile_overlap = SPIT_SHINE_PERSISTENT_DEFAULTS.tile_overlap;
+            state.auto_select_upscaler = SPIT_SHINE_PERSISTENT_DEFAULTS.auto_select_upscaler;
+            syncAutoMediumUI();
 
             stageGroup.querySelectorAll(".ssg-deck-chip").forEach(b => b.classList.toggle("active", b.textContent === SPIT_SHINE_PERSISTENT_DEFAULTS.finishing_stage));
             scaleGroup.querySelectorAll(".ssg-deck-chip").forEach(b => b.classList.toggle("active", b.textContent === SPIT_SHINE_PERSISTENT_DEFAULTS.target_scale));
@@ -2432,6 +2479,9 @@ function configureSpitShineChassis(node) {
                         }
                         if (defs.tile_overlap !== undefined && defs.tile_overlap !== null) {
                             state.tile_overlap = Number(defs.tile_overlap);
+                        }
+                        if (defs.auto_select_upscaler !== undefined && defs.auto_select_upscaler !== null) {
+                            state.auto_select_upscaler = Boolean(defs.auto_select_upscaler);
                         }
                     }
                 } catch (_) {}

@@ -610,7 +610,8 @@ def register_detector_routes() -> None:
                 status = 200 if res.get("success") else (400 if "Unknown detector" in str(res.get("error", "")) else 500)
                 return web.json_response(res, status=status)
             except Exception as e:
-                return web.json_response({"success": False, "error": str(e)}, status=500)
+                print(f"[SSG Catfishin' Error] Detector download failed: {e}")
+                return web.json_response({"success": False, "error": "Detector download failed."}, status=500)
 
         async def _handle_catfishin_download_best_pack(request):
             try:
@@ -640,7 +641,8 @@ def register_detector_routes() -> None:
                     "installed_files": sorted(list(installed)),
                 })
             except Exception as e:
-                return web.json_response({"success": False, "error": str(e)}, status=500)
+                print(f"[SSG Catfishin' Error] Best pack download failed: {e}")
+                return web.json_response({"success": False, "error": "Best pack download failed."}, status=500)
 
         _routes.add_get("/ssg/catfishin/yolo_status", _handle_catfishin_yolo_status)
         _routes.add_post("/ssg/catfishin/download_yolo", _handle_catfishin_download_yolo)
@@ -757,7 +759,8 @@ def register_sampler_memory_routes() -> None:
                 save_catfishin_memory(model_name, fields)
                 return web.json_response({"success": True})
             except Exception as e:
-                return web.json_response({"success": False, "error": str(e)}, status=500)
+                print(f"[SSG Catfishin' Error] Failed saving sampler memory: {e}")
+                return web.json_response({"success": False, "error": "Failed to save sampler memory."}, status=500)
 
         async def _handle_catfishin_mem_reset(request):
             try:
@@ -768,7 +771,8 @@ def register_sampler_memory_routes() -> None:
                 ok = reset_catfishin_memory(model_name)
                 return web.json_response({"success": ok})
             except Exception as e:
-                return web.json_response({"success": False, "error": str(e)}, status=500)
+                print(f"[SSG Catfishin' Error] Failed resetting sampler memory: {e}")
+                return web.json_response({"success": False, "error": "Failed to reset sampler memory."}, status=500)
 
         _cat_routes.add_get("/ssg/catfishin/sampler_memory/load", _handle_catfishin_mem_load)
         _cat_routes.add_post("/ssg/catfishin/sampler_memory/save", _handle_catfishin_mem_save)

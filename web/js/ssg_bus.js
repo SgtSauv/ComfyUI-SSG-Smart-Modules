@@ -194,7 +194,7 @@ const FALLBACK_SDXL_SPEC = {
     standard_steps: [25, 35],
     denoise_unmasked: 0.30,
     denoise_masked: 0.70,
-    face_denoise: 0.22,
+    face_denoise: 0.28,
     face_denoise_wide: 0.40,
     face_feather: 24,
     face_cfg: 3.8,

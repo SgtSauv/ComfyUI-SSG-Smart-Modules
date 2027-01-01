@@ -70,6 +70,45 @@ COPYCAT_CROPS_DIR = get_copycat_crops_dir(create=False)
 COPYCAT_STACKS_DIR = get_copycat_stacks_dir(create=False)
 
 
+ALLOWED_COPYCAT_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
+MAX_COPYCAT_UPLOAD_BYTES = 50 * 1024 * 1024  # 50 MB
+
+
+def validate_copycat_upload_target(orig_filename: str, byte_size: int, raw_dir: str):
+    """Validates extension, byte size, and path confinement strictly inside raw_dir.
+    Returns (ok, status_code, error_message, target_filename, target_path).
+    """
+    if byte_size > MAX_COPYCAT_UPLOAD_BYTES:
+        return False, 413, "Uploaded file exceeds maximum allowed size (50 MB).", "", ""
+
+    base_name = os.path.basename(str(orig_filename or ""))
+    clean_stem, raw_ext = os.path.splitext(base_name)
+    ext = raw_ext.lower() if raw_ext else ".png"
+    if ext not in ALLOWED_COPYCAT_IMAGE_EXTS:
+        return (
+            False,
+            400,
+            f"Unsupported image extension '{ext}'. Allowed: {', '.join(sorted(ALLOWED_COPYCAT_IMAGE_EXTS))}",
+            "",
+            "",
+        )
+
+    safe_stem = "".join(c for c in clean_stem if c.isalnum() or c in ("-", "_")).strip()
+    if not safe_stem:
+        safe_stem = "ref"
+
+    real_raw_dir = os.path.realpath(raw_dir)
+    target_filename = f"{safe_stem}_{uuid.uuid4().hex[:6]}{ext}"
+    target_path = os.path.realpath(os.path.join(real_raw_dir, target_filename))
+    try:
+        if os.path.commonpath([real_raw_dir, target_path]) != real_raw_dir:
+            return False, 400, "Invalid upload destination path.", "", ""
+    except ValueError:
+        return False, 400, "Invalid upload destination path.", "", ""
+
+    return True, 200, "", target_filename, target_path
+
+
 def calculate_stream_hash(file_bytes: bytes) -> str:
     return hashlib.sha256(file_bytes).hexdigest()
 
@@ -192,11 +231,31 @@ def register_copycat_api_routes():
         try:
             reader = await request.multipart()
             field = await reader.next()
-            if field.name != "image":
+            if field is None or field.name != "image":
                 return web.json_response({"success": False, "error": "Invalid field identifier"}, status=400)
 
             orig_filename = field.filename or f"ref_{uuid.uuid4().hex[:8]}.png"
-            file_bytes = await field.read()
+            raw_ext = os.path.splitext(os.path.basename(orig_filename))[1].lower()
+            if raw_ext and raw_ext not in ALLOWED_COPYCAT_IMAGE_EXTS:
+                return web.json_response(
+                    {"success": False, "error": f"Unsupported image extension '{raw_ext}'."},
+                    status=400,
+                )
+
+            chunks = []
+            total_bytes = 0
+            while True:
+                chunk = await field.read_chunk(65536)
+                if not chunk:
+                    break
+                total_bytes += len(chunk)
+                if total_bytes > MAX_COPYCAT_UPLOAD_BYTES:
+                    return web.json_response(
+                        {"success": False, "error": "Uploaded file exceeds maximum allowed size (50 MB)."},
+                        status=413,
+                    )
+                chunks.append(chunk)
+            file_bytes = b"".join(chunks)
 
             is_dup, dup_name, dup_path = find_existing_duplicate(file_bytes, orig_filename)
             if is_dup:
@@ -208,15 +267,12 @@ def register_copycat_api_routes():
                     "bytes_written": len(file_bytes)
                 })
 
-            clean_stem = os.path.splitext(os.path.basename(orig_filename))[0]
-            ext = os.path.splitext(orig_filename)[1].lower() or ".png"
-            safe_stem = "".join(c for c in clean_stem if c.isalnum() or c in ("-", "_")).strip()
-            if not safe_stem:
-                safe_stem = "ref"
-            
             raw_dir = get_copycat_raw_dir(create=True)
-            target_filename = f"{safe_stem}_{uuid.uuid4().hex[:6]}{ext}"
-            target_path = os.path.join(raw_dir, target_filename)
+            ok, status_code, err_msg, target_filename, target_path = validate_copycat_upload_target(
+                orig_filename, len(file_bytes), raw_dir
+            )
+            if not ok:
+                return web.json_response({"success": False, "error": err_msg}, status=status_code)
 
             with open(target_path, "wb") as f:
                 f.write(file_bytes)
@@ -229,7 +285,8 @@ def register_copycat_api_routes():
                 "bytes_written": len(file_bytes)
             })
         except Exception as e:
-            return web.json_response({"success": False, "error": str(e)}, status=500)
+            print(f"[SSG Copycat Error] Upload reference failed: {e}")
+            return web.json_response({"success": False, "error": "Failed to upload reference image."}, status=500)
 
     for prefix in ("/ssg/copycat", "/api/ssg/copycat"):
         routes.add_get(f"{prefix}/scan_assets", handle_scan_assets)

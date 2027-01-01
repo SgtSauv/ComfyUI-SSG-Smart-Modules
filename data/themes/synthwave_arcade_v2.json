@@ -1,0 +1,4349 @@
+{
+  "schema_version": 2,
+  "theme_id": "synthwave_arcade",
+  "label": "Synthwave / 1980s Neon Arcade",
+  "rating": "SFW",
+  "category": "Sci-Fi",
+  "environments": [
+    {
+      "id": "neon_cabinet_arcade_aisle",
+      "label": "Neon Cabinet Arcade Aisle",
+      "weather": [
+        "indoor",
+        "mild"
+      ],
+      "time_of_day": [
+        "artificial",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.4,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "distant 1980s arcade players clustered softly out of focus along far illuminated game rows",
+        "booru": "crowded arcade, background people"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "Inside a bustling 1980s neon arcade aisle flanked by towering brightly painted CRT game cabinets, glowing pixel marquees, geometric patterned blacklight carpet, and ceiling neon tubes, {lighting}, {mood}, {fx}.",
+      "scene_booru": "1980s retro arcade, glowing CRT cabinets, neon carpet, pixel marquees, neon ceiling tubes, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "arcade_solo_joystick_run",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "cheerful",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning eagerly over a glowing upright CRT game cabinet with both hands working the joystick and arcade buttons, shoulders angled tight forward, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, playing arcade game, joystick, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_solo_aisle_strut",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding down the glowing cabinet aisle mid-step on geometric carpet glancing cleanly back over one shoulder with breezy flair, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, arcade aisle, looking back, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_solo_cabinet_lean",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "relaxed",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Propped lazily sideways with one elbow resting atop a bright neon cabinet bezel and one sneaker heel crossed cleanly behind, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on arcade cabinet, crossed ankles, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_solo_gameover_slump",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "frustrated",
+              "surprised",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Slouched defeated against the glowing coin-door front with head tipped back slightly and palms dropped wide in theatrical dismay, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on cabinet, exasperated, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_solo_highscore_fist",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright before a blinking leaderboard cabinet punching one jubilant fist upward beside the glowing marquee, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, raised fist, happy, arcade, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_solo_token_check",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "neutral",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused beside a glowing brass token-change machine with hip cocked easily and head angled down calmly toward the dispenser slot, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, neon arcade, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "arcade_duo_versus_match",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "smirk",
+              "laughing",
+              "focused",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning intensely into the left player controls of a glowing CRT cabinet gripping the joystick with fierce competitive grin, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, arcade joystick, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced sharply at the right player buttons leaning forward laughing brightly during the heated match, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, arcade buttons, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_duo_rematch_clash",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "smirk",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing square on the left aisle edge pointing accusingly toward a flashing game screen with lifted angry brows, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored stubbornly on the right with arms folded tight and cocky unimpressed smirk, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_duo_aisle_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "confident",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly forward down the left foreground carpet strip with bright upbeat swing, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking, left, foreground, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Stepping forward slightly behind along the right marquee row flashing an easy cheerful wink, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "walking, right, midground, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_duo_cab_hangout",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed back against the left painted cabinet side panel with folded arms and warm calm smile, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, left, arcade cabinet, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched lightly on a padded round arcade stool on the right angled cleanly toward center, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "sitting, right, stool, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "arcade_trio_aisle_squad",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "confident",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking left down the glowing cabinet aisle with playful easy posture, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, arcade, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leading centered on neon patterned carpet with bold confident grin, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, center, confident, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Keeping upbeat pace along the right cabinet flank, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_trio_boss_wave",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "laughing",
+              "surprised",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left beside the bright glowing bezel cheering eagerly, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, cheering, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Locked centered over joystick and glowing mash buttons, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, arcade game, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right pointing excitedly upward toward the scoreboard, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, pointing, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "arcade_quad_neon_lineup",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "smirk",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against a tall painted game cabinet, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center flashing a bold bright smile, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center with hands relaxed along the jacket hem, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored far right near glowing neon exit signage, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "arcade_quad_tournament",
+            "outerwear": "off",
+            "ambient_cast": "off",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "cheerful",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight far left with arms folded firmly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, crossed arms, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching slightly left of center angled alertly forward, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, ready stance, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center poised casually on an arcade stool, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, stool, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right beaming warmly under magenta ceiling tubes, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "retro_roller_rink_floor",
+      "label": "Neon Roller-Rink Floor",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "artificial",
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "distant roller skaters gliding softly out of focus around the lit far wall curve",
+        "booru": "crowded rink, background people"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "On a gleaming polished hardwood 1980s roller-skating rink lit beneath a rotating faceted mirror disco ball, electric-pink and cyan neon wall waves, and curved chrome perimeter railings, {lighting}, {mood}, {fx}.",
+      "scene_booru": "1980s roller rink, hardwood floor, disco ball, neon wall lights, chrome rail, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "rink_solo_glide",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Cruising smoothly forward across the gleaming hardwood floor with arms lightly outstretched for balance and knees bent in rhythmic flow, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "gliding, dynamic balance, roller rink, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_solo_rail_lean",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "smirk",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused sideways resting both hands comfortably along the curved chrome barrier railing with one hip cocked relaxed under mirror-ball sparkles, standing completely on the floor in front of the waist-high railing, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on rail, chrome rail, standing on floor, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_solo_booth_sit",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "cheerful",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually along the vinyl perimeter bench tying neon laces upright with easy bright poise, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting on bench, leaning forward, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_solo_spin_pause",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "smirk",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Holding a playful mid-turn balance facing three-quarters forward with one shoulder lifted neatly and sparkling eyes, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, three-quarter view, dynamic pose, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_solo_slip_catch",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "camera_angle": "dutch_angle",
+            "expression_tags": [
+              "surprised",
+              "laughing",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Caught mid-skid with both arms flung wide outward, knees bent deep, and startled comic grin leaning back off balance, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "dynamic pose, off balance, surprised, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_solo_disco_look",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "thoughtful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing relaxed beneath the rotating overhead mirror ball with chin lifted upward admiring falling light speckles, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, looking up, disco ball lights, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "rink_duo_tandem_glide",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Gliding smoothly along the left polished hardwood arc with shoulders relaxed and bright open smile, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "gliding, left, roller rink, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Cruising neatly on the right curved lane bathed in pastel disco dots with playful wink, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "gliding, right, smiling, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_duo_rail_chat",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "relaxed",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed back against the left chrome perimeter bar with arms folded casually, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on rail, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing angled inward beside the right rink curve lifting one laughing hand casually, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, laughing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_duo_bench_tie",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "frustrated",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched on the left vinyl rink bench leaning forward effortlessly over laced high-tops, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, left, bench, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing ready on the right edge tapping one heel lightly impatiently with cocky smirk, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, smirk, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_duo_disco_race",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "laughing",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Pitched forward along the left curve in crisp speedy gliding lean with focused grin, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning forward, left, racing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Chasing slightly further back along the right hardwood curve grinning wildly in vibrant neon, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "gliding, right, midground, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "rink_trio_center_glide",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Gliding neatly on the left hardwood lane bathed in electric cyan light, wearing {outfit_1}, {expression_1}.",
+                "booru": "gliding, left, roller rink, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered smoothly on the polished floor with wide cheerful balance, wearing {outfit_2}, {expression_2}.",
+                "booru": "gliding, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Cruising easily along the right pink neon wall arc, wearing {outfit_3}, {expression_3}.",
+                "booru": "gliding, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_trio_rail_break",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting casually along the left chrome rail sipping quietly in bright ease, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, rail, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered on the red vinyl bench with relaxed shoulders, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, center, bench, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right facing inward with playful grin under disco sparkles, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "rink_quad_disco_wave",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed far left against the curved chrome barrier, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center angled smartly under bright pink spots, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center flashing an upbeat retro smile, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting far right near the glowing neon rink entrance rail, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "rink_quad_bench_rest",
+            "outerwear": "off",
+            "ambient_cast": "off",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "weary_relief",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left along the curved padded rink bench, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, bench, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center holding easy calm posture, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center leaning lightly forward in relaxed amusement, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, bench, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right silhouetted against bright cyan wall tubes, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cyber_grid_laser_lounge",
+      "label": "Outrun Laser-Grid Lounge",
+      "weather": [
+        "indoor",
+        "mild"
+      ],
+      "time_of_day": [
+        "artificial",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.3,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant stylish lounge guests silhouetted softly beside glowing background bars",
+        "booru": "background patrons"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "Inside a stylized retro-futuristic synthwave lounge anchored by an illuminated magenta perspective-grid floor, a glowing striped sunset wall mural, gleaming chrome barstools, and vintage cassette deck consoles, {lighting}, {mood}, {fx}.",
+      "scene_booru": "synthwave lounge, glowing grid floor, striped sunset mural, chrome barstools, neon tubes, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "grid_solo_crouch_pose",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching stylishly low above the glowing magenta perspective grid with one forearm resting across the knee and bold retro poise, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, glowing grid floor, stylish, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_stool_lean",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched smoothly on a mirror-chrome swivel barstool leaned back easily beneath warm pink sunset stripes, hips settled firmly on the seat with feet braced on the stool footrest, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, chrome stool, neon lounge, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_booth_recline",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "smirk",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stretched casually across a glossy vinyl synth-lounge booth propped comfortably on elbows under ultraviolet glow, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "lounging, vinyl booth, neon glow, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_cassette_deck",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright beside the illuminated chrome cassette deck adjusting glowing equalizer sliders calmly with one raised hand, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, stereo deck, glowing equalizer, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_sunset_silhouette",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall directly centered before the striped outrun sunset wall mural with hands tucked neatly inside jacket pockets, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, backlit, sunset mural, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_solo_keytar_stance",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Balanced wide-stanced along the glowing floor lines angled three-quarters forward with joyful rock-star lifted chin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, dynamic pose, neon grid, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "grid_duo_album_pose",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Striking a sharp retro album-cover stance on the left edge over glowing floor grid lines bathed in crisp cyan rimlight, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, left, confident, cyan light, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Posing squared straight on the right flank catching hot-pink rim highlights against the striped horizon wall, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, smirk, pink light, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_duo_booth_chill",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclined effortlessly on the left glossy vinyl lounge cushion propped on one elbow, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "lounging, left, vinyl booth, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing relaxed beside the right chrome-trimmed table smiling warmly downward, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, relaxed, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_duo_bar_banter",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "laughing",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched on the left chrome barstool angled inward mid-laugh with relaxed elbows along the counter, hips settled firmly on the seat with feet braced on the stool footrest, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, left, barstool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated on the right barstool tilted smoothly back with amused eyebrow lifted high, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "sitting, right, smirk, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_duo_track_debate",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "angry",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing rigid beside the left glowing cassette deck pointing sharply at equalizer bars, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight on the right with folded arms and unimpressed glare, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "grid_trio_synth_band",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left bathed in sharp cyan rim light with poised stance, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, cyan light, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered ahead on the perspective grid with bold confident grin, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, confident, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored right against glowing hot-pink horizon stripes, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, pink light, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_trio_lounge_hang",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a chrome barstool angled relaxed inward, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, stool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered beside the illuminated cassette console, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right relaxed across the glossy vinyl booth bench, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, booth, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "grid_quad_horizon_pose",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "smirk",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching stylishly far left atop bright floor grid squares, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall left of center in crisp cyan edge lighting, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center framed boldly by sunset stripes, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning coolly far right beside a mirror-chrome speaker stack, wearing {outfit_4}, {expression_4}.",
+                "booru": "leaning, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "grid_quad_booth_party",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left along the bright booth curve, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center smiling broadly under neon glow, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center perched smoothly on a chrome stool, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, stool, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right with easy loose posture, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mall_atrium_neon_fountain",
+      "label": "1980s Neon Mall Atrium",
+      "weather": [
+        "indoor",
+        "mild"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.35,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "distant 1980s shoppers strolling softly out of focus along upper pastel neon mall balconies",
+        "booru": "crowded mall, background people"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a nostalgic 1980s multi-level shopping mall atrium sparkling with pastel pink and turquoise neon glass balustrades, potted indoor palm trees, a geometric tiled fountain, and wide glass skylights overhead, {lighting}, {mood}, {fx}.",
+      "scene_booru": "1980s shopping mall, indoor palm trees, pink neon escalators, tiled fountain, skylight, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "mall_solo_balustrade_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually beside the glowing hot-pink glass mall balustrade framed by indoor palms with one elbow rested lightly on chrome trim, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on glass rail, palm trees, neon mall, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_solo_fountain_edge",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched sideways on the geometric tiled fountain rim resting one sneaker heel back comfortably under skylight glow, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting by fountain, tiled floor, mall, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_solo_atrium_strut",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly forward down the sunlit atrium tile walkway carrying lively confident retro flair, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "walking forward, shopping mall, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_solo_escalator_step",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "smirk",
+              "thoughtful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing paused beside the rising turquoise glass escalator rail looking lightly back across the atrium void, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, escalator, looking back, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_solo_palm_shade",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "weary_relief",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Propped relaxed against a wide geometric planter rim bordered in tall indoor palm fronds, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, potted palm, mall atrium, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_solo_window_surprise",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "surprised",
+              "laughing",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stopped sharply beside pastel neon signage lifting both hands slightly with wide delighted eyes, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, surprised, bright smile, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "mall_duo_promenade",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly across the left foreground atrium tiles glancing cleanly back over one shoulder with bright grin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking, left, foreground, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Jogging lightly past indoor palm planters along the right midground waving brightly in upbeat retro stride, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "walking, right, midground, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_duo_fountain_chat",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "relaxed",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched casually on the left tiled fountain edge leaning gently forward mid-story, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, left, fountain, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated opposite on the right corner of the fountain ledge swinging heels relaxed with warm smile, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "sitting, right, smiling, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_duo_balcony_look",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "smirk",
+              "cheerful",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed forearms over the left pink neon glass railing peering calmly downward, standing fully behind the waist-high railing with it crossing horizontally across the hips and lower legs hidden behind it, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, left, glass rail, behind railing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright beside the right chrome planter pointing lightly toward distant neon signs, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, pointing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_duo_bag_argue",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "angry",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing square on the left atrium floor holding one exasperated hand on the hip with knit brows, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, hand on hip, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing stubbornly on the right with arms folded tightly across the chest under pastel signage, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "mall_trio_atrium_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "confident",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking left beside pastel palm planters with breezy smile, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, mall, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered ahead on gleaming tiled floor with proud posture, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Keeping upbeat pace right beside glass escalator rails, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_trio_fountain_hang",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on the geometric fountain rim in relaxed ease, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, fountain, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered behind the planter edge looking bright, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right smiling lightly beneath glowing turquoise balustrades, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "mall_quad_neon_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "confident",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside potted palm leaves, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left of center under pastel skylight glow, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking right of center with bold easy smile, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far right on the pink neon glass railing, standing completely on the floor in front of the waist-high railing, wearing {outfit_4}, {expression_4}.",
+                "booru": "leaning, far right, standing on floor, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mall_quad_fountain_crew",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left along the tiled fountain rim, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center angled warmly toward center, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center holding relaxed bright poise, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right silhouetted by glowing atrium glass, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cassette_record_synth_shop",
+      "label": "Cassette & Vinyl Synth Shop",
+      "weather": [
+        "indoor",
+        "mild"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.35,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "a couple distant browsers flipping softly out of focus through far poster-lined vinyl bins",
+        "booru": "background shoppers"
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "medium",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "50mm_f2.8",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a cozy 1980s synth-music and cassette boutique packed with colorful vinyl record bins, neon band posters, gleaming chrome boombox displays, glowing equalizer shelves, and black-and-white checkered tile flooring, {lighting}, {mood}, {fx}.",
+      "scene_booru": "1980s record store, vinyl records, neon posters, chrome boombox, checkered floor, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "shop_solo_vinyl_browse",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "calm",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing before wooden rows of colorful 1980s synth-pop vinyl sleeves flipping cleanly with both hands in relaxed happy focus, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, browsing vinyl records, record store, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_solo_headphones",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning lightly sideways against the glass cassette counter holding one retro foam earcup steady against the ear with soft closed-mouth smile, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, headphones, smiling, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_solo_boombox_crouch",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching neatly beside low neon floor speakers adjusting chunky silver tape deck knobs with focused wry grin, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, boombox, neon light, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_solo_poster_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing propped casually against a bright poster-covered boutique pillar with arms folded easily and lifted confident chin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on wall, crossed arms, posters, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_solo_rare_find",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "surprised",
+              "laughing",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused upright beside the cassette wall holding both eyebrows lifted high in thrilled startled discovery, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, wide eyes, happy surprise, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_solo_counter_sit",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "calm",
+              "weary_relief"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched lightly on a round swivel stool beside the glowing equalizer counter tapping calmly along to quiet synth rhythm, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, stool, checkered floor, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "shop_duo_track_listen",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "relaxed",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside tall synth-pop vinyl stacks nodding gently in bright easy pleasure, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, left, vinyl shelves, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning right pressing one retro foam earcup snug over the ear with delighted upbeat grin, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "leaning, right, headphones, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_duo_crate_dig",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Bending slightly forward over the left wooden record bin flipping brightly painted sleeves, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, browsing records, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight on the right holding one slim arm propped comfortably on the bin divider, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, casual, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_duo_album_debate",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "smirk",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing firm on the left beside neon band posters raising one arguing finger mid-defense, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored straight on the right with folded arms and skeptical arched brow, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_duo_counter_hang",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually across the left glass cassette counter smiling warmly, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, left, counter, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched right on a swivel shop stool angled open toward center, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "sitting, right, stool, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "shop_trio_record_crew",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "relaxed",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside colorful vinyl wall racks smiling brightly, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, records, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered perched casually on a boutique display stool, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, center, stool, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning right along glowing chrome boombox shelves, wearing {outfit_3}, {expression_3}.",
+                "booru": "leaning, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_trio_listening_bar",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "focused",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_mg",
+                "depth_plane": "midground",
+                "prose": "Flipping left rear record sleeves under warm neon posters, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered wearing retro foam poise with calm smile, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right midground checking glowing equalizer bars, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "shop_quad_vinyl_hang",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "relaxed",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against poster-covered boutique framing, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center angled warmly beside record bins, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center grinning easily on checkered floor tiles, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched casually on a bright counter stool, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, stool, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "shop_quad_band_visit",
+            "outerwear": "allow",
+            "ambient_cast": "off",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "smirk",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight far left beside glowing glass cassette racks, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center striking calm confident stance, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center with relaxed folded arms, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, crossed arms, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right silhouetted lightly by neon shopfront glass, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "midnight_drive_in_parking_deck",
+      "label": "Midnight Outrun Parking Deck",
+      "weather": [
+        "outdoor",
+        "clear",
+        "rain",
+        "wind"
+      ],
+      "time_of_day": [
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.65,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Atop an open urban rooftop parking terrace framed by silhouetted palm trees, a sleek 1980s wedge sports car with glowing taillights, concrete perimeter parapets, neon rooftop signage, and a glowing distant city skyline, {lighting}, {mood}, {fx}.",
+      "scene_booru": "1980s rooftop parking deck, retro wedge sports car, palm trees, glowing neon city skyline, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "deck_solo_hood_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning back coolly against the angled fender of the gleaming 1980s wedge sports car with ankles crossed and hands tucked casually along jacket pockets, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on sports car, crossed ankles, retro car, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_solo_taillight_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "calm",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching sleekly low beside glowing crimson rear taillight louvers resting one forearm comfortably across the knee, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, red taillights, retro car, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_solo_parapet_view",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "thoughtful",
+              "calm",
+              "weary_relief"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing paused beside the concrete rooftop parapet looking outward across the glowing skyline with wind-brushed collar, standing completely on the floor in front of the waist-high parapet, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, rooftop railing, city skyline, standing on floor, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_solo_door_open",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "confident",
+              "stern",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright inside the open wedge door frame gripping the angular roof lip with one palm in bold action-hero poise, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, open car door, cool stance, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_solo_asphalt_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "serious",
+              "confident",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding briskly forward down the painted parking lane framed by glowing neon skyline haze behind, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, rooftop deck, neon skyline, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_solo_hood_sit",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched casually on the flat rear deck lid beneath palm silhouettes smiling warmly under dusk sky glow, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting on car, palm trees, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "deck_duo_car_hangout",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning coolly against the left side of the gleaming wedge sports car bathed in vivid sunset glow, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on car, left, neon rim, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing beside the glowing right crimson taillights with arms folded smoothly and classic retro smirk, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_duo_skyline_talk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "thoughtful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed forearms along the left concrete rooftop parapet looking outward calmly, standing completely on the floor in front of the waist-high parapet, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, left, parapet, standing on floor, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing angled inward beside silhouetted palm trunks with warm easy relaxed smile, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, smiling, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_duo_keys_argue",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "smirk",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing stiffly beside the left car door raising one exasperated hand pointing sharply toward the driver wheel, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, gesturing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored stubbornly on the right with hands planted squarely on the hips and defiant smirk, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, hands on hips, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_duo_depth_walk",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Advancing across the left foreground parking lane with crisp jacket sweep and bright gaze, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "walking, left, foreground, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Stepping cleanly behind near the glowing wedge fenders in midground with poised cool stance, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "walking, right, midground, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "deck_trio_rooftop_crew",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "smirk",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside silhouetted rooftop palm framing, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, skyline, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning centered across the gleaming wedge sports car hood, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning on car, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right catching vivid neon taillight edge glow, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_trio_late_night",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "cheerful",
+              "weary_relief"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched left on the low concrete rooftop parapet, hips seated solidly atop the parapet ledge with lower legs clearly on the floor side, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, parapet, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered behind near glowing neon signs, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right with relaxed folded arms and easy grin, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, crossed arms, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "deck_quad_outrun_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall far left along the neon rooftop edge, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left of center against the angled car nose, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, left, sports car, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched right of center along the rear bumper deck, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, car, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right silhouetted sharply against bright skyline glow, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "deck_quad_dawn_watch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "thoughtful",
+              "weary_relief"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against concrete parapet columns, standing completely on the floor in front of the waist-high parapet, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, standing on floor, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center angled thoughtfully toward the horizon, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center holding relaxed calm poise, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight far right by tall palm silhouettes, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "neon_diner_milkshake_counter",
+      "label": "Neon Chrome Diner Counter",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant late-night diner guests seated softly out of focus at far glowing vinyl booths",
+        "booru": "background patrons"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "medium",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "Inside a gleaming chrome-and-vinyl 1980s retro diner counter framed by turquoise and hot-pink neon window tubes, red spinning barstools, a classic glowing jukebox, and black-and-white checkered floor tiles, {lighting}, {mood}, {fx}.",
+      "scene_booru": "retro 1980s neon diner, chrome counter, red vinyl stools, glowing jukebox, checkered floor, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "diner_solo_booth_recline",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "relaxed",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stretched casually across a glossy turquoise vinyl diner booth beneath humming neon tubes propped smoothly on both elbows with playful retro smirk, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "lounging, diner booth, playful smirk, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_solo_stool_spin",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "relaxed",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched neatly on a spinning red-vinyl chrome diner stool leaning one elbow comfortably along the sparkling countertop edge, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, chrome stool, diner counter, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_solo_jukebox_pick",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing sideways beside the bubbling illuminated glass jukebox leaning one hand calmly against chrome trim while choosing a track, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, jukebox, neon light, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_solo_window_gaze",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "thoughtful",
+              "calm",
+              "weary_relief"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated upright beside the neon-ringed glass booth window resting chin thoughtfully upon one propped knuckle, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, chin on hand, window, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_solo_counter_laugh",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "laughing",
+              "cheerful",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning smoothly forward across the chrome counter edge tossing one head back slightly in bright open laughter, standing on the patron side with feet planted on the floor in front of the waist-high counter edge, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, leaning on counter, laughing, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_solo_spilled_shake",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "surprised",
+              "frustrated",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched stiffly straight with wide startled eyes and both hands held clear above the slick checkered diner table, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, surprised, raised hands, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "diner_duo_booth_hangout",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "medium",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated inside the left glossy chrome-edged booth leaning happily forward mid-story, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, left, diner booth, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated opposite on the right bench resting one relaxed elbow along the red vinyl backrest with easy smile, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "sitting, right, smiling, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_duo_counter_stools",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched relaxed on the left spinning red barstool swiveled lightly inward with calm wry grin, hips settled firmly on the seat with feet braced on the stool footrest, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, left, barstool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated on the right stool angled neatly along the chrome rail enjoying quiet neon warmth, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "sitting, right, barstool, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_duo_jukebox_argue",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "smirk",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing rigid beside the left glowing jukebox arch pointing firmly at selection buttons with stubborn scowl, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight on the right with arms folded tight and unimpressed raised eyebrow, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_duo_late_shift",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "weary_relief",
+              "relaxed",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated slumped easily at the left counter end letting shoulders drop in soft relieved fatigue, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, left, tired calm, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning comfortably back against the right gleaming tile backsplash smiling softly across the counter, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "leaning, right, counter, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "diner_trio_booth_laugh",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on the curved turquoise booth leaning inward cheerfully, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, booth, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered beside the chrome booth rim smiling down warmly, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right relaxed across the opposite vinyl cushion, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, booth, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_trio_stool_row",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "cheerful",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched left on a red chrome stool leaned over elbows, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, stool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered swiveled bright forward toward center light, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, center, stool, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched right resting back comfortably along the counter edge, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, stool, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "diner_quad_counter_line",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched far left along red chrome counter stools, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, stool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center leaning forward smiling across checkered mats, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, stool, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center holding upbeat relaxed posture, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, stool, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning casually near the glowing jukebox, wearing {outfit_4}, {expression_4}.",
+                "booru": "leaning, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "diner_quad_midnight_group",
+            "outerwear": "off",
+            "ambient_cast": "off",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "weary_relief",
+              "calm",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left beside neon-lined window blinds, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, window, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center inside the turquoise booth curve, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, booth, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center resting lightly in calm post-arcade hush, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, booth, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right poised gently beside the chrome booth divider, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pinball_prize_redemption_alcove",
+      "label": "Pinball & Prize Redemption Alcove",
+      "weather": [
+        "indoor",
+        "mild"
+      ],
+      "time_of_day": [
+        "artificial",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.25,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant arcade visitors browsing softly out of focus past far prize displays",
+        "booru": "background patrons"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "cowboy",
+          "full_body"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "Inside a shimmering vintage arcade alcove packed with glowing colorful pinball tables, backlit glass ticket-redemption showcases, brass ticket dispensers, and electric-violet neon wall trim, {lighting}, {mood}, {fx}.",
+      "scene_booru": "vintage pinball arcade, glowing pinball tables, glass prize counter, ticket dispensers, purple neon, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "pinball_solo_flipper_stance",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "smirk",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced forward over a shimmering pinball cabinet gripping both side flipper buttons tightly amid flashing colored bumper reflections, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, pinball machine, focused, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_solo_ticket_proud",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "smirk",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright before the backlit glass prize counter lifting chin proudly beside looping ticket ribbons, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, prize counter, proud smile, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_solo_glass_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "calm",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually with one forearm propped along the sparkling glass playfield rail and crossed sneakers resting comfortably behind, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on pinball machine, crossed ankles, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_solo_tilt_groan",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "frustrated",
+              "surprised",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Hands slapped gently back off the glass rim with brows scrunched tight and mouth grimaced humorously at a tilted table light, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, annoyed, hands up, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_solo_case_browse",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "2:3",
+              "3:4",
+              "4:5"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "thoughtful",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing leaned slightly toward the illuminated prize counter tracing one fingertip curiously along top-shelf glass, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, glass display case, looking ahead, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_solo_ticket_machine",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "4:3",
+              "16:9"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouching low beside a glowing brass ticket eater feeding neon stubs patiently into the pulsing front slot, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, arcade machine, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "pinball_duo_multiball_cheer",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced sharply over the left shimmering pinball table working flipper buttons intently through bright colored light flashes, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning, left, pinball machine, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning enthusiastically beside the right glass playfield edge cheering brightly upward at blinking score reels, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, cheering, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_duo_ticket_haul",
+            "outerwear": "allow",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "surprised"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning proudly beside the glowing left prize showcase beaming warmly over a winning night, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning, left, glass counter, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing bright on the right pointing excitedly upward toward a glowing top-shelf prize behind glass, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, pointing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_duo_tilt_blame",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "3:2",
+              "16:9",
+              "4:3"
+            ],
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "smirk",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing firm on the left pointing accusingly down at the tilted pinball glass with knit brows, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing down, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing stubbornly on the right with palms lifted innocently outward and cheeky grin, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, raised hands, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_duo_alcove_chill",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": [
+              "16:9",
+              "3:2",
+              "4:3"
+            ],
+            "framing": "full_body",
+            "expression_tags": [
+              "relaxed",
+              "calm",
+              "weary_relief"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated perched casually on a tall round stool on the left end of the glowing pinball row, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, left, stool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning back easily against the right violet-lit wall panel with calm appreciative smile, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "leaning, right, neon wall, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "pinball_trio_prize_browse",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "laughing",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left beside backlit prize shelves smiling bright, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, glass case, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered excitedly pointing at top-tier arcade prizes, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, pointing, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding poised relaxed amusement, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_trio_table_watch",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "focused",
+              "cheerful",
+              "surprised"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left behind curved cabinet corners watching intently, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced centered gripping bright pinball flippers in deep focus, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, center, pinball, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right leaning eagerly over blinking glass bumpers, wearing {outfit_3}, {expression_3}.",
+                "booru": "leaning, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "pinball_quad_alcove_line",
+            "outerwear": "off",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "cheerful",
+              "smirk",
+              "relaxed"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against a neon pinball side panel, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center smiling brightly beneath violet lights, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center leaning lightly near the glass case, wearing {outfit_3}, {expression_3}.",
+                "booru": "leaning, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched casually on a retro swivel stool, hips settled firmly on the seat with feet planted on the floor, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, stool, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "pinball_quad_closing_time",
+            "outerwear": "inherit",
+            "ambient_cast": "off",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "weary_relief",
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left with relaxed loose shoulders by dimmed dispensers, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center angled warmly inward, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center flashing a tired easy smile, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right silhouetted along glowing neon doorway trim, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "vars": {
+    "garment_adj": {
+      "prose": [
+        "hot-pink",
+        "electric-cyan",
+        "ultraviolet",
+        "turquoise",
+        "magenta",
+        "pastel-mint",
+        "deep-violet",
+        "crimson",
+        "chrome-silver",
+        "cobalt",
+        "jet-black",
+        "pearl-white"
+      ],
+      "booru": [
+        "pink",
+        "cyan",
+        "purple",
+        "turquoise",
+        "magenta",
+        "mint green",
+        "violet",
+        "red",
+        "silver",
+        "cobalt",
+        "black",
+        "white"
+      ]
+    },
+    "wardrobe": [
+      {
+        "id": "retro_graphic_tee",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a tucked {adj} 1980s graphic tee printed with geometric synth-grid lines",
+        "booru": "{adj} graphic tee, 1980s",
+        "gender": "unisex"
+      },
+      {
+        "id": "cropped_rink_sweatshirt",
+        "slot": "top",
+        "tags": [
+          "loose",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "an off-shoulder cropped {adj} 1980s athletic sweatshirt with bold contrast cuffs",
+        "booru": "{adj} cropped sweatshirt",
+        "gender": "female"
+      },
+      {
+        "id": "padded_stage_jacket",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "cool"
+        ],
+        "prose": "a cropped iridescent {adj} new-wave stage jacket with sharp padded shoulders",
+        "booru": "{adj} cropped jacket, retro",
+        "gender": "unisex"
+      },
+      {
+        "id": "geometric_knit_sweater",
+        "slot": "top",
+        "tags": [
+          "loose",
+          "top",
+          "indoor_ok",
+          "cool"
+        ],
+        "prose": "a cozy oversized {adj} retro knit pullover woven with angular zigzag stripes",
+        "booru": "{adj} oversized sweater",
+        "gender": "unisex"
+      },
+      {
+        "id": "neon_ringer_tee",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a fitted {adj} vintage ringer shirt edged cleanly along collar and sleeves",
+        "booru": "{adj} ringer tee",
+        "gender": "male"
+      },
+      {
+        "id": "sequin_party_top",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a shimmering {adj} sequined 1980s cropped top catching neon highlights",
+        "booru": "{adj} sequin crop top",
+        "gender": "female"
+      },
+      {
+        "id": "acid_wash_jeans",
+        "slot": "bottom",
+        "tags": [
+          "fitted",
+          "bottom",
+          "indoor_ok",
+          "cool"
+        ],
+        "prose": "high-waisted tapered acid-wash denim jeans cuffed neat above the ankles",
+        "booru": "acid-wash jeans, high-waisted",
+        "gender": "unisex"
+      },
+      {
+        "id": "tapered_track_pants",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "cool"
+        ],
+        "prose": "retro {adj} nylon track pants lined cleanly down each leg with side stripes",
+        "booru": "{adj} track pants, side stripe",
+        "gender": "unisex"
+      },
+      {
+        "id": "pleated_80s_slacks",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "mild"
+        ],
+        "prose": "sharp pleated {adj} tailored trousers belted crisp at the waist",
+        "booru": "{adj} pleated pants, retro",
+        "gender": "male"
+      },
+      {
+        "id": "tulle_newwave_skirt",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a playful layered {adj} new-wave tulle skirt worn over patterned dark tights",
+        "booru": "{adj} tulle skirt, tights",
+        "gender": "female"
+      },
+      {
+        "id": "rink_athletic_shorts",
+        "slot": "bottom",
+        "tags": [
+          "fitted",
+          "bottom",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "retro dolphin-hem {adj} athletic shorts bordered in bright contrast piping",
+        "booru": "{adj} retro shorts",
+        "gender": "female"
+      },
+      {
+        "id": "outrun_racer_jumpsuit",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a sleek {adj} arcade-racer jumpsuit striped cleanly with checkered racing trim",
+        "booru": "{adj} racing jumpsuit",
+        "gender": "unisex"
+      },
+      {
+        "id": "chrome_diner_dress",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a cheerful collared {adj} retro diner dress cinched by a crisp tied waist apron",
+        "booru": "{adj} retro dress, apron",
+        "gender": "female"
+      },
+      {
+        "id": "satin_outrun_bomber",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "wind",
+          "cool",
+          "indoor_ok"
+        ],
+        "prose": "a glossy {adj} satin 1980s bomber jacket finished with ribbed striped trim",
+        "booru": "{adj} satin bomber jacket",
+        "gender": "unisex"
+      },
+      {
+        "id": "colorblock_windbreaker",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "rain",
+          "wind",
+          "cool"
+        ],
+        "prose": "a crinkled {adj} geometric colorblock windbreaker zipped halfway open",
+        "booru": "{adj} retro windbreaker",
+        "gender": "unisex"
+      },
+      {
+        "id": "leather_moto_jacket",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "fitted",
+          "wind",
+          "cool"
+        ],
+        "prose": "an asymmetric studded {adj} leather biker jacket catching crisp neon reflections",
+        "booru": "{adj} leather jacket",
+        "gender": "unisex"
+      },
+      {
+        "id": "oversized_miami_blazer",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "mild",
+          "indoor_ok"
+        ],
+        "prose": "a sharp {adj} 1980s double-breasted blazer styled with pushed-up forearm sleeves",
+        "booru": "{adj} 1980s blazer",
+        "gender": "unisex"
+      },
+      {
+        "id": "neon_varsity_jacket",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "cool",
+          "indoor_ok"
+        ],
+        "prose": "a classic {adj} wool varsity jacket accented with cream sleeves and chenille patch",
+        "booru": "{adj} varsity jacket",
+        "gender": "unisex"
+      },
+      {
+        "id": "terry_sweatband",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok"
+        ],
+        "prose": "a bright striped {adj} terrycloth athletic headband angled across the brow",
+        "booru": "{adj} headband, retro",
+        "gender": "unisex"
+      },
+      {
+        "id": "retro_high_tops",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "chunky {adj} 1980s high-top sneakers laced crisp over striped crew socks",
+        "booru": "{adj} high-top sneakers",
+        "gender": "unisex"
+      },
+      {
+        "id": "quad_roller_skates",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "classic laced {adj} quad roller skates fitted with bright glossy urethane wheels",
+        "booru": "{adj} roller skates",
+        "gender": "unisex"
+      },
+      {
+        "id": "fingerless_driving_gloves",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok",
+          "cool"
+        ],
+        "prose": "snug fingerless {adj} retro driving gloves with circular knuckle cutouts",
+        "booru": "{adj} fingerless gloves",
+        "gender": "unisex"
+      },
+      {
+        "id": "foam_retro_headphones",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "lightweight brushed-wire portable headphones with bright foam ear pads resting around the neck",
+        "booru": "retro headphones around neck",
+        "gender": "unisex"
+      }
+    ],
+    "facial_expressions": [
+      {
+        "id": "retro_confident_smirk",
+        "tags": [
+          "smirk",
+          "confident",
+          "cheerful"
+        ],
+        "prose": "a breezy 1980s half-smirk with one arched brow and bright playful gaze",
+        "booru": "smirk, confident, raised eyebrow"
+      },
+      {
+        "id": "arcade_focus",
+        "tags": [
+          "focused",
+          "serious"
+        ],
+        "prose": "locked-in arcade focus with slightly narrowed eyes and determined jaw",
+        "booru": "focused, intense"
+      },
+      {
+        "id": "bright_80s_smile",
+        "tags": [
+          "cheerful",
+          "relaxed",
+          "calm"
+        ],
+        "prose": "an open energetic smile with lifted cheekbones and bright shining eyes",
+        "booru": "bright smile, happy"
+      },
+      {
+        "id": "big_retro_laugh",
+        "tags": [
+          "laughing",
+          "cheerful",
+          "relaxed"
+        ],
+        "prose": "a loud carefree laugh with tipped chin and crinkled joyful eye corners",
+        "booru": "laughing, open mouth, happy"
+      },
+      {
+        "id": "playful_wink",
+        "tags": [
+          "smirk",
+          "cheerful",
+          "confident"
+        ],
+        "prose": "a cheeky retro wink paired with an upbeat crooked grin",
+        "booru": "wink, grin"
+      },
+      {
+        "id": "chill_relaxed",
+        "tags": [
+          "relaxed",
+          "calm",
+          "neutral"
+        ],
+        "prose": "easy chill calm with softened eyes and relaxed resting lips",
+        "booru": "relaxed, calm"
+      },
+      {
+        "id": "stern_outrun_glare",
+        "tags": [
+          "stern",
+          "serious"
+        ],
+        "prose": "a cool unyielding stare with level eyes and firm closed mouth",
+        "booru": "serious, cool, closed mouth"
+      },
+      {
+        "id": "rematch_scowl",
+        "tags": [
+          "argument",
+          "angry",
+          "frustrated"
+        ],
+        "prose": "a fierce arguing scowl with knitted brows and mouth mid-protest",
+        "booru": "angry, furrowed brow, open mouth"
+      },
+      {
+        "id": "tilt_exasperated",
+        "tags": [
+          "frustrated",
+          "argument"
+        ],
+        "prose": "an exasperated grimace with scrunched brow and pressed annoyed lips",
+        "booru": "annoyed, furrowed brow"
+      },
+      {
+        "id": "highscore_shock",
+        "tags": [
+          "surprised",
+          "cheerful",
+          "laughing"
+        ],
+        "prose": "wide amazed eyes with high lifted brows and thrilled parted gasp",
+        "booru": "wide eyes, surprised, open mouth"
+      },
+      {
+        "id": "midnight_thoughtful",
+        "tags": [
+          "thoughtful",
+          "calm"
+        ],
+        "prose": "quiet nocturnal stillness with gently reflective eyes",
+        "booru": "thoughtful, pensive"
+      },
+      {
+        "id": "late_night_relief",
+        "tags": [
+          "weary_relief",
+          "relaxed",
+          "calm"
+        ],
+        "prose": "soft tired eyes paired with an easy relieved small smile",
+        "booru": "soft smile, tired, relaxed"
+      }
+    ],
+    "gaze_orientation": [
+      {
+        "id": "at_camera",
+        "prose": "eyes turned brightly toward the camera lens",
+        "booru": "looking at viewer"
+      },
+      {
+        "id": "at_screen",
+        "prose": "gaze locked squarely forward toward glowing game glass",
+        "booru": "looking ahead"
+      },
+      {
+        "id": "down_at_controls",
+        "prose": "eyes lowered intently toward buttons and joysticks",
+        "booru": "looking down"
+      },
+      {
+        "id": "toward_left",
+        "prose": "glancing sideways toward the left neon wall",
+        "booru": "looking left"
+      },
+      {
+        "id": "toward_right",
+        "prose": "glancing alertly toward the right edge of the frame",
+        "booru": "looking right"
+      },
+      {
+        "id": "up_at_marquee",
+        "prose": "eyes lifted upward toward glowing ceiling tubes and marquees",
+        "booru": "looking up"
+      },
+      {
+        "id": "over_shoulder",
+        "prose": "looking cleanly back over one shoulder",
+        "booru": "looking back"
+      },
+      {
+        "id": "across_skyline",
+        "prose": "gazing out across distant glowing skyline haze",
+        "booru": "looking away"
+      }
+    ],
+    "props": {
+      "chance": 0.6,
+      "items": [
+        {
+          "id": "chrome_walkman",
+          "tags": [
+            "hand_prop",
+            "audio"
+          ],
+          "prose": "holding a chunky 1980s chrome portable cassette player with coiled wire cord",
+          "booru": "holding cassette player"
+        },
+        {
+          "id": "arcade_token_cup",
+          "tags": [
+            "hand_prop",
+            "arcade"
+          ],
+          "prose": "holding a neon-printed plastic cup filled high with gleaming brass arcade tokens",
+          "booru": "holding cup of tokens"
+        },
+        {
+          "id": "retro_boombox",
+          "tags": [
+            "surface_prop",
+            "audio"
+          ],
+          "prose": "beside a classic dual-cassette brushed-chrome boombox resting cleanly on the ledge",
+          "booru": "chrome boombox nearby"
+        },
+        {
+          "id": "diner_milkshake",
+          "tags": [
+            "hand_prop",
+            "diner"
+          ],
+          "prose": "holding a tall fluted glass milkshake topped with whipped cream and a bright straw",
+          "booru": "holding milkshake"
+        },
+        {
+          "id": "shutter_sunglasses",
+          "tags": [
+            "hand_prop",
+            "style"
+          ],
+          "prose": "holding bold 1980s mirrored sunglasses reflecting pink and cyan neon strips",
+          "booru": "holding retro sunglasses"
+        },
+        {
+          "id": "vinyl_record_sleeve",
+          "tags": [
+            "hand_prop",
+            "music"
+          ],
+          "prose": "holding a glossy 12-inch synthwave vinyl album sleeve printed with a neon grid",
+          "booru": "holding vinyl record"
+        },
+        {
+          "id": "compact_keytar",
+          "tags": [
+            "foreground_preferred",
+            "solo_duo",
+            "instrument"
+          ],
+          "prose": "cradling a compact 1980s white-and-magenta shoulder keytar synthesizer",
+          "booru": "holding keytar"
+        },
+        {
+          "id": "ticket_ribbon_loop",
+          "tags": [
+            "hand_prop",
+            "arcade"
+          ],
+          "prose": "holding an exuberant looping stack of bright neon-printed prize tickets",
+          "booru": "holding arcade tickets"
+        },
+        {
+          "id": "soda_cup_striped",
+          "tags": [
+            "hand_prop",
+            "retro"
+          ],
+          "prose": "holding a waxed paper retro soda cup with bold turquoise-and-pink swirl stripes",
+          "booru": "holding soda cup"
+        },
+        {
+          "id": "neon_roller_bag",
+          "tags": [
+            "surface_prop",
+            "rink"
+          ],
+          "prose": "next to a glossy zippered 1980s skate duffel bag set neatly on the floor",
+          "booru": "gym bag on floor"
+        }
+      ]
+    },
+    "lighting": [
+      {
+        "id": "pink_cyan_split",
+        "prose": "vivid hot-pink and electric-cyan split neon illumination across deep indigo shadows",
+        "booru": "pink and cyan neon lighting"
+      },
+      {
+        "id": "crt_pixel_glow",
+        "prose": "bright multicolored CRT screen glow casting playful highlights in a dim arcade hall",
+        "booru": "glowing arcade screens, colorful light"
+      },
+      {
+        "id": "outrun_sunset_gradient",
+        "prose": "warm tangerine-to-violet sunset light glinting along brushed chrome and wet tarmac",
+        "booru": "orange and purple sunset light"
+      },
+      {
+        "id": "blacklight_uv_pop",
+        "prose": "electric ultraviolet blacklight illuminating fluorescent stripes and bright sneakers",
+        "booru": "ultraviolet blacklight, neon glow"
+      },
+      {
+        "id": "mirror_ball_sparkles",
+        "prose": "crisp white and pastel light speckles scattered across polished wood from an overhead mirror ball",
+        "booru": "disco ball lights, sparkling reflections"
+      },
+      {
+        "id": "taillight_ruby_haze",
+        "prose": "glowing ruby taillight illumination slicing gently through cool purple midnight mist",
+        "booru": "red taillights, purple night glow"
+      },
+      {
+        "id": "pastel_mall_skylight",
+        "prose": "bright airy pastel skylight daylight blending cleanly with pink neon glass edges",
+        "booru": "bright skylight, pastel neon"
+      },
+      {
+        "id": "diner_turquoise_neon",
+        "prose": "saturated turquoise and magenta window neon tubes glinting across sparkling chrome counters",
+        "booru": "turquoise neon, chrome reflections"
+      }
+    ],
+    "mood": [
+      {
+        "id": "arcade_buzz",
+        "prose": "electric upbeat arcade excitement pulsing beneath flashing pixel marquees",
+        "booru": "energetic, lively retro mood"
+      },
+      {
+        "id": "outrun_cool",
+        "prose": "effortless midnight cool humming with synth beats and sleek chrome style",
+        "booru": "stylish, cool nocturnal mood"
+      },
+      {
+        "id": "nostalgic_hangout",
+        "prose": "warm nostalgic 1980s hangout cheer filled with easy laughs and late-night snacks",
+        "booru": "nostalgic, cheerful mood"
+      },
+      {
+        "id": "competitive_showdown",
+        "prose": "sparking friendly rivalry primed for record-breaking joystick combos",
+        "booru": "competitive, playful tension"
+      },
+      {
+        "id": "pastel_daydream",
+        "prose": "breezy sun-washed pastel optimism among palm fronds and glass balconies",
+        "booru": "upbeat, dreamy retro mood"
+      },
+      {
+        "id": "playful_argument",
+        "prose": "spirited teasing bickering over high-score bragging rights and favorite tracks",
+        "booru": "playful conflict, expressive mood"
+      },
+      {
+        "id": "quiet_midnight_cruise",
+        "prose": "hushed reflective calm suspended over glowing distant city lights",
+        "booru": "calm, atmospheric night mood"
+      },
+      {
+        "id": "after_hours_chill",
+        "prose": "relaxed after-hours unwind soaking softly in dimmed humming neon tubes",
+        "booru": "relaxed, chill mood"
+      }
+    ],
+    "fx": [
+      {
+        "id": "neon_tube_bloom",
+        "prose": "soft glowing optical bloom radiating gently around overhead glass neon tubes",
+        "booru": "neon bloom, soft glow"
+      },
+      {
+        "id": "mirror_ball_dots",
+        "prose": "crisp drifting light dots cast smoothly across polished floors and glossy jackets",
+        "booru": "light speckles, bokeh"
+      },
+      {
+        "id": "crt_glass_reflection",
+        "prose": "colorful pixel screen reflections shimmering lightly across glass bezels and lenses",
+        "booru": "screen reflections"
+      },
+      {
+        "id": "midnight_neon_mist",
+        "prose": "thin cool haze suspending glowing magenta and cyan light beams in midnight air",
+        "booru": "neon mist, light haze"
+      },
+      {
+        "id": "chrome_flare_streak",
+        "prose": "clean horizontal retro lens flares glinting sharply across chrome trim and car hoods",
+        "booru": "lens flare, chrome glint"
+      },
+      {
+        "id": "wet_tarmac_mirror",
+        "prose": "delicate silver rain streaks glistening across damp asphalt and doubled neon reflections",
+        "booru": "rain, wet asphalt reflections"
+      },
+      {
+        "id": "uv_fluorescent_pop",
+        "prose": "subtle fluorescent ultraviolet halo tracing crisp white seams and geometric patterns",
+        "booru": "blacklight glow"
+      },
+      {
+        "id": "dusty_arcade_haze",
+        "prose": "light nostalgic indoor haze softening bright marquee signs down long aisles",
+        "booru": "atmospheric haze, soft bokeh"
+      }
+    ],
+    "color_palette": [
+      {
+        "id": "magenta_cyan_indigo",
+        "prose": "electric magenta, vivid cyan, and deep twilight indigo",
+        "booru": "magenta, cyan, indigo"
+      },
+      {
+        "id": "sunset_orange_violet",
+        "prose": "tangerine sunset glow, hot pink stripes, and deep midnight violet",
+        "booru": "orange, pink, violet"
+      },
+      {
+        "id": "pastel_mint_pink",
+        "prose": "1980s pastel mint, glossy bubblegum pink, and bright skylight white",
+        "booru": "mint green, pastel pink, white"
+      },
+      {
+        "id": "chrome_ruby_purple",
+        "prose": "brushed chrome silver, glowing taillight ruby, and humid purple haze",
+        "booru": "silver, red, purple"
+      },
+      {
+        "id": "turquoise_cherry_check",
+        "prose": "diner turquoise vinyl, cherry booth red, and crisp checkered black-and-white",
+        "booru": "turquoise, red, black, white"
+      },
+      {
+        "id": "ultraviolet_lime_blue",
+        "prose": "ultraviolet blacklight glow, neon blue trim, and sharp arcade lime highlights",
+        "booru": "purple, neon blue, lime green"
+      },
+      {
+        "id": "gold_plum_teal",
+        "prose": "warm brass token gold, deep synth plum, and glowing teal glass",
+        "booru": "gold, plum, teal"
+      }
+    ]
+  }
+}

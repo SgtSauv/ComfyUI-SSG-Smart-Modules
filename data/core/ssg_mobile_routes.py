@@ -51,6 +51,7 @@ WEB_MOBILE_ICONS_DIR = os.path.join(WEB_MOBILE_DIR, "icons")
 DATA_DECKS_DIR = os.path.join(PACK_ROOT_DIR, "data", "decks")
 
 ALLOWED_IMAGE_EXTS = frozenset({".png", ".jpg", ".jpeg", ".webp"})
+ALLOWED_STATIC_EXTS = frozenset({".html", ".css", ".js", ".svg", ".png", ".ico", ".json"})
 
 MOBILE_STACK_SLUGS = {
     "omnibus": "models",
@@ -493,26 +494,10 @@ def _safe_file_mtime(path: str) -> float:
 
 
 def _collect_lora_meta_mtimes() -> dict:
-    """Tracks mtimes of ssg_lora_metadata.json and central LoRA Manager metadata files."""
+    """Tracks mtimes of Pack 2's own ssg_lora_metadata.json inside user/ssg_suite/."""
     mtimes = {}
     ssg_meta_path = os.path.join(_get_user_ssg_dir(), "telemetry", "ssg_lora_metadata.json")
     mtimes["ssg_lora_metadata.json"] = _safe_file_mtime(ssg_meta_path)
-
-    base_comfy = getattr(folder_paths, "base_path", None) if folder_paths is not None else None
-    if base_comfy:
-        lm_roots = (
-            os.path.join(base_comfy, "custom_nodes", "ComfyUI-Lora-Manager"),
-            os.path.join(base_comfy, "custom_nodes", "comfyui-lora-manager"),
-            os.path.join(base_comfy, "user", "default", "ComfyUI-Lora-Manager"),
-        )
-        for pdir in lm_roots:
-            if not os.path.isdir(pdir):
-                continue
-            for fname in ("loras.db", "metadata.db", "civitai.db", "loras.json", "metadata.json", "cache.json"):
-                cand = os.path.join(pdir, fname)
-                mt = _safe_file_mtime(cand)
-                if mt > 0.0:
-                    mtimes[os.path.normcase(os.path.abspath(cand))] = mt
     return mtimes
 
 
@@ -1720,6 +1705,9 @@ def register_mobile_api_routes():
         clean_name = os.path.basename(str(filename or "").strip())
         if not clean_name or clean_name in (".", ".."):
             return web.Response(status=404, text="Not found")
+        ext = os.path.splitext(clean_name)[1].lower()
+        if ext not in ALLOWED_STATIC_EXTS:
+            return web.Response(status=403, text="Forbidden")
         target = os.path.join(WEB_MOBILE_DIR, clean_name)
         if not is_within_root(target, WEB_MOBILE_DIR) or not os.path.isfile(target):
             return web.Response(status=404, text="Not found")
@@ -1740,7 +1728,8 @@ def register_mobile_api_routes():
                 headers={"Cache-Control": "no-cache"},
             )
         except Exception as e:
-            return web.Response(status=500, text=f"Manifest error: {e}")
+            print(f"[SSG Mobile Error] Manifest error: {e}")
+            return web.Response(status=500, text="Failed to load app manifest.")
 
     async def handle_mobile_index(request):
         return _serve_mobile_file("index.html")
@@ -1791,7 +1780,8 @@ def register_mobile_api_routes():
         except ValueError as e:
             return web.json_response({"status": "error", "error": str(e)}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Queue status failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to read queue status."}, status=500)
 
     async def handle_mobile_bootstrap(request):
         try:
@@ -1821,7 +1811,8 @@ def register_mobile_api_routes():
                 _BOOTSTRAP_CACHE_STATE["ts"] = time.monotonic()
                 return web.json_response(payload)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Bootstrap failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to load mobile bootstrap."}, status=500)
 
     async def handle_mobile_model_defaults(request):
         try:
@@ -1831,7 +1822,8 @@ def register_mobile_api_routes():
             result = compute_model_defaults(model_name)
             return web.json_response({"status": "success", **result})
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Model defaults failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to compute model defaults."}, status=500)
 
     async def handle_mobile_gallery(request):
         scope = request.query.get("scope", "mobile")
@@ -1841,7 +1833,8 @@ def register_mobile_api_routes():
         except ValueError as e:
             return web.json_response({"error": str(e)}, status=400)
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Gallery listing failed: {e}")
+            return web.json_response({"error": "Failed to list gallery."}, status=500)
 
     async def handle_mobile_image(request):
         scope = request.query.get("scope", "mobile")
@@ -1877,7 +1870,8 @@ def register_mobile_api_routes():
         except ValueError as e:
             return web.json_response({"status": "error", "error": str(e)}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Session lookup failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to resolve mobile session."}, status=500)
 
     async def handle_mobile_session_new(request):
         app_name = request.query.get("app", "")
@@ -1902,7 +1896,8 @@ def register_mobile_api_routes():
         except ValueError as e:
             return web.json_response({"status": "error", "error": str(e)}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Session creation failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to create mobile session."}, status=500)
 
     async def handle_casting_couch_catalog(request):
         try:
@@ -1938,7 +1933,8 @@ def register_mobile_api_routes():
                 _CASTING_COUCH_CACHE_STATE["ts"] = time.monotonic()
                 return web.json_response(payload)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Casting Couch catalog failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to load Casting Couch catalog."}, status=500)
 
     async def handle_casting_couch_queue(request):
         try:
@@ -1946,12 +1942,14 @@ def register_mobile_api_routes():
             if not isinstance(body, dict):
                 return web.json_response({"status": "error", "error": "Invalid JSON payload"}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": f"Invalid JSON body: {e}"}, status=400)
+            print(f"[SSG Mobile Error] Invalid Casting Couch JSON body: {e}")
+            return web.json_response({"status": "error", "error": "Invalid JSON body."}, status=400)
 
         try:
             from modules import big_red_button as mod_brb
         except Exception as e:
-            return web.json_response({"status": "error", "error": f"BRB module unavailable: {e}"}, status=500)
+            print(f"[SSG Mobile Error] BRB module unavailable: {e}")
+            return web.json_response({"status": "error", "error": "BRB module unavailable."}, status=500)
 
         try:
             raw_session = body.get("session_subpath")
@@ -2020,7 +2018,8 @@ def register_mobile_api_routes():
         except ValueError as e:
             return web.json_response({"status": "error", "error": str(e)}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] Casting Couch queue failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to queue Casting Couch run."}, status=500)
 
     async def handle_lora_variant_map(request):
         try:
@@ -2039,7 +2038,8 @@ def register_mobile_api_routes():
                 }
             return web.json_response(variant_map)
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"[SSG Mobile Error] LoRA variant map failed: {e}")
+            return web.json_response({"error": "Failed to build LoRA variant map."}, status=500)
 
     routes.add_get("/ssg/lora/variant_map", handle_lora_variant_map)
     routes.add_get("/api/ssg/lora/variant_map", handle_lora_variant_map)

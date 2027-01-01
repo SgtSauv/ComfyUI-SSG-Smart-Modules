@@ -190,13 +190,16 @@ function syncBrbSweepPrefBtn() {
   if (badge) {
     const hasCount = SWEEP_PREF_COUNT > 0;
     badge.hidden = !hasCount;
-    if (hasCount) badge.textContent = `${SWEEP_PREF_COUNT}/${SWEEP_PREF_MAX}`;
+    if (hasCount) {
+      badge.textContent = `${SWEEP_PREF_COUNT}`;
+      badge.title = `${SWEEP_PREF_COUNT} preferred Character LoRAs selected (up to ${SWEEP_PREF_MAX} per model family)`;
+    }
   }
 }
 
 async function fetchBrbSweepPrefSummary() {
   try {
-    const res = await fetch("/ssg/brb/matrix_sweep_preferences", { cache: "no-store" });
+    const res = await fetch("/api/ssg/brb/matrix_sweep_preferences", { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
       SWEEP_PREF_COUNT = Math.max(0, Number(data?.count ?? (Array.isArray(data?.items) ? data.items.length : 0)));
@@ -287,7 +290,7 @@ function resetMatrixSweepState({ cancelServer = false, refreshGallery = true } =
   syncBrbDomeVisuals({ running: false, remainingCount: 0 });
   setProgress(false);
   if (cancelServer) {
-    fetch("/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
+    fetch("/api/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
   }
   if (refreshGallery) {
     refreshBrbGallery();
@@ -418,7 +421,7 @@ function openReaperModal(quoteText) {
 
   const avatar = document.createElement("img");
   avatar.className = "brb-reaper-avatar";
-  avatar.src = `/ssg/brb/reaper_avatar?t=${Date.now()}`;
+  avatar.src = `/api/ssg/brb/reaper_avatar?t=${Date.now()}`;
   avatar.alt = "";
 
   const quote = document.createElement("p");
@@ -434,7 +437,7 @@ function openReaperModal(quoteText) {
 }
 async function fetchBrbState() {
   try {
-    const res = await fetch("/ssg/brb/state", { cache: "no-store" });
+    const res = await fetch("/api/ssg/brb/state", { cache: "no-store" });
     if (res.ok) {
       const d = await res.json();
       BRB_STATE = {
@@ -448,7 +451,7 @@ async function fetchBrbState() {
 
 async function postBrbState(payload) {
   try {
-    const res = await fetch("/ssg/brb/state", {
+    const res = await fetch("/api/ssg/brb/state", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -558,7 +561,7 @@ async function armMobileMatrixSweep({ forceNewSession = false } = {}) {
   try {
     await flashCyanBezel(3);
     const sweepSession = await ensureMobileSession("matrix_sweep", { forceNew: forceNewSession });
-    const res = await fetch("/ssg/brb/arm_matrix_sweep", {
+    const res = await fetch("/api/ssg/brb/arm_matrix_sweep", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -690,7 +693,7 @@ async function cancelBrbQueue() {
     }
     if (wasSweep) {
       try {
-        await fetch("/ssg/brb/cancel_matrix_sweep", { method: "POST" });
+        await fetch("/api/ssg/brb/cancel_matrix_sweep", { method: "POST" });
       } catch (_) {}
     }
     ACTIVE_PROMPTS.clear();

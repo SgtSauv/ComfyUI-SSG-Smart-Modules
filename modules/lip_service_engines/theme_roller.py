@@ -6,19 +6,14 @@
 # ==========================================================================
 
 import copy
-import math
 import re
 
 from ssg_prompt_core import (
-    derive_footprint_from_anchor_xy,
     extract_card_token,
-    extract_theme_entry_text,
     get_benchmark_packs,
     migrate_box_to_anchor_xy,
 )
 from .dialect_formatters import (
-    _strip_booru_1person,
-    _strip_lower_body_segments,
     _strip_ratio_tags,
 )
 from .filter_engines import (
@@ -26,49 +21,30 @@ from .filter_engines import (
     _FULLBODY_MULTI_BLOCKED_FRAMING_IDS,
     _FULLBODY_MULTI_BLOCKED_VANTAGE_IDS,
     _FULLBODY_MULTI_BLOCKED_VANTAGE_RE,
-    _align_boxes_for_sequential_walk,
-    _build_ordered_theme_scenarios,
     _card_search_blob,
-    _classify_env_sublocation,
-    _extract_scenario_role_entry,
-    _get_env_fit_weight,
     _is_extreme_perspective_card,
     _is_incompatible_tight_vantage,
     _is_indoor_blocked_scenic_card,
     _is_interactive_duo_scene,
     _is_tight_framing_card,
     _is_ultrawide_aspect,
-    _pick_weighted_env_fit,
     _resolve_pairing_genders,
 )
 from .geometry_helpers import (
     DEFAULT_LAYOUT_PRESETS,
     DEPTH_TO_ZINDEX,
-    PLANE_STAGE_SPECS,
     _INTERACTIVE_DUO_FALLBACK_RATIOS,
-    _box_aspect_ratio,
-    _clamp_box_coords,
     _compute_max_safe_cast_count,
     _get_default_depth_planes_for_count,
     _has_fullbody_multi_cast_boxes,
-    _is_horizontal_pose_text,
     _is_landscape_aspect,
     _parse_aspect_ratio_float,
     _pick_landscape_aspect_from_spec,
     _resolve_perspective_depth_cue,
 )
 from .phase2b_filters import (
-    append_unique_prompt_token,
-    extract_linked_props,
-    filter_lighting_by_time_of_day,
     filter_pool_by_env_gate,
-    is_pose_compatible_with_tight_framing,
-    is_universal_env_card,
-    passes_env_tag_gate,
     pick_weighted_camera_card,
-    resolve_env_anchor_tags,
-    resolve_env_sublocation_with_tags,
-    resolve_linked_prop_text,
 )
 
 
@@ -236,163 +212,6 @@ def _extract_global_canvas_deck_cards(decks) -> dict:
         "vantage_cards": vantage_cards,
         "all_lens_cards": all_lens_cards,
         "lens_cards": lens_cards,
-    }
-
-
-def _resolve_sequential_walk_setup(
-    rolled_theme,
-    *,
-    cast_size,
-    chip_state,
-    current_payload,
-    seed,
-    auto_cast_eligible,
-    has_global_char_lora_only,
-    has_manual_global_dna,
-    boxes,
-    manifest,
-    regional_state,
-    regional_items_raw,
-    regional_items,
-    regional_lora_map,
-    global_lora_payload,
-    global_dna_payload,
-    global_actor_intent,
-    global_char_loras,
-    box_gender_assignments,
-    cast_pairing,
-    saved_dna_chars,
-    rng,
-    is_booru_mode,
-    resolved_cast_n,
-) -> dict:
-    sequential_walk_index = None
-    sequential_selected_scenario = None
-    sequential_cast_n = None
-
-    locked_seq_cast = cast_size if str(cast_size or "").strip().isdigit() else None
-    ordered_scenarios = _build_ordered_theme_scenarios(
-        rolled_theme,
-        locked_cast_size=locked_seq_cast,
-    )
-    if ordered_scenarios:
-        raw_walk_idx = chip_state.get("sequential_walk_index")
-        if raw_walk_idx is None:
-            raw_walk_idx = current_payload.get("sequential_walk_index")
-        if raw_walk_idx is not None:
-            try:
-                sequential_walk_index = int(raw_walk_idx)
-            except (TypeError, ValueError):
-                sequential_walk_index = int(seed)
-        else:
-            sequential_walk_index = int(seed)
-        sequential_selected_scenario, sequential_cast_n = ordered_scenarios[
-            sequential_walk_index % len(ordered_scenarios)
-        ]
-        if locked_seq_cast is not None:
-            sequential_cast_n = max(1, min(6, int(locked_seq_cast)))
-        if auto_cast_eligible and not has_global_char_lora_only and not has_manual_global_dna and sequential_cast_n:
-            (
-                boxes,
-                regional_items,
-                regional_lora_map,
-                global_lora_payload,
-                global_dna_payload,
-                global_actor_intent,
-                box_gender_assignments,
-            ) = _align_boxes_for_sequential_walk(
-                sequential_cast_n,
-                boxes,
-                manifest,
-                regional_state,
-                regional_items_raw,
-                regional_items,
-                global_char_loras,
-                cast_pairing,
-                saved_dna_chars,
-                rng,
-                is_booru_mode,
-                cast_size=cast_size,
-            )
-            resolved_cast_n = sequential_cast_n
-
-    return {
-        "sequential_walk_index": sequential_walk_index,
-        "sequential_selected_scenario": sequential_selected_scenario,
-        "sequential_cast_n": sequential_cast_n,
-        "boxes": boxes,
-        "regional_items": regional_items,
-        "regional_lora_map": regional_lora_map,
-        "global_lora_payload": global_lora_payload,
-        "global_dna_payload": global_dna_payload,
-        "global_actor_intent": global_actor_intent,
-        "box_gender_assignments": box_gender_assignments,
-        "resolved_cast_n": resolved_cast_n,
-    }
-
-
-def _pre_roll_theme_environment(
-    rolled_theme,
-    *,
-    is_sequential_walk,
-    sequential_selected_scenario,
-    effective_dialect,
-    rng,
-    is_harmony_mode=True,
-) -> dict:
-    pre_rolled_env = None
-    rolled_env_id = ""
-    rolled_env_text = ""
-    rolled_env_sublocation = ""
-    active_env_tags = None
-    pre_envs = [e for e in (rolled_theme.get("environments") or []) if e]
-    if (
-        is_sequential_walk
-        and isinstance(sequential_selected_scenario, dict)
-        and isinstance(sequential_selected_scenario.get("env_fit"), dict)
-        and sequential_selected_scenario.get("env_fit")
-        and pre_envs
-    ):
-        pre_compat_envs = [
-            e for e in pre_envs
-            if isinstance(e, dict)
-            and _get_env_fit_weight(
-                sequential_selected_scenario,
-                str(e.get("id") or "").strip(),
-                default_weight=0.5,
-            ) > 0.0
-        ]
-        if pre_compat_envs:
-            pre_envs = pre_compat_envs
-    if (
-        is_harmony_mode
-        and is_sequential_walk
-        and isinstance(sequential_selected_scenario, dict)
-        and not is_universal_env_card(sequential_selected_scenario)
-        and pre_envs
-    ):
-        tag_compat_envs = [
-            e for e in pre_envs
-            if passes_env_tag_gate(
-                sequential_selected_scenario,
-                resolve_env_anchor_tags(e, rolled_theme),
-                is_harmony_mode=True,
-            )
-        ]
-        if tag_compat_envs:
-            pre_envs = tag_compat_envs
-    if pre_envs:
-        pre_rolled_env = rng.choice(pre_envs)
-        rolled_env_id = str(pre_rolled_env.get("id") or "").strip() if isinstance(pre_rolled_env, dict) else ""
-        rolled_env_text = extract_theme_entry_text(pre_rolled_env, dialect=effective_dialect)
-        rolled_env_sublocation = resolve_env_sublocation_with_tags(pre_rolled_env, rolled_theme)
-        active_env_tags = resolve_env_anchor_tags(pre_rolled_env, rolled_theme)
-    return {
-        "pre_rolled_env": pre_rolled_env,
-        "rolled_env_id": rolled_env_id,
-        "rolled_env_text": rolled_env_text,
-        "rolled_env_sublocation": rolled_env_sublocation,
-        "active_env_tags": active_env_tags,
     }
 
 
@@ -991,6 +810,73 @@ def roll_procedural_theme_and_canvas(
     eligible_themes = _select_eligible_themes(theme_catalog, content_rating, chip_state)
     rolled_theme = rng.choice(eligible_themes) if len(eligible_themes) > 0 else None
 
+    if isinstance(rolled_theme, dict):
+        _raw_sv = rolled_theme.get("schema_version", 1)
+        _is_v2 = False
+        if not isinstance(_raw_sv, bool):
+            try:
+                _is_v2 = int(_raw_sv) == 2
+            except (TypeError, ValueError):
+                _is_v2 = False
+        if _is_v2:
+            try:
+                from .theme_roller_v2 import roll_procedural_theme_and_canvas_v2
+                return roll_procedural_theme_and_canvas_v2(
+                    rolled_theme=rolled_theme,
+                    theme_catalog=theme_catalog,
+                    content_rating=content_rating,
+                    chip_state=chip_state,
+                    current_payload=current_payload,
+                    decks=decks,
+                    card_index=card_index,
+                    seed=seed,
+                    rng=rng,
+                    lane=lane,
+                    family_key=family_key,
+                    model_spec=model_spec,
+                    effective_dialect=effective_dialect,
+                    is_booru_mode=is_booru_mode,
+                    is_harmony_mode=is_harmony_mode,
+                    copycat_bus_active=copycat_bus_active,
+                    cast_size=cast_size,
+                    cast_pairing=cast_pairing,
+                    auto_cast_eligible=auto_cast_eligible,
+                    has_global_char_lora_only=has_global_char_lora_only,
+                    has_manual_global_dna=has_manual_global_dna,
+                    boxes=boxes,
+                    manifest=manifest,
+                    regional_state=regional_state,
+                    regional_items_raw=regional_items_raw,
+                    regional_items=regional_items,
+                    regional_lora_map=regional_lora_map,
+                    global_char_loras=global_char_loras,
+                    global_lora_payload=global_lora_payload,
+                    global_dna_payload=global_dna_payload,
+                    global_actor_intent=global_actor_intent,
+                    box_gender_assignments=box_gender_assignments,
+                    saved_dna_chars=saved_dna_chars,
+                    locked_sections=locked_sections,
+                    active_global_pillars=active_global_pillars,
+                    explicit_locked_sections=explicit_locked_sections,
+                    armed_candidate_pools=armed_candidate_pools,
+                    customized_armed_pools=customized_armed_pools,
+                    locked_framing_card=locked_framing_card,
+                    locked_shot_framing_card=locked_shot_framing_card,
+                    locked_vantage_label=locked_vantage_label,
+                    locked_lens_label=locked_lens_label,
+                    active_vantage_has_focal_length=active_vantage_has_focal_length,
+                    box_tokens=box_tokens,
+                    raw_user_positive=raw_user_positive,
+                    global_stage_prompt=global_stage_prompt,
+                    aspect_intent=aspect_intent,
+                    resolved_cast_n=resolved_cast_n,
+                )
+            except Exception as _v2_err:
+                print(f"[SSG Lip Service Warning] V2 theme canvas roller failed; skipping theme roll: {_v2_err}")
+                rolled_theme = None
+        else:
+            rolled_theme = None
+
     unlock_all_ratios = False
     is_sequential_walk = False
     sequential_walk_index = None
@@ -1001,64 +887,6 @@ def roll_procedural_theme_and_canvas(
     rolled_env_text = ""
     rolled_env_sublocation = ""
     active_env_tags = None
-
-    if isinstance(rolled_theme, dict):
-        unlock_all_ratios = bool(rolled_theme.get("unlock_all_ratios", False))
-        is_sequential_walk = bool(rolled_theme.get("sequential_walk", False))
-        if is_sequential_walk:
-            seq_state = _resolve_sequential_walk_setup(
-                rolled_theme,
-                cast_size=cast_size,
-                chip_state=chip_state,
-                current_payload=current_payload,
-                seed=seed,
-                auto_cast_eligible=auto_cast_eligible,
-                has_global_char_lora_only=has_global_char_lora_only,
-                has_manual_global_dna=has_manual_global_dna,
-                boxes=boxes,
-                manifest=manifest,
-                regional_state=regional_state,
-                regional_items_raw=regional_items_raw,
-                regional_items=regional_items,
-                regional_lora_map=regional_lora_map,
-                global_lora_payload=global_lora_payload,
-                global_dna_payload=global_dna_payload,
-                global_actor_intent=global_actor_intent,
-                global_char_loras=global_char_loras,
-                box_gender_assignments=box_gender_assignments,
-                cast_pairing=cast_pairing,
-                saved_dna_chars=saved_dna_chars,
-                rng=rng,
-                is_booru_mode=is_booru_mode,
-                resolved_cast_n=resolved_cast_n,
-            )
-            sequential_walk_index = seq_state["sequential_walk_index"]
-            sequential_selected_scenario = seq_state["sequential_selected_scenario"]
-            sequential_cast_n = seq_state["sequential_cast_n"]
-            boxes = seq_state["boxes"]
-            regional_items = seq_state["regional_items"]
-            regional_lora_map = seq_state["regional_lora_map"]
-            global_lora_payload = seq_state["global_lora_payload"]
-            global_dna_payload = seq_state["global_dna_payload"]
-            global_actor_intent = seq_state["global_actor_intent"]
-            box_gender_assignments = seq_state["box_gender_assignments"]
-            resolved_cast_n = seq_state["resolved_cast_n"]
-
-        # Pre-roll single coherent environment & sub-location ('indoor', 'outdoor', 'vehicle')
-        # BEFORE Global Canvas framing & vantage so indoor rooms block outdoor scenic vistas.
-        env_state = _pre_roll_theme_environment(
-            rolled_theme,
-            is_sequential_walk=is_sequential_walk,
-            sequential_selected_scenario=sequential_selected_scenario,
-            effective_dialect=effective_dialect,
-            rng=rng,
-            is_harmony_mode=is_harmony_mode,
-        )
-        pre_rolled_env = env_state["pre_rolled_env"]
-        rolled_env_id = env_state["rolled_env_id"]
-        rolled_env_text = env_state["rolled_env_text"]
-        rolled_env_sublocation = env_state["rolled_env_sublocation"]
-        active_env_tags = env_state.get("active_env_tags")
 
     canvas_cards = _extract_global_canvas_deck_cards(decks)
 
@@ -1239,90 +1067,6 @@ def roll_procedural_theme_and_canvas(
     }
 
 
-def _apply_theme_role_geometry(
-    box_obj,
-    role_entry,
-    selected_scenario,
-    *,
-    b_idx,
-    active_regions,
-    is_booru_mode,
-    rolled_framing_is_tight,
-) -> None:
-    raw_anchor = role_entry.get("anchor_xy") if isinstance(role_entry, dict) else None
-    has_valid_role_anchor = (
-        isinstance(raw_anchor, (list, tuple))
-        and len(raw_anchor) == 2
-        and all(
-            isinstance(v, (int, float))
-            and not isinstance(v, bool)
-            and math.isfinite(float(v))
-            for v in raw_anchor
-        )
-    )
-    if has_valid_role_anchor:
-        clamped_anchor = migrate_box_to_anchor_xy({"anchor_xy": raw_anchor})
-        box_obj["anchor_xy"] = clamped_anchor
-
-        raw_role_plane = role_entry.get("plane") or role_entry.get("depth")
-        if isinstance(raw_role_plane, str) and raw_role_plane.strip().upper() in PLANE_STAGE_SPECS:
-            resolved_role_plane = raw_role_plane.strip().upper()
-        else:
-            cur_plane = str(box_obj.get("plane") or box_obj.get("depth") or "FG").strip().upper()
-            resolved_role_plane = cur_plane if cur_plane in PLANE_STAGE_SPECS else "FG"
-        box_obj["plane"] = resolved_role_plane
-        box_obj["depth"] = resolved_role_plane
-        box_obj["depth_cue"] = _resolve_perspective_depth_cue(
-            resolved_role_plane,
-            is_booru=is_booru_mode,
-            is_tight_framed=rolled_framing_is_tight,
-        )
-
-        raw_role_z = role_entry.get("z_index")
-        if isinstance(raw_role_z, (int, float)) and not isinstance(raw_role_z, bool) and math.isfinite(float(raw_role_z)):
-            box_obj["z_index"] = int(raw_role_z)
-        else:
-            box_obj["z_index"] = DEPTH_TO_ZINDEX.get(resolved_role_plane, 1)
-
-        raw_role_scale = role_entry.get("stature_scale")
-        if isinstance(raw_role_scale, (int, float)) and not isinstance(raw_role_scale, bool) and math.isfinite(float(raw_role_scale)):
-            resolved_role_scale = max(0.75, min(1.35, float(raw_role_scale)))
-            box_obj["stature_scale"] = resolved_role_scale
-            box_obj["_has_theme_stature_scale"] = True
-        else:
-            try:
-                resolved_role_scale = float(box_obj.get("stature_scale", 1.0) or 1.0)
-            except Exception:
-                resolved_role_scale = 1.0
-
-        raw_explicit_bounds = role_entry.get("boxes")
-        clamped_explicit_bounds = (
-            _clamp_box_coords(raw_explicit_bounds)
-            if isinstance(raw_explicit_bounds, (list, tuple)) and len(raw_explicit_bounds) == 4
-            else None
-        )
-        if clamped_explicit_bounds is not None:
-            box_obj["coords"] = clamped_explicit_bounds
-        else:
-            box_obj["coords"] = derive_footprint_from_anchor_xy(
-                clamped_anchor,
-                plane=resolved_role_plane,
-                stature_scale=resolved_role_scale,
-            )
-        box_obj["is_theme_pinned"] = True
-    else:
-        raw_bounds = None
-        if isinstance(role_entry, dict) and isinstance(role_entry.get("boxes"), (list, tuple)) and len(role_entry["boxes"]) == 4:
-            raw_bounds = role_entry["boxes"]
-        elif isinstance(selected_scenario, dict) and isinstance(selected_scenario.get("boxes"), list):
-            s_idx = active_regions.index(b_idx) if b_idx in active_regions else 0
-            if s_idx < len(selected_scenario["boxes"]):
-                raw_bounds = selected_scenario["boxes"][s_idx]
-        clamped_bounds = _clamp_box_coords(raw_bounds)
-        if clamped_bounds is not None:
-            box_obj["coords"] = clamped_bounds
-
-
 def roll_theme_scene_and_wardrobe(
     rolled_theme,
     *,
@@ -1348,487 +1092,82 @@ def roll_theme_scene_and_wardrobe(
     rng,
     active_env_tags=None,
     avoid_contact_poses: bool = False,
+    theme_catalog=None,
+    content_rating=None,
+    cast_pairing=None,
+    chip_state=None,
+    chaos=None,
+    rolled_shot_framing_label: str = "",
 ) -> dict:
-    rolled_theme_id = rolled_theme.get("theme_id", "")
-    rolled_theme_label = rolled_theme.get("label") or rolled_theme.get("theme_name") or rolled_theme_id.replace("_", " ").title()
-
-    chosen_env = None
-    env_txt = rolled_env_text
-    if pre_rolled_env is not None:
-        chosen_env = pre_rolled_env
-        if not rolled_env_id and isinstance(chosen_env, dict):
-            rolled_env_id = str(chosen_env.get("id") or "").strip()
-        if not env_txt:
-            env_txt = extract_theme_entry_text(chosen_env, dialect=effective_dialect)
-            rolled_env_text = env_txt
-        if not rolled_env_sublocation:
-            rolled_env_sublocation = resolve_env_sublocation_with_tags(chosen_env, rolled_theme)
-    else:
-        envs = [e for e in rolled_theme.get("environments", []) if e]
-        if (
-            is_sequential_walk
-            and isinstance(sequential_selected_scenario, dict)
-            and isinstance(sequential_selected_scenario.get("env_fit"), dict)
-            and sequential_selected_scenario.get("env_fit")
-            and envs
-        ):
-            compat_envs = [
-                e for e in envs
-                if isinstance(e, dict)
-                and _get_env_fit_weight(
-                    sequential_selected_scenario,
-                    str(e.get("id") or "").strip(),
-                    default_weight=0.5,
-                ) > 0.0
-            ]
-            if compat_envs:
-                envs = compat_envs
-        if (
-            is_harmony_mode
-            and is_sequential_walk
-            and isinstance(sequential_selected_scenario, dict)
-            and not is_universal_env_card(sequential_selected_scenario)
-            and envs
-        ):
-            tag_compat_envs = [
-                e for e in envs
-                if passes_env_tag_gate(
-                    sequential_selected_scenario,
-                    resolve_env_anchor_tags(e, rolled_theme),
-                    is_harmony_mode=True,
-                )
-            ]
-            if tag_compat_envs:
-                envs = tag_compat_envs
-        if envs:
-            chosen_env = rng.choice(envs)
-            rolled_env_id = str(chosen_env.get("id") or "").strip() if isinstance(chosen_env, dict) else ""
-            env_txt = extract_theme_entry_text(chosen_env, dialect=effective_dialect)
-            rolled_env_text = env_txt
-            rolled_env_sublocation = resolve_env_sublocation_with_tags(chosen_env, rolled_theme)
-
-    if active_env_tags is None:
-        active_env_tags = resolve_env_anchor_tags(chosen_env, rolled_theme)
-
-    light_txt = ""
-    rolled_light_text = ""
-    raw_lighting = [l for l in rolled_theme.get("thematic_lighting", []) if l]
-    if raw_lighting:
-        lighting = filter_pool_by_env_gate(
-            raw_lighting,
-            active_env_tags,
-            is_harmony_mode=is_harmony_mode,
-            fallback_to_unfiltered=True,
-        )
-        lighting = filter_lighting_by_time_of_day(
-            lighting,
-            env_card=chosen_env,
-            env_tags=active_env_tags,
-            is_harmony_mode=is_harmony_mode,
-            fallback_pool=raw_lighting,
-        )
-        chosen_light = _pick_weighted_env_fit(lighting, rolled_env_id, rng)
-        light_txt = extract_theme_entry_text(chosen_light, dialect=effective_dialect)
-        rolled_light_text = light_txt
-
-    rolled_fx_text = ""
-    raw_fx_pool = rolled_theme.get("atmospheric_fx") or rolled_theme.get("fx") or []
-    fx_pool = [f for f in raw_fx_pool if f]
-    if fx_pool:
-        fx_pool = filter_pool_by_env_gate(
-            fx_pool,
-            active_env_tags,
-            is_harmony_mode=is_harmony_mode,
-            optional=True,
-            fallback_to_unfiltered=False,
-        )
-        if fx_pool:
-            chosen_fx = _pick_weighted_env_fit(fx_pool, rolled_env_id, rng)
-            rolled_fx_text = extract_theme_entry_text(chosen_fx, dialect=effective_dialect)
-
-    scenarios = rolled_theme.get("scenarios", {}) or {}
-    selected_scenario = None
-    cast_n = len(active_regions) if active_regions else 1
-    sc_list = scenarios.get(SCENARIO_KEYS.get(cast_n, "solo"), [])
-    if not sc_list and cast_n >= 5:
-        sc_list = scenarios.get("quad", [])
-    if not sc_list:
-        sc_list = scenarios.get("solo", [])
-
-    _narrow_vertical_boxes = set()
-    if len(boxes) >= 2:
-        # Only restrict horizontal/dynamic poses on manually locked ultra-narrow strips
-        # (aspect ratio < 0.42). Auto-spawned 2-4 cast scenes must retain access to
-        # dynamic/horizontal action scenarios (stage geometry widens their footprints).
-        for _bx in boxes:
-            if not isinstance(_bx, dict):
-                continue
-            _bid = int(_bx.get("id", 0))
-            if _bid not in range(1, 7):
-                continue
-            if bool(_bx.get("is_manual_geometry", False)):
-                if _box_aspect_ratio(_bx.get("coords")) < 0.42:
-                    _narrow_vertical_boxes.add(_bid)
-
-    if is_sequential_walk and sequential_selected_scenario is not None:
-        selected_scenario = sequential_selected_scenario
-    elif sc_list:
-        if is_harmony_mode and sc_list:
-            def _scenario_passes_phase2b(sc_cand):
-                if not passes_env_tag_gate(sc_cand, active_env_tags, is_harmony_mode=True):
-                    return False
-                for _i in range(cast_n):
-                    _re = _extract_scenario_role_entry(sc_cand, _i + 1)
-                    if _re is not None and _re is not sc_cand and not passes_env_tag_gate(_re, active_env_tags, is_harmony_mode=True):
-                        return False
-                return True
-
-            def _scenario_is_universal(sc_cand):
-                if not is_universal_env_card(sc_cand):
-                    return False
-                for _i in range(cast_n):
-                    _re = _extract_scenario_role_entry(sc_cand, _i + 1)
-                    if _re is not None and _re is not sc_cand and not is_universal_env_card(_re):
-                        return False
-                return True
-
-            if not all(_scenario_is_universal(sc) for sc in sc_list):
-                _tag_ok_sc = [sc for sc in sc_list if _scenario_passes_phase2b(sc)]
-                if _tag_ok_sc:
-                    sc_list = _tag_ok_sc
-                else:
-                    _univ_sc = [sc for sc in sc_list if _scenario_is_universal(sc)]
-                    if _univ_sc:
-                        sc_list = _univ_sc
-            if rolled_framing_is_tight and sc_list:
-                _tight_ok_sc = [
-                    sc for sc in sc_list
-                    if all(
-                        is_pose_compatible_with_tight_framing(
-                            _extract_scenario_role_entry(sc, _i + 1),
-                            sc,
-                        )
-                        for _i in range(cast_n)
-                    )
-                ]
-                if _tight_ok_sc:
-                    sc_list = _tight_ok_sc
-
-        if avoid_contact_poses and cast_n >= 2 and sc_list:
-            _non_contact_sc = [
-                sc for sc in sc_list
-                if not _is_interactive_duo_scene(
-                    [{} for _ in range(cast_n)],
-                    resolved_cast_n=2,
-                    selected_scenario=sc,
-                )
-            ]
-            if _non_contact_sc:
-                sc_list = _non_contact_sc
-
-        if len(boxes) >= 2 and _narrow_vertical_boxes:
-            def _scenario_has_horizontal_in_narrow(sc_cand):
-                for _b_i in active_regions:
-                    if _b_i not in _narrow_vertical_boxes:
-                        continue
-                    _slot_n = active_regions.index(_b_i) + 1
-                    _r_ent = _extract_scenario_role_entry(sc_cand, _slot_n)
-                    _r_txt = extract_theme_entry_text(_r_ent, dialect=effective_dialect) if _r_ent else ""
-                    if _is_horizontal_pose_text(_r_txt):
-                        return True
-                return False
-
-            _vertical_compat_sc = [sc for sc in sc_list if not _scenario_has_horizontal_in_narrow(sc)]
-            _sc_pool = (
-                _vertical_compat_sc
-                if (_vertical_compat_sc and any(_get_env_fit_weight(sc, rolled_env_id) > 0.0 for sc in _vertical_compat_sc))
-                else sc_list
-            )
-            selected_scenario = _pick_weighted_env_fit(
-                _sc_pool,
-                rolled_env_id,
-                rng,
-            )
-        else:
-            selected_scenario = _pick_weighted_env_fit(sc_list, rolled_env_id, rng)
-
-    unisex_w = filter_pool_by_env_gate(
-        [w for w in rolled_theme.get("wardrobe_unisex", []) if w],
-        active_env_tags,
-        is_harmony_mode=is_harmony_mode,
-        fallback_to_unfiltered=True,
-    )
-    female_w = filter_pool_by_env_gate(
-        [w for w in rolled_theme.get("wardrobe_female", []) if w],
-        active_env_tags,
-        is_harmony_mode=is_harmony_mode,
-        fallback_to_unfiltered=True,
-    )
-    male_w = filter_pool_by_env_gate(
-        [w for w in rolled_theme.get("wardrobe_male", []) if w],
-        active_env_tags,
-        is_harmony_mode=is_harmony_mode,
-        fallback_to_unfiltered=True,
-    )
-    raw_props_pool = [p for p in (rolled_theme.get("props_held_items") or rolled_theme.get("props") or []) if p]
-    props_pool = filter_pool_by_env_gate(
-        raw_props_pool,
-        active_env_tags,
-        is_harmony_mode=is_harmony_mode,
-        optional=True,
-        fallback_to_unfiltered=True,
-    )
-    rolled_linked_props = {}
-    used_wardrobe_keys = set()
-    used_wardrobe_texts = set()
-    used_accessory_tokens = set()
-    used_prop_keys = set()
-    used_prop_texts = set()
-
-    def _entry_unique_key(entry) -> str:
-        if isinstance(entry, dict):
-            eid = str(entry.get("id") or entry.get("label") or "").strip().lower()
-            if eid:
-                return eid
-        return ""
-
-    def _norm_slot_text(txt: str) -> str:
-        return " ".join(str(txt or "").strip().lower().split())
-
-    def _split_wardrobe_segments(txt: str) -> list:
-        return [seg.strip() for seg in str(txt or "").split(",") if seg.strip()]
-
-    def _extract_trailing_accessories(txt: str) -> list:
-        segs = _split_wardrobe_segments(txt)
-        if len(segs) < 3:
-            return []
-        return segs[2:]
-
-    def _strip_used_trailing_accessories(txt: str, used_acc: set) -> str:
-        if not txt or not used_acc:
-            return txt
-        segs = _split_wardrobe_segments(txt)
-        if len(segs) < 3:
-            return txt
-        kept = list(segs[:2])
-        for seg in segs[2:]:
-            if _norm_slot_text(seg) in used_acc:
-                continue
-            kept.append(seg)
-        return ", ".join(kept)
-
-    def _pick_unique_wardrobe(pool: list, fallback_pool: list = None):
-        combined = []
-        if pool:
-            combined.append(pool)
-        if fallback_pool and fallback_pool is not pool:
-            combined.append(fallback_pool)
-        for cand_pool in combined:
-            unused = [
-                w for w in cand_pool
-                if (
-                    (not _entry_unique_key(w) or _entry_unique_key(w) not in used_wardrobe_keys)
-                    and (
-                        not _norm_slot_text(extract_theme_entry_text(w, dialect=effective_dialect))
-                        or _norm_slot_text(extract_theme_entry_text(w, dialect=effective_dialect)) not in used_wardrobe_texts
-                    )
-                )
-            ]
-            if unused:
-                # Prefer cards whose trailing accessories don't collide with already-used slots
-                if used_accessory_tokens:
-                    acc_clean = [
-                        w for w in unused
-                        if not any(
-                            _norm_slot_text(acc) in used_accessory_tokens
-                            for acc in _extract_trailing_accessories(
-                                extract_theme_entry_text(w, dialect=effective_dialect)
-                            )
-                        )
-                    ]
-                    if acc_clean:
-                        return _pick_weighted_env_fit(acc_clean, rolled_env_id, rng)
-                return _pick_weighted_env_fit(unused, rolled_env_id, rng)
-        return _pick_weighted_env_fit(pool, rolled_env_id, rng) if pool else (
-            _pick_weighted_env_fit(fallback_pool, rolled_env_id, rng) if fallback_pool else None
-        )
-
-    for b_idx in target_boxes:
-        if b_idx == 0 and len(boxes) > 0:
-            continue
-        box_obj = next((bx for bx in boxes if int(bx.get("id", 0)) == b_idx), None)
-
-        slot_num = 1 if b_idx == 0 else (active_regions.index(b_idx) + 1)
-        role_entry = _extract_scenario_role_entry(selected_scenario, slot_num)
-
-        if box_obj is not None and not bool(box_obj.get("is_manual_geometry", False)):
-            _apply_theme_role_geometry(
-                box_obj,
-                role_entry,
-                selected_scenario,
-                b_idx=b_idx,
-                active_regions=active_regions,
-                is_booru_mode=is_booru_mode,
-                rolled_framing_is_tight=rolled_framing_is_tight,
-            )
-
-        allow_prop = not (isinstance(role_entry, dict) and role_entry.get("allow_prop") is False)
-        pose_src = role_entry
-        chosen_w = None
-
-        if not any("pose" in s for s in explicit_locked_sections[b_idx]):
-            is_narrow_box = (
-                len(boxes) >= 2
-                and box_obj is not None
-                and (b_idx in _narrow_vertical_boxes)
-            )
-            if not pose_src:
-                leg_p = filter_pool_by_env_gate(
-                    [p for p in rolled_theme.get("poses_actions", []) if p],
-                    active_env_tags,
+    if isinstance(rolled_theme, dict):
+        _raw_sv = rolled_theme.get("schema_version", 1)
+        _is_v2 = False
+        if not isinstance(_raw_sv, bool):
+            try:
+                _is_v2 = int(_raw_sv) == 2
+            except (TypeError, ValueError):
+                _is_v2 = False
+        if _is_v2:
+            try:
+                from .theme_roller_v2 import roll_theme_scene_and_wardrobe_v2
+                return roll_theme_scene_and_wardrobe_v2(
+                    rolled_theme,
+                    pre_rolled_env=pre_rolled_env,
+                    rolled_env_id=rolled_env_id,
+                    rolled_env_text=rolled_env_text,
+                    rolled_env_sublocation=rolled_env_sublocation,
+                    is_sequential_walk=is_sequential_walk,
+                    sequential_selected_scenario=sequential_selected_scenario,
+                    boxes=boxes,
+                    target_boxes=target_boxes,
+                    active_regions=active_regions,
+                    explicit_locked_sections=explicit_locked_sections,
+                    box_gender_assignments=box_gender_assignments,
+                    box_tokens=box_tokens,
+                    pose_tokens_by_box=pose_tokens_by_box,
+                    wardrobe_tokens_by_box=wardrobe_tokens_by_box,
+                    prop_tokens_by_box=prop_tokens_by_box,
+                    effective_dialect=effective_dialect,
+                    is_booru_mode=is_booru_mode,
                     is_harmony_mode=is_harmony_mode,
-                    fallback_to_unfiltered=True,
+                    rolled_framing_is_tight=rolled_framing_is_tight,
+                    rng=rng,
+                    active_env_tags=active_env_tags,
+                    avoid_contact_poses=avoid_contact_poses,
+                    theme_catalog=theme_catalog,
+                    content_rating=content_rating,
+                    cast_pairing=cast_pairing,
+                    chip_state=chip_state,
+                    chaos=chaos,
+                    rolled_shot_framing_label=rolled_shot_framing_label,
                 )
-                if is_narrow_box and leg_p:
-                    leg_p = [
-                        p for p in leg_p
-                        if not _is_horizontal_pose_text(extract_theme_entry_text(p, dialect=effective_dialect))
-                    ]
-                if leg_p:
-                    pose_src = _pick_weighted_env_fit(leg_p, rolled_env_id, rng)
-            p_txt = extract_theme_entry_text(pose_src, dialect=effective_dialect) if pose_src else ""
-            if is_narrow_box and _is_horizontal_pose_text(p_txt):
-                alt_sc_pairs = []
-                for _alt_sc in sc_list:
-                    _alt_r = _extract_scenario_role_entry(_alt_sc, slot_num)
-                    _alt_t = extract_theme_entry_text(_alt_r, dialect=effective_dialect) if _alt_r else ""
-                    if _alt_t and not _is_horizontal_pose_text(_alt_t):
-                        alt_sc_pairs.append((_alt_sc, _alt_t))
-                if alt_sc_pairs:
-                    _picked_alt_sc = _pick_weighted_env_fit([pair[0] for pair in alt_sc_pairs], rolled_env_id, rng)
-                    p_txt = next((txt for sc_obj, txt in alt_sc_pairs if sc_obj is _picked_alt_sc), alt_sc_pairs[0][1])
-                else:
-                    alt_leg = []
-                    for _lp in rolled_theme.get("poses_actions", []) or []:
-                        _lt = extract_theme_entry_text(_lp, dialect=effective_dialect) if _lp else ""
-                        if _lt and not _is_horizontal_pose_text(_lt):
-                            alt_leg.append((_lp, _lt))
-                    if alt_leg:
-                        _picked_lp = _pick_weighted_env_fit([pair[0] for pair in alt_leg], rolled_env_id, rng)
-                        p_txt = next((txt for lp_obj, txt in alt_leg if lp_obj is _picked_lp), alt_leg[0][1])
-                    else:
-                        p_txt = ""
-            if is_booru_mode and p_txt:
-                p_txt = _strip_booru_1person(p_txt)
-            if p_txt:
-                (box_tokens[0] if b_idx == 0 else pose_tokens_by_box[b_idx]).append(p_txt)
-
-        if not any("wardrobe" in s for s in explicit_locked_sections[b_idx]):
-            w_gender = box_gender_assignments.get(b_idx, "female")
-            g_pool = female_w if w_gender == "female" else male_w
-            if g_pool:
-                w_pool = unisex_w if (unisex_w and rng.random() < 0.22) else g_pool
-                if w_pool is unisex_w and not any(_get_env_fit_weight(w, rolled_env_id) > 0.0 for w in unisex_w):
-                    if any(_get_env_fit_weight(w, rolled_env_id) > 0.0 for w in g_pool):
-                        w_pool = g_pool
-                elif w_pool is g_pool and unisex_w and not any(_get_env_fit_weight(w, rolled_env_id) > 0.0 for w in g_pool):
-                    if any(_get_env_fit_weight(w, rolled_env_id) > 0.0 for w in unisex_w):
-                        w_pool = unisex_w
-                alt_pool = g_pool if w_pool is unisex_w else unisex_w
-                chosen_w = _pick_unique_wardrobe(w_pool, fallback_pool=alt_pool)
-            else:
-                chosen_w = _pick_unique_wardrobe(unisex_w) if unisex_w else None
-            w_txt = extract_theme_entry_text(chosen_w, dialect=effective_dialect)
-            if is_harmony_mode and rolled_framing_is_tight and w_txt:
-                w_txt = _strip_lower_body_segments(w_txt)
-            if w_txt and len(target_boxes) >= 2:
-                w_txt = _strip_used_trailing_accessories(w_txt, used_accessory_tokens)
-            if chosen_w is not None:
-                wk = _entry_unique_key(chosen_w)
-                if wk:
-                    used_wardrobe_keys.add(wk)
-            if w_txt:
-                used_wardrobe_texts.add(_norm_slot_text(w_txt))
-                for _acc in _extract_trailing_accessories(w_txt):
-                    used_accessory_tokens.add(_norm_slot_text(_acc))
-                (box_tokens[0] if b_idx == 0 else wardrobe_tokens_by_box[b_idx]).append(w_txt)
-
-        raw_linked_props = extract_linked_props(
-            chosen_w,
-            pose_src,
-            role_entry if role_entry is not pose_src else None,
-            selected_scenario if (b_idx == 0 or slot_num == 1) else None,
-        )
-        if raw_linked_props:
-            target_prop_list = box_tokens[0] if b_idx == 0 else prop_tokens_by_box[b_idx]
-            existing_ref = None if b_idx != 0 else target_prop_list
-            injected_list = []
-            for raw_lp in raw_linked_props:
-                lp_key = _entry_unique_key(raw_lp) if isinstance(raw_lp, dict) else (
-                    str(raw_lp).strip().lower() if isinstance(raw_lp, str) else ""
-                )
-                if lp_key and lp_key in used_prop_keys:
-                    continue
-                lp_txt = resolve_linked_prop_text(raw_lp, raw_props_pool, dialect=effective_dialect)
-                if is_harmony_mode and rolled_framing_is_tight and lp_txt:
-                    lp_txt = _strip_lower_body_segments(lp_txt)
-                lp_norm = _norm_slot_text(lp_txt)
-                if lp_norm and lp_norm in used_prop_texts:
-                    continue
-                if lp_txt and append_unique_prompt_token(target_prop_list, lp_txt, existing_tokens=existing_ref):
-                    injected_list.append(lp_txt)
-                    if lp_key:
-                        used_prop_keys.add(lp_key)
-                    if lp_norm:
-                        used_prop_texts.add(lp_norm)
-            if injected_list:
-                rolled_linked_props[b_idx] = injected_list
-        elif allow_prop and props_pool and rng.random() < 0.25:
-            unused_props = [
-                p for p in props_pool
-                if (
-                    (not _entry_unique_key(p) or _entry_unique_key(p) not in used_prop_keys)
-                    and (
-                        not _norm_slot_text(extract_theme_entry_text(p, dialect=effective_dialect))
-                        or _norm_slot_text(extract_theme_entry_text(p, dialect=effective_dialect)) not in used_prop_texts
-                    )
-                )
-            ]
-            if unused_props:
-                chosen_prop = _pick_weighted_env_fit(unused_props, rolled_env_id, rng)
-                pr_txt = extract_theme_entry_text(chosen_prop, dialect=effective_dialect)
-                if is_harmony_mode and rolled_framing_is_tight and pr_txt:
-                    pr_txt = _strip_lower_body_segments(pr_txt)
-                pr_key = _entry_unique_key(chosen_prop)
-                pr_norm = _norm_slot_text(pr_txt)
-                if pr_txt and (not pr_norm or pr_norm not in used_prop_texts):
-                    target_prop_list = box_tokens[0] if b_idx == 0 else prop_tokens_by_box[b_idx]
-                    if append_unique_prompt_token(target_prop_list, pr_txt):
-                        if pr_key:
-                            used_prop_keys.add(pr_key)
-                        if pr_norm:
-                            used_prop_texts.add(pr_norm)
-
-    if env_txt:
-        box_tokens[0].append(env_txt)
-    if light_txt:
-        box_tokens[0].append(light_txt)
-    if rolled_fx_text:
-        append_unique_prompt_token(box_tokens[0], rolled_fx_text)
+            except Exception as _v2_err:
+                print(f"[SSG Lip Service Warning] V2 theme scene roller failed; skipping theme scene roll: {_v2_err}")
+                return {
+                    "rolled_theme_id": str(rolled_theme.get("theme_id") or ""),
+                    "rolled_theme_label": str(rolled_theme.get("label") or rolled_theme.get("theme_name") or ""),
+                    "rolled_env_id": rolled_env_id,
+                    "rolled_env_text": rolled_env_text,
+                    "rolled_env_sublocation": rolled_env_sublocation,
+                    "rolled_light_text": "",
+                    "rolled_fx_text": "",
+                    "selected_scenario": None,
+                    "active_env_tags": active_env_tags,
+                    "rolled_linked_props": {},
+                }
 
     return {
-        "rolled_theme_id": rolled_theme_id,
-        "rolled_theme_label": rolled_theme_label,
+        "rolled_theme_id": str(rolled_theme.get("theme_id") or "") if isinstance(rolled_theme, dict) else "",
+        "rolled_theme_label": str(rolled_theme.get("label") or rolled_theme.get("theme_name") or "") if isinstance(rolled_theme, dict) else "",
         "rolled_env_id": rolled_env_id,
         "rolled_env_text": rolled_env_text,
         "rolled_env_sublocation": rolled_env_sublocation,
-        "rolled_light_text": rolled_light_text,
-        "rolled_fx_text": rolled_fx_text,
-        "selected_scenario": selected_scenario,
+        "rolled_light_text": "",
+        "rolled_fx_text": "",
+        "selected_scenario": None,
         "active_env_tags": active_env_tags,
-        "rolled_linked_props": rolled_linked_props,
+        "rolled_linked_props": {},
     }
-
 
 def apply_interactive_duo_aspect_guard(
     boxes,

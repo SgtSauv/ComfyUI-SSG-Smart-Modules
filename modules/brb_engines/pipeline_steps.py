@@ -96,24 +96,33 @@ def _select_landscape_resolution_for_crowd(spec, bus_aspect: str = "", rng: rand
     return bw, bh, ratio_label
 
 
-def _pick_best_upscaler() -> str:
+def _resolve_brb_base_medium(brb_mod, base_medium: str = "") -> str:
+    clean = str(base_medium or "").strip()
+    if clean and clean.lower() not in ("none", "auto"):
+        return clean
+    try:
+        prompting_bus = brb_mod.SSG_BACKEND_BUS.get(brb_mod.BRB_LANE, {}).get("prompting", {})
+        if isinstance(prompting_bus, dict):
+            for key in ("rolled_medium", "base_medium", "medium"):
+                val = str(prompting_bus.get(key) or "").strip()
+                if val and val.lower() not in ("none", "auto"):
+                    return val
+    except Exception:
+        pass
+    return ""
+
+
+def _pick_best_upscaler(medium: str = "") -> str:
     brb_mod = _get_brb_module()
     try:
         upscalers = list(brb_mod.folder_paths.get_filename_list("upscale_models") or [])
     except Exception:
         upscalers = []
-    if not upscalers:
-        return "None"
-
-    two_x = [u for u in upscalers if "2x" in u.lower()]
-    if two_x:
-        return two_x[0]
-
-    four_x = [u for u in upscalers if "4x" in u.lower()]
-    if four_x:
-        return four_x[0]
-
-    return upscalers[0]
+    try:
+        from ..spit_shine import resolve_best_upscaler
+    except ImportError:
+        from spit_shine import resolve_best_upscaler
+    return resolve_best_upscaler(medium=medium, available_upscalers=upscalers)
 
 
 def _pick_catfish_detectors(catfish_inst, telemetry_path=None):
@@ -147,6 +156,29 @@ def _pick_catfish_detectors(catfish_inst, telemetry_path=None):
     face_model = os.path.basename(face_path) if face_path else ""
     eye_model = os.path.basename(eye_path) if eye_path else ""
     return face_model, eye_model
+
+
+def _pick_hand_detector(catfish_inst, telemetry_path=None):
+    try:
+        from ssg_weight_resolver import resolve_best_yolo
+    except ImportError:
+        from ...data.core.ssg_weight_resolver import resolve_best_yolo
+
+    search_dirs = None
+    try:
+        if catfish_inst is not None and hasattr(catfish_inst, "_get_yolo_search_dirs"):
+            search_dirs = catfish_inst._get_yolo_search_dirs()
+    except Exception:
+        search_dirs = None
+
+    hand_path = resolve_best_yolo(
+        search_dirs=search_dirs,
+        slot="hand",
+        module_key="catfishin",
+        slot_key="hands",
+        telemetry_path=telemetry_path,
+    )
+    return os.path.basename(hand_path) if hand_path else ""
 
 
 def _next_brb_filename(output_dir: str) -> str:
@@ -725,9 +757,124 @@ def run_step4_sample(
     return sampled_image, sampled_latent, steps, cfg, sampler_name, scheduler
 
 
+_DIT_FLOWMATCH_CFG1_TOKENS = (
+    "flux", "flux2", "flux3", "chroma", "lumina", "moss",
+    "sd3", "sd35", "auraflow", "krea", "qwen", "ideogram",
+    "ernie", "pixart",
+)
+_UNET_FAMILY_TOKENS = (
+    "sdxl", "pony", "illustrious", "sd15", "sd2", "kolors",
+)
+
+
+def _read_model_shift(model):
+    """Best-effort read of the active FlowMatch/model_sampling shift from a ComfyUI ModelPatcher."""
+    if model is None:
+        return None
+    try:
+        ms_obj = model.get_model_object("model_sampling") if hasattr(model, "get_model_object") else None
+        if ms_obj is None:
+            ms_obj = getattr(getattr(model, "model", None), "model_sampling", None)
+        if ms_obj is not None:
+            raw_shift = getattr(ms_obj, "shift", None)
+            if raw_shift is not None:
+                return float(raw_shift)
+    except Exception:
+        pass
+    return None
+
+
+def resolve_brb_catfishin_solver(
+    cand: dict,
+    base_steps: int,
+    base_cfg: float,
+    *,
+    is_distilled_turbo: bool = None,
+    face_denoise_manual: bool = False,
+    manual_denoise: float = None,
+    brb_mod=None,
+) -> dict:
+    """
+    Per-architecture Catfishin' solver for BRB / generator auto runs:
+    - Steps: match distilled/turbo step count (>=4); for full-count models use 0.45x (min 8, cap 22).
+    - CFG: force 1.0 for DiT / FlowMatch / single-cond / distilled models; cap UNets gently at 5.5.
+    - Face Denoise: 0.24 default for DiT / high-end full-count runs (respect manual override when flagged).
+    - Eye Denoise: preserve & refine (0.18 z_image_base, 0.26 DiT/high-end, 0.32 UNet/SDXL/Pony/Illustrious).
+    - Hand Denoise: gentle cleanup without melting fingers (0.28 DiT/high-end, 0.32 UNet/SDXL/Pony/Illustrious).
+    """
+    family_key_low = str((cand or {}).get("family_key") or "").strip().lower()
+    spec = (cand or {}).get("spec")
+    cond_mode = str(getattr(spec, "conditioning_mode", "") or "").strip().lower()
+    sampling_patcher = str(getattr(spec, "sampling_patcher", "") or "").strip().lower()
+
+    if is_distilled_turbo is None:
+        distilled_check = False
+        if brb_mod is not None and hasattr(brb_mod, "_is_distilled_model"):
+            try:
+                distilled_check = bool(brb_mod._is_distilled_model((cand or {}).get("family_key", ""), spec))
+            except Exception:
+                distilled_check = False
+        is_distilled_turbo = distilled_check or (cond_mode == "single" and int(base_steps) <= 16)
+    else:
+        is_distilled_turbo = bool(is_distilled_turbo)
+
+    matches_dit_cfg1 = any(tok in family_key_low for tok in _DIT_FLOWMATCH_CFG1_TOKENS)
+    is_unet_family = (not matches_dit_cfg1) and any(tok in family_key_low for tok in _UNET_FAMILY_TOKENS)
+    is_dit_cfg1_arch = bool(
+        is_distilled_turbo
+        or cond_mode == "single"
+        or matches_dit_cfg1
+        or sampling_patcher in ("auraflow", "sd3", "flux")
+    )
+    is_dit_like = bool(is_dit_cfg1_arch or not is_unet_family)
+
+    if is_distilled_turbo:
+        c_steps = max(4, int(round(base_steps)))
+    else:
+        c_steps = max(8, min(22, int(round(base_steps * 0.45))))
+
+    if is_dit_cfg1_arch:
+        c_cfg = 1.0
+    else:
+        c_cfg = min(float(base_cfg), 5.5) if float(base_cfg) > 5.5 else float(base_cfg)
+
+    spec_face_denoise = float(getattr(spec, "face_denoise", 0.28) or 0.28)
+    if face_denoise_manual and manual_denoise is not None:
+        c_denoise = float(manual_denoise)
+    elif is_dit_like and spec_face_denoise > 0.24:
+        c_denoise = 0.24
+    else:
+        c_denoise = spec_face_denoise
+
+    if family_key_low == "z_image_base":
+        eye_denoise = 0.18
+    elif is_dit_like:
+        eye_denoise = 0.26
+    else:
+        eye_denoise = 0.32
+
+    if is_dit_like:
+        hand_denoise = 0.28
+    else:
+        hand_denoise = 0.32
+
+    return {
+        "family_key": family_key_low,
+        "steps": c_steps,
+        "cfg": c_cfg,
+        "denoise": c_denoise,
+        "eye_denoise": eye_denoise,
+        "hand_denoise": hand_denoise,
+        "is_distilled_turbo": is_distilled_turbo,
+        "is_dit_cfg1_arch": is_dit_cfg1_arch,
+        "is_dit_like": is_dit_like,
+    }
+
+
 def run_step5_catfishin(
     cand: dict, image, model, clip, vae,
     exec_seed: int, base_steps: int, base_cfg: float, base_sampler: str, base_scheduler: str,
+    face_denoise_manual: bool = False, manual_denoise: float = None,
 ):
     brb_mod = _get_brb_module()
     prompting_bus = brb_mod.SSG_BACKEND_BUS.get(brb_mod.BRB_LANE, {}).get("prompting", {})
@@ -740,9 +887,35 @@ def run_step5_catfishin(
     if not face_yolo:
         print("[The Big Red Button] No face YOLO model found on disk; skipping Catfishin' face detailing.")
         return image
+    hand_yolo = _pick_hand_detector(cat_node)
 
-    family_key_low = str(cand.get("family_key") or "").strip().lower()
-    eye_denoise = 0.18 if family_key_low == "z_image_base" else 0.42
+    solver = resolve_brb_catfishin_solver(
+        cand,
+        base_steps,
+        base_cfg,
+        face_denoise_manual=face_denoise_manual,
+        manual_denoise=manual_denoise,
+        brb_mod=brb_mod,
+    )
+    family_key_low = solver["family_key"]
+    c_steps = solver["steps"]
+    c_cfg = solver["cfg"]
+    c_denoise = solver["denoise"]
+    eye_denoise = solver["eye_denoise"]
+    hand_denoise = solver["hand_denoise"]
+
+    spec = cand.get("spec")
+    model_shift = _read_model_shift(model)
+    spec_shift = getattr(spec, "flowmatch_shift", None)
+    print(
+        f"[The Big Red Button] Step 5 Catfishin' solver ({family_key_low or 'unknown'}): "
+        f"steps={c_steps} (base={base_steps}, distilled={solver['is_distilled_turbo']}), "
+        f"cfg={c_cfg:.2f} (base={float(base_cfg):.2f}), "
+        f"denoise={c_denoise:.2f}, eye_denoise={eye_denoise:.2f}, "
+        f"hand_yolo={hand_yolo or 'none'}, hand_denoise={hand_denoise:.2f}, "
+        f"model_shift={f'{model_shift:.3f}' if model_shift is not None else 'none'} "
+        f"(spec_shift={spec_shift})"
+    )
 
     extremity_repair = {
         "eyes": {
@@ -755,7 +928,14 @@ def run_step5_catfishin(
             "feather": 5,
             "min_drop_size": 12,
         },
-        "hands": {"enabled": False},
+        "hands": {
+            "enabled": bool(hand_yolo),
+            "model": hand_yolo or "AUTO",
+            "denoise": hand_denoise,
+            "crop_factor": 2.5,
+            "feather": 20,
+            "min_drop_size": 24,
+        },
         "feet": {"enabled": False},
         "hair": {"enabled": False},
         "clothing": {"enabled": False},
@@ -763,20 +943,9 @@ def run_step5_catfishin(
     }
     salon_cfg = {
         "bus_lane": brb_mod.BRB_LANE,
-        "face_denoise_manual": False,
+        "face_denoise_manual": bool(face_denoise_manual),
         "extremity_repair": extremity_repair,
     }
-
-    spec = cand.get("spec")
-    spec_face_denoise = float(getattr(spec, "face_denoise", 0.22) or 0.22)
-    cond_mode = str(getattr(spec, "conditioning_mode", "") or "").strip().lower()
-    is_distilled_turbo = brb_mod._is_distilled_model(cand.get("family_key", ""), spec) or (
-        cond_mode == "single" and int(base_steps) <= 16
-    )
-    if is_distilled_turbo:
-        c_steps = max(4, int(round(base_steps)))
-    else:
-        c_steps = max(14, int(round(base_steps * 0.65)))
 
     out_tuple = cat_node.detail_face(
         image=image, model=model, clip=clip, vae=vae, bypass=False,
@@ -787,7 +956,7 @@ def run_step5_catfishin(
         bbox_crop_factor=2.8,
         bbox_dilation=8,
         feather=8,
-        steps=c_steps, cfg=base_cfg, denoise=spec_face_denoise,
+        steps=c_steps, cfg=c_cfg, denoise=c_denoise,
         sampler_name=base_sampler, scheduler=base_scheduler,
         seed=exec_seed, compiled_positive="", compiled_negative="",
         salon_config=json.dumps(salon_cfg), target_socket=brb_mod.BRB_SOCKET,
@@ -796,13 +965,17 @@ def run_step5_catfishin(
     return out_tuple[0]
 
 
-def run_step6_spit_shine(image):
+def run_step6_spit_shine(image, base_medium: str = ""):
     brb_mod = _get_brb_module()
-    upscaler = brb_mod._pick_best_upscaler()
+    effective_medium = _resolve_brb_base_medium(brb_mod, base_medium=base_medium)
+    upscaler = brb_mod._pick_best_upscaler(medium=effective_medium)
+    print(f"[The Big Red Button] Step 6 Spit Shine upscaler: {upscaler} (medium={effective_medium or 'unknown'})")
     pre_h, pre_w = int(image.shape[1]), int(image.shape[2])
 
     spit_cfg = {
         "bus_lane": brb_mod.BRB_LANE,
+        "auto_select_upscaler": False,
+        "base_medium": effective_medium,
         "tile_size": 512,
         "tile_overlap": 64,
         "lut_name": "None",

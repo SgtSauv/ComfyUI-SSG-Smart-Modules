@@ -542,7 +542,8 @@ def register_studio_api_routes():
         try:
             return web.json_response(build_studio_bootstrap_payload())
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Studio Error] Bootstrap failed: {e}")
+            return web.json_response({"status": "error", "error": "Failed to load Studio bootstrap."}, status=500)
 
     async def handle_studio_save_state(request):
         try:
@@ -552,14 +553,16 @@ def register_studio_api_routes():
         except ValueError as e:
             return web.json_response({"status": "error", "error": str(e)}, status=400)
         except Exception as e:
-            return web.json_response({"status": "error", "error": str(e)}, status=500)
+            print(f"[SSG Studio Error] Failed to save studio state: {e}")
+            return web.json_response({"status": "error", "error": "Failed to save Studio state."}, status=500)
 
     async def handle_studio_gallery(request):
         roots = request.query.get("roots") or request.query.get("root") or ""
         try:
             return web.json_response(list_studio_gallery(roots_param=roots))
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"[SSG Studio Error] Gallery listing failed: {e}")
+            return web.json_response({"error": "Failed to load Studio gallery."}, status=500)
 
     async def handle_studio_image(request):
         subfolder = request.query.get("subfolder", "")
@@ -593,7 +596,8 @@ def register_studio_api_routes():
                 return web.json_response({"error": result}, status=status)
             return web.json_response({"status": "success", "staged_filename": result})
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"[SSG Studio Error] Stage vault failed: {e}")
+            return web.json_response({"error": "Failed to stage vault image."}, status=500)
 
     routes.add_get("/ssg/studio", handle_studio_index)
     routes.add_get("/ssg/studio/", handle_studio_index)

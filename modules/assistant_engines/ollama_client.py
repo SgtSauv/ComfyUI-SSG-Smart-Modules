@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from .assistant_helpers import (
     RECOMMENDED_OLLAMA_MODEL,
@@ -122,6 +122,50 @@ def validate_http_endpoint_url(url: str, *, allow_empty: bool = False) -> str:
     return clean
 
 
+class _SafeEndpointRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Re-validates every HTTP redirect target against SSRF guards and strips Authorization cross-origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        resolved_url = urljoin(req.full_url, str(newurl or "").strip())
+        try:
+            validate_http_endpoint_url(resolved_url)
+        except ValueError as exc:
+            raise urllib.error.HTTPError(
+                resolved_url, code, f"Blocked unsafe redirect target: {exc}", headers, fp
+            )
+        new_req = super().redirect_request(req, fp, code, msg, headers, resolved_url)
+        if new_req is None:
+            return None
+        try:
+            validate_http_endpoint_url(new_req.full_url)
+        except ValueError as exc:
+            raise urllib.error.HTTPError(
+                new_req.full_url, code, f"Blocked unsafe redirect target: {exc}", headers, fp
+            )
+        old_origin = url_origin(req.full_url)
+        new_origin = url_origin(new_req.full_url)
+        if new_origin is None:
+            raise urllib.error.HTTPError(
+                new_req.full_url, code, f"Blocked redirect to unsupported URL scheme: {new_req.full_url}", headers, fp
+            )
+        if old_origin != new_origin:
+            for hdr_dict in (new_req.headers, new_req.unredirected_hdrs):
+                for key in list(hdr_dict.keys()):
+                    if key.lower() == "authorization":
+                        hdr_dict.pop(key, None)
+        return new_req
+
+
+def build_safe_endpoint_opener():
+    """Builds a urllib opener that re-validates redirect targets and strips Authorization cross-origin."""
+    return urllib.request.build_opener(_SafeEndpointRedirectHandler())
+
+
+def _safe_urlopen(req: urllib.request.Request, timeout: float):
+    """Opens an outbound HTTP(S) request using the SSRF-guarded, auth-stripping opener."""
+    return build_safe_endpoint_opener().open(req, timeout=timeout)
+
+
 # ==========================================================================
 # 2. ZERO-VRAM CPU / SYSTEM-RAM OLLAMA CLIENT
 # ==========================================================================
@@ -181,7 +225,7 @@ class OllamaCpuClient:
         try:
             url = f"{cls._base_url(ollama_url)}/api/tags"
             req = urllib.request.Request(url, method="GET")
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _safe_urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8", errors="replace"))
             raw_models = data.get("models") if isinstance(data, dict) else []
             models = []
@@ -245,7 +289,7 @@ class OllamaCpuClient:
             url = f"{cls._base_url(ollama_url)}/api/pull"
             body = json.dumps({"name": chosen, "stream": False}).encode("utf-8")
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _safe_urlopen(req, timeout=timeout) as resp:
                 raw = resp.read().decode("utf-8", errors="replace").strip()
             status_msg = "success"
             if raw:
@@ -286,7 +330,7 @@ class OllamaCpuClient:
                 url = f"{cls._base_url(ollama_url)}/api/generate"
                 body = json.dumps({"model": model_name, "prompt": "", "keep_alive": 0}).encode("utf-8")
                 req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=2.0):
+                with _safe_urlopen(req, timeout=2.0):
                     unloaded = True
             except Exception:
                 pass
@@ -300,7 +344,7 @@ class OllamaCpuClient:
         try:
             url = f"{cls._base_url(ollama_url)}/api/ps"
             req = urllib.request.Request(url, method="GET")
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _safe_urlopen(req, timeout=timeout) as resp:
                 if resp.status != 200:
                     return []
                 data = json.loads(resp.read().decode("utf-8", errors="replace"))
@@ -331,7 +375,7 @@ class OllamaCpuClient:
                 "keep_alive": keep_alive if keep_alive is not None else "5m", "stream": False,
             }).encode("utf-8")
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _safe_urlopen(req, timeout=timeout) as resp:
                 resp.read()
                 ok = 200 <= resp.status < 300
         except Exception as exc:
@@ -375,7 +419,7 @@ class OllamaCpuClient:
                     headers={"Content-Type": "application/json"}, method="POST",
                 )
                 try:
-                    with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    with _safe_urlopen(req, timeout=timeout) as resp:
                         resp.read()
                         if 200 <= resp.status < 300:
                             unloaded_models.append(target)
@@ -473,7 +517,7 @@ class OllamaCpuClient:
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=25.0) as resp:
+            with _safe_urlopen(req, timeout=25.0) as resp:
                 data = json.loads(resp.read().decode("utf-8", errors="replace"))
             reply = str(data.get("response") or "").strip()
             if ram_sweep and not is_remote:
@@ -593,7 +637,7 @@ class OllamaCpuClient:
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _safe_urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8", errors="replace"))
 
         try:
@@ -717,7 +761,7 @@ class VoiceBridgeClient:
         for suffix in probes:
             probe_url = base + suffix
             try:
-                with urllib.request.urlopen(urllib.request.Request(probe_url, headers=headers, method="GET"), timeout=4.0) as resp:
+                with _safe_urlopen(urllib.request.Request(probe_url, headers=headers, method="GET"), timeout=4.0) as resp:
                     status = int(getattr(resp, "status", 200) or 200)
                     if status < 500:
                         return {
@@ -783,7 +827,7 @@ class VoiceBridgeClient:
         for endpoint, payload in candidates:
             req = urllib.request.Request(endpoint, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
             try:
-                with urllib.request.urlopen(req, timeout=20.0) as resp:
+                with _safe_urlopen(req, timeout=20.0) as resp:
                     ctype = str(resp.headers.get("Content-Type") or "audio/mpeg")
                     raw = resp.read()
                     if raw and not ctype.lower().startswith("application/json"):
@@ -834,7 +878,7 @@ class VoiceBridgeClient:
         last_err = "STT request failed"
         for ep in endpoints:
             try:
-                with urllib.request.urlopen(urllib.request.Request(ep, data=body, headers=headers, method="POST"), timeout=25.0) as resp:
+                with _safe_urlopen(urllib.request.Request(ep, data=body, headers=headers, method="POST"), timeout=25.0) as resp:
                     parsed = json.loads(resp.read().decode("utf-8", errors="replace"))
                     return {"ok": True, "text": str(parsed.get("text") or parsed.get("transcript") or "").strip(), "provider": prov, "endpoint": ep}
             except Exception as exc:

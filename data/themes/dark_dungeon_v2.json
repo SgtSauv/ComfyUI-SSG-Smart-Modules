@@ -1,0 +1,4161 @@
+{
+  "schema_version": 2,
+  "theme_id": "dark_dungeon",
+  "label": "Cursed Catacombs & Dungeon Crawl",
+  "rating": "SFW",
+  "category": "Fantasy",
+  "environments": [
+    {
+      "id": "torchlit_ossuary_corridor",
+      "label": "Torchlit Ossuary Corridor",
+      "weather": [
+        "indoor",
+        "cold"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.45,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a vaulted subterranean catacomb corridor lined with stone skull niches, iron wall sconces, worn moss-edged flagstones, and low arched alcoves, {lighting}, {mood}, {fx}.",
+      "scene_booru": "catacomb corridor, stone arches, skull niches, wall sconces, flagstones, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "ossuary_s1_advance",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "serious",
+              "focused"
+            ],
+            "exclude_tags": [
+              "cheerful",
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Advancing cautiously forward along the center flagstones with one knee bent mid-stride and shoulders turned slightly left, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, stone corridor, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_s2_alcove_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "cowboy",
+            "expression_tags": [
+              "grim",
+              "alert",
+              "calm"
+            ],
+            "exclude_tags": [
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Pressed back lightly against the left carved stone archway with weight settled onto one boot and torso angled sideways, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on wall, left, catacomb, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_s3_skull_niche_study",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "calm"
+            ],
+            "exclude_tags": [
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing in three-quarter profile near the right ossuary alcove with one gloved fingertip resting near weathered carved masonry, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, profile, right, examining wall, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_s4_over_shoulder",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "alert",
+              "surprised",
+              "grim"
+            ],
+            "exclude_tags": [
+              "relieved"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused midway down the narrow vaulted hall with torso turned away and head glanced sharply back over one shoulder, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, from behind, looking back, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_s5_crouch_flagstone",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "alert",
+              "serious"
+            ],
+            "exclude_tags": [
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched low on one knee over cracked corridor flagstones with one braced palm resting calmly against the cold floor, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "kneeling, crouching, floor, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_s6_threshold_halt",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "stern",
+              "grim",
+              "serious"
+            ],
+            "exclude_tags": [
+              "surprised"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall squarely beneath a low stone arch with boots planted shoulder-width and one hand resting along the leather belt, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, archway, hands on belt, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "ossuary_d1_back_to_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright left of center facing down the left passage flank with shoulders squared and vigilant poise, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, left, looking left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright right of center facing toward the opposite stone archway with steady alert posture, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, looking right, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_d2_map_pause",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "calm"
+            ],
+            "exclude_tags": [
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside the wall sconce holding one corner of an unfolded parchment map near chest height, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, holding map, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning slightly inward on the right with brows lowered in careful concentration over the stone ledge, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, leaning forward, right, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_d3_corner_peek",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "exclude_tags": [
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Tucked close against the left ossuary masonry corner peering sharply past the carved edge, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, peeking around corner, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Holding still in the shadowed right midground with one hand braced against the rough stone wall, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, hand on wall, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_d4_dispute_halt",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "angry",
+              "frustrated"
+            ],
+            "exclude_tags": [
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Planted squarely on the left flagstones with chin thrust forward and one finger raised mid-warning, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing stiffly on the right with arms folded across the chest and a dark scowl, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "ossuary_t1_file_march",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping carefully along the left corridor wall scanning shadowed wall alcoves, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, catacomb, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leading down the center flagstones with steady stride and squared shoulders, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "walking, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Holding steady along the right masonry flank with one hand resting at the belt, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_t2_arch_consult",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly on the left stone arch with arms lightly folded, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, crossed arms, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Kneeling centered beside weathered wall carvings inspecting faint chisel marks, wearing {outfit_2}, {expression_2}.",
+                "booru": "kneeling, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright right of center holding a watchful angled stance, wearing {outfit_3}, {expression_3}, {prop_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "ossuary_q1_corridor_watch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing guarded far left beside a carved skull alcove, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Advancing left of center across worn damp flagstones, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned right of center with chest angled straight forward, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced at the far right edge peering down the vaulted corridor, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "ossuary_q2_alcove_rest",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated on fallen stonework at far left with upright rested posture, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually left of center against the stone pillar base, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center glancing thoughtfully across the vault floor, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing sentinel far right under the arched stone doorway, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunken_crypt_bridge",
+      "label": "Sunken Crypt Chasm Bridge",
+      "weather": [
+        "indoor",
+        "cold",
+        "fog"
+      ],
+      "time_of_day": [
+        "dusk",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.6,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "wide"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "28mm_f4",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "On a crumbling narrow stone causeway spanning a vast subterranean chasm, flanked by ruined gothic arches, hanging rusted iron chains, and moss-grown parapet stones, {lighting}, {mood}, {fx}.",
+      "scene_booru": "narrow stone bridge, underground chasm, gothic arches, hanging chains, stone ruins, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "bridge_s1_midspan_look",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused midway across the cracked stone bridge with one gloved hand resting lightly on an iron chain rail and shoulders turned three-quarters, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing on bridge, holding chain, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_s2_edge_peer",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "cowboy",
+            "expression_tags": [
+              "alert",
+              "awe",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning carefully forward near the chipped left parapet peering downward into the dark chasm depths, standing completely on the floor in front of the waist-high parapet, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning forward, left, stone bridge, looking down, standing on floor, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_s3_heroic_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "grim",
+              "stern",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding steadily straight along the center bridge slabs with cloak hem swept back slightly and chin lifted, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, center, bridge, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_s4_arch_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "smirk",
+              "tired"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting one shoulder casually against the ruined right arch pillar with ankles neatly crossed, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on pillar, right, crossed ankles, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_s5_crouch_stone",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "alert",
+              "grim"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched low beside a fractured stone paving slab testing the loose edge with one steady hand, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, stone bridge, focused, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_s6_turn_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "alert",
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing near the far end of the gothic causeway looking back along the dark span with firm planted boots, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, looking back, gothic arch, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "bridge_d1_staggered_cross",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leading confidently in the left foreground across the narrow stone span turning one shoulder slightly back, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking, left, bridge, looking back, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Stepping carefully along the cracked center-right flagstones in the midground with poised balance, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "walking, right, bridge, cautious, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_d2_chain_vigil",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left gripping a rusted hanging chain post with calm guarded stance, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, holding chain, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right staring across the wide abyss with one hand braced on the belt buckle, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, hand on belt, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_d3_route_argument",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "angry",
+              "frustrated"
+            ],
+            "exclude_tags": [
+              "calm",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left near the ruined archway gesturing sharply outward toward the open span, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Planted rigidly right of center with crossed arms and furrowed brow, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_d4_parapet_rest",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways along the low left bridge stone wall with legs bent easily, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, stone wall, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright right of center leaning lightly beside the weathered column, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, leaning, right, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "bridge_t1_span_advance",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking along the left parapet edge keeping one steady hand near the chain, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, bridge, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Centered slightly back along the narrow arch span with firm measured stride, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "walking, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing poised on the right stone pier facing slightly inward, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_t2_chasm_survey",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "awe",
+              "focused",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched beside the left broken stone curb glancing down into the chasm, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing tall centered between the gothic arches with arms loosely folded, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside a hanging iron chain staring cautiously ahead, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "bridge_q1_causeway_company",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing braced far left by the weathered stone arch corner, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping carefully left of center across the cracked masonry, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking steadily right of center with shoulders squared forward, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored far right near the heavy rusted chain post, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "bridge_q2_arch_briefing",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "focused",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly far left against the chipped stone parapet, standing completely on the floor in front of the waist-high parapet, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, standing on floor, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center angled inward in focused stillness, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center on a low fallen stone block, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright far right scanning the dim far side of the chasm, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cursed_relic_vault",
+      "label": "Cursed Relic Treasury Vault",
+      "weather": [
+        "indoor",
+        "cool"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.3,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "medium"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "Inside a forgotten subterranean treasury vault piled with tarnished gold coffers, ancient weapons, cracked marble pillars, and a carved obsidian relic pedestal at the center, {lighting}, {mood}, {fx}.",
+      "scene_booru": "treasure vault, gold chests, stone pedestal, cracked marble pillars, dungeon treasury, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "vault_s1_coffer_crouch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "awe",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched low beside an open iron-bound treasure coffer with one gloved hand resting lightly on the rim, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, treasure chest, gold coins, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_s2_pedestal_stand",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "awe",
+              "serious",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing poised beside the carved obsidian pedestal with one open palm hovered cautiously near the stone edge, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, stone pedestal, cautious, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_s3_gold_admire",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "cheerful",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated carelessly atop a closed brass-banded chest left of center with one boot propped on spilled coins, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting on chest, left, confident, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_s4_pillar_guard",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "stern",
+              "grim",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning coolly against a cracked marble pillar right of center with arms folded across the chest, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on pillar, right, crossed arms, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_s5_lockpick_focus",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "alert"
+            ],
+            "exclude_tags": [
+              "laughing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling tightly before a heavy iron chest clasp with both hands angled inward in meticulous focus, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "kneeling, lockpicking, chest, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_s6_coin_lift",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "cheerful",
+              "smirk",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright in the center vault chamber lifting chin slightly with a bold proud stance among scattered gold, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, gold coins, proud, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "vault_d1_trap_watch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "alert",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left beside a riveted relic coffer carefully inspecting the carved brass seal with both hands, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "kneeling, left, treasure chest, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing tall in the right midground facing outward with watchful shoulders and steady stance, wearing {outfit_2}, {expression_2}, {gaze_2}, {prop_2}.",
+                "booru": "standing, right, alert, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_d2_loot_argument",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "angry",
+              "frustrated"
+            ],
+            "exclude_tags": [
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside the central pedestal pointing stiffly down toward the piled relics with jaw clenched, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, pointing down, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right with hips angled back and arms crossed firmly over the torso, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_d3_treasure_marvel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "awe",
+              "cheerful",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside stacked gold urns with lifted brows and amazed open expression, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, left, amazed, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually right atop a heavy iron-strapped chest smiling wryly inward, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "sitting on chest, right, smirk, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_d4_pedestal_standoff",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "medium",
+            "expression_tags": [
+              "serious",
+              "alert",
+              "grim"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned left across from the obsidian plinth with cautious lowered center of gravity, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, cautious, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned right across the carved stone pedestal peering intently across the flat top, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, serious, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "vault_t1_discovery",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "awe",
+              "smirk",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside spilled gold coffers with one hand gesturing lightly toward the treasure, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, gesturing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely center with arms folded surveying the obsidian pedestal warily, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched right beside an open iron chest examining glittering tarnished relics, wearing {outfit_3}, {expression_3}, {prop_3}.",
+                "booru": "crouching, right, chest, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_t2_guard_divide",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "grim",
+              "stern",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually left against a fractured marble column, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, pillar, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered behind the stone relic plinth holding straight posture, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right watching the shadowed vault doorway with alert poise, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, alert, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "vault_q1_treasury_haul",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "awe",
+              "smirk",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside piled tarnished armor with calm posture, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left of center beside an open iron-bound gold chest, wearing {outfit_2}, {expression_2}.",
+                "booru": "kneeling, left, chest, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center eyeing the central obsidian pedestal, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched upright far right atop a stacked bronze relic trunk, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "vault_q2_vault_standoff",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "grim",
+              "stern",
+              "argument"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced squarely far left beside the carved doorway jamb, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center with arms crossed and level stare, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center squared defensively by stacked coffers, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning alertly far right against a cracked marble pillar, wearing {outfit_4}, {expression_4}.",
+                "booru": "leaning, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "iron_portcullis_gaol",
+      "label": "Iron Portcullis Dungeon Gaol",
+      "weather": [
+        "indoor",
+        "cold"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.45,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant shadowy wardens silhouetted far down the outer barred gallery out of focus",
+        "booru": "distant silhouettes"
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "50mm_f2.8"
+        ]
+      },
+      "scene_prose": "Inside a grim subterranean stone gaol cellblock dominated by a towering spiked iron portcullis, barred alcoves, hanging wall chains, scattered straw, and a heavy iron coal brazier, {lighting}, {mood}, {fx}.",
+      "scene_booru": "dungeon prison, iron portcullis, cell bars, chains, stone floor, iron brazier, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "gaol_s1_bar_grip",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "grim",
+              "stern",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing close to the rusted iron portcullis gripping two cold vertical bars at chest height, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, holding prison bars, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_s2_winch_brace",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "frustrated",
+              "grim",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced solidly on the left stone step with both hands pulling taut on the heavy rusted iron chain winch, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "pulling chain, left, braced stance, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_s3_brazier_warmth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated on a rough stone cell bench beside the iron coal brazier holding both open palms toward the warm rim, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, warming hands, brazier, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_s4_key_inspection",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "smirk",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing beside a locked cell door right of center studying the keyhole with shoulders leaned subtly inward, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, right, cell door, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_s5_warden_stance",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "stern",
+              "grim",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely before the lowered spiked portcullis with boots planted wide and arms folded across the chest, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, crossed arms, portcullis, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_s6_straw_recline",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "smirk",
+              "tired",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning relaxed against the scarred stone corner beside scattered straw with one knee bent upright, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting on floor, leaning on wall, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "gaol_d1_portcullis_breach",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "grim",
+              "smirk",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Braced on the left flagstones leaning weight downward on the heavy iron chain winch, wearing {outfit_1}, {expression_1}.",
+                "booru": "pulling chain, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing poised beside the raised iron grate on the right gesturing cleanly into the dark cell passage, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, gesturing, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_d2_bars_confrontation",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "stern",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing squarely left with one hand planted firmly against the cold iron cell bar frame, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, hand on bars, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned rigidly right of center facing inward with jaw clenched and arms folded, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_d3_brazier_rest",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a low chipped stone block with elbows resting on the knees, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside the coal brazier looking calmly down across the glowing iron grate, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_d4_cell_search",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "alert",
+              "grim"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched left beside coiled rusted floor chains examining the stone mortise, wearing {outfit_1}, {expression_1}.",
+                "booru": "crouching, left, chains, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing watch in the right midground beside the stone arch watching the outer corridor, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, alert, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "gaol_t1_gatehouse_guard",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "stern",
+              "grim",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside the heavy iron portcullis frame with watchful posture, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Centered firmly before the barred archway holding straight level shoulders, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly right against the stone winch housing with crossed arms, wearing {outfit_3}, {expression_3}.",
+                "booru": "leaning, right, crossed arms, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_t2_cellblock_halt",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a weathered wooden prisoner stool with steady eyes, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered beside the flickering coal brazier warming palms, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right facing inward gripping the belt strap, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "gaol_q1_cellblock_squad",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "grim",
+              "alert",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing guarded far left by the rusted cell bars, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping forward left of center under the raised iron spikes, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center squared steadily toward the gatehouse, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored far right near the iron chain winch pillar, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "gaol_q2_brazier_council",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "serious",
+              "focused",
+              "argument"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against the cold stone archway wall, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center on a low stone cell bench, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center leaning slightly forward with knit brows, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright far right keeping alert watch on the walkway, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "subterranean_necropolis_hall",
+      "label": "Subterranean Necropolis Hall",
+      "weather": [
+        "indoor",
+        "cold"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.5,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "wide"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "28mm_f4",
+          "35mm_f4"
+        ]
+      },
+      "scene_prose": "Inside an immense subterranean burial hall lined with towering runic stone columns, weathered carved sarcophagi, tall iron braziers, and wide worn paving slabs, {lighting}, {mood}, {fx}.",
+      "scene_booru": "underground necropolis, giant stone pillars, sarcophagi, iron braziers, cavernous hall, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "necro_s1_pillar_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "stern",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking down the wide stone aisle between towering runic columns with shoulders squared and level chin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking forward, stone hall, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_s2_sarcophagus_rest",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "tired",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated upright on the stepped corner of a weathered stone sarcophagus left of center with one palm propped flat on the lid, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "sitting, sarcophagus, left, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_s3_epitaph_read",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "medium",
+            "expression_tags": [
+              "focused",
+              "awe",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing close beside a carved burial slab right of center tracing ancient engraved lettering with one fingertip, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, profile, right, examining carving, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_s4_brazier_pause",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing beside a tall wrought-iron hall brazier with one hand resting lightly on the hip and face lit warmly from below, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, brazier, hand on hip, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_s5_column_vigil",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Pressed lightly against the shadowed curve of a massive carved column listening intently across the vast hall, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on pillar, left, alert, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_s6_vault_gaze",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "awe",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered amid wide flagstones with head tilted upward taking in the towering silent stone vaults, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, looking up, cavernous hall, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "necro_d1_brazier_camp",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a fallen carved stone plinth holding both gloved palms out toward the tall iron brazier, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, left, brazier, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside a towering runic column with relaxed shoulders and gentle half-smile, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, pillar, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_d2_tomb_vigil",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright left beside a stone sarcophagus with chin level and hands resting calmly at the belt, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, sarcophagus, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched right near the cracked plinth tracing engraved funerary runes carefully, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "crouching, right, runes, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_d3_hall_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "grim",
+              "stern",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Advancing boldly in the left foreground down the vast central hall aisle, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking, left, stone hall, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Walking poised in the right midground framed cleanly between colossal stone pillars, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "walking, right, pillars, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_d4_pillar_debate",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "angry",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left leaning forward slightly with one hand braced sharply against the hip, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, hand on hip, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right facing inward with arms tightly crossed and brow knitted, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "necro_t1_brazier_respite",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on fallen stone rubble trading wry poised glances, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, rubble, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Resting centered along a low mossy carved slab propped on one elbow, wearing {outfit_2}, {expression_2}.",
+                "booru": "reclining, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly right against a towering runic stone column, wearing {outfit_3}, {expression_3}, {prop_3}.",
+                "booru": "leaning, right, pillar, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_t2_hall_procession",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "grim",
+              "stern",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking steadily along the left colonnade edge looking inward, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Advancing squarely center between iron braziers with level chin, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Striding poised along the right sarcophagus row with alert shoulders, wearing {outfit_3}, {expression_3}.",
+                "booru": "walking, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "necro_q1_hall_vanguard",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "grim",
+              "alert",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing guarded far left beside a towering carved column, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping forward left of center beneath glowing hall braziers, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Holding steady right of center with composed upright posture, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing alert far right beside a carved stone sarcophagus, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "necro_q2_tomb_survey",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "awe",
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left on a stepped stone plinth resting lightly, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched left of center studying engraved stone floor seams, wearing {outfit_2}, {expression_2}.",
+                "booru": "crouching, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center with arms lightly folded in focus, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, crossed arms, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far right against the carved pillar base gazing upward, wearing {outfit_4}, {expression_4}.",
+                "booru": "leaning, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "flooded_sewer_cistern",
+      "label": "Flooded Ancient Cistern",
+      "weather": [
+        "indoor",
+        "cold",
+        "damp"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.55,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a cavernous flooded stone cistern beneath ruined foundations, where still dark reflective water borders slick mossy walkways, arched brick culverts, and corroded iron grates, {lighting}, {mood}, {fx}.",
+      "scene_booru": "flooded dungeon, underground cistern, dark water, brick arches, mossy walkway, iron grates, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "cistern_s1_shallow_wade",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "serious",
+              "grim"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping steadily calf-deep across reflective shallow cistern water with knees braced for balance and shoulders squared, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "wading, shallow water, cistern, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_s2_pier_balance",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "focused",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused cleanly on the narrow mossy brick walkway left of center with torso angled three-quarters above the dark basin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, left, stone walkway, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_s3_grate_inspect",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "alert",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched low beside a rusted arched iron drainage grate studying the damp stonework just above the waterline, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "crouching, iron grate, water edge, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_s4_water_ripple_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "tired",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning one shoulder against the damp brick culvert arch right of center gazing across the mirrored black surface, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on wall, right, dark water, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_s5_boot_step",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "alert",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Balanced mid-stride stepping from one slick mossy stepping stone to the next with one arm shifted slightly outward, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "stepping stone, balance, underground, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_s6_culvert_turn",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "cowboy",
+            "expression_tags": [
+              "stern",
+              "grim",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered beneath a towering brick drain arch looking back calmly along the flooded gallery, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, brick arch, looking back, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "cistern_d1_stepping_stones",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "alert",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping firmly onto a slick mossy stone pier on the left above reflective dark water, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, wet stone, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Balanced lightly on a narrow stone walkway slab on the right angling inward with careful poise, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, water edge, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_d2_shallow_scout",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Wading cautiously calf-deep on the left beside an arched brick culvert with shoulders alert, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "wading, left, cistern, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing dry on the raised right walkway ledge peering intently across the water, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, walkway, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_d3_grate_debate",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside the rusted iron drain grate pointing forward with strained brow, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right along the mossy brick ledge with folded arms and cool glare, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_d4_culvert_pause",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a broad dry brick step letting one knee rest loosely upward, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, brick step, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly right against the damp arched masonry wall gazing out across the basin, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "leaning, right, arch, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "cistern_t1_walkway_file",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking steadily along the left damp brick pier keeping alert balance, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, walkway, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Wading cautiously calf-deep in the center basin between stone arches, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "wading, center, water, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing poised on the right raised ledge scanning the cistern floor, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_t2_culvert_rest",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a dry mossy corner stone with calm rested posture, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered beside the corroded iron drain grate gazing outward, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning right against the arched brick pillar with folded arms, wearing {outfit_3}, {expression_3}.",
+                "booru": "leaning, right, crossed arms, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "cistern_q1_flooded_crossing",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing guarded far left beside the damp arched brick wall, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping carefully left of center across shallow reflective water, wearing {outfit_2}, {expression_2}.",
+                "booru": "wading, left, water, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Positioned right of center on a broad slick stepping slab, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing alert far right next to the rusted iron drainage grate, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "cistern_q2_basin_halt",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly far left near the mossy culvert entrance, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center on the dry stone pier rim, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center surveying dark reflected water ripples, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing straight far right watching the vaulted ceiling arches, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "runed_ritual_sanctum",
+      "label": "Runed Ritual Sanctum",
+      "weather": [
+        "indoor",
+        "cool"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.35,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "medium"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "Inside a circular subterranean ritual chamber inscribed with carved summoning rings on the stone floor, ringed by wax-draped pillars and a fractured obsidian altar, {lighting}, {mood}, {fx}.",
+      "scene_booru": "circular stone chamber, floor runes, wax candles, stone pillars, obsidian altar, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "sanctum_s1_rune_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "awe",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered beside the etched floor sigil pressing both gloved palms close to the carved stone circle, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "kneeling, floor runes, focused, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_s2_altar_stand",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "stern",
+              "awe",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright behind the fractured obsidian altar with palms splayed lightly along its rough dark edge, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, altar, hands on stone, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_s3_scroll_study",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "calm",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated cross-legged left of center at the outer edge of the rune ring with upright focused spine, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting on floor, left, runes, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_s4_ward_raise",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "stern",
+              "awe",
+              "grim"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered inside the circular ring lifting one steady open hand outward in silent arcane focus, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, magic circle, raised hand, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_s5_pillar_candle",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "medium",
+            "expression_tags": [
+              "calm",
+              "serious",
+              "awe"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing in profile near a wax-draped stone pillar right of center glancing thoughtfully across the carved altar, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, right, candles, pillar, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_s6_ring_step",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "surprised"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused cautiously at the threshold of the outer carved circle with one boot poised before the rune line, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, cautious, magic circle, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "sanctum_d1_altar_ward",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "awe",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside the fractured obsidian altar holding one steady raised palm above the etched stone, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, altar, raised hand, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing poised right across the circular chamber monitoring the carved floor lines with sharp focus, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, alert, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_d2_rune_decipher",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left at the outer edge of the summoning ring tracing one carved line with a fingertip, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, left, floor runes, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside a wax-draped stone pillar peering calmly down at the circle, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, pillar, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_d3_ritual_dispute",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "angry",
+              "stern"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left inside the rune perimeter angled rigidly forward with tense clenched jaw, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, tense, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding both arms crossed firmly across the chest and a dark scowl, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_d4_candle_vigil",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on the stepped altar dais with straight composed spine and relaxed palms, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, candles, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing watch in the right midground beside the sanctum arch scanning the outer shadow, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, archway, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "sanctum_t1_rune_decipher",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "focused",
+              "awe",
+              "alert"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left at the outer rune edge studying carved stone notations, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "standing, left, floor runes, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered directly beside the glowing circular sigil with both palms lowered, wearing {outfit_2}, {expression_2}.",
+                "booru": "kneeling, center, magic circle, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing guard right beside the wax-draped pillar watching the doorway, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, alert, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_t2_altar_circle",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "awe",
+              "serious",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly left beside the carved stone column with arms folded, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, crossed arms, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered behind the fractured obsidian altar with steady poise, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, altar, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right facing inward with raised brows in quiet wonder, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "sanctum_q1_ritual_ring",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "focused",
+              "awe",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing guarded far left beside a cluster of stubbed candles, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, candles, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left of center beside the etched outer ring line, wearing {outfit_2}, {expression_2}.",
+                "booru": "kneeling, left, runes, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center angled straight toward the obsidian altar, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored far right near the arched sanctum exit threshold, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "sanctum_q2_altar_council",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "serious",
+              "stern",
+              "argument"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning far left against a wax-draped stone pillar, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center with arms folded and sober stare, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, left, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center on the stepped altar riser, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing upright far right scanning the circular chamber perimeter, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "collapsed_mine_labyrinth",
+      "label": "Collapsed Crypt Mine Labyrinth",
+      "weather": [
+        "indoor",
+        "cold"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.5,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "16:9",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f4",
+          "28mm_f4"
+        ]
+      },
+      "scene_prose": "Inside a jagged subterranean tunnel where rough-hewn cavern walls meet ancient masonry, braced by splintered timber supports, iron lantern hooks, rubble piles, and exposed crystal veins, {lighting}, {mood}, {fx}.",
+      "scene_booru": "cavern tunnel, wooden mine supports, rubble, stone wall, crystal veins, lantern hooks, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "mine_s1_beam_duck",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "focused",
+              "grim"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking cautiously beneath a low splintered timber brace with shoulders angled forward and steady bent knees, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "walking, cave tunnel, wooden beam, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_s2_crystal_study",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "medium",
+            "expression_tags": [
+              "awe",
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing close beside an exposed jagged mineral seam left of center squinting carefully at the stone fracture, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, left, crystal cave wall, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_s3_rubble_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated briefly atop a sturdy mound of fallen cavern masonry with forearms resting across the knees, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting on rocks, cave, resting, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_s4_timber_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning one shoulder against a heavy rough-sawn support post right of center scanning the forked tunnel ahead, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "leaning on wooden beam, right, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_s5_crouch_map",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "focused",
+              "serious",
+              "frustrated"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched low beside spilled shale rubble with one knee planted firmly and head tilted in sharp concentration, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "crouching, rubble, cave, {outfit_1_booru}, {expression_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_s6_tunnel_halt",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "camera_angle": "low_angle",
+            "expression_tags": [
+              "stern",
+              "grim",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused tall in the rugged tunnel archway looking squarely ahead with boots braced across loose stone grit, wearing {outfit_1}, {expression_1}, {gaze_1}.",
+                "booru": "standing, cave arch, determined, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "mine_d1_tunnel_scout",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Advancing quietly left beneath low timber beams scanning ahead past the rock bend, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "walking, left, cave tunnel, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Holding poised in the right midground beside an iron lantern hook with watchful shoulders, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, alert, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_d2_crystal_wonder",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "awe",
+              "focused",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left close to the jagged glowing mineral seam with lifted brows in quiet awe, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, crystal wall, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Crouched right beside scattered loose crystals inspecting the rock face calmly, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "crouching, right, cave, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_d3_rubble_argument",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "cowboy",
+            "expression_tags": [
+              "argument",
+              "frustrated",
+              "angry"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left atop low stone rubble gesturing firmly toward the blocked tunnel wall, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, pointing, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right braced beside a splintered timber beam with crossed arms and stern scowl, wearing {outfit_2}, {expression_2}, {gaze_2}.",
+                "booru": "standing, right, crossed arms, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_d4_breather_stop",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "tired",
+              "calm",
+              "smirk"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on a broad boulder resting both hands casually atop the knees, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting on rock, left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually right against the heavy timber frame glancing down with a weary smirk, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, right, wooden beam, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "mine_t1_tunnel_expedition",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "focused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Stepping carefully along the left rubble ridge watching loose overhead timber, wearing {outfit_1}, {expression_1}.",
+                "booru": "walking, left, cave, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leading squarely center beneath the braced cavern arch with level gaze, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "walking, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Holding steady along the right crystal-lined wall peering inward, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_t2_rubble_pause",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "tired",
+              "awe",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left atop fallen shale stones with calm rested shoulders, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, rocks, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Crouched centered inspecting a narrow mineral seam in the floor, wearing {outfit_2}, {expression_2}.",
+                "booru": "crouching, center, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning calmly right against a stout wooden tunnel post, wearing {outfit_3}, {expression_3}.",
+                "booru": "leaning, right, wooden beam, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "mine_q1_labyrinth_squad",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "alert",
+              "grim",
+              "serious"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing guarded far left by the splintered timber arch, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Walking forward left of center over rough loose gravel, wearing {outfit_2}, {expression_2}.",
+                "booru": "walking, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing poised right of center near an iron lantern hook, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Anchored far right beside exposed crystal veins in the cavern wall, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mine_q2_tunnel_camp",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "camera_angle": "eye_level",
+            "expression_tags": [
+              "tired",
+              "focused",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left on a flat stacked stone slab resting, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left of center against the rough-hewn rock wall, wearing {outfit_2}, {expression_2}.",
+                "booru": "leaning, left, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center with folded arms reviewing the route, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, crossed arms, {outfit_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing watch far right facing into the deep tunnel bend, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "vars": {
+    "garment_adj": {
+      "prose": [
+        "soot-blackened",
+        "slate charcoal",
+        "dried-crimson",
+        "mossy olive",
+        "ash-dusted grey",
+        "faded bone-ivory",
+        "midnight indigo",
+        "sepulchral plum",
+        "tarnished bronze",
+        "mildewed forest-green",
+        "ember-scorched russet",
+        "deep shadowed navy"
+      ],
+      "booru": [
+        "black",
+        "charcoal",
+        "dark red",
+        "olive green",
+        "grey",
+        "off-white",
+        "dark blue",
+        "dark purple",
+        "dark brown",
+        "dark green",
+        "russet",
+        "navy"
+      ]
+    },
+    "wardrobe": [
+      {
+        "id": "dungeon_plate_cuirass",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "armor",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a battle-scarred steel cuirass worn over a {adj} quilted arming doublet",
+        "booru": "steel cuirass, {adj} doublet",
+        "gender": "unisex"
+      },
+      {
+        "id": "chainmail_hauberk_tabard",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "armor",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a riveted chainmail shirt beneath a frayed {adj} heraldic tabard",
+        "booru": "chainmail, {adj} tabard",
+        "gender": "unisex"
+      },
+      {
+        "id": "catacomb_leather_brigandine",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a buckled {adj} boiled-leather brigandine vest over a roughspun tunic",
+        "booru": "{adj} leather vest, tunic",
+        "gender": "unisex"
+      },
+      {
+        "id": "necromancer_filigree_bodice",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a silver-filigree laced bodice layered over a tattered {adj} linen shirt",
+        "booru": "laced corset, {adj} shirt",
+        "gender": "female"
+      },
+      {
+        "id": "alchemist_potion_harness",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a waxed-leather apothecary harness stocked with corked glass vials over a rolled-sleeve {adj} tunic",
+        "booru": "leather harness, potion belt, {adj} tunic",
+        "gender": "unisex"
+      },
+      {
+        "id": "delver_duelist_doublet",
+        "slot": "top",
+        "tags": [
+          "fitted",
+          "top",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a weather-worn {adj} duelist doublet fitted with a single etched steel shoulder guard",
+        "booru": "{adj} doublet, single pauldron",
+        "gender": "male"
+      },
+      {
+        "id": "reinforced_delver_trousers",
+        "slot": "bottom",
+        "tags": [
+          "fitted",
+          "bottom",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "patched {adj} riding trousers reinforced with stitched knee leather",
+        "booru": "{adj} pants, knee pads",
+        "gender": "unisex"
+      },
+      {
+        "id": "pleated_war_skirt",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a pleated mid-thigh {adj} war skirt worn over ribbed dark-toned hose",
+        "booru": "{adj} pleated skirt, thighhigh socks",
+        "gender": "female"
+      },
+      {
+        "id": "armored_tasset_breeches",
+        "slot": "bottom",
+        "tags": [
+          "fitted",
+          "bottom",
+          "armor",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "heavy {adj} wool breeches belted under layered steel hip tassets",
+        "booru": "{adj} breeches, waist armor",
+        "gender": "male"
+      },
+      {
+        "id": "scholars_wool_skirt",
+        "slot": "bottom",
+        "tags": [
+          "loose",
+          "bottom",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a travel-stained mid-calf {adj} wool skirt cinched with a braided relic cord",
+        "booru": "{adj} long skirt, rope belt",
+        "gender": "female"
+      },
+      {
+        "id": "pilgrim_order_robe",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "loose",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a heavy rough-woven {adj} pilgrim robe belted tightly with a knotted hemp rope",
+        "booru": "{adj} robe, rope belt",
+        "gender": "unisex"
+      },
+      {
+        "id": "crypt_oracle_gown",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "loose",
+          "indoor_ok",
+          "warm"
+        ],
+        "prose": "a layered {adj} reliquary gown trimmed along the collar with dull gilded embroidery",
+        "booru": "{adj} hooded gown, gold trim",
+        "gender": "female"
+      },
+      {
+        "id": "spellblade_runed_surcoat",
+        "slot": "one_piece",
+        "tags": [
+          "one_piece",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a long tailored {adj} battle surcoat edged in pale silver stitched sigils",
+        "booru": "{adj} surcoat, silver trim",
+        "gender": "unisex"
+      },
+      {
+        "id": "hooded_catacomb_cloak",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "cloak",
+          "loose",
+          "cold",
+          "fog",
+          "damp"
+        ],
+        "prose": "a thick damp-resistant {adj} hooded cloak clasped at the throat with an iron ring brooch",
+        "booru": "{adj} hooded cloak, brooch",
+        "gender": "unisex"
+      },
+      {
+        "id": "gaol_warden_greatcoat",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "coat",
+          "loose",
+          "cold"
+        ],
+        "prose": "a severe knee-length {adj} wool greatcoat topped with battered steel pauldrons",
+        "booru": "{adj} long coat, pauldrons",
+        "gender": "unisex"
+      },
+      {
+        "id": "fur_shoulder_mantle",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "cloak",
+          "loose",
+          "cold"
+        ],
+        "prose": "a coarse {adj} shoulder mantle lined with shaggy wolf fur",
+        "booru": "{adj} fur-trimmed capelet",
+        "gender": "unisex"
+      },
+      {
+        "id": "pyromancer_woven_shawl",
+        "slot": "outerwear",
+        "tags": [
+          "outerwear",
+          "loose",
+          "cold",
+          "indoor_ok"
+        ],
+        "prose": "a singed-edge {adj} woven shawl draped loosely across both shoulders",
+        "booru": "{adj} shawl, tattered edges",
+        "gender": "female"
+      },
+      {
+        "id": "iron_kettle_helm",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "armor",
+          "indoor_ok",
+          "cold"
+        ],
+        "prose": "a dented brimmed iron kettle helm resting snug above a padded coif",
+        "booru": "iron helmet, kettle helm",
+        "gender": "unisex"
+      },
+      {
+        "id": "rogue_cloth_cowl",
+        "slot": "headwear",
+        "tags": [
+          "headwear",
+          "indoor_ok",
+          "cold",
+          "fog"
+        ],
+        "prose": "a folded {adj} cloth cowl pulled low over the temples",
+        "booru": "{adj} hood, cowl",
+        "gender": "unisex"
+      },
+      {
+        "id": "plated_greave_boots",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "armor",
+          "indoor_ok",
+          "cold",
+          "damp"
+        ],
+        "prose": "mud-caked {adj} leather boots reinforced with riveted steel shin greaves",
+        "booru": "armored boots, greaves",
+        "gender": "unisex"
+      },
+      {
+        "id": "hobnail_delver_boots",
+        "slot": "footwear",
+        "tags": [
+          "footwear",
+          "indoor_ok",
+          "cold",
+          "damp"
+        ],
+        "prose": "scuffed laced {adj} calf boots with thick iron-hobnailed soles",
+        "booru": "{adj} laced boots",
+        "gender": "unisex"
+      },
+      {
+        "id": "gaoler_key_belt",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a heavy studded leather belt hung with iron ring links and stitched lockpick pouches",
+        "booru": "leather belt, belt pouch, chain",
+        "gender": "unisex"
+      },
+      {
+        "id": "coiled_hemp_bandolier",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a diagonal chest bandolier carrying coiled hemp climbing rope and hooked steel pitons",
+        "booru": "rope, chest strap, bandolier",
+        "gender": "unisex"
+      },
+      {
+        "id": "silver_ward_pendant",
+        "slot": "accessories",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "a silver rune medallion resting on a fine linked neck chain",
+        "booru": "silver pendant, necklace",
+        "gender": "unisex"
+      }
+    ],
+    "facial_expressions": [
+      {
+        "id": "alert_vigilant",
+        "tags": [
+          "alert",
+          "serious",
+          "focused"
+        ],
+        "prose": "a keen, vigilant expression with narrowed watchful eyes and level jaw",
+        "booru": "alert, narrowed eyes, serious"
+      },
+      {
+        "id": "grim_determined",
+        "tags": [
+          "grim",
+          "serious",
+          "stern"
+        ],
+        "prose": "a grim, determined set to the brows with firmly closed lips",
+        "booru": "determined, serious, closed mouth"
+      },
+      {
+        "id": "stern_commanding",
+        "tags": [
+          "stern",
+          "serious"
+        ],
+        "prose": "a stern, unyielding stare with squared brows and composed posture",
+        "booru": "stern, stoic, serious"
+      },
+      {
+        "id": "deep_scholarly_focus",
+        "tags": [
+          "focused",
+          "serious",
+          "calm"
+        ],
+        "prose": "quiet, absorbed focus with softened brows and steady attentive eyes",
+        "booru": "focused, pensive"
+      },
+      {
+        "id": "calm_composed",
+        "tags": [
+          "calm",
+          "neutral"
+        ],
+        "prose": "a calm, composed expression with rested eyes and poised chin",
+        "booru": "calm, neutral expression"
+      },
+      {
+        "id": "fearless_wry_smirk",
+        "tags": [
+          "smirk",
+          "wry",
+          "cheerful"
+        ],
+        "prose": "a fearless wry half-smirk with one raised brow and glinting eyes",
+        "booru": "smirk, confident, raised eyebrow"
+      },
+      {
+        "id": "wary_suspicious",
+        "tags": [
+          "alert",
+          "grim",
+          "neutral"
+        ],
+        "prose": "a wary, guarded expression with side-angled eyes and pressed lips",
+        "booru": "suspicious, wary, closed mouth"
+      },
+      {
+        "id": "tense_angry_glare",
+        "tags": [
+          "angry",
+          "argument",
+          "grim"
+        ],
+        "prose": "a fierce, tense glare with knitted brows and clenched jaw",
+        "booru": "angry, glaring, furrowed brow"
+      },
+      {
+        "id": "sharp_retort_scowl",
+        "tags": [
+          "argument",
+          "angry",
+          "frustrated"
+        ],
+        "prose": "a sharp scowl with furrowed brows and lips parted mid-warning",
+        "booru": "scowl, furrowed brow, open mouth"
+      },
+      {
+        "id": "frustrated_strain",
+        "tags": [
+          "frustrated",
+          "angry"
+        ],
+        "prose": "a strained, frustrated grimace with flared nostrils and creased forehead",
+        "booru": "annoyed, grimace, furrowed brow"
+      },
+      {
+        "id": "wide_eyed_awe",
+        "tags": [
+          "awe",
+          "surprised"
+        ],
+        "prose": "wide eyes lit with quiet awe, lifted brows, and lips slightly parted",
+        "booru": "wide eyes, surprised, parted lips"
+      },
+      {
+        "id": "startled_alarm",
+        "tags": [
+          "surprised",
+          "alert",
+          "frustrated"
+        ],
+        "prose": "sharp startled alarm with tense arched brows and open gasp",
+        "booru": "startled, wide eyes, open mouth"
+      },
+      {
+        "id": "weary_relief",
+        "tags": [
+          "tired",
+          "relieved",
+          "calm"
+        ],
+        "prose": "tired hooded eyes softened by a quiet exhaled half-smile",
+        "booru": "tired, soft smile, relaxed"
+      },
+      {
+        "id": "eager_delver_grin",
+        "tags": [
+          "cheerful",
+          "laughing",
+          "smirk"
+        ],
+        "prose": "a bold, eager grin with bright eyes and lifted chin",
+        "booru": "grin, excited, smile"
+      }
+    ],
+    "gaze_orientation": [
+      {
+        "id": "down_corridor",
+        "prose": "peering intently down the shadowed stone passage ahead",
+        "booru": "looking ahead, alert"
+      },
+      {
+        "id": "over_shoulder",
+        "prose": "glancing sharply back over one shoulder into the gloom",
+        "booru": "looking back"
+      },
+      {
+        "id": "toward_left_arch",
+        "prose": "eyes turned sharply toward the left stone archway",
+        "booru": "looking left"
+      },
+      {
+        "id": "toward_right_arch",
+        "prose": "eyes turned sharply toward the right stone archway",
+        "booru": "looking right"
+      },
+      {
+        "id": "down_at_floor",
+        "prose": "gaze lowered carefully toward the carved flagstones below",
+        "booru": "looking down"
+      },
+      {
+        "id": "up_at_vault",
+        "prose": "looking upward toward the high cracked vaulted ceiling",
+        "booru": "looking up"
+      },
+      {
+        "id": "at_viewer",
+        "prose": "fixing a steady gaze directly toward the camera",
+        "booru": "looking at viewer"
+      },
+      {
+        "id": "side_alcove_scan",
+        "prose": "eyes angled sidelong across the carved wall alcoves",
+        "booru": "looking to the side"
+      },
+      {
+        "id": "away_into_abyss",
+        "prose": "staring calmly past the stone ledge into the distant darkness",
+        "booru": "looking away"
+      }
+    ],
+    "props": {
+      "chance": 0.7,
+      "items": [
+        {
+          "id": "blazing_pitch_torch",
+          "tags": [
+            "hand_prop",
+            "light",
+            "dungeon"
+          ],
+          "prose": "holding aloft a crackling pitch-wrapped wooden torch trailing orange sparks",
+          "booru": "holding torch, fire"
+        },
+        {
+          "id": "wrought_iron_lantern",
+          "tags": [
+            "hand_prop",
+            "light",
+            "dungeon"
+          ],
+          "prose": "carrying a wrought-iron cage lantern shining amber oil light through dusty glass",
+          "booru": "holding lantern, glowing lantern"
+        },
+        {
+          "id": "runed_broadsword",
+          "tags": [
+            "hand_prop",
+            "weapon",
+            "dungeon"
+          ],
+          "prose": "gripping a weathered steel broadsword etched along the fuller with faint pale runes",
+          "booru": "holding sword, rune sword"
+        },
+        {
+          "id": "frayed_parchment_map",
+          "tags": [
+            "hand_prop",
+            "quest",
+            "dungeon"
+          ],
+          "prose": "holding a frayed inked parchment labyrinth map marked with compass notes",
+          "booru": "holding map, parchment"
+        },
+        {
+          "id": "gaoler_key_ring",
+          "tags": [
+            "hand_prop",
+            "dungeon"
+          ],
+          "prose": "holding a heavy forged iron hoop strung with jagged skeleton keys",
+          "booru": "holding keys, iron ring"
+        },
+        {
+          "id": "ruby_elixir_flask",
+          "tags": [
+            "hand_prop",
+            "alchemy",
+            "dungeon"
+          ],
+          "prose": "holding a thick faceted glass flask filled with luminous ruby tonic",
+          "booru": "holding potion, glowing vial"
+        },
+        {
+          "id": "silver_ward_talisman",
+          "tags": [
+            "hand_prop",
+            "arcane",
+            "dungeon"
+          ],
+          "prose": "holding an engraved silver ward talisman radiating a soft pale sheen",
+          "booru": "holding amulet, glowing talisman"
+        },
+        {
+          "id": "open_relic_coffer",
+          "tags": [
+            "surface_prop",
+            "treasure",
+            "dungeon"
+          ],
+          "prose": "beside an open iron-bound treasure coffer spilling tarnished gold coins across the stone floor",
+          "booru": "treasure chest, gold coins, on floor"
+        },
+        {
+          "id": "stone_slab_scrolls",
+          "tags": [
+            "surface_prop",
+            "quest",
+            "dungeon"
+          ],
+          "prose": "beside unrolled wax-sealed parchment scrolls weighted flat on a carved stone ledge",
+          "booru": "scrolls, parchment, on stone"
+        },
+        {
+          "id": "tarnished_chalice_pedestal",
+          "tags": [
+            "surface_prop",
+            "relic",
+            "dungeon"
+          ],
+          "prose": "next to a tarnished gold relic chalice resting upright atop a carved stone plinth",
+          "booru": "golden chalice, stone pedestal"
+        },
+        {
+          "id": "coiled_iron_chains",
+          "tags": [
+            "surface_prop",
+            "dungeon"
+          ],
+          "prose": "near a heavy heap of rusted iron chains and shackles piled beside the stonework",
+          "booru": "iron chains, shackles, on floor"
+        }
+      ]
+    },
+    "lighting": [
+      {
+        "id": "sputtering_torch_amber",
+        "prose": "warm sputtering orange torchlight casting long angular shadows across rough-hewn stone and scarred metal",
+        "booru": "torchlight, warm light, deep shadows"
+      },
+      {
+        "id": "spectral_jade_brazier",
+        "prose": "eerie pale jade flames burning inside iron braziers, bathing carved pillars in cool ghostly underlight",
+        "booru": "green fire, brazier light, dramatic underlight"
+      },
+      {
+        "id": "violet_rune_radiance",
+        "prose": "radiant amethyst light rising from etched stone sigils to carve crisp violet rim accents along dark armor",
+        "booru": "purple glow, rune lighting, rim light"
+      },
+      {
+        "id": "oil_lantern_chiaroscuro",
+        "prose": "tight pools of golden oil-lantern light carving crisp relief out of deep subterranean darkness",
+        "booru": "lantern light, chiaroscuro, dark background"
+      },
+      {
+        "id": "cold_abyssal_shaft",
+        "prose": "a high narrow shaft of cold slate-blue surface twilight slicing down to glint off damp flagstones",
+        "booru": "overhead light shaft, cool blue light, gloomy"
+      },
+      {
+        "id": "smoldering_ember_gloom",
+        "prose": "low crimson coals glowing inside iron grates, throwing harsh ember-red rim light over dark stone",
+        "booru": "red ember glow, dim lighting, dark atmosphere"
+      },
+      {
+        "id": "bioluminescent_crystal_glow",
+        "prose": "pale cyan mineral veins pulsing softly through jagged rock fissures with subtle cool bounce light",
+        "booru": "cyan glow, crystal light, cool shadows"
+      },
+      {
+        "id": "pale_candle_tapers",
+        "prose": "clusters of stubbed wax tapers casting intimate honey pools across cracked masonry and wax drips",
+        "booru": "candlelight, dim warm light, soft shadows"
+      }
+    ],
+    "mood": [
+      {
+        "id": "hushed_catacomb_dread",
+        "prose": "hushed subterranean stillness steeped in ancient dust and watchful silence",
+        "booru": "eerie atmosphere, suspenseful"
+      },
+      {
+        "id": "grim_expedition_resolve",
+        "prose": "grim, disciplined resolve poised at the edge of deep unknown vaults",
+        "booru": "dark fantasy mood, tense, determined"
+      },
+      {
+        "id": "arcane_sanctum_awe",
+        "prose": "solemn, uncanny wonder hanging heavy above forgotten etched stonework",
+        "booru": "mysterious atmosphere, mystical"
+      },
+      {
+        "id": "charged_ambush_tension",
+        "prose": "taut, razor-edged anticipation beneath low vaulted stone arches",
+        "booru": "tense atmosphere, dramatic mood"
+      },
+      {
+        "id": "quiet_brazier_respite",
+        "prose": "hard-won quiet shelter huddled briefly beside fading coal warmth",
+        "booru": "somber, quiet refuge"
+      },
+      {
+        "id": "cursed_relic_temptation",
+        "prose": "heavy, ominous stillness radiating around hoarded ancient gold",
+        "booru": "ominous, cursed atmosphere"
+      },
+      {
+        "id": "stark_iron_captivity",
+        "prose": "bleak, austere confinement framed by cold rusted bars and damp masonry",
+        "booru": "grim atmosphere, bleak"
+      },
+      {
+        "id": "weathered_camaraderie",
+        "prose": "seasoned dungeon-delver grit grounded in steady, quiet morale",
+        "booru": "gritty mood, adventurous"
+      }
+    ],
+    "fx": [
+      {
+        "id": "rising_torch_sparks",
+        "prose": "sparse orange torch sparks curling upward past soot-darkened vaults",
+        "booru": "sparks, embers"
+      },
+      {
+        "id": "ancient_dust_motes",
+        "prose": "slow-drifting pale dust motes suspended inside slanted shafts of light",
+        "booru": "dust motes, floating particles"
+      },
+      {
+        "id": "low_spectral_mist",
+        "prose": "thin ribbons of chilled pale mist pooling gently across cracked flagstones",
+        "booru": "mist, low fog"
+      },
+      {
+        "id": "curling_coal_smoke",
+        "prose": "delicate grey wisps of coal smoke drifting lazily toward the vaulted ceiling",
+        "booru": "smoke wisps, haze"
+      },
+      {
+        "id": "damp_ceiling_drips",
+        "prose": "tiny glistening droplets beaded along mossy stone edges and rusted chains",
+        "booru": "wet stone, water droplets"
+      },
+      {
+        "id": "floating_arcane_cinders",
+        "prose": "faint pale-violet luminous motes hovering sparingly above carved floor runes",
+        "booru": "glowing particles, magic motes"
+      },
+      {
+        "id": "cold_breath_plumes",
+        "prose": "delicate pale plumes of visible cold breath hanging in the chill stone air",
+        "booru": "visible breath, cold air"
+      },
+      {
+        "id": "cobweb_silt_haze",
+        "prose": "thin atmospheric gloom catching cobweb threads strung between stone arches",
+        "booru": "cobwebs, dim haze"
+      }
+    ],
+    "color_palette": [
+      {
+        "id": "torch_amber_charcoal",
+        "prose": "sputtering amber orange, wet charcoal stone, and tarnished bronze",
+        "booru": "orange, dark grey, brown"
+      },
+      {
+        "id": "jade_obsidian_moss",
+        "prose": "spectral jade green, matte obsidian black, and muted damp moss",
+        "booru": "green, black, olive green"
+      },
+      {
+        "id": "amethyst_indigo_ash",
+        "prose": "glowing amethyst violet, deep midnight indigo, and pale bone ash",
+        "booru": "purple, dark blue, grey"
+      },
+      {
+        "id": "crimson_iron_rust",
+        "prose": "smoldering crimson ember, blackened iron, and oxidized rust brown",
+        "booru": "dark red, black, rust brown"
+      },
+      {
+        "id": "cyan_slate_silver",
+        "prose": "bioluminescent cyan, cold wet slate blue, and scratched steel silver",
+        "booru": "cyan, slate blue, silver"
+      },
+      {
+        "id": "gold_emerald_shadow",
+        "prose": "tarnished relic gold, faint emerald curse light, and deep vault shadow",
+        "booru": "gold, emerald green, black"
+      },
+      {
+        "id": "ivory_umber_soot",
+        "prose": "aged bone ivory, raw earth umber, and heavy soot black",
+        "booru": "off-white, brown, black"
+      }
+    ]
+  }
+}

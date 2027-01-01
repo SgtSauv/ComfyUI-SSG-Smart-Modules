@@ -1207,7 +1207,7 @@ def _trim_clean_clause_boundary(text: str, max_chars: int = 120) -> str:
 
     prefix = s[:max_chars]
     last_break = max(prefix.rfind("; "), prefix.rfind(", "), prefix.rfind(" - "), prefix.rfind(" — "))
-    if last_break >= max(24, max_chars // 2):
+    if last_break >= 24:
         candidate = prefix[:last_break].strip(" ,;.")
     else:
         words = s.split()
@@ -1224,17 +1224,27 @@ def _trim_clean_clause_boundary(text: str, max_chars: int = 120) -> str:
     return " ".join(words).strip(" ,;.")
 
 
+_NON_SPATIAL_SIDE_NOUNS = (
+    r"hand|hands|arm|arms|leg|legs|foot|feet|cheek|cheeks|eye|eyes|ear|ears|"
+    r"shoulder|shoulders|hip|hips|knee|knees|ankle|ankles|wrist|wrists|"
+    r"elbow|elbows|palm|palms|thumb|thumbs|finger|fingers|thigh|thighs|"
+    r"breast|breasts|nipple|nipples|buttock|buttocks|boot|boots|shoe|shoes|"
+    r"heel|heels|sleeve|sleeves|strap|straps|glove|gloves|wing|wings|"
+    r"horn|horns|temple|collar|pocket|lip|lips|brow|eyebrow|nostril|jaw|"
+    r"flank|ribs|rib|waist|back|neck|chest|face|profile"
+)
+
 _POSITION_LABEL_VARIANT_PATTERNS = (
     ("far left", re.compile(r"\b(?:on\s+the\s+)?far[\s-]+left\b", re.IGNORECASE)),
     ("far right", re.compile(r"\b(?:on\s+the\s+)?far[\s-]+right\b", re.IGNORECASE)),
-    ("left-center", re.compile(r"\b(?:in\s+the\s+)?(?:left[\s-]+center|center[\s-]+left|mid[\s-]+left)\b", re.IGNORECASE)),
-    ("right-center", re.compile(r"\b(?:in\s+the\s+)?(?:right[\s-]+center|center[\s-]+right|mid[\s-]+right)\b", re.IGNORECASE)),
-    ("mid-left", re.compile(r"\b(?:in\s+the\s+)?(?:mid[\s-]+left|left[\s-]+center|center[\s-]+left)\b", re.IGNORECASE)),
-    ("mid-right", re.compile(r"\b(?:in\s+the\s+)?(?:mid[\s-]+right|right[\s-]+center|center[\s-]+right)\b", re.IGNORECASE)),
-    ("on the left", re.compile(r"\b(?:on|to)\s+the\s+left\b|\bleft\s+side(?:\s+of\s+(?:the\s+)?frame)?\b", re.IGNORECASE)),
-    ("on the right", re.compile(r"\b(?:on|to)\s+the\s+right\b|\bright\s+side(?:\s+of\s+(?:the\s+)?frame)?\b", re.IGNORECASE)),
-    ("left", re.compile(r"\b(?:on|to)\s+the\s+left\b|\bleft\s+side(?:\s+of\s+(?:the\s+)?frame)?\b|\bleft\s*$", re.IGNORECASE)),
-    ("right", re.compile(r"\b(?:on|to)\s+the\s+right\b|\bright\s+side(?:\s+of\s+(?:the\s+)?frame)?\b|\bright\s*$", re.IGNORECASE)),
+    ("left-center", re.compile(r"\b(?:in\s+the\s+)?(?:left[\s-]+center|center[\s-]+left|mid[\s-]+left|left\s+of\s+center)\b", re.IGNORECASE)),
+    ("right-center", re.compile(r"\b(?:in\s+the\s+)?(?:right[\s-]+center|center[\s-]+right|mid[\s-]+right|right\s+of\s+center)\b", re.IGNORECASE)),
+    ("mid-left", re.compile(r"\b(?:in\s+the\s+)?(?:mid[\s-]+left|left[\s-]+center|center[\s-]+left|left\s+of\s+center)\b", re.IGNORECASE)),
+    ("mid-right", re.compile(r"\b(?:in\s+the\s+)?(?:mid[\s-]+right|right[\s-]+center|center[\s-]+right|right\s+of\s+center)\b", re.IGNORECASE)),
+    ("on the left", re.compile(r"\b(?:on|to)\s+the\s+left\b|\bleft\s+side(?:\s+of\s+(?:the\s+)?frame)?\b|\bleft\s+of\s+center\b|\b(?:far|left|mid)[\s-]+left\b|\bleft[\s-]+center\b|\bcenter[\s-]+left\b", re.IGNORECASE)),
+    ("on the right", re.compile(r"\b(?:on|to)\s+the\s+right\b|\bright\s+side(?:\s+of\s+(?:the\s+)?frame)?\b|\bright\s+of\s+center\b|\b(?:far|right|mid)[\s-]+right\b|\bright[\s-]+center\b|\bcenter[\s-]+right\b", re.IGNORECASE)),
+    ("left", re.compile(rf"\b(?:on|to)\s+the\s+left\b|\bleft\s+side(?:\s+of\s+(?:the\s+)?frame)?\b|\bleft\s+of\s+center\b|\bleft[\s-]+center\b|\bcenter[\s-]+left\b|\bmid[\s-]+left\b|\bfar[\s-]+left\b|\bleft\b(?!\s+(?:{_NON_SPATIAL_SIDE_NOUNS})\b)", re.IGNORECASE)),
+    ("right", re.compile(rf"\b(?:on|to)\s+the\s+right\b|\bright\s+side(?:\s+of\s+(?:the\s+)?frame)?\b|\bright\s+of\s+center\b|\bright[\s-]+center\b|\bcenter[\s-]+right\b|\bmid[\s-]+right\b|\bfar[\s-]+right\b|\bright\b(?!\s+(?:{_NON_SPATIAL_SIDE_NOUNS})\b)", re.IGNORECASE)),
     ("center", re.compile(r"\b(?:in\s+the\s+)?(?:center|centre|middle)(?!\s*[- ]\s*(?:left|right))\b", re.IGNORECASE)),
 )
 
@@ -1244,8 +1254,8 @@ _REPEATED_POSITION_LABEL_RE = re.compile(
     r"on\s+the\s+left|on\s+the\s+right|"
     r"in\s+the\s+center(?:[\s-]+(?:left|right))?|"
     r"far[\s-]+left|far[\s-]+right|"
-    r"left[\s-]+center|center[\s-]+left|"
-    r"right[\s-]+center|center[\s-]+right|"
+    r"left[\s-]+center|center[\s-]+left|left\s+of\s+center|"
+    r"right[\s-]+center|center[\s-]+right|right\s+of\s+center|"
     r"mid[\s-]+left|mid[\s-]+right|"
     r"second\s+from\s+left|second\s+from\s+right"
     r")(?:\s*[,;]?\s+\1)+\b",
@@ -1320,9 +1330,38 @@ _CONCISE_SUBJECT_PREFIX_RE = re.compile(
 
 
 _NON_ACTION_PARTICIPLE_RE = re.compile(
-    r"\b(?:wearing|dressed|matching|glowing|shimmering|sparkling|flowing|fluttering|gleaming|shining|stunning|charming|alluring)\b",
+    r"\b(?:wearing|dressed|matching|glowing|shimmering|sparkling|flowing|fluttering|gleaming|shining|stunning|charming|alluring|"
+    r"lacing|stitching|embroidering|piping|trimming|beading|quilting|edging|fringing|ruching|pleating|flaring|scalloping|paneling|billowing|corseting|boning|draping|trailing)\b",
     re.IGNORECASE,
 )
+
+
+_WEARING_TAIL_BOUNDARY_RE = re.compile(
+    r"[,;]\s*(?:wearing|dressed\s+in|clad\s+in|attired\s+in|garbed\s+in)\b(?!\s+(?:a\s+|an\s+|the\s+)?strap[\s-]+on\b)",
+    re.IGNORECASE,
+)
+
+
+_OUTFIT_CLAUSE_START_RE = re.compile(
+    r"^(?:wearing|dressed\s+in|clad\s+in|attired\s+in|garbed\s+in)\b(?!\s+(?:a\s+|an\s+|the\s+)?strap[\s-]+on\b)",
+    re.IGNORECASE,
+)
+
+
+def _strip_wearing_outfit_tail(text: str) -> str:
+    """
+    Splits a prose pose/action hint cleanly at the first comma/semicolon boundary
+    introducing an outfit block (', wearing ...', ', dressed in ...', etc.) so
+    global cast summaries keep the full action clause and never bleed or truncate
+    mid-outfit. Returns '' if nothing meaningful precedes the outfit marker.
+    """
+    if not text or not isinstance(text, str):
+        return ""
+    m = _WEARING_TAIL_BOUNDARY_RE.search(text)
+    if not m:
+        return text
+    lead = text[:m.start()].strip(" ,;.")
+    return lead if len(lead) >= 4 else ""
 
 
 def _extract_dynamic_action_snippet(raw_text: str, max_chars: int = 84, max_single_clause: int = 140) -> str:
@@ -1331,6 +1370,7 @@ def _extract_dynamic_action_snippet(raw_text: str, max_chars: int = 84, max_sing
         return ""
     clauses = [c.strip(" .;") for c in re.split(r"[,;]+", raw_text) if c.strip(" .;")]
     picked = []
+    in_outfit_block = False
     for cl in clauses:
         cl_clean = _CONCISE_SUBJECT_PREFIX_RE.sub("", cl).strip(" ,;.")
         if not cl_clean or len(cl_clean) < 3:
@@ -1339,6 +1379,15 @@ def _extract_dynamic_action_snippet(raw_text: str, max_chars: int = 84, max_sing
         if cl_low in ("in the foreground", "in the midground", "in the background", "facing forward", "facing the viewer directly", "front-on", "looking at viewer"):
             continue
         has_dynamic = bool(_DYNAMIC_ACTION_VERB_RE.search(cl_clean))
+        if _OUTFIT_CLAUSE_START_RE.search(cl_clean):
+            if not has_dynamic:
+                in_outfit_block = True
+                continue
+        if in_outfit_block:
+            if has_dynamic:
+                in_outfit_block = False
+            else:
+                continue
         if not has_dynamic:
             # Accept general present-participle action phrases unless they only describe clothing/lighting
             if re.search(r"\b[a-z]{3,}ing\b", cl_low) and not _NON_ACTION_PARTICIPLE_RE.search(cl_low):
@@ -1363,8 +1412,16 @@ def _infer_concise_box_posture(box_data, box_prompt_text: str = "") -> str:
     pose_hint = str((box_data.get("pose_text") if isinstance(box_data, dict) else "") or "").strip()
     if pose_hint:
         clean_hint = _CONCISE_SUBJECT_PREFIX_RE.sub("", pose_hint).strip(" ,;.")
-        # Keep concise natural-prose pose hints intact instead of slicing at internal
-        # descriptive commas (e.g. "with sharp, courteous poise" -> must not clip at "with sharp").
+        action_lead = _strip_wearing_outfit_tail(clean_hint)
+        if action_lead:
+            # Keep concise natural-prose pose hints intact instead of slicing at internal
+            # descriptive commas (e.g. "with sharp, courteous poise" -> must not clip at "with sharp").
+            if len(action_lead) <= 120:
+                return _clean_global_prompt_punctuation(action_lead)
+            dyn_lead = _extract_dynamic_action_snippet(action_lead)
+            if dyn_lead:
+                return dyn_lead
+            return _trim_clean_clause_boundary(action_lead, max_chars=140)
         if clean_hint and len(clean_hint) <= 120:
             return _clean_global_prompt_punctuation(clean_hint)
         dyn_pose = _extract_dynamic_action_snippet(pose_hint)

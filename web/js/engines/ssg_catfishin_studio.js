@@ -735,9 +735,9 @@ function renderDetailersTab(ctx) {
 
         card.innerHTML = `
             <div class="ssg-overview-card-title" style="justify-content:space-between;">
-                <span>${passDef.title}</span>
+                <span>${escapeHtml(passDef.title)}</span>
                 <label style="display:flex;align-items:center;gap:6px;font-size:10px;cursor:pointer;">
-                    <input type="checkbox" id="ext_${passKey}_enabled" ${cfg.enabled ? "checked" : ""}>
+                    <input type="checkbox" id="ext_${escapeHtml(passKey)}_enabled" ${cfg.enabled ? "checked" : ""}>
                     <span>ENABLE</span>
                 </label>
             </div>
@@ -745,32 +745,32 @@ function renderDetailersTab(ctx) {
                 ${eyeModeHtml}
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Active Model Version:</label>
-                    <select id="ext_${passKey}_model" class="ssg-deck-input-text" style="max-width:210px;">
+                    <select id="ext_${escapeHtml(passKey)}_model" class="ssg-deck-input-text" style="max-width:210px;">
                         ${passDef.supportsAuto ? `<option value="AUTO" ${String(cfg.model || "").toUpperCase() === "AUTO" ? "selected" : ""}>⚡ Auto (Anime / Realism Sniffer)</option>` : ""}
                         ${passDef.models.map(m => `<option value="${escapeHtml(m)}" ${cfg.model === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
                     </select>
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;gap:6px;">
-                    <span id="ext_${passKey}_status" style="font-family:monospace;font-size:10px;color:#94a3b8;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Checking models...</span>
-                    <button id="ext_${passKey}_dl" class="ssg-deck-btn" style="padding:3px 8px;font-size:10px;">Download</button>
-                    ${passDef.models.length > 1 ? `<button id="ext_${passKey}_dl_all" class="ssg-deck-btn" style="padding:3px 8px;font-size:10px;" title="Download all curated variants for this detailer">All</button>` : ""}
+                    <span id="ext_${escapeHtml(passKey)}_status" style="font-family:monospace;font-size:10px;color:#94a3b8;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Checking models...</span>
+                    <button id="ext_${escapeHtml(passKey)}_dl" class="ssg-deck-btn" style="padding:3px 8px;font-size:10px;">Download</button>
+                    ${passDef.models.length > 1 ? `<button id="ext_${escapeHtml(passKey)}_dl_all" class="ssg-deck-btn" style="padding:3px 8px;font-size:10px;" title="Download all curated variants for this detailer">All</button>` : ""}
                 </div>
-                <div id="ext_${passKey}_info" style="background:#090c10;border:1px solid #161f2e;border-radius:4px;padding:6px 8px;font-family:monospace;font-size:10px;line-height:1.4;color:#94a3b8;"></div>
+                <div id="ext_${escapeHtml(passKey)}_info" style="background:#090c10;border:1px solid #161f2e;border-radius:4px;padding:6px 8px;font-family:monospace;font-size:10px;line-height:1.4;color:#94a3b8;"></div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Denoise (0.05–1.00):</label>
-                    <input id="ext_${passKey}_denoise" type="number" step="0.01" min="0.05" max="1.0" class="ssg-deck-input-text" style="width:70px;" value="${cfg.denoise}">
+                    <input id="ext_${escapeHtml(passKey)}_denoise" type="number" step="0.01" min="0.05" max="1.0" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(cfg.denoise)}">
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Crop Factor (1.0–6.0x):</label>
-                    <input id="ext_${passKey}_crop" type="number" step="0.1" min="1.0" max="6.0" class="ssg-deck-input-text" style="width:70px;" value="${cfg.crop_factor}">
+                    <input id="ext_${escapeHtml(passKey)}_crop" type="number" step="0.1" min="1.0" max="6.0" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(cfg.crop_factor)}">
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Feather (px):</label>
-                    <input id="ext_${passKey}_feather" type="number" step="1" min="0" max="64" class="ssg-deck-input-text" style="width:70px;" value="${cfg.feather}">
+                    <input id="ext_${escapeHtml(passKey)}_feather" type="number" step="1" min="0" max="64" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(cfg.feather)}">
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Min Drop Size (px):</label>
-                    <input id="ext_${passKey}_minsize" type="number" step="1" min="4" max="256" class="ssg-deck-input-text" style="width:70px;" value="${cfg.min_drop_size}">
+                    <input id="ext_${escapeHtml(passKey)}_minsize" type="number" step="1" min="4" max="256" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(cfg.min_drop_size)}">
                 </div>
             </div>
         `;
@@ -990,7 +990,7 @@ function renderDetailersTab(ctx) {
 
         card.innerHTML = `
             <div class="ssg-overview-card-title" style="justify-content:space-between;">
-                <span>${FACE_PASS_CATALOG.title}</span>
+                <span>${escapeHtml(FACE_PASS_CATALOG.title)}</span>
                 <label style="display:flex;align-items:center;gap:6px;font-size:10px;cursor:pointer;">
                     <input type="checkbox" id="ext_face_enabled" ${faceEnabled ? "checked" : ""}>
                     <span>ENABLE</span>
@@ -1001,7 +1001,7 @@ function renderDetailersTab(ctx) {
                     <label>Face Detector Model:</label>
                     <select id="ext_face_model" class="ssg-deck-input-text" style="max-width:210px;">
                         <option value="AUTO" ${curYolo.toUpperCase() === "AUTO" ? "selected" : ""}>⚡ Auto (Anime / Realism Sniffer)</option>
-                        ${FACE_PASS_CATALOG.models.map(m => `<option value="${m}" ${curYolo === m ? "selected" : ""}>${m}</option>`).join("")}
+                        ${FACE_PASS_CATALOG.models.map(m => `<option value="${escapeHtml(m)}" ${curYolo === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
                         <option value="None" ${curYolo === "None" ? "selected" : ""}>None</option>
                     </select>
                 </div>
@@ -1012,19 +1012,19 @@ function renderDetailersTab(ctx) {
                 <div id="ext_face_info" style="background:#090c10;border:1px solid #161f2e;border-radius:4px;padding:6px 8px;font-family:monospace;font-size:10px;line-height:1.4;color:#94a3b8;"></div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Face Denoise (0.05–1.00):</label>
-                    <input id="ext_face_denoise" type="number" step="0.01" min="0.05" max="1.0" class="ssg-deck-input-text" style="width:70px;" value="${curDenoise}">
+                    <input id="ext_face_denoise" type="number" step="0.01" min="0.05" max="1.0" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(curDenoise)}">
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Crop Factor (1.0–6.0x):</label>
-                    <input id="ext_face_crop" type="number" step="0.1" min="1.0" max="6.0" class="ssg-deck-input-text" style="width:70px;" value="${curCrop}">
+                    <input id="ext_face_crop" type="number" step="0.1" min="1.0" max="6.0" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(curCrop)}">
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Feather (px):</label>
-                    <input id="ext_face_feather" type="number" step="1" min="0" max="64" class="ssg-deck-input-text" style="width:70px;" value="${curFeather}">
+                    <input id="ext_face_feather" type="number" step="1" min="0" max="64" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(curFeather)}">
                 </div>
                 <div class="ssg-deck-row" style="justify-content:space-between;">
                     <label>Max Faces (1–10):</label>
-                    <input id="ext_face_maxfaces" type="number" step="1" min="1" max="10" class="ssg-deck-input-text" style="width:70px;" value="${curMaxFaces}">
+                    <input id="ext_face_maxfaces" type="number" step="1" min="1" max="10" class="ssg-deck-input-text" style="width:70px;" value="${escapeHtml(curMaxFaces)}">
                 </div>
             </div>
         `;

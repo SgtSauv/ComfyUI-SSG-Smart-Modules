@@ -32,6 +32,7 @@ except ImportError:
         load_upscale_model_state_dict = None
 
 from ssg_prompt_core import (
+    SSG_BACKEND_BUS,
     parse_bus_lane,
     update_bus_lane,
     unpack_image_batch,
@@ -275,9 +276,21 @@ def load_cube_lut(lut_path: str, device: torch.device):
     if not lut_path or not os.path.exists(lut_path):
         return None
     if lut_path in _LUT_CACHE:
-        return _LUT_CACHE[lut_path].to(device)
+        cached = _LUT_CACHE[lut_path]
+        if isinstance(cached, tuple) and len(cached) == 3:
+            lut_tensor, domain_min_t, domain_max_t = cached
+            return (
+                lut_tensor.to(device),
+                domain_min_t.to(device),
+                domain_max_t.to(device),
+            )
+        default_min = torch.tensor([0.0, 0.0, 0.0], dtype=torch.float32, device=device)
+        default_max = torch.tensor([1.0, 1.0, 1.0], dtype=torch.float32, device=device)
+        return (cached.to(device), default_min, default_max)
 
     size = 0
+    domain_min = [0.0, 0.0, 0.0]
+    domain_max = [1.0, 1.0, 1.0]
     data = []
     with open(lut_path, "r", encoding="utf-8", errors="ignore") as f:
         for line in f:
@@ -285,8 +298,22 @@ def load_cube_lut(lut_path: str, device: torch.device):
             if not line or line.startswith("#"):
                 continue
             parts = line.split()
-            if parts[0] == "LUT_3D_SIZE":
-                size = int(parts[1])
+            key = parts[0].upper()
+            if key == "LUT_3D_SIZE" and len(parts) >= 2:
+                try:
+                    size = int(parts[1])
+                except ValueError:
+                    continue
+            elif key == "DOMAIN_MIN" and len(parts) >= 4:
+                try:
+                    domain_min = [float(parts[1]), float(parts[2]), float(parts[3])]
+                except ValueError:
+                    continue
+            elif key == "DOMAIN_MAX" and len(parts) >= 4:
+                try:
+                    domain_max = [float(parts[1]), float(parts[2]), float(parts[3])]
+                except ValueError:
+                    continue
             elif len(parts) == 3:
                 try:
                     data.append([float(parts[0]), float(parts[1]), float(parts[2])])
@@ -298,20 +325,37 @@ def load_cube_lut(lut_path: str, device: torch.device):
 
     lut_tensor = torch.tensor(data, dtype=torch.float32)
     lut_tensor = lut_tensor.view(size, size, size, 3).permute(3, 0, 1, 2).unsqueeze(0)
-    _LUT_CACHE[lut_path] = lut_tensor
-    return lut_tensor.to(device)
+    domain_min_t = torch.tensor(domain_min, dtype=torch.float32)
+    domain_max_t = torch.tensor(domain_max, dtype=torch.float32)
+    _LUT_CACHE[lut_path] = (lut_tensor, domain_min_t, domain_max_t)
+    return (
+        lut_tensor.to(device),
+        domain_min_t.to(device),
+        domain_max_t.to(device),
+    )
 
 def apply_lut(image: torch.Tensor, lut_path: str, intensity: float) -> torch.Tensor:
     if intensity <= 0.0 or not lut_path:
         return image
 
     device = image.device
-    lut_tensor = load_cube_lut(lut_path, device)
-    if lut_tensor is None:
+    loaded = load_cube_lut(lut_path, device)
+    if loaded is None:
         return image
 
+    if isinstance(loaded, tuple) and len(loaded) == 3:
+        lut_tensor, domain_min, domain_max = loaded
+    else:
+        lut_tensor = loaded
+        domain_min = torch.tensor([0.0, 0.0, 0.0], dtype=torch.float32, device=device)
+        domain_max = torch.tensor([1.0, 1.0, 1.0], dtype=torch.float32, device=device)
+
     B, H, W, C = image.shape
-    grid = (image.unsqueeze(1) * 2.0 - 1.0)
+    d_min = domain_min.to(device=device, dtype=image.dtype).view(1, 1, 1, 3)
+    d_max = domain_max.to(device=device, dtype=image.dtype).view(1, 1, 1, 3)
+    span = (d_max - d_min).clamp(min=1e-6)
+    normalized = (image - d_min) / span
+    grid = (normalized.unsqueeze(1) * 2.0 - 1.0)
 
     graded = F.grid_sample(
         lut_tensor.expand(B, -1, -1, -1, -1),
@@ -815,6 +859,135 @@ def bind_face_crop_conditioning(
 
 
 # ------------------------------------------------------------------------------
+# 5C. MEDIUM-AWARE UPSCALER AUTO-SELECTION (SHARED WITH BIG RED BUTTON)
+# ------------------------------------------------------------------------------
+_UPSCALER_PRIORITY_ANIME = (
+    ("2x-animesharpv4", "animesharpv4"),
+    ("4x-animesharp", "animesharp"),
+    ("2x_nomosuni", "nomosuni"),
+    ("realesrgan_x2", "realesrgan"),
+    ("4x-ultrasharp", "ultrasharp"),
+)
+
+_UPSCALER_PRIORITY_PHOTOREAL = (
+    ("4xnomos8ksc", "nomos8k"),
+    ("nmkd-siax", "siax_200k"),
+    ("4x-ultrasharp", "ultrasharp"),
+    ("2x_nomosuni", "nomosuni"),
+    ("realesrgan_x2", "realesrgan"),
+)
+
+_UPSCALER_PRIORITY_DEFAULT = (
+    ("2x_nomosuni", "nomosuni"),
+    ("4x-ultrasharp", "ultrasharp"),
+    ("realesrgan_x2", "realesrgan"),
+)
+
+_UPSCALER_DEFAULT_TOKENS = (
+    "semireal", "semi-real", "semi_real",
+    "3d", "cgi", "render", "unreal", "blender",
+    "painterly", "graphic", "oil paint", "watercolor", "acrylic",
+    "mixed", "unknown",
+)
+
+_UPSCALER_ANIME_TOKENS = (
+    "anime", "2d", "cel", "illustrat", "manga", "cartoon", "lineart", "line_art",
+    "chibi", "manhwa", "comic",
+)
+
+_UPSCALER_PHOTOREAL_TOKENS = (
+    "photoreal", "raw_photo", "raw photo", "analog_film", "analog film",
+    "analog", "photo", "realistic", "film", "dslr", "candid", "hyperreal",
+)
+
+
+def classify_upscaler_medium(medium: str = "") -> str:
+    """
+    Normalizes a generation's base medium string into one of:
+    'anime', 'photoreal', or 'default' (3D / CGI / Painterly / Mixed / Unknown).
+    Intentionally driven strictly by base medium — never by model family name.
+    """
+    low = str(medium or "").strip().lower()
+    if not low:
+        return "default"
+    # Check 3D / semi-realistic / painterly before 'realistic' so
+    # 'medium_semirealistic_3d' does not accidentally route to photoreal.
+    if any(tok in low for tok in _UPSCALER_DEFAULT_TOKENS):
+        return "default"
+    if any(tok in low for tok in _UPSCALER_ANIME_TOKENS):
+        return "anime"
+    if any(tok in low for tok in _UPSCALER_PHOTOREAL_TOKENS):
+        return "photoreal"
+    return "default"
+
+
+def resolve_best_upscaler(medium: str = "", available_upscalers=None) -> str:
+    """
+    Selects the best installed upscaler checkpoint from `available_upscalers`
+    (or ComfyUI's `upscale_models` list) strictly by the generation's base medium.
+    """
+    if available_upscalers is None:
+        try:
+            upscalers = list(folder_paths.get_filename_list("upscale_models") or [])
+        except Exception:
+            upscalers = []
+    else:
+        upscalers = [str(u) for u in available_upscalers if str(u or "").strip()]
+
+    if not upscalers:
+        return "None"
+
+    bucket = classify_upscaler_medium(medium)
+    if bucket == "anime":
+        priority_tiers = _UPSCALER_PRIORITY_ANIME
+        prefer_non_anime = False
+    elif bucket == "photoreal":
+        priority_tiers = _UPSCALER_PRIORITY_PHOTOREAL
+        prefer_non_anime = True
+    else:
+        priority_tiers = _UPSCALER_PRIORITY_DEFAULT
+        prefer_non_anime = True
+
+    lowered = [(u, os.path.basename(u).lower()) for u in upscalers]
+
+    for tier in priority_tiers:
+        for orig, fname_low in lowered:
+            if any(tok in fname_low for tok in tier):
+                return orig
+
+    if prefer_non_anime:
+        for orig, fname_low in lowered:
+            if "anime" not in fname_low:
+                return orig
+
+    return upscalers[0]
+
+
+def _resolve_bus_base_medium(lane: int, cfg: dict = None, explicit_medium: str = "") -> str:
+    """
+    Resolves the generation's active base medium from:
+    1) explicit argument
+    2) deck_config ('base_medium' / 'rolled_medium' / 'medium')
+    3) backend bus prompting telemetry for `lane`
+    """
+    for val in (explicit_medium, (cfg or {}).get("base_medium"), (cfg or {}).get("rolled_medium"), (cfg or {}).get("medium")):
+        clean = str(val or "").strip()
+        if clean and clean.lower() not in ("none", "auto"):
+            return clean
+    try:
+        lane_data = SSG_BACKEND_BUS.get(int(lane), {}) if isinstance(SSG_BACKEND_BUS, dict) else {}
+        prompting = lane_data.get("prompting", {}) if isinstance(lane_data, dict) else {}
+        if isinstance(prompting, dict):
+            for key in ("rolled_medium", "base_medium", "medium"):
+                clean = str(prompting.get(key) or "").strip()
+                if clean and clean.lower() not in ("none", "auto"):
+                    return clean
+    except Exception:
+        pass
+    return ""
+
+
+# ------------------------------------------------------------------------------
 # 6. CORE EXECUTION NODE CLASS
 # ------------------------------------------------------------------------------
 class SSGSpitShine:
@@ -870,7 +1043,8 @@ class SSGSpitShine:
                           upscale_model_name=None, target_scale="2K",
                           finishing_stage="FINISH", blend=1.0,
                           deck_config="{}", mask=None, lut_name="None",
-                          unique_id=None, **kwargs):
+                          unique_id=None, auto_select_upscaler=None,
+                          base_medium=None, **kwargs):
 
         if image is None:
             empty = torch.zeros((1, 512, 512, 3), dtype=torch.float32)
@@ -890,6 +1064,26 @@ class SSGSpitShine:
             if isinstance(bank_data, dict):
                 cfg = {**cfg, **bank_data}
                 cfg["bypass"] = is_bypassed
+
+        auto_select_flag = (
+            bool(auto_select_upscaler)
+            if auto_select_upscaler is not None
+            else bool(cfg.get("auto_select_upscaler", False))
+        )
+        effective_medium = _resolve_bus_base_medium(
+            lane=lane,
+            cfg=cfg,
+            explicit_medium=str(base_medium or ""),
+        )
+        resolved_upscaler = upscale_model_name
+        if auto_select_flag:
+            auto_pick = resolve_best_upscaler(medium=effective_medium)
+            if auto_pick and auto_pick != "None":
+                resolved_upscaler = auto_pick
+                print(
+                    f"[SSG Spit Shine] Auto-selected upscaler '{resolved_upscaler}' "
+                    f"(medium={effective_medium or 'unknown'}, bucket={classify_upscaler_medium(effective_medium)})"
+                )
 
         preset_id = cfg.get("active_chip", "normal")
         preset_map = {
@@ -926,7 +1120,9 @@ class SSGSpitShine:
                 "preset_name": preset_name,
                 "finishing_stage": str(finishing_stage),
                 "target_scale": str(target_scale),
-                "upscaler_model": str(upscale_model_name),
+                "upscaler_model": str(resolved_upscaler),
+                "auto_select_upscaler": auto_select_flag,
+                "upscaler_medium": str(effective_medium or ""),
                 "lut_name": str(cfg.get("lut_name", lut_name)),
                 "lut_intensity": float(cfg.get("lut_intensity", 0.0)),
                 "grain_amount": float(cfg.get("grain_amount", 0.0)),
@@ -951,7 +1147,9 @@ class SSGSpitShine:
                 "preset_name": preset_name,
                 "finishing_stage": "RAW",
                 "target_scale": "OFF",
-                "upscaler_model": str(upscale_model_name)
+                "upscaler_model": str(resolved_upscaler),
+                "auto_select_upscaler": auto_select_flag,
+                "upscaler_medium": str(effective_medium or ""),
             }
             update_bus_lane(lane, "detailers", {"spit_shine": idle_payload})
             if PromptServer is not None and getattr(PromptServer, "instance", None) is not None:
@@ -985,8 +1183,8 @@ class SSGSpitShine:
         # ======================================================================
         # STAGE 1: ADAPTIVE SUPER-RESOLUTION & CLAMPING
         # ======================================================================
-        if target_scale != "OFF" and upscale_model_name and upscale_model_name not in ("None", ""):
-            model_path = folder_paths.get_full_path("upscale_models", upscale_model_name)
+        if target_scale != "OFF" and resolved_upscaler and resolved_upscaler not in ("None", ""):
+            model_path = folder_paths.get_full_path("upscale_models", resolved_upscaler)
             if model_path and os.path.exists(model_path):
                 if load_upscale_model_state_dict is None:
                     raise RuntimeError("[SSG Spit Shine] Neither comfy_extras nor spandrel could be loaded to handle the upscale model.")
@@ -1221,7 +1419,9 @@ class SSGSpitShine:
             "preset_name": preset_name,
             "finishing_stage": str(finishing_stage),
             "target_scale": str(target_scale),
-            "upscaler_model": str(upscale_model_name),
+            "upscaler_model": str(resolved_upscaler),
+            "auto_select_upscaler": auto_select_flag,
+            "upscaler_medium": str(effective_medium or ""),
             "lut_name": str(lut_file),
             "lut_intensity": float(lut_intensity),
             "grain_amount": float(raw_grain),
@@ -1239,6 +1439,7 @@ class SSGSpitShine:
         if lane != 99:
             save_module_defaults("spit_shine", {
                 "upscale_model_name": str(upscale_model_name) if upscale_model_name else "",
+                "auto_select_upscaler": auto_select_flag,
                 "lut_name": str(lut_file) if lut_file else "None",
                 "target_scale": str(target_scale),
                 "finishing_stage": str(finishing_stage),

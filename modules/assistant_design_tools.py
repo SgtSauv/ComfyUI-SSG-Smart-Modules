@@ -42,12 +42,15 @@ except ImportError:
 
 try:
     from ssg_civitai_sidecar import (
+        build_civitai_opener,
         compute_file_sha256,
         fetch_civitai_version_by_hash,
         find_local_metadata_sidecar,
         find_lora_manager_db_record,
+        get_civitai_api_key,
         get_civitai_domain,
         get_lora_manager_settings,
+        is_allowed_civitai_url,
         load_civitai_hash_misses,
         record_civitai_hash_miss,
         resolve_asset_path_with_lora_manager,
@@ -56,24 +59,30 @@ try:
 except ImportError:
     try:
         from data.core.ssg_civitai_sidecar import (
+            build_civitai_opener,
             compute_file_sha256,
             fetch_civitai_version_by_hash,
             find_local_metadata_sidecar,
             find_lora_manager_db_record,
+            get_civitai_api_key,
             get_civitai_domain,
             get_lora_manager_settings,
+            is_allowed_civitai_url,
             load_civitai_hash_misses,
             record_civitai_hash_miss,
             resolve_asset_path_with_lora_manager,
             strip_omnibus_synthetic_prefix,
         )
     except ImportError:
+        build_civitai_opener = None
         compute_file_sha256 = None
         fetch_civitai_version_by_hash = None
         find_local_metadata_sidecar = None
         find_lora_manager_db_record = None
+        get_civitai_api_key = None
         get_civitai_domain = None
         get_lora_manager_settings = None
+        is_allowed_civitai_url = None
         load_civitai_hash_misses = None
         record_civitai_hash_miss = None
         resolve_asset_path_with_lora_manager = None
@@ -816,12 +825,10 @@ def _fetch_civitai_by_id(
 ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
     """Fetches model-version or model metadata from Civitai public API by ID. Never raises."""
     domain = get_civitai_domain() if callable(get_civitai_domain) else "civitai.com"
-    lm_settings = get_lora_manager_settings() if callable(get_lora_manager_settings) else {}
     headers = {"User-Agent": "SSG-Smart-Modules/4.0", "Accept": "application/json"}
-    if isinstance(lm_settings, dict):
-        api_key = str(lm_settings.get("civitai_api_key") or "").strip()
-        if api_key:
-            headers["Authorization"] = f"Bearer {api_key}"
+    api_key = get_civitai_api_key() if callable(get_civitai_api_key) else ""
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
 
     urls: List[str] = []
     if version_id is not None and str(version_id).strip().isdigit():
@@ -829,11 +836,18 @@ def _fetch_civitai_by_id(
     if model_id is not None and str(model_id).strip().isdigit():
         urls.append(f"https://{domain}/api/v1/models/{str(model_id).strip()}")
 
+    opener = build_civitai_opener() if callable(build_civitai_opener) else None
+    if opener is None or not callable(is_allowed_civitai_url):
+        return None, "Civitai HTTP helper unavailable"
+
     last_err: Optional[str] = None
     for url in urls:
+        if not is_allowed_civitai_url(url):
+            last_err = "Blocked non-Civitai URL"
+            continue
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with opener.open(req, timeout=timeout) as resp:
                 if getattr(resp, "status", 200) == 200:
                     parsed = json.loads(resp.read().decode("utf-8", errors="ignore"))
                     if isinstance(parsed, dict):

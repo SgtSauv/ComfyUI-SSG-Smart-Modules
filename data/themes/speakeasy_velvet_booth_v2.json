@@ -1,0 +1,3662 @@
+{
+  "schema_version": 2,
+  "theme_id": "speakeasy_velvet_booth",
+  "label": "1920s Speakeasy Velvet Booth",
+  "rating": "NSFW",
+  "category": "Nightlife & Stage",
+  "environments": [
+    {
+      "id": "hidden_jazz_bar",
+      "label": "Hidden Art Deco Jazz Bar",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.2,
+      "ambient_cast": {
+        "mode": "crowded",
+        "prose": "blurred silhouettes of well-dressed jazz-age patrons seated among distant smoky booths out of focus",
+        "booru": "background patrons, jazz bar"
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A hidden 1920s Art Deco jazz bar tucked behind a discreet door, gleaming with polished brass rails, dark walnut paneling, low fringed table lamps, and a compact timber stage lost in warm haze, {lighting}, {mood}, {fx}.",
+      "scene_booru": "1920s speakeasy, jazz bar, art deco, brass rail, low lamps, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "jazz_solo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "teasing",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning smoothly beside the gleaming brass stage rail with one hip shifted warmly outward and shoulders open under smoky amber glow, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning on rail, speakeasy, art deco, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_solo_chair",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "calm",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated casually across a velvet lounge chair angled beside a fringed table lamp with ankles crossed cleanly, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, velvet chair, jazz bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_solo_stage",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "dominant",
+              "confident",
+              "daring"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing paused on the low wooden jazz stage edge bathed in warm smoky spotlight with chin lifted proudly, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, small stage, speakeasy, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_solo_look",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused left beside dark walnut column turning head back knowingly over one pearl-dusted shoulder toward camera, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, looking back, jazz bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_solo_curtain",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "daring",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right parting heavy velvet stage wing drapery with calm poised posture in golden backlight, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, right, holding curtain, backlit, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_solo_stand",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "playful",
+              "cheerful",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered between brass-trimmed round cocktail tables holding relaxed retro poise with easy smirk, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, cocktail table, speakeasy, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "jazz_duo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left along gleaming brass jazz rail, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "leaning, left, brass rail, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside round cocktail table, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, speakeasy, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_duo_chairs",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left across tufted velvet lounge chair, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, chair, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right resting palm on chair back, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, right, jazz bar, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground bathed in lamp glow, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, speakeasy, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper on low timber band stage, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, stage, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_duo_table",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left leaning chin lazily over palm, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "sitting, left, table, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding poised relaxed shoulders, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, art deco, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "jazz_trio_bar",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left across velvet cocktail chair, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, chair, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered beside brass jazz rail, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, brass rail, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right framed by dark wood column, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, speakeasy, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left foreground by fringed table lamp, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, lamp, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back on low jazz stage, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, stage, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground glancing back warmly, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "jazz_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside walnut pillar, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center in velvet chair, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center by brass rail, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right holding velvet wing drape, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jazz_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far left beside cocktail table, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center on stage lip, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center under warm haze, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground confident poise, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "art_deco_mirrors",
+      "label": "Gold Deco Mirror Wall",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.2,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "distant blurred silhouettes of guests reflected subtly inside far gilded mirrors out of focus",
+        "booru": "distant background guests"
+      },
+      "engine_defaults": {
+        "ratio": "2:3",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A glamorous speakeasy corridor dominated by towering etched gold geometric Art Deco mirror panels, dark velvet wainscoting, polished brass sconces, and warm amber reflections, {lighting}, {mood}, {fx}.",
+      "scene_booru": "art deco mirrors, gold geometric panels, velvet dark, brass sconces, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "mirror_solo_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "teasing",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning smoothly against the gilded geometric mirror wall with shoulders angled and hip tilted outward catching twin amber reflections, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning on mirror, art deco, gold, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_solo_touch",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "aroused",
+              "daring"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Resting one flat palm lightly on the cool etched glass panel while arching spine gently beneath glowing brass sconce light, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "hand on mirror, art deco, arched back, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Turned three-quarters away facing gilded reflections while looking sharply back over one bare shoulder with knowing smirk, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "looking in mirror, looking back, gold deco, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright left before the lower velvet wainscoting and brass trim with straight poised spine and upturned gaze, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, left, art deco mirror, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_solo_bench",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "confident",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right neatly atop a slim tufted velvet corridor bench set along mirror panels with ankles crossed cleanly, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, right, velvet bench, mirror, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_solo_stride",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "dominant",
+              "confident",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused centered mid-stride beneath bright geometric brass arches with relaxed vintage grace and bright lifted chin, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, art deco hallway, gold mirrors, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "mirror_duo_wall",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against etched gold mirror pane, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "leaning, left, mirror, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside glowing brass sconce, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, sconce, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_duo_bench",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left across slim tufted corridor bench, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, bench, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right angled inward toward glass, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, right, mirror, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside brass pilaster, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, art deco, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper reflected twice in mirrors, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, mirror reflection, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_duo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left before dark velvet wainscoting, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, mirror, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right poised calmly at gilded panel, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, gold deco, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "mirror_trio_hall",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against gilded mirror column, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, mirror, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered framed by etched gold fan, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, art deco, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right on slim velvet wall bench, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, bench, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left across patterned carpet edge, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, carpet, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered deeper beside brass sconce, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, sconce, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground looking back, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "mirror_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside outer mirror frame, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center in golden bounce, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center on velvet bench, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right resting palm on brass, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "mirror_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left near velvet dado trim, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center against etched panels, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center echoing gold trim, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground relaxed hip, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "burgundy_booth",
+      "label": "Curtained Burgundy Booth",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "50mm_f2",
+          "35mm_f2.8"
+        ]
+      },
+      "scene_prose": "A private tufted burgundy velvet speakeasy booth enclosed by heavy drawn crimson curtains, a compact dark marble low table with a shaded amber lamp, and dark walnut paneling, {lighting}, {mood}, {fx}.",
+      "scene_booru": "burgundy velvet booth, tufted seat, privacy curtain, low marble table, lamp, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "booth_solo_rec",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "pleasure",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining wide across the tufted burgundy velvet booth seat with one knee drawn upward and arched back in honey lamp glow, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "reclining, velvet booth, burgundy, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_solo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "cowboy",
+            "expression_tags": [
+              "confident",
+              "teasing",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated upright deep inside the tufted alcove resting one gloved wrist near the shaded amber lamp on marble, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, velvet booth, table lamp, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_solo_curtain",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "daring"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left parting the thick crimson privacy curtain softly aside while looking warmly back inside the glowing booth, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, holding curtain, booth, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered directly atop the plush tufted burgundy cushions with straight back and palms resting calmly on thighs, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, velvet booth, cushions, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_solo_edge",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "dominant",
+              "teasing",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched right on the front lip of the booth seat leaning slightly forward over the low marble table with knowing smirk, with thighs and lower legs occluded below the tabletop edge and feet resting on the floor, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting, right, leaning forward, booth, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_solo_table",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "playful",
+              "sensual",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways with one sleek thigh draped casually up over the padded velvet booth arm beneath soft golden glow, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting, leg over armrest, velvet booth, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "booth_duo_ends",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left deep inside tufted burgundy corner, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, left, booth, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining right end propped easily on elbow, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "reclining, right, booth, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_duo_curtain",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left holding heavy velvet drape open, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, curtain, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right atop plush tufted booth seat, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, right, booth, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left foreground near marble table lip, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "sitting, left, booth, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right deeper beside walnut booth arch, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, speakeasy, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_duo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left on carpeted floor by booth edge, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, carpet, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right commanding across velvet cushions, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, booth, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "booth_trio_alcove",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left against tufted burgundy side arm, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, booth, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered across plush velvet seat, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, center, booth, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right leaning comfortably against corner, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, booth, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining left edge of booth propped cleanly, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "reclining, left, booth, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back behind low table lamp, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, lamp, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right foreground angled inward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, booth, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "booth_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside drawn velvet drape, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center in burgundy booth, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center leaning forward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right against dark walnut trim, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "booth_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left across dark patterned rug, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center near booth entry, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center by curtain fold, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched neatly on arm, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "decanter_bar",
+      "label": "Marble Crystal Decanter Bar",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "evening",
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.25,
+      "ambient_cast": {
+        "mode": "sparse",
+        "prose": "blurred silhouettes of quiet patrons seated down the dim far end of the marble bar out of focus",
+        "booru": "background bar patrons"
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "cowboy",
+          "full_body"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "An opulent 1920s speakeasy marble bar counter lined with faceted crystal decanters, polished brass taps, backlit mirrored glassware shelves, and tufted leather barstools, {lighting}, {mood}, {fx}.",
+      "scene_booru": "marble bar, crystal decanters, brass taps, vintage bar, glass shelves, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "dbar_solo_stool",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "teasing",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways on a tall brass-and-leather barstool with crossed ankles and one elbow braced calmly on cool veined marble, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting on barstool, marble bar, decanters, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_solo_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "cheerful",
+              "playful",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning casually backward against the polished marble bar edge flanked by amber crystal decanters and gleaming brass taps, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "leaning on bar, crystal decanters, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_solo_rail",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "dominant",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing sideways along the bar resting one heeled sole neatly upon the gleaming brass footrail with lifted chin, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, foot on rail, vintage bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_solo_top",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "aroused",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched boldly along the cool smooth marble bar counter with hands braced cleanly behind hips beside warm glassware, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting on bar, marble counter, speakeasy, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "shy",
+              "teasing",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused left facing glowing mirrored bottle racks while turning head knowingly back over one bare shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, left, looking back, bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_solo_corner",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "confident",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right at the curved corner of the marble bar resting fingertips near a low coupe glass with composed smirk, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, right, marble bar, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "dbar_duo_stools",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on tall tufted leather barstool, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "sitting, left, barstool, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right leaning hip on marble bar, standing on the patron side with feet planted on the floor in front of the waist-high counter edge, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, bar, standing on floor, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_duo_top",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left elbows rested near decanters, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "leaning, left, marble bar, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right perched along marble bar top, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "sitting, right, bar, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside brass footrail, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, bar, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper back near crystal shelves, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, bar shelves, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_duo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left looking back over shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, looking back, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right ankles crossed on high stool, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, barstool, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "dbar_trio_bar",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left on brass-and-leather barstool, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, barstool, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered leaning back on marble lip, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, bar, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right perched at corner barstool, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, barstool, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside brass taps, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "standing, left, bar, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back behind glassware shelves, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, decanters, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground hand on marble edge, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, bar, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "dbar_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside outer bar corner, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center on tall barstool, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center angled inward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right leaning on marble lip, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "dbar_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left near gleaming footrail, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center by crystal shelves, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center by brass taps, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched high on barstool, hips settled firmly on the seat with feet braced on the stool footrest, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, sitting on stool, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "amber_lamp_corner",
+      "label": "Smoky Amber Lamp Corner",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.2,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "50mm_f2",
+          "35mm_f2.8"
+        ]
+      },
+      "scene_prose": "A quiet dark-paneled speakeasy corner bathed beneath a smoky fringed amber floor lamp, featuring a deep velvet armchair, a tiny brass-rimmed side table, and patterned Persian carpet, {lighting}, {mood}, {fx}.",
+      "scene_booru": "amber floor lamp, velvet armchair, smoky speakeasy corner, persian rug, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "lamp_solo_chair",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "calm",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining lazily deep inside the plush velvet armchair with one leg draped casually across the tufted arm beneath warm fringed light, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "reclining, velvet armchair, floor lamp, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_solo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "confident",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated upright forward on the armchair cushion leaning chin gracefully over one upturned palm near brass side table, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, armchair, leaning forward, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_solo_stand",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "dominant",
+              "confident",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing paused beside the glowing fringed floor lamp resting fingertips lightly on its brass stem with calm vintage poise, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, floor lamp, speakeasy, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright across the patterned carpet directly before the deep armchair with hands resting smoothly on velvet seat lip, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, carpet, armchair, lamp, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_solo_panel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "shy",
+              "teasing",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left lazily against warm oiled mahogany wall paneling glancing back coyly over one bare shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "leaning, left, wood wall, looking back, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_solo_rug",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "calm",
+              "playful",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right relaxed across the patterned rug propped comfortably on one palm beside the glowing lamp pool, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting on floor, right, rug, amber light, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "lamp_duo_chair",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left deep inside plush velvet armchair, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, left, armchair, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right resting hand near brass lamp stem, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, right, floor lamp, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_duo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left atop patterned carpet beside seat, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, carpet, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right resting chin calmly over palm, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, armchair, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground bathed in amber pool, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, lamp, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper against dark mahogany wall, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, wood wall, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_duo_rug",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining left across patterned carpet edge, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "reclining, left, rug, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right poised cleanly on armchair lip, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, armchair, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "lamp_trio_corner",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside tall brass floor lamp, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, lamp, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered deep inside velvet armchair, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "sitting, center, armchair, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right leaning back on wood paneling, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, wall, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left across dark Persian rug, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, carpet, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back behind low chair frame, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, speakeasy, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right foreground angled warmly inward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, rug, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "lamp_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside dark wood corner, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center inside velvet chair, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center under fringed shade, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right resting palm on table, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "lamp_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left across Persian carpet, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center near amber lamp, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center by walnut wall, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched neatly on chair arm, hips settled firmly on the chair seat with feet planted on the floor, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, sitting on chair, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "secret_bookcase",
+      "label": "Secret Bookcase Passage",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "optional",
+      "outerwear_chance": 0.35,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "2:3",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "35mm_f2.8",
+          "50mm_f2"
+        ]
+      },
+      "scene_prose": "A discreet hidden mahogany bookcase doorway swung half open into a narrow wood-paneled secret corridor, leather-bound volumes lining the shelf edge, and a single warm brass wall sconce glowing overhead, {lighting}, {mood}, {fx}.",
+      "scene_booru": "secret bookcase door, hidden corridor, wood paneling, brass sconce, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "book_solo_door",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "teasing",
+              "daring",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing paused across the half-open secret bookcase threshold gripping the swung mahogany edge in dim sconce glow, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, secret doorway, bookcase, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_solo_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "calm",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning smoothly against the dark wood-paneled jamb beside leather-bound book spines with one ankle crossed forward, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning, bookcase, warm sconce, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_solo_peek",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "playful",
+              "shy",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Peeking slyly left around the swung edge of the secret bookshelf with one shoulder tucked back and knowing crooked smile, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "peeking around door, left, bookcase, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_solo_wall",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "dominant",
+              "daring",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Back resting flat against dark walnut hallway paneling beneath the solitary amber sconce with lifted chin and parted lapels, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "against wall, wood hallway, sconce, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright across the narrow patterned corridor runner just inside the hidden shelf doorway with poised spine, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, hallway carpet, bookcase, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_solo_prop",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "cheerful",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside the illuminated shelf frame holding easy vintage posture with slight knowing smirk, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "standing, right, secret passage, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "book_duo_door",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left gripping swung bookcase edge, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, bookcase, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning right against wood-paneled passage wall, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "leaning, right, wood wall, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_duo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left atop narrow carpet runner, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, hallway, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right under single amber wall sconce, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, sconce, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside shelf spines, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, bookcase, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper inside dim wood corridor, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, hallway, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_duo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left glancing back through threshold, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "standing, left, looking back, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding poised relaxed shoulders, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, passage, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "book_trio_pass",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against swung bookcase panel, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, bookcase, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing centered squarely inside secret threshold, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "standing, center, doorway, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right braced on dark paneled jamb, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, wood wall, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left across patterned hall runner, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, hallway, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered deeper under brass wall lamp, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, sconce, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground looking warmly back, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "book_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside leather-bound shelf, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left of center in open doorway, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right of center under sconce light, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right against walnut hallway trim, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "book_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left near corridor threshold, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center deeper in hallway, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center by rear wall, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground confident poise, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "jazz_dressing",
+      "label": "Backstage Bulb Vanity",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "evening",
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "50mm_f2",
+          "35mm_f2.8"
+        ]
+      },
+      "scene_prose": "A cozy 1920s jazz backstage dressing room anchored by a wide mirror ringed in glowing warm globe bulbs, a cluttered marble vanity counter with powder jars and brushes, plush feather boas draped on brass hooks, and a tufted stool, {lighting}, {mood}, {fx}.",
+      "scene_booru": "vintage dressing room, vanity mirror, warm bulbs, feather boas, makeup counter, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "jvan_solo_stool",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "confident",
+              "teasing",
+              "playful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways on the tufted vanity stool with ankles crossed cleanly and one wrist resting along the marble makeup counter, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, vanity stool, mirror bulbs, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_solo_strap",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "sensual",
+              "shy",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing paused before glowing mirror globes lifting one gloved hand to ease a thin beaded strap off the collarbone, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, vanity mirror, strap down, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_solo_lean",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "aroused",
+              "confident",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning back casually left against the cluttered vanity table edge with hips pressed lightly to marble and arms behind, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "leaning on table, left, dressing room, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_solo_boa",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "teasing",
+              "playful",
+              "cheerful"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right beside brass costume hooks draped in fluffy feather boas glancing knowingly back over one bare shoulder, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "standing, right, feather boas, looking back, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_solo_table",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "daring",
+              "aroused",
+              "dominant"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Perched boldly directly atop the marble dressing counter flanked by crystal perfume bottles and glowing bulb halos, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "sitting on vanity, mirror bulbs, dressing room, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright on the patterned rug directly ahead of the vanity stool with calm lifted chin in flattering warm light, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, dressing room, vanity, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "jvan_duo_vanity",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left sideways atop tufted vanity stool, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "sitting, left, vanity stool, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right resting hip on marble counter, wearing {outfit_2}, {expression_2}, {prop_2}.",
+                "booru": "standing, right, vanity, {outfit_2_booru}, {expression_2_booru}, {prop_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_duo_hooks",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside draped feather boa hooks, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, feather boa, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right perched neatly on marble counter, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "sitting, right, vanity, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground bathed in globe light, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, dressing room, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Paused right deeper reflected inside bulb mirror, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, right, mirror, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_duo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left neatly beside vanity stool edge, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, rug, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right holding poised relaxed shoulders, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, right, dressing room, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "jvan_trio_row",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left beside plush feather boa hooks, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, feather boa, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated centered on tufted vanity stool, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "sitting, center, vanity stool, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right leaning on marble vanity lip, wearing {outfit_3}, {expression_3}.",
+                "booru": "standing, right, vanity, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left across patterned dressing rug, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "kneeling, left, carpet, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back facing lit globe mirror, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, mirror, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing right foreground glancing back warmly, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, looking back, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "jvan_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside costume hook rack, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center on vanity stool, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center perched on counter, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right resting palm on mirror edge, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "jvan_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left across soft dressing rug, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center near mirror bulbs, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center beside perfume bottles, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right foreground confident poise, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gold_alcove",
+      "label": "Private Gold Geometric Alcove",
+      "weather": [
+        "indoor",
+        "warm"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "outerwear": "off",
+      "outerwear_chance": 0.0,
+      "ambient_cast": {
+        "mode": "off",
+        "prose": "",
+        "booru": ""
+      },
+      "engine_defaults": {
+        "ratio": "3:2",
+        "framing": [
+          "full_body",
+          "cowboy"
+        ],
+        "camera_angle": [
+          "eye_level"
+        ],
+        "lens": [
+          "50mm_f2",
+          "35mm_f2.8"
+        ]
+      },
+      "scene_prose": "An intimate secluded Art Deco alcove framed by inlaid gold geometric wood panels, a long tufted midnight-velvet bench, plush silk throw pillows, and low recessed warm sconce lighting, {lighting}, {mood}, {fx}.",
+      "scene_booru": "art deco alcove, gold geometric panels, velvet bench, throw pillows, dim lighting, {lighting_booru}",
+      "scenarios": {
+        "1": [
+          {
+            "id": "galc_solo_rec",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "expression_tags": [
+              "sensual",
+              "pleasure",
+              "aroused"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining lazily along the long tufted velvet bench propped on one elbow against silk pillows beneath inlaid gold arches, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "reclining, velvet bench, art deco, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_solo_kneel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "submissive",
+              "aroused",
+              "pleasure"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling upright centered atop plush velvet bench cushions with straight spine and palms resting calmly on thighs, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "kneeling, velvet bench, gold panels, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_solo_sit",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "cowboy",
+            "expression_tags": [
+              "calm",
+              "confident",
+              "teasing"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated sideways draped effortlessly over silk throw pillows with ankles crossed cleanly and relaxed vintage smile, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "sitting, velvet bench, silk pillows, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_solo_panel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "full_body",
+            "expression_tags": [
+              "dominant",
+              "daring",
+              "confident"
+            ],
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left flat against ornate inlaid gold wall panels with one hip tilted cleanly and chin raised toward sconce glow, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}.",
+                "booru": "leaning, left, gold deco wall, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_solo_back",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "2:3",
+            "framing": "cowboy",
+            "expression_tags": [
+              "teasing",
+              "shy",
+              "sensual"
+            ],
+            "roles": [
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Paused right angled three-quarters inward glancing sharply back over one glistening bare shoulder in low golden rim, wearing {outfit_1} ({state_1}), {expression_1}, {gaze_1}, {anatomy_1}.",
+                "booru": "standing, right, looking back, alcove, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {gaze_1_booru}, {anatomy_1_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_solo_floor",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:4",
+            "framing": "full_body",
+            "expression_tags": [
+              "aroused",
+              "submissive",
+              "calm"
+            ],
+            "roles": [
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered across dark patterned carpet directly ahead of the bench lip with forearms rested gracefully on cushions, wearing {outfit_1}, {expression_1}, {gaze_1}, {prop_1}.",
+                "booru": "kneeling, leaning on bench, alcove, {outfit_1_booru}, {expression_1_booru}, {gaze_1_booru}, {prop_1_booru}"
+              }
+            ]
+          }
+        ],
+        "2": [
+          {
+            "id": "galc_duo_bench",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left against silk corner throw pillows, wearing {outfit_1}, {expression_1}, {prop_1}.",
+                "booru": "sitting, left, bench, {outfit_1_booru}, {expression_1_booru}, {prop_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining right end propped easily on elbow, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "reclining, right, bench, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_duo_panel",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Leaning left against gold geometric wood panel, wearing {outfit_1}, {expression_1}.",
+                "booru": "leaning, left, gold wall, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling right atop plush velvet seat, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, right, bench, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_duo_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "3:2",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing left foreground beside alcove arch, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, left, alcove, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "right_mg",
+                "depth_plane": "midground",
+                "prose": "Seated right deeper beneath recessed sconce, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, right, bench, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_duo_floor",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling left atop patterned floor carpet, wearing {outfit_1} ({state_1}), {expression_1}, {anatomy_1}.",
+                "booru": "kneeling, left, carpet, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}, {anatomy_1_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right commanding across velvet cushions, wearing {outfit_2}, {expression_2}.",
+                "booru": "sitting, right, bench, {outfit_2_booru}, {expression_2_booru}"
+              }
+            ]
+          }
+        ],
+        "3": [
+          {
+            "id": "galc_trio_bench",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left against tufted velvet end arm, wearing {outfit_1}, {expression_1}.",
+                "booru": "sitting, left, bench, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling centered across middle velvet seat, wearing {outfit_2} ({state_2}), {expression_2}, {anatomy_2}.",
+                "booru": "kneeling, center, bench, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}, {anatomy_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right leaning comfortably against pillows, wearing {outfit_3}, {expression_3}.",
+                "booru": "sitting, right, bench, {outfit_3_booru}, {expression_3_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_trio_stag",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "left_fg",
+                "depth_plane": "foreground",
+                "prose": "Reclining left edge of bench propped cleanly, wearing {outfit_1} ({state_1}), {expression_1}.",
+                "booru": "reclining, left, bench, {outfit_1_booru}, {state_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "center_mg",
+                "depth_plane": "midground",
+                "prose": "Standing centered back against inlaid gold panels, wearing {outfit_2}, {expression_2}.",
+                "booru": "standing, center, gold wall, {outfit_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right foreground angled inward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, bench, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              }
+            ]
+          }
+        ],
+        "4": [
+          {
+            "id": "galc_quad_line",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far left beside gilded alcove arch, wearing {outfit_1}, {expression_1}.",
+                "booru": "standing, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated left of center on velvet bench, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "sitting, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated right of center leaning forward, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "sitting, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Standing far right against gold deco panel, wearing {outfit_4}, {expression_4}.",
+                "booru": "standing, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          },
+          {
+            "id": "galc_quad_depth",
+            "outerwear": "inherit",
+            "ambient_cast": "inherit",
+            "ratio": "16:9",
+            "framing": "full_body",
+            "roles": [
+              {
+                "chest_pin": "far_left_fg",
+                "depth_plane": "foreground",
+                "prose": "Kneeling far left across dark alcove rug, wearing {outfit_1}, {expression_1}.",
+                "booru": "kneeling, far left, {outfit_1_booru}, {expression_1_booru}"
+              },
+              {
+                "chest_pin": "mid_left_mg",
+                "depth_plane": "midground",
+                "prose": "Standing left of center near gold wall, wearing {outfit_2} ({state_2}), {expression_2}.",
+                "booru": "standing, left, {outfit_2_booru}, {state_2_booru}, {expression_2_booru}"
+              },
+              {
+                "chest_pin": "mid_right_mg",
+                "depth_plane": "midground",
+                "prose": "Standing right of center by recessed sconce, wearing {outfit_3} ({state_3}), {expression_3}.",
+                "booru": "standing, right, {outfit_3_booru}, {state_3_booru}, {expression_3_booru}"
+              },
+              {
+                "chest_pin": "far_right_fg",
+                "depth_plane": "foreground",
+                "prose": "Seated far right perched neatly on arm, wearing {outfit_4}, {expression_4}.",
+                "booru": "sitting, far right, {outfit_4_booru}, {expression_4_booru}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "vars": {
+    "garment_adj": {
+      "prose": [
+        "burgundy",
+        "champagne-gold",
+        "obsidian",
+        "emerald",
+        "ivory",
+        "midnight-blue",
+        "ruby",
+        "pearl-white",
+        "antique brass",
+        "deep plum",
+        "charcoal",
+        "rose-gold"
+      ],
+      "booru": [
+        "burgundy",
+        "gold",
+        "black",
+        "emerald",
+        "ivory",
+        "dark blue",
+        "ruby",
+        "white",
+        "bronze",
+        "plum",
+        "charcoal",
+        "rose gold"
+      ]
+    },
+    "wardrobe": [
+      {
+        "id": "beaded_camisole_f",
+        "slot": "top",
+        "gender": "female",
+        "tags": [
+          "top",
+          "indoor_ok"
+        ],
+        "prose": "a shimmering {adj} beaded silk camisole hanging on delicate shoulder straps",
+        "booru": "{adj} beaded camisole"
+      },
+      {
+        "id": "fringe_halter_f",
+        "slot": "top",
+        "gender": "female",
+        "tags": [
+          "top",
+          "indoor_ok"
+        ],
+        "prose": "a swaying {adj} flapper fringe halter top catching warm lamp glints",
+        "booru": "{adj} fringe top"
+      },
+      {
+        "id": "dress_shirt_m",
+        "slot": "top",
+        "gender": "male",
+        "tags": [
+          "top",
+          "indoor_ok"
+        ],
+        "prose": "a crisp wing-collar {adj} cotton dress shirt worn unbuttoned down the sternum",
+        "booru": "{adj} dress shirt"
+      },
+      {
+        "id": "silk_waistcoat_m",
+        "slot": "top",
+        "gender": "male",
+        "tags": [
+          "top",
+          "indoor_ok"
+        ],
+        "prose": "a fitted double-breasted {adj} brocade waistcoat left unfastened at bottom",
+        "booru": "{adj} waistcoat"
+      },
+      {
+        "id": "pleated_trousers_m",
+        "slot": "bottom",
+        "gender": "male",
+        "tags": [
+          "bottom",
+          "indoor_ok"
+        ],
+        "prose": "high-waisted tailored {adj} wool evening trousers with sharp pressed creases",
+        "booru": "{adj} dress pants"
+      },
+      {
+        "id": "slit_midi_skirt_f",
+        "slot": "bottom",
+        "gender": "female",
+        "tags": [
+          "bottom",
+          "indoor_ok"
+        ],
+        "prose": "a fluid bias-cut {adj} satin midi skirt split high along one thigh",
+        "booru": "{adj} slit skirt"
+      },
+      {
+        "id": "velvet_shorts_u",
+        "slot": "bottom",
+        "gender": "unisex",
+        "tags": [
+          "bottom",
+          "indoor_ok"
+        ],
+        "prose": "compact tailored {adj} velvet lounging shorts hugging the waist neatly",
+        "booru": "{adj} velvet shorts"
+      },
+      {
+        "id": "flapper_dress_f",
+        "slot": "one_piece",
+        "gender": "female",
+        "tags": [
+          "one_piece",
+          "indoor_ok"
+        ],
+        "prose": "a dazzling {adj} beaded fringe flapper dress skimming upper thighs",
+        "booru": "{adj} flapper dress"
+      },
+      {
+        "id": "slip_gown_f",
+        "slot": "one_piece",
+        "gender": "female",
+        "tags": [
+          "one_piece",
+          "indoor_ok"
+        ],
+        "prose": "a slinky floor-skimming {adj} silk evening gown draped neatly across ribs",
+        "booru": "{adj} evening gown"
+      },
+      {
+        "id": "lace_teddy_f",
+        "slot": "lingerie",
+        "gender": "female",
+        "tags": [
+          "lingerie",
+          "indoor_ok"
+        ],
+        "prose": "a scalloped vintage {adj} lace teddy paired with seamed silk stockings",
+        "booru": "{adj} lace teddy, stockings"
+      },
+      {
+        "id": "satin_chemise_f",
+        "slot": "lingerie",
+        "gender": "female",
+        "tags": [
+          "lingerie",
+          "indoor_ok"
+        ],
+        "prose": "a delicate {adj} satin chemise worn over a buckled garter belt",
+        "booru": "{adj} chemise, garter belt"
+      },
+      {
+        "id": "smoking_robe_u",
+        "slot": "outerwear",
+        "gender": "unisex",
+        "tags": [
+          "outerwear",
+          "loose",
+          "indoor_ok"
+        ],
+        "prose": "a shawl-collared {adj} silk smoking robe loosely tied and parted wide",
+        "booru": "{adj} open robe"
+      },
+      {
+        "id": "tuxedo_jacket_m",
+        "slot": "outerwear",
+        "gender": "male",
+        "tags": [
+          "outerwear",
+          "indoor_ok"
+        ],
+        "prose": "a crisp satin-lapel {adj} tuxedo dinner jacket shrugged open casually",
+        "booru": "{adj} tuxedo jacket"
+      },
+      {
+        "id": "beaded_wrap_f",
+        "slot": "outerwear",
+        "gender": "female",
+        "tags": [
+          "outerwear",
+          "loose",
+          "indoor_ok"
+        ],
+        "prose": "a sheer fringed {adj} beaded evening wrap draped loosely off the shoulders",
+        "booru": "{adj} shawl wrap"
+      },
+      {
+        "id": "pearls_bare_f",
+        "slot": "bare_minimal",
+        "gender": "female",
+        "tags": [
+          "bare_minimal",
+          "bare",
+          "indoor_ok"
+        ],
+        "prose": "only a long double strand of glossy pearls and seamed stockings on bare skin",
+        "booru": "nude, pearl necklace, stockings"
+      },
+      {
+        "id": "bowtie_bare_m",
+        "slot": "bare_minimal",
+        "gender": "male",
+        "tags": [
+          "bare_minimal",
+          "bare",
+          "indoor_ok"
+        ],
+        "prose": "only a dangling untied bow tie and polished cufflinks on bare skin",
+        "booru": "nude, bow tie"
+      },
+      {
+        "id": "headband_bare_u",
+        "slot": "bare_minimal",
+        "gender": "unisex",
+        "tags": [
+          "bare_minimal",
+          "bare",
+          "indoor_ok"
+        ],
+        "prose": "only a jeweled feather headband and delicate ankle chain on bare skin",
+        "booru": "nude, feather headband, anklet"
+      },
+      {
+        "id": "feather_headband_f",
+        "slot": "headwear",
+        "gender": "female",
+        "tags": [
+          "headwear",
+          "indoor_ok"
+        ],
+        "prose": "a glittering {adj} Art Deco beaded headband topped with a curled plume",
+        "booru": "{adj} feather headband"
+      },
+      {
+        "id": "tstrap_heels_f",
+        "slot": "footwear",
+        "gender": "female",
+        "tags": [
+          "footwear",
+          "indoor_ok"
+        ],
+        "prose": "glossy {adj} vintage T-strap leather dance heels buckled cleanly at ankles",
+        "booru": "{adj} high heels"
+      },
+      {
+        "id": "oxford_shoes_m",
+        "slot": "footwear",
+        "gender": "male",
+        "tags": [
+          "footwear",
+          "indoor_ok"
+        ],
+        "prose": "mirror-polished {adj} patent leather oxford dress shoes",
+        "booru": "{adj} dress shoes"
+      },
+      {
+        "id": "opera_gloves_f",
+        "slot": "accessories",
+        "gender": "female",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "elbow-length smooth {adj} satin opera gloves hugging slim forearms",
+        "booru": "{adj} opera gloves"
+      },
+      {
+        "id": "suspenders_m",
+        "slot": "accessories",
+        "gender": "male",
+        "tags": [
+          "accessories",
+          "indoor_ok"
+        ],
+        "prose": "slim metal-clipped {adj} elastic suspenders draped loosely down the hips",
+        "booru": "{adj} suspenders"
+      }
+    ],
+    "garment_state": [
+      {
+        "id": "worn",
+        "prose": "tailored smooth and gleaming neatly in amber lamp glow",
+        "booru": ""
+      },
+      {
+        "id": "open",
+        "prose": "unfastened and draped wide along the front",
+        "booru": "open clothes"
+      },
+      {
+        "id": "lifted",
+        "prose": "beaded hem hiked cleanly high above the hips",
+        "booru": "clothes lift"
+      },
+      {
+        "id": "pulled_aside",
+        "prose": "strap slipped aside to expose bare skin",
+        "booru": "clothes aside"
+      },
+      {
+        "id": "wet",
+        "prose": "damp with warm sheen and clinging closely",
+        "booru": "wet clothes"
+      },
+      {
+        "id": "torn",
+        "prose": "split cleanly along delicate vintage lace",
+        "booru": "torn clothes"
+      },
+      {
+        "id": "removed",
+        "prose": "slipped completely away leaving bare skin",
+        "booru": "nude"
+      }
+    ],
+    "facial_expressions": [
+      {
+        "id": "speakeasy_smirk",
+        "tags": [
+          "confident",
+          "teasing",
+          "playful"
+        ],
+        "prose": "a knowing vintage smirk with arched eyebrow and gleaming dark eyes",
+        "booru": "smirk, confident, seductive"
+      },
+      {
+        "id": "velvet_lids",
+        "tags": [
+          "sensual",
+          "aroused",
+          "teasing"
+        ],
+        "prose": "heavy-lidded sultry eyes framed by softly parted painted lips",
+        "booru": "heavy-lidded, parted lips, blush"
+      },
+      {
+        "id": "jazz_laugh",
+        "tags": [
+          "cheerful",
+          "playful",
+          "teasing"
+        ],
+        "prose": "a lively open-mouthed laugh with crinkled eyes and tilted chin",
+        "booru": "laughing, smile, playful"
+      },
+      {
+        "id": "deco_dominant",
+        "tags": [
+          "dominant",
+          "confident",
+          "serious"
+        ],
+        "prose": "a poised commanding stare with level brows and calm half-smile",
+        "booru": "dominant, serious, smirk"
+      },
+      {
+        "id": "amber_shy",
+        "tags": [
+          "shy",
+          "teasing",
+          "calm"
+        ],
+        "prose": "warm flushed cheekbones beneath gently lowered lashes and soft smile",
+        "booru": "blush, shy, soft smile"
+      },
+      {
+        "id": "intimate_heat",
+        "tags": [
+          "intense",
+          "aroused",
+          "sensual"
+        ],
+        "prose": "focused heated eyes catching amber bounce with softly parted jaw",
+        "booru": "intense gaze, blush, parted lips"
+      },
+      {
+        "id": "booth_bliss",
+        "tags": [
+          "pleasure",
+          "aroused",
+          "calm"
+        ],
+        "prose": "head tipped gracefully back with half-shut eyes and serene blush",
+        "booru": "half-closed eyes, pleasure, blush"
+      },
+      {
+        "id": "devoted_soft",
+        "tags": [
+          "submissive",
+          "aroused",
+          "shy"
+        ],
+        "prose": "soft expectant upturned eyes framed by warm parted lips",
+        "booru": "upturned eyes, parted lips, blush"
+      },
+      {
+        "id": "wry_daring",
+        "tags": [
+          "daring",
+          "confident",
+          "playful"
+        ],
+        "prose": "a daring crooked grin with bright mischievous eyes under lamp glow",
+        "booru": "grin, playful, bold"
+      },
+      {
+        "id": "cool_mystery",
+        "tags": [
+          "calm",
+          "serious",
+          "dominant"
+        ],
+        "prose": "cool mysterious composure with steady eyes and relaxed mouth",
+        "booru": "calm, serious, composed"
+      },
+      {
+        "id": "tipsy_warmth",
+        "tags": [
+          "cheerful",
+          "pleasure",
+          "teasing"
+        ],
+        "prose": "flushed rosy cheeks, heavy-lidded bright eyes, and a warm lopsided smile",
+        "booru": "blush, half-closed eyes, soft smile"
+      },
+      {
+        "id": "afterglow_velvet",
+        "tags": [
+          "calm",
+          "pleasure",
+          "sensual"
+        ],
+        "prose": "drowsy satisfied eyes resting warmly over softly flushed skin",
+        "booru": "relaxed smile, blush, tired"
+      }
+    ],
+    "gaze_orientation": [
+      {
+        "id": "straight_lens",
+        "prose": "locking sultry unflinching eye contact straight into the camera",
+        "booru": "looking at viewer"
+      },
+      {
+        "id": "over_shoulder",
+        "prose": "glancing knowingly back over one bare pearl-dusted shoulder",
+        "booru": "looking back"
+      },
+      {
+        "id": "down_coupe",
+        "prose": "eyes lowered coyly beneath lashes toward the marble table",
+        "booru": "looking down"
+      },
+      {
+        "id": "up_sconce",
+        "prose": "gaze tilted softly upward toward glowing amber wall sconces",
+        "booru": "looking up"
+      },
+      {
+        "id": "side_left",
+        "prose": "angled calmly looking toward the left velvet curtain edge",
+        "booru": "looking left"
+      },
+      {
+        "id": "side_right",
+        "prose": "turned smoothly looking toward the right gold deco mirror",
+        "booru": "looking right"
+      },
+      {
+        "id": "profile_haze",
+        "prose": "staring languidly sideways in warm golden-lamp profile",
+        "booru": "looking to the side"
+      },
+      {
+        "id": "past_band",
+        "prose": "gaze drifting dreamily outward toward the hazy jazz corner",
+        "booru": "looking away"
+      }
+    ],
+    "props": {
+      "chance": 0.65,
+      "items": [
+        {
+          "id": "coupe_glass",
+          "tags": [
+            "hand_prop",
+            "speakeasy"
+          ],
+          "prose": "holding a stemmed crystal coupe glass topped with pale sparkling amber",
+          "booru": "holding champagne coupe"
+        },
+        {
+          "id": "feather_fan",
+          "tags": [
+            "hand_prop",
+            "speakeasy"
+          ],
+          "prose": "holding a flared plush feather hand fan lightly near the collarbone",
+          "booru": "holding folding fan"
+        },
+        {
+          "id": "cigarette_holder",
+          "tags": [
+            "hand_prop",
+            "speakeasy"
+          ],
+          "prose": "holding a slender lacquered vintage cigarette holder between two fingers",
+          "booru": "holding cigarette holder"
+        },
+        {
+          "id": "pearl_strand",
+          "tags": [
+            "hand_prop",
+            "speakeasy"
+          ],
+          "prose": "dangling a glossy loop of long pearls loosely across one palm",
+          "booru": "holding pearls"
+        },
+        {
+          "id": "playing_card",
+          "tags": [
+            "hand_prop",
+            "speakeasy"
+          ],
+          "prose": "holding a single crisp vintage playing card tilted smoothly at chest height",
+          "booru": "holding playing card"
+        },
+        {
+          "id": "silk_glove",
+          "tags": [
+            "hand_prop",
+            "speakeasy"
+          ],
+          "prose": "draping a single sleek removed satin opera glove over one wrist",
+          "booru": "holding glove"
+        },
+        {
+          "id": "crystal_decanter",
+          "tags": [
+            "surface_prop",
+            "bar"
+          ],
+          "prose": "beside a faceted crystal whiskey decanter and stopper resting on the marble bar",
+          "booru": "decanter, on bar"
+        },
+        {
+          "id": "ice_bucket",
+          "tags": [
+            "surface_prop",
+            "booth"
+          ],
+          "prose": "beside a hammered brass champagne bucket resting cleanly on the low booth table",
+          "booru": "ice bucket, bottle, on table"
+        }
+      ]
+    },
+    "lighting": [
+      {
+        "id": "smoky_amber_lamps",
+        "prose": "warm smoky amber lamp light floating lazily over dark velvet and pearls",
+        "booru": "warm amber lighting, smoky haze"
+      },
+      {
+        "id": "gold_deco_bounce",
+        "prose": "rich golden light bouncing softly off etched Art Deco geometric mirrors",
+        "booru": "gold lighting, mirror reflections"
+      },
+      {
+        "id": "low_booth_pool",
+        "prose": "a low shaded booth table lamp pooling intimate honey glow inside drawn curtains",
+        "booru": "dim lamp light, intimate shadows"
+      },
+      {
+        "id": "candle_crystal_glint",
+        "prose": "flickering candle flame catching faceted crystal decanters and cheekbones",
+        "booru": "candlelight, warm glow, crystal highlights"
+      },
+      {
+        "id": "vanity_bulb_fill",
+        "prose": "bright warm globe bulbs framing the dressing mirror in flattering soft glow",
+        "booru": "warm vanity lights, bright soft light"
+      },
+      {
+        "id": "deep_velvet_key",
+        "prose": "low-key burgundy shadow carved neatly by one crisp warm brass sconce rim",
+        "booru": "low key lighting, warm rim light"
+      },
+      {
+        "id": "sconce_hall_glow",
+        "prose": "a solitary dim amber wall sconce spilling warm light across dark wood panels",
+        "booru": "wall sconce, dim warm interior"
+      }
+    ],
+    "mood": [
+      {
+        "id": "prohibition_secrecy",
+        "prose": "hushed Prohibition-era secrecy tucked neatly behind a hidden doorway",
+        "booru": "secretive, vintage noir mood"
+      },
+      {
+        "id": "velvet_decadence",
+        "prose": "lush 1920s decadence gleaming across crystal, pearls, and tufted velvet",
+        "booru": "decadent, glamorous vintage mood"
+      },
+      {
+        "id": "private_curtain_hush",
+        "prose": "secluded curtained intimacy softened far beyond the jazz floor",
+        "booru": "intimate, sultry booth atmosphere"
+      },
+      {
+        "id": "smoky_jazz_glamour",
+        "prose": "golden jazz-age glamour shimmering lazily through warm smoky air",
+        "booru": "sultry, retro jazz club"
+      },
+      {
+        "id": "backstage_poise",
+        "prose": "candid velvet backstage poise illuminated gently by warm mirror globes",
+        "booru": "candid, glamorous dressing room"
+      },
+      {
+        "id": "art_deco_allure",
+        "prose": "crisp geometric Art Deco allure reflecting infinitely across gilded mirrors",
+        "booru": "elegant, moody art deco"
+      },
+      {
+        "id": "late_night_spark",
+        "prose": "mischievous after-hours warmth lingering beside marble and brass rails",
+        "booru": "warm, teasing nightlife mood"
+      }
+    ],
+    "fx": [
+      {
+        "id": "amber_smoke_haze",
+        "prose": "delicate warm smoky haze softening far booths and brass fixtures",
+        "booru": "light smoke, atmospheric haze"
+      },
+      {
+        "id": "mirror_gold_echo",
+        "prose": "rich layered golden mirror reflections repeating silhouettes softly",
+        "booru": "mirror reflections, golden glow"
+      },
+      {
+        "id": "crystal_speculars",
+        "prose": "tiny crisp star-like sparkles glinting off decanters, beads, and coupes",
+        "booru": "sparkles, specular highlights"
+      },
+      {
+        "id": "lamp_halo_bloom",
+        "prose": "soft velvety optical bloom radiating gently around frosted glass lamps",
+        "booru": "soft glow, warm bloom"
+      },
+      {
+        "id": "deep_booth_vignette",
+        "prose": "steep shadowed vignette tucking velvet curtain edges into deep obsidian",
+        "booru": "deep shadows, dark vignette"
+      },
+      {
+        "id": "pearl_lustre_sheen",
+        "prose": "creamy soft highlights gleaming along pearl strands and satin lapels",
+        "booru": "soft sheen, highlights"
+      },
+      {
+        "id": "dusty_light_cone",
+        "prose": "narrow slanted cones of warm lamp light holding faint drifting specks",
+        "booru": "dust motes, light rays"
+      }
+    ],
+    "color_palette": [
+      {
+        "id": "burgundy_gold_obsidian",
+        "prose": "deep burgundy velvet, antique Art Deco gold, and obsidian black",
+        "booru": "burgundy, gold, black"
+      },
+      {
+        "id": "amber_mahogany_ivory",
+        "prose": "smoky amber lamp light, dark oiled mahogany, and pearl ivory",
+        "booru": "amber, brown, ivory"
+      },
+      {
+        "id": "emerald_brass_charcoal",
+        "prose": "jewel emerald silk, brushed vintage brass, and smoky charcoal",
+        "booru": "emerald, brass, dark grey"
+      },
+      {
+        "id": "crimson_champagne_onyx",
+        "prose": "rich crimson drapery, pale champagne gold, and glossy onyx",
+        "booru": "crimson, gold, black"
+      },
+      {
+        "id": "plum_rose_bronze",
+        "prose": "velvety deep plum, soft rose bulb glow, and tarnished bronze",
+        "booru": "plum, rose gold, bronze"
+      },
+      {
+        "id": "navy_gold_cream",
+        "prose": "midnight navy velvet, gilded geometric trim, and linen cream",
+        "booru": "dark blue, gold, cream"
+      },
+      {
+        "id": "ruby_walnut_silver",
+        "prose": "ruby crystal reflection, warm walnut paneling, and cool mirror silver",
+        "booru": "ruby, brown, silver"
+      }
+    ]
+  }
+}

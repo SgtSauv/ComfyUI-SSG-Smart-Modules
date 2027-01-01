@@ -48,12 +48,16 @@ def _resolve_comfy_base_path() -> str:
     return base_comfy
 
 
-def _resolve_telemetry_dir() -> str:
+def _resolve_ssg_user_dir() -> str:
     try:
         from ssg_prompt_core import get_user_ssg_dir
     except ImportError:
         from .ssg_prompt_core import get_user_ssg_dir
-    return os.path.join(get_user_ssg_dir(), "telemetry")
+    return get_user_ssg_dir()
+
+
+def _resolve_telemetry_dir() -> str:
+    return os.path.join(_resolve_ssg_user_dir(), "telemetry")
 
 
 def get_civitai_misses_path() -> str:
@@ -61,38 +65,24 @@ def get_civitai_misses_path() -> str:
 
 
 def get_lora_manager_root_dirs() -> list:
-    """Returns existing ComfyUI-Lora-Manager install / user data directories."""
-    base_comfy = _resolve_comfy_base_path()
-    candidates = [
-        os.path.join(base_comfy, "custom_nodes", "comfyui-lora-manager"),
-        os.path.join(base_comfy, "custom_nodes", "ComfyUI-Lora-Manager"),
-        os.path.join(base_comfy, "user", "default", "ComfyUI-Lora-Manager"),
-        os.path.join(base_comfy, "user", "default", "comfyui-lora-manager"),
-        os.path.join(base_comfy, "user", "ComfyUI-Lora-Manager"),
-        os.path.join(base_comfy, "user", "comfyui-lora-manager"),
-    ]
-    roots = []
-    seen = set()
-    for c_dir in candidates:
-        if os.path.isdir(c_dir):
-            norm = os.path.normcase(os.path.normpath(os.path.abspath(c_dir)))
-            if norm not in seen:
-                seen.add(norm)
-                roots.append(c_dir)
-    return roots
+    """
+    No-op stub retained for backward compatibility.
+    Pack 2 never unconditionally probes sibling custom-node directories.
+    """
+    return []
 
 
-def get_lora_manager_settings(force_reload: bool = False) -> dict:
+def get_ssg_civitai_settings(force_reload: bool = False) -> dict:
+    """
+    Reads Pack 2's optional Civitai settings strictly from ComfyUI/user/ssg_suite/
+    (civitai_settings.json or settings.json). Never probes sibling custom nodes.
+    """
     global _CACHED_LM_SETTINGS, _CACHED_LM_SETTINGS_PATH, _CACHED_LM_SETTINGS_MTIME
 
-    base_comfy = _resolve_comfy_base_path()
+    user_ssg_dir = _resolve_ssg_user_dir()
     candidate_paths = [
-        os.path.join(base_comfy, "custom_nodes", "comfyui-lora-manager", "settings.json"),
-        os.path.join(base_comfy, "custom_nodes", "ComfyUI-Lora-Manager", "settings.json"),
-        os.path.join(base_comfy, "user", "default", "ComfyUI-Lora-Manager", "settings.json"),
-        os.path.join(base_comfy, "user", "default", "comfyui-lora-manager", "settings.json"),
-        os.path.join(base_comfy, "user", "ComfyUI-Lora-Manager", "settings.json"),
-        os.path.join(base_comfy, "user", "comfyui-lora-manager", "settings.json"),
+        os.path.join(user_ssg_dir, "civitai_settings.json"),
+        os.path.join(user_ssg_dir, "settings.json"),
     ]
 
     found_path = None
@@ -130,6 +120,14 @@ def get_lora_manager_settings(force_reload: bool = False) -> dict:
     _CACHED_LM_SETTINGS_PATH = None
     _CACHED_LM_SETTINGS_MTIME = None
     return _CACHED_LM_SETTINGS
+
+
+def get_lora_manager_settings(force_reload: bool = False) -> dict:
+    """
+    Compatibility alias delegating to Pack 2's own ComfyUI/user/ssg_suite/ settings.
+    Never probes or reads sibling custom-node settings.json files.
+    """
+    return get_ssg_civitai_settings(force_reload=force_reload)
 
 
 def _collect_lm_paths_for_keys(lm_settings: dict, folder_keys: tuple, default_keys: tuple = (), other_keys: tuple = ()) -> list:
@@ -365,12 +363,17 @@ def get_civitai_domain(provider: str = "civitai", lm_settings: dict = None) -> s
 
 
 def get_civitai_api_key(lm_settings: dict = None) -> str:
-    """Single shared reader for the optional Civitai API key from LoRA Manager settings."""
-    if lm_settings is None:
-        lm_settings = get_lora_manager_settings()
-    if isinstance(lm_settings, dict):
-        return str(lm_settings.get("civitai_api_key") or "").strip()
-    return ""
+    """
+    Single shared reader for Pack 2's optional Civitai API key.
+    Reads strictly from ComfyUI/user/ssg_suite/ settings or the CIVITAI_API_KEY
+    environment variable. Never probes sibling custom-node configs.
+    """
+    settings = lm_settings if isinstance(lm_settings, dict) else get_ssg_civitai_settings()
+    if isinstance(settings, dict):
+        key = str(settings.get("civitai_api_key") or "").strip()
+        if key:
+            return key
+    return str(os.environ.get("CIVITAI_API_KEY") or "").strip()
 
 
 def _build_civitai_headers(lm_settings: dict = None, accept: str = "application/json") -> dict:
@@ -579,6 +582,7 @@ def _query_lm_modern_sqlite(db_path: str, fp_lower: str, rel_lower: str, clean_s
         if "models" not in tables:
             return None
         models_tbl = tables["models"]
+        quoted_models_tbl = '"' + models_tbl.replace('"', '""') + '"'
 
         type_clause, type_params = "", []
         if allowed_types:
@@ -589,25 +593,25 @@ def _query_lm_modern_sqlite(db_path: str, fp_lower: str, rel_lower: str, clean_s
         row = None
         if fp_lower:
             cur.execute(
-                f"SELECT * FROM {models_tbl} WHERE LOWER(REPLACE(file_path, '\\', '/')) = ?{type_clause} LIMIT 1",
+                f"SELECT * FROM {quoted_models_tbl} WHERE LOWER(REPLACE(file_path, '\\', '/')) = ?{type_clause} LIMIT 1",
                 [fp_lower] + type_params,
             )
             row = cur.fetchone()
         if row is None and rel_lower and "/" in rel_lower:
             cur.execute(
-                f"SELECT * FROM {models_tbl} WHERE LOWER(REPLACE(file_path, '\\', '/')) LIKE ?{type_clause} LIMIT 1",
+                f"SELECT * FROM {quoted_models_tbl} WHERE LOWER(REPLACE(file_path, '\\', '/')) LIKE ?{type_clause} LIMIT 1",
                 [f"%/{rel_lower}"] + type_params,
             )
             row = cur.fetchone()
         if row is None and clean_stem:
             cur.execute(
-                f"SELECT * FROM {models_tbl} WHERE LOWER(file_name) = ?{type_clause} LIMIT 1",
+                f"SELECT * FROM {quoted_models_tbl} WHERE LOWER(file_name) = ?{type_clause} LIMIT 1",
                 [clean_stem] + type_params,
             )
             row = cur.fetchone()
         if row is None and base_name:
             cur.execute(
-                f"SELECT * FROM {models_tbl} WHERE LOWER(REPLACE(file_path, '\\', '/')) LIKE ?{type_clause} LIMIT 1",
+                f"SELECT * FROM {quoted_models_tbl} WHERE LOWER(REPLACE(file_path, '\\', '/')) LIKE ?{type_clause} LIMIT 1",
                 [f"%/{base_name.lower()}"] + type_params,
             )
             row = cur.fetchone()
@@ -619,8 +623,9 @@ def _query_lm_modern_sqlite(db_path: str, fp_lower: str, rel_lower: str, clean_s
         tags = []
         if "model_tags" in tables and rec.get("file_path") and rec.get("model_type"):
             try:
+                quoted_tags_tbl = '"' + tables["model_tags"].replace('"', '""') + '"'
                 cur.execute(
-                    f"SELECT tag FROM {tables['model_tags']} WHERE model_type = ? AND file_path = ?",
+                    f"SELECT tag FROM {quoted_tags_tbl} WHERE model_type = ? AND file_path = ?",
                     (rec["model_type"], rec["file_path"]),
                 )
                 tags = [str(r[0]).strip() for r in cur.fetchall() if r and str(r[0]).strip()]
@@ -942,8 +947,9 @@ def find_lora_manager_db_record(asset_name: str, file_path: str = "", kind: str 
                 tables = [r[0] for r in cur.fetchall()]
                 target_table = next((t for t in tables if "lora" in t.lower() or "model" in t.lower()), None)
                 if target_table and clean_stem:
+                    quoted_target_tbl = '"' + target_table.replace('"', '""') + '"'
                     cur.execute(
-                        f"SELECT * FROM {target_table} WHERE LOWER(file_name) LIKE ? OR LOWER(name) LIKE ? LIMIT 1",
+                        f"SELECT * FROM {quoted_target_tbl} WHERE LOWER(file_name) LIKE ? OR LOWER(name) LIKE ? LIMIT 1",
                         (f"%{clean_stem}%", f"%{clean_stem}%"),
                     )
                     row = cur.fetchone()

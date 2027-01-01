@@ -110,7 +110,7 @@ _NUMBER_WORDS: Dict[str, int] = {
     "five": 5, "six": 6, "seven": 7, "eight": 8, "ten": 10,
 }
 
-_THEME_CACHE: Dict[str, Tuple[float, List[Dict[str, Any]]]] = {}
+_THEME_CACHE: Dict[str, Tuple[Tuple[float, int, float], List[Dict[str, Any]]]] = {}
 
 
 def _default_themes_dir() -> str:
@@ -126,59 +126,137 @@ def _strip_forbidden_controls(action: Dict[str, Any]) -> Dict[str, Any]:
     return {k: v for k, v in action.items() if str(k).lower() not in FORBIDDEN_GENERATOR_KEYS}
 
 
-def load_available_themes(themes_dir: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Loads theme metadata + vibe keywords from data/themes/*.json with lightweight caching."""
-    tdir = themes_dir or _default_themes_dir()
-    if not os.path.isdir(tdir):
-        return []
+def _themes_dir_cache_key(tdir: str) -> Tuple[float, int, float]:
     try:
         dir_mtime = os.path.getmtime(tdir)
     except OSError:
         dir_mtime = 0.0
+    file_count, max_mtime = 0, 0.0
+    try:
+        for entry in os.scandir(tdir):
+            if entry.is_file() and entry.name.lower().endswith(".json"):
+                file_count += 1
+                try:
+                    max_mtime = max(max_mtime, entry.stat().st_mtime)
+                except OSError:
+                    pass
+    except OSError:
+        pass
+    return (dir_mtime, file_count, max_mtime)
 
-    cached = _THEME_CACHE.get(tdir)
-    if cached and cached[0] == dir_mtime:
-        return cached[1]
 
-    themes: List[Dict[str, Any]] = []
+def _index_theme_entry(raw: Dict[str, Any], fallback_stem: str = "") -> Dict[str, Any]:
+    tid = str(raw.get("theme_id") or fallback_stem).strip().lower()
+    label = str(raw.get("label") or tid.replace("_", " ").title()).strip()
+    category = str(raw.get("category") or "").strip()
+    rating_raw = str(raw.get("rating") or "SFW").strip().upper()
+    is_nsfw = bool(
+        raw.get("_is_nsfw") or raw.get("nsfw") or raw.get("is_nsfw")
+        or rating_raw in ("NSFW", "EXPLICIT", "18+")
+    )
+    kw_parts: List[str] = [tid, tid.replace("_", " "), label, category]
+    for env in (raw.get("environments") or [])[:6]:
+        if isinstance(env, dict):
+            kw_parts.append(str(env.get("label") or ""))
+            kw_parts.append(str(env.get("booru") or "")[:120])
+            kw_parts.append(str(env.get("scene_booru") or "")[:120])
+            kw_parts.append(str(env.get("scene_prose") or "")[:160])
+    for prop in (raw.get("props_held_items") or [])[:6]:
+        if isinstance(prop, str):
+            kw_parts.append(prop)
+        elif isinstance(prop, dict):
+            kw_parts.append(str(prop.get("label") or prop.get("booru") or ""))
+    v2_vars = raw.get("vars")
+    if isinstance(v2_vars, dict):
+        v2_props = v2_vars.get("props")
+        if isinstance(v2_props, dict):
+            for prop in (v2_props.get("items") or [])[:6]:
+                if isinstance(prop, str):
+                    kw_parts.append(prop)
+                elif isinstance(prop, dict):
+                    kw_parts.append(str(prop.get("label") or prop.get("booru") or prop.get("prose") or ""))
+        for item in (v2_vars.get("wardrobe") or [])[:8]:
+            if isinstance(item, str):
+                kw_parts.append(item)
+            elif isinstance(item, dict):
+                kw_parts.append(str(item.get("label") or item.get("booru") or item.get("prose") or ""))
+    return {
+        "theme_id": tid,
+        "label": label,
+        "category": category,
+        "rating": "NSFW" if is_nsfw else "SFW",
+        "is_nsfw": is_nsfw,
+        "search_blob": " ".join(p for p in kw_parts if p).lower(),
+    }
+
+
+def _load_theme_packs_from_dir(tdir: str) -> List[Dict[str, Any]]:
+    raw_entries: List[Tuple[str, Dict[str, Any]]] = []
     for fname in sorted(os.listdir(tdir)):
         if not fname.lower().endswith(".json"):
             continue
-        fpath = os.path.join(tdir, fname)
+        stem = os.path.splitext(fname)[0].lower()
+        if stem.startswith("prototype_"):
+            continue
         try:
-            with open(fpath, "r", encoding="utf-8", errors="ignore") as fh:
+            with open(os.path.join(tdir, fname), "r", encoding="utf-8", errors="ignore") as fh:
                 raw = json.load(fh)
         except Exception:
             continue
         if not isinstance(raw, dict):
             continue
-        tid = str(raw.get("theme_id") or os.path.splitext(fname)[0]).strip().lower()
-        label = str(raw.get("label") or tid.replace("_", " ").title()).strip()
-        category = str(raw.get("category") or "").strip()
-        rating_raw = str(raw.get("rating") or "SFW").strip().upper()
-        is_nsfw = rating_raw == "NSFW" or bool(raw.get("nsfw")) or bool(raw.get("is_nsfw"))
+        raw["theme_id"] = raw.get("theme_id") or stem
+        raw_sv = raw.get("schema_version")
+        try:
+            schema_ver = 0 if isinstance(raw_sv, bool) else int(raw_sv)
+        except (TypeError, ValueError):
+            schema_ver = 0
+        if schema_ver != 2:
+            continue
+        raw["schema_version"] = 2
+        raw_entries.append((stem, raw))
+    raw_entries.sort(key=lambda pair: pair[0])
+    seen, packs = set(), []
+    for stem, data in raw_entries:
+        tid_key = str(data.get("theme_id") or stem).strip().lower()
+        if tid_key in seen:
+            continue
+        seen.add(tid_key)
+        packs.append(data)
+    return packs
 
-        kw_parts: List[str] = [tid, tid.replace("_", " "), label, category]
-        for env in (raw.get("environments") or [])[:6]:
-            if isinstance(env, dict):
-                kw_parts.append(str(env.get("label") or ""))
-                kw_parts.append(str(env.get("booru") or "")[:120])
-        for prop in (raw.get("props_held_items") or [])[:6]:
-            if isinstance(prop, str):
-                kw_parts.append(prop)
-            elif isinstance(prop, dict):
-                kw_parts.append(str(prop.get("label") or prop.get("booru") or ""))
 
-        themes.append({
-            "theme_id": tid,
-            "label": label,
-            "category": category,
-            "rating": "NSFW" if is_nsfw else "SFW",
-            "is_nsfw": is_nsfw,
-            "search_blob": " ".join(p for p in kw_parts if p).lower(),
-        })
-
-    _THEME_CACHE[tdir] = (dir_mtime, themes)
+def load_available_themes(themes_dir: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Loads V2 theme metadata + vibe keywords via ssg_prompt_core (or V2 directory scan) with caching."""
+    default_dir = _default_themes_dir()
+    tdir = themes_dir or default_dir
+    if not os.path.isdir(tdir):
+        return []
+    cache_key = _themes_dir_cache_key(tdir)
+    cached = _THEME_CACHE.get(tdir)
+    if cached and cached[0] == cache_key:
+        return cached[1]
+    packs: Optional[List[Dict[str, Any]]] = None
+    if os.path.abspath(tdir) == os.path.abspath(default_dir):
+        core_mod = None
+        try:
+            from data.core import ssg_prompt_core as core_mod
+        except ImportError:
+            try:
+                import ssg_prompt_core as core_mod
+            except ImportError:
+                core_mod = None
+        if core_mod is not None:
+            packs = list(core_mod.get_theme_packs() or [])
+    if packs is None:
+        packs = _load_theme_packs_from_dir(tdir)
+    themes = [
+        _index_theme_entry(raw)
+        for raw in packs
+        if isinstance(raw, dict)
+        and not str(raw.get("theme_id") or "").strip().lower().startswith("prototype_")
+    ]
+    _THEME_CACHE[tdir] = (cache_key, themes)
     return themes
 
 

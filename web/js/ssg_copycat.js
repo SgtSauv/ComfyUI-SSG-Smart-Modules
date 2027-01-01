@@ -1723,13 +1723,19 @@ import { getTaxonomySpec, ensureModelMatrixLoaded, SSGBusEngine, sniffModelArchi
               </div>
             ` : "";
 
+            const safeRepoHref = (raw) => {
+              const s = String(raw || "").trim();
+              if (/^https?:\/\//i.test(s)) return escapeHtml(s);
+              return "#";
+            };
+
             const diagCard = document.createElement("div");
             diagCard.className = "ssg-deck-card";
             diagCard.innerHTML = `
               <div class="ssg-deck-card-title">ARCHITECTURE DIAGNOSTIC & PHYSICAL ASSET SCANNER</div>
               <div class="ssg-deck-row">
                 <label>Active Highway Architecture:</label>
-                <span style="font-family:monospace; font-weight:700; color:${SSG_COLOR_CYAN}">${scanResult?.display_name || node.upstreamFamily}</span>
+                <span style="font-family:monospace; font-weight:700; color:${SSG_COLOR_CYAN}">${escapeHtml(scanResult?.display_name || node.upstreamFamily)}</span>
               </div>
               ${adapterRowsHtml}
               ${vaeRowHtml}
@@ -1789,11 +1795,11 @@ import { getTaxonomySpec, ensureModelMatrixLoaded, SSGBusEngine, sniffModelArchi
 
               <div class="ssg-deck-row">
                 <label>CLIP-Vision Encoder (models/clip_vision/):</label>
-                <a href="${scanResult?.clip_vision?.repo_url || '#'}" target="_blank" style="color:${SSG_COLOR_CYAN}; text-decoration:none; font-family:monospace; font-weight:700;">Hugging Face ↗</a>
+                <a href="${safeRepoHref(scanResult?.clip_vision?.repo_url)}" target="_blank" rel="noopener noreferrer" style="color:${SSG_COLOR_CYAN}; text-decoration:none; font-family:monospace; font-weight:700;">Hugging Face ↗</a>
               </div>
               <div class="ssg-deck-row">
                 <label>IP-Adapter Weights (models/ipadapter/):</label>
-                <a href="${scanResult?.ipadapter?.repo_url || '#'}" target="_blank" style="color:${SSG_COLOR_CYAN}; text-decoration:none; font-family:monospace; font-weight:700;">Hugging Face ↗</a>
+                <a href="${safeRepoHref(scanResult?.ipadapter?.repo_url)}" target="_blank" rel="noopener noreferrer" style="color:${SSG_COLOR_CYAN}; text-decoration:none; font-family:monospace; font-weight:700;">Hugging Face ↗</a>
               </div>
             `;
 

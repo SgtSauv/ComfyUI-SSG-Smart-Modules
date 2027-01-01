@@ -226,8 +226,11 @@ def _lookup_recommended_controlnet_download(
 
 
 def _download_file_atomic(url: str, dest_path: str, chunk_size: int = 4 * 1024 * 1024) -> int:
+    clean_url = str(url or "").strip()
+    if not clean_url.startswith("https://huggingface.co/"):
+        raise ValueError("Download URL must start with https://huggingface.co/.")
     part_path = f"{dest_path}.part"
-    req = urllib.request.Request(url, headers={"User-Agent": "SSG-Puppeteer/4.0"})
+    req = urllib.request.Request(clean_url, headers={"User-Agent": "SSG-Puppeteer/4.0"})
     total = 0
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:

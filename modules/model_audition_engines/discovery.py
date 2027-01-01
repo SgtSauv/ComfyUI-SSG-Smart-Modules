@@ -84,7 +84,7 @@ def _resolve_checkpoint_root_and_path(rel_path: str) -> Tuple[Optional[str], Opt
             cand = os.path.realpath(os.path.join(root, rel_os))
             real_root = os.path.realpath(root)
             try:
-                if os.path.commonpath([real_root, cand]) != real_root:
+                if os.path.commonpath([os.path.normcase(real_root), os.path.normcase(cand)]) != os.path.normcase(real_root):
                     continue
             except ValueError:
                 continue
@@ -102,11 +102,11 @@ def _resolve_checkpoint_root_and_path(rel_path: str) -> Tuple[Optional[str], Opt
                     for root in roots:
                         real_root = os.path.realpath(root)
                         try:
-                            if os.path.commonpath([real_root, real_p]) == real_root:
+                            if os.path.commonpath([os.path.normcase(real_root), os.path.normcase(real_p)]) == os.path.normcase(real_root):
                                 return (real_root, real_p)
                         except ValueError:
                             continue
-                    return (os.path.dirname(real_p), real_p)
+                    return (None, None)
 
     return (None, None)
 

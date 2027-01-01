@@ -1202,21 +1202,31 @@ async def _handle_lora_audition_image(request):
     return web.FileResponse(target, headers={"Cache-Control": "no-store"})
 
 
+ALLOWED_LORA_AUDITION_PREVIEW_EXTS = frozenset({
+    ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".mp4", ".webm", ".mov",
+})
+
+
 async def _handle_lora_audition_preview(request):
     raw_path = str(request.query.get("path") or "").strip()
-    if not raw_path:
+    if not raw_path or "\x00" in raw_path:
         return web.Response(status=400)
     target = os.path.realpath(raw_path)
+    norm_target = os.path.normcase(target)
     allowed = False
     for root in _get_folder_roots("loras"):
-        real_root = os.path.realpath(root)
+        norm_root = os.path.normcase(os.path.realpath(root))
         try:
-            if os.path.commonpath([real_root, target]) == real_root:
+            if os.path.commonpath([norm_root, norm_target]) == norm_root:
                 allowed = True
                 break
         except ValueError:
             continue
-    if not allowed or not os.path.isfile(target):
+    if not allowed:
+        return web.Response(status=403)
+    if os.path.splitext(target)[1].lower() not in ALLOWED_LORA_AUDITION_PREVIEW_EXTS:
+        return web.Response(status=403)
+    if not os.path.isfile(target):
         return web.Response(status=404)
     return web.FileResponse(target)
 

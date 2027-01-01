@@ -38,8 +38,45 @@ from .data.core.ssg_safe_stdio import install_safe_stdio_guard
 
 install_safe_stdio_guard()
 
+def _bind_canonical_prompt_core():
+    """Register one canonical ssg_prompt_core module instance across all Pack 2 import paths."""
+    expected_path = os.path.realpath(os.path.join(core_dir, "ssg_prompt_core.py"))
+    aliases = ["ssg_prompt_core", "data.core.ssg_prompt_core"]
+    if __package__:
+        aliases.insert(0, f"{__package__}.data.core.ssg_prompt_core")
+
+    canonical = None
+    for name in aliases:
+        existing = sys.modules.get(name)
+        existing_file = getattr(existing, "__file__", None)
+        if existing is not None and isinstance(existing_file, str) and os.path.realpath(existing_file) == expected_path:
+            canonical = existing
+            break
+
+    if canonical is None:
+        canonical = importlib.import_module("ssg_prompt_core")
+
+    for name in aliases:
+        sys.modules[name] = canonical
+
+    for name, mod_obj in list(sys.modules.items()):
+        mod_file = getattr(mod_obj, "__file__", None)
+        if isinstance(mod_file, str) and os.path.realpath(mod_file) == expected_path and mod_obj is not canonical:
+            sys.modules[name] = canonical
+
+    if __package__:
+        core_pkg = sys.modules.get(f"{__package__}.data.core")
+        if core_pkg is not None:
+            setattr(core_pkg, "ssg_prompt_core", canonical)
+
+    return canonical
+
+
+_ssg_prompt_core = _bind_canonical_prompt_core()
+SSG_MODULE_REGISTRY = _ssg_prompt_core.SSG_MODULE_REGISTRY
+get_user_ssg_dir = _ssg_prompt_core.get_user_ssg_dir
+
 from .data.core.ssg_model_matrix import get_all_specs_dict
-from .data.core.ssg_prompt_core import SSG_MODULE_REGISTRY, get_user_ssg_dir
 
 # Guarantee dynamic API route discovery for Copycat
 try:
@@ -529,7 +566,8 @@ try:
         try:
             _set_brb_state_flag(flag_key, True)
         except Exception as e:
-            return web.json_response({"ok": False, "error": f"Failed to persist unlock state: {e}"}, status=500)
+            print(f"{AW_BLUE}[SSG Modules Error]{AW_RESET} Failed to persist manual unlock state: {e}")
+            return web.json_response({"ok": False, "error": "Failed to persist unlock state."}, status=500)
 
         entry_dir = os.path.join(manuals_dir, manual_id)
         decrypted_path = os.path.join(entry_dir, "decrypted.md")
@@ -649,7 +687,8 @@ try:
 
             return web.json_response({"status": "success", "file": file_name})
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"{AW_BLUE}[SSG Modules Error]{AW_RESET} Failed to save stack: {e}")
+            return web.json_response({"error": "Failed to save stack."}, status=500)
 
     async def handle_load_stack(request):
         stack_type = request.query.get("type", "general")
@@ -671,7 +710,8 @@ try:
                 data = json.load(f)
             return web.json_response({"data": data})
         except Exception as e:
-            return web.json_response({"error": f"Failed to read stack file: {str(e)}"}, status=500)
+            print(f"{AW_BLUE}[SSG Modules Error]{AW_RESET} Failed to read stack file: {e}")
+            return web.json_response({"error": "Failed to read stack file."}, status=500)
 
     # ── Character DNA API Handlers (Build-a-Bae / Lip Service Vault) ──
 
@@ -731,7 +771,8 @@ try:
 
             return web.json_response({"status": "success", "file": f"{safe_name}.json"})
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"{AW_BLUE}[SSG Modules Error]{AW_RESET} Failed to save character DNA: {e}")
+            return web.json_response({"error": "Failed to save character file."}, status=500)
 
     async def handle_load_dna_char(request):
         name = request.query.get("name")
@@ -751,7 +792,8 @@ try:
                 data = json.load(f)
             return web.json_response({"data": data})
         except Exception as e:
-            return web.json_response({"error": f"Failed to read stack file: {str(e)}"}, status=500)
+            print(f"{AW_BLUE}[SSG Modules Error]{AW_RESET} Failed to read character DNA file: {e}")
+            return web.json_response({"error": "Failed to read character file."}, status=500)
 
     async def handle_delete_dna_char(request):
         try:
@@ -778,7 +820,8 @@ try:
             os.remove(file_path)
             return web.json_response({"status": "success", "deleted": file_name})
         except Exception as e:
-            return web.json_response({"error": str(e)}, status=500)
+            print(f"{AW_BLUE}[SSG Modules Error]{AW_RESET} Failed to delete character DNA file: {e}")
+            return web.json_response({"error": "Failed to delete character file."}, status=500)
 
     # ── Route Registrations ──
 

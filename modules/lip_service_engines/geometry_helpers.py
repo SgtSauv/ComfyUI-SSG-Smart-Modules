@@ -606,12 +606,36 @@ def _apply_headless_stage_geometry(
     default_planes = _get_default_depth_planes_for_count(len(ordered))
     auto_boxes = []
 
+    # Check whether V2 roles provide an explicit staggered plane layout that fits
+    # non-overlapping horizontal slots cleanly; if all V2 roles flatten onto one
+    # plane (e.g. all FG on 3c/4c) or would overflow usable_span, fall back to
+    # V1's staggered default_planes (FG/MG/BG).
+    use_v2_planes = False
+    auto_candidates = [
+        b for b in ordered
+        if not ((respect_manual_geometry and bool(b.get("is_manual_geometry", False))) or bool(b.get("is_theme_pinned", False)))
+    ]
+    if assign_default_planes and auto_candidates and all(str(b.get("_v2_role_plane") or "").upper().strip() in PLANE_STAGE_SPECS for b in auto_candidates):
+        v2_planes = [str(b.get("_v2_role_plane") or "").upper().strip() for b in auto_candidates]
+        if len(set(v2_planes)) >= 2 or (len(auto_candidates) == 1 and v2_planes[0] != "FG"):
+            cand_dim_w = max(64, dimensions["width"])
+            cand_margin = 0.02
+            cand_gap = max(0.015, min(0.03, 12.0 / cand_dim_w)) if len(auto_candidates) > 1 else 0.0
+            cand_usable = max(0.20, 1.0 - (cand_margin * 2.0) - (cand_gap * max(0, len(auto_candidates) - 1)))
+            cand_req = sum(min(0.92, max(0.10, floors[p]["minW"] / float(cand_dim_w))) for p in v2_planes)
+            if cand_req <= cand_usable:
+                use_v2_planes = True
+
     for idx, b in enumerate(ordered):
         bid = int(b.get("id", 0))
         is_manual = bool(b.get("is_manual_geometry", False))
         is_theme_pinned = bool(b.get("is_theme_pinned", False))
+        v2_role_plane = str(b.pop("_v2_role_plane", "") or "").upper().strip()
         if assign_default_planes and not is_manual and not is_theme_pinned:
-            plane = default_planes[idx]
+            if use_v2_planes and v2_role_plane in PLANE_STAGE_SPECS:
+                plane = v2_role_plane
+            else:
+                plane = default_planes[idx]
         else:
             raw_p = str(b.get("depth") or b.get("plane") or default_planes[idx]).upper().strip()
             plane = raw_p if raw_p in PLANE_STAGE_SPECS else "FG"

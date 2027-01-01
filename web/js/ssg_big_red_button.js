@@ -284,7 +284,7 @@ function handleBrbExecutedOutput(targetNode, output, allowOpenFinale = true) {
 
 async function fetchBrbState() {
     try {
-        const res = await fetch("/ssg/brb/state", { cache: "no-store" });
+        const res = await fetch("/api/ssg/brb/state", { cache: "no-store" });
         if (res.ok) {
             const data = await res.json();
             return {
@@ -303,7 +303,7 @@ async function fetchBrbState() {
 
 async function postBrbState(payload) {
     try {
-        const res = await fetch("/ssg/brb/state", {
+        const res = await fetch("/api/ssg/brb/state", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
@@ -329,7 +329,8 @@ function syncSweepPrefBadgeOnNode(node) {
         const hasCount = _cachedSweepPrefCount > 0;
         node._brbSweepPrefBadgeEl.hidden = !hasCount;
         if (hasCount) {
-            node._brbSweepPrefBadgeEl.textContent = `${_cachedSweepPrefCount}/${_cachedSweepPrefMax}`;
+            node._brbSweepPrefBadgeEl.textContent = `${_cachedSweepPrefCount}`;
+            node._brbSweepPrefBadgeEl.title = `${_cachedSweepPrefCount} preferred Character LoRAs selected (up to ${_cachedSweepPrefMax} per model family)`;
         }
     }
 }
@@ -346,7 +347,7 @@ function broadcastSweepPrefCountToAllBrbNodes(count, maxItems = 8) {
 
 async function fetchSweepPrefSummary() {
     try {
-        const res = await fetch("/ssg/brb/matrix_sweep_preferences", { cache: "no-store" });
+        const res = await fetch("/api/ssg/brb/matrix_sweep_preferences", { cache: "no-store" });
         if (res.ok) {
             const data = await res.json();
             broadcastSweepPrefCountToAllBrbNodes(
@@ -543,7 +544,7 @@ function openReaperModal(quoteText, options = {}) {
 
     const avatar = document.createElement("img");
     avatar.className = "ssg-brb-reaper-avatar";
-    avatar.src = `/ssg/brb/reaper_avatar?t=${Date.now()}`;
+    avatar.src = `/api/ssg/brb/reaper_avatar?t=${Date.now()}`;
     avatar.alt = "";
 
     const quote = document.createElement("p");
@@ -670,6 +671,94 @@ app.registerExtension({
             return node._brbActivePrompts;
         };
 
+        const getBrbNodeKey = (node) => String(node?.id ?? "");
+
+        const revokeBrbUrl = (url) => {
+            if (typeof url === "string" && url.startsWith("blob:")) {
+                try {
+                    URL.revokeObjectURL(url);
+                } catch (_) {}
+            }
+        };
+
+        const clearNodeLivePreview = (node, { clearOutputs = false, clearImgs = false } = {}) => {
+            if (!node) return;
+            const nodeKey = getBrbNodeKey(node);
+            if (node._brbPendingPreviewUrl && node._brbPendingPreviewUrl !== node._brbLivePreviewUrl) {
+                revokeBrbUrl(node._brbPendingPreviewUrl);
+            }
+            node._brbPendingPreviewUrl = null;
+            if (node._brbLivePreviewUrl) {
+                revokeBrbUrl(node._brbLivePreviewUrl);
+                node._brbLivePreviewUrl = null;
+            }
+            node._brbLastPreviewBlob = null;
+            node._brbPreviewGen = Number(node._brbPreviewGen || 0) + 1;
+            if (app.nodePreviewImages && typeof app.nodePreviewImages === "object" && nodeKey in app.nodePreviewImages) {
+                delete app.nodePreviewImages[nodeKey];
+            }
+            if (clearOutputs && app.nodeOutputs && typeof app.nodeOutputs === "object" && nodeKey in app.nodeOutputs) {
+                delete app.nodeOutputs[nodeKey];
+            }
+            if (clearImgs) {
+                node.imgs = null;
+                node.imageIndex = null;
+            }
+            node.setDirtyCanvas?.(true, true);
+        };
+
+        const applyBrbPreviewBlob = (node, blob) => {
+            if (!node || !(blob instanceof Blob) || blob.size === 0) return;
+            if (node._brbLastPreviewBlob === blob) return;
+            node._brbLastPreviewBlob = blob;
+
+            const nodeKey = getBrbNodeKey(node);
+            const gen = Number(node._brbPreviewGen || 0) + 1;
+            node._brbPreviewGen = gen;
+
+            const nextUrl = URL.createObjectURL(blob);
+            const prevPending = node._brbPendingPreviewUrl;
+            node._brbPendingPreviewUrl = nextUrl;
+            if (prevPending && prevPending !== node._brbLivePreviewUrl) {
+                revokeBrbUrl(prevPending);
+            }
+
+            if (app.nodePreviewImages && typeof app.nodePreviewImages === "object") {
+                app.nodePreviewImages[nodeKey] = [nextUrl];
+            }
+
+            const img = new Image();
+            img.onload = () => {
+                if (node._brbPreviewGen !== gen) {
+                    if (nextUrl !== node._brbLivePreviewUrl) {
+                        revokeBrbUrl(nextUrl);
+                    }
+                    return;
+                }
+                const prevUrl = node._brbLivePreviewUrl;
+                node._brbLivePreviewUrl = nextUrl;
+                if (node._brbPendingPreviewUrl === nextUrl) {
+                    node._brbPendingPreviewUrl = null;
+                }
+                if (prevUrl && prevUrl !== nextUrl) {
+                    revokeBrbUrl(prevUrl);
+                }
+                node.imgs = [img];
+                node.imageIndex = 0;
+                node.setDirtyCanvas?.(true, false);
+            };
+            img.onerror = () => {
+                if (node._brbPendingPreviewUrl === nextUrl) {
+                    node._brbPendingPreviewUrl = null;
+                }
+                if (nextUrl !== node._brbLivePreviewUrl) {
+                    revokeBrbUrl(nextUrl);
+                }
+            };
+            img.src = nextUrl;
+            node.setDirtyCanvas?.(true, false);
+        };
+
         const clearNodeRunningState = (node) => {
             ensureActivePrompts(node).clear();
             node._brbBatchRemaining = 0;
@@ -679,6 +768,8 @@ app.registerExtension({
             node._brbSurgicalMode = false;
             node._brbSweepTotalRuns = 0;
             node._brbFirstRunPending = false;
+            node._brbLastExecutingPromptId = null;
+            clearNodeLivePreview(node, { clearOutputs: false, clearImgs: false });
             setNodeRunningVisual(node, false);
         };
 
@@ -729,6 +820,9 @@ app.registerExtension({
                 const active = ensureActivePrompts(n);
                 const matchesPrompt = promptId ? active.has(promptId) : active.size > 0;
                 if (!matchesPrompt) continue;
+                // Clear live preview slot so the final saved PNG takes over cleanly
+                // and no stale 512x512 Catfishin' crop lingers after completion.
+                clearNodeLivePreview(n, { clearOutputs: false, clearImgs: true });
                 if (detail?.output && typeof detail.output === "object") {
                     if (app.nodeOutputs && typeof app.nodeOutputs === "object") {
                         app.nodeOutputs[String(n.id)] = detail.output;
@@ -744,9 +838,30 @@ app.registerExtension({
             }
         });
 
-        api.addEventListener("b_preview", () => {
+        api.addEventListener("b_preview_with_metadata", ({ detail }) => {
+            const blob = detail?.blob;
+            if (!(blob instanceof Blob) || blob.size === 0) return;
+            const jobId = detail?.jobId ? String(detail.jobId) : null;
+            const rawNodeId = detail?.displayNodeId ?? detail?.nodeId ?? null;
+            const targetNodeId = rawNodeId !== null && rawNodeId !== undefined ? String(rawNodeId) : null;
+
             for (const n of getBrbNodes()) {
-                if (n._brbRunning === true) {
+                const active = ensureActivePrompts(n);
+                const matchesJob = Boolean(jobId && active.has(jobId));
+                const matchesNode = Boolean(targetNodeId && targetNodeId === getBrbNodeKey(n) && (n._brbRunning || active.size > 0));
+                const matchesLoose = !jobId && !targetNodeId && n._brbRunning === true;
+                if (matchesJob || matchesNode || matchesLoose) {
+                    applyBrbPreviewBlob(n, blob);
+                }
+            }
+        });
+
+        api.addEventListener("b_preview", ({ detail }) => {
+            for (const n of getBrbNodes()) {
+                if (n._brbRunning !== true) continue;
+                if (detail instanceof Blob && detail.size > 0) {
+                    applyBrbPreviewBlob(n, detail);
+                } else {
                     n.setDirtyCanvas?.(true, false);
                 }
             }
@@ -765,10 +880,16 @@ app.registerExtension({
                         if (promptId) {
                             if (!active.has(promptId)) continue;
                             active.delete(promptId);
+                            if (n._brbLastExecutingPromptId === promptId) {
+                                n._brbLastExecutingPromptId = null;
+                            }
                         } else {
                             const oldest = active.values().next().value;
                             if (oldest !== undefined) {
                                 active.delete(oldest);
+                                if (n._brbLastExecutingPromptId === oldest) {
+                                    n._brbLastExecutingPromptId = null;
+                                }
                             }
                         }
                         n._brbBatchRemaining = active.size;
@@ -776,18 +897,27 @@ app.registerExtension({
                         playDesktopChime();
                     } else if (n._brbRunning && Number(n._brbQueueingCount || 0) === 0) {
                         n._brbBatchRemaining = 0;
+                        n._brbLastExecutingPromptId = null;
                         setNodeRunningVisual(n, false);
                     }
                     continue;
                 }
 
-                if (promptId && active.has(promptId)) {
-                    n._brbBatchRemaining = active.size;
-                    setNodeRunningVisual(n, true);
-                } else if (active.size > 0) {
-                    n._brbBatchRemaining = active.size;
-                    setNodeRunningVisual(n, true);
-                } else if (activeNodeId !== null && String(n.id) === String(activeNodeId)) {
+                const matchesPrompt = Boolean(promptId && active.has(promptId));
+                const matchesNodeId = Boolean(activeNodeId !== null && String(n.id) === String(activeNodeId));
+                if (matchesPrompt || active.size > 0 || matchesNodeId) {
+                    if (
+                        (matchesPrompt || matchesNodeId) &&
+                        promptId &&
+                        n._brbLastExecutingPromptId !== promptId
+                    ) {
+                        n._brbLastExecutingPromptId = promptId;
+                        // Fresh batch tick: wipe previous run's preview & final PNG so live frames start clean.
+                        clearNodeLivePreview(n, { clearOutputs: true, clearImgs: true });
+                    }
+                    if (matchesPrompt || active.size > 0) {
+                        n._brbBatchRemaining = active.size;
+                    }
                     setNodeRunningVisual(n, true);
                 }
             }
@@ -796,7 +926,7 @@ app.registerExtension({
         api.addEventListener("execution_error", () => forceStopAllBrbNodes());
         api.addEventListener("execution_interrupted", () => {
             forceStopAllBrbNodes();
-            fetch("/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
+            fetch("/api/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
         });
         api.addEventListener("status", ({ detail }) => {
             const queueRem = detail?.exec_info?.queue_remaining;
@@ -1000,7 +1130,7 @@ app.registerExtension({
         const sweepPrefBtn = document.createElement("button");
         sweepPrefBtn.type = "button";
         sweepPrefBtn.className = "ssg-brb-sweep-pref-btn";
-        sweepPrefBtn.title = "Pick up to 8 preferred Character LoRAs for Matrix Sweep";
+        sweepPrefBtn.title = "Pick up to 8 preferred Character LoRAs per model family for Matrix Sweep";
         const sweepPrefIcon = document.createElement("span");
         sweepPrefIcon.textContent = "★";
         const sweepPrefLbl = document.createElement("span");
@@ -1044,7 +1174,7 @@ app.registerExtension({
             node._brbSweepArmed = false;
             node._brbSweepTotalRuns = 0;
             setNodeRunningVisual(node, false);
-            fetch("/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
+            fetch("/api/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
         });
 
         sweepPrefWrap.append(sweepPrefBtn, sweepDisarmBtn);
@@ -1081,7 +1211,31 @@ app.registerExtension({
                 node._brbActivePrompts = new Set();
             }
             const targetNodeKey = String(node.id);
+            const activeWorkflowId = String(app.rootGraph?.id || app.graph?.id || "").trim();
+            const isFreshStart = node._brbActivePrompts.size === 0;
             node._brbQueueingCount = Number(node._brbQueueingCount || 0) + 1;
+            if (isFreshStart) {
+                node._brbLastExecutingPromptId = null;
+                if (node._brbPendingPreviewUrl && node._brbPendingPreviewUrl !== node._brbLivePreviewUrl) {
+                    try { URL.revokeObjectURL(node._brbPendingPreviewUrl); } catch (_) {}
+                }
+                node._brbPendingPreviewUrl = null;
+                if (node._brbLivePreviewUrl) {
+                    try { URL.revokeObjectURL(node._brbLivePreviewUrl); } catch (_) {}
+                    node._brbLivePreviewUrl = null;
+                }
+                node._brbLastPreviewBlob = null;
+                node._brbPreviewGen = Number(node._brbPreviewGen || 0) + 1;
+                if (app.nodePreviewImages && typeof app.nodePreviewImages === "object") {
+                    delete app.nodePreviewImages[targetNodeKey];
+                }
+                if (app.nodeOutputs && typeof app.nodeOutputs === "object") {
+                    delete app.nodeOutputs[targetNodeKey];
+                }
+                node.imgs = null;
+                node.imageIndex = null;
+                node.setDirtyCanvas?.(true, true);
+            }
             setNodeRunningVisual(node, true);
             try {
                 for (let i = 0; i < safeBatch; i++) {
@@ -1095,7 +1249,9 @@ app.registerExtension({
                         client_id: api?.clientId || "",
                         extra_data: {
                             ssg_lane: 99,
-                            ssg_source: "brb",
+                            ssg_source: node._brbSweepMode ? "matrix_sweep" : "brb",
+                            ...(node._brbSweepMode ? { ssg_app: "matrix_sweep" } : {}),
+                            ...(activeWorkflowId ? { extra_pnginfo: { workflow: { id: activeWorkflowId } } } : {}),
                         },
                     };
                     const res = await fetchComfyApi("/prompt", {
@@ -1127,7 +1283,7 @@ app.registerExtension({
                     node._brbFirstRunPending = false;
                     setNodeRunningVisual(node, false);
                     if (wasSweep) {
-                        fetch("/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
+                        fetch("/api/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
                     }
                 } else {
                     setNodeRunningVisual(node, true);
@@ -1165,7 +1321,7 @@ app.registerExtension({
                     node._brbSweepArmed = false;
                     node._brbSweepTotalRuns = 0;
                     setNodeRunningVisual(node, false);
-                    fetch("/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
+                    fetch("/api/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
                     return;
                 }
                 depressBriefly();
@@ -1174,7 +1330,7 @@ app.registerExtension({
                 syncBatchStripSweepLock(node);
                 try {
                     await flashCyanBezel(bezel, 3);
-                    const res = await fetch("/ssg/brb/arm_matrix_sweep", {
+                    const res = await fetch("/api/ssg/brb/arm_matrix_sweep", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ source: "canvas" }),
@@ -1203,7 +1359,7 @@ app.registerExtension({
                     node._brbSweepMode = false;
                     node._brbSweepTotalRuns = 0;
                     setNodeRunningVisual(node, false);
-                    fetch("/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
+                    fetch("/api/ssg/brb/cancel_matrix_sweep", { method: "POST" }).catch(() => {});
                     console.error("[The Big Red Button] Matrix Sweep arm error:", err);
                 } finally {
                     node._brbBusyFlashing = false;
@@ -1312,6 +1468,22 @@ app.registerExtension({
                 return;
             }
             handleBrbExecutedOutput(this, message);
+        };
+
+        const origOnRemovedPreview = node.onRemoved;
+        node.onRemoved = function () {
+            if (this._brbPendingPreviewUrl && this._brbPendingPreviewUrl !== this._brbLivePreviewUrl) {
+                try { URL.revokeObjectURL(this._brbPendingPreviewUrl); } catch (_) {}
+            }
+            this._brbPendingPreviewUrl = null;
+            if (this._brbLivePreviewUrl) {
+                try { URL.revokeObjectURL(this._brbLivePreviewUrl); } catch (_) {}
+                this._brbLivePreviewUrl = null;
+            }
+            this._brbLastPreviewBlob = null;
+            if (typeof origOnRemovedPreview === "function") {
+                return origOnRemovedPreview.apply(this, arguments);
+            }
         };
     },
 });

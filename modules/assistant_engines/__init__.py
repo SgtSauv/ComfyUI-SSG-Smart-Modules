@@ -177,6 +177,15 @@ from .ref_sheet_engine import (
     plan_ref_sheet,
     resolve_ref_sheet_dialect_key,
 )
+from .supervisor_copilot import (
+    SupervisorCopilotMixin,
+    _CANCEL_SMALL_RE,
+    _CONFIRM_SMALL_RE,
+)
+from .supervisor_inspection import (
+    SupervisorInspectionMixin,
+    _is_assistant_excluded_lane,
+)
 
 __all__ = [
     # assistant_helpers
@@ -336,4 +345,11 @@ __all__ = [
     "LAYMAN_ALIASES_PATH",
     "load_layman_aliases",
     "normalize_layman_text",
+    # supervisor_inspection
+    "_is_assistant_excluded_lane",
+    "SupervisorInspectionMixin",
+    # supervisor_copilot
+    "_CONFIRM_SMALL_RE",
+    "_CANCEL_SMALL_RE",
+    "SupervisorCopilotMixin",
 ]

@@ -566,33 +566,10 @@ def _dedupe_roots(candidates: List[str]) -> List[str]:
 
 def _get_allowed_cache_roots() -> List[str]:
     """
-    Returns allowed ComfyUI roots for Choreographer cache directories:
-    ComfyUI user/, output/, and temp/.
+    Returns the permanently jailed Choreographer cache root:
+    ComfyUI/user/ssg_suite/choreographer_cache/ only.
     """
-    candidates: List[str] = []
-    try:
-        ssg_user = get_user_ssg_dir()
-        if ssg_user:
-            candidates.append(ssg_user)
-            parent_user = os.path.dirname(os.path.abspath(ssg_user))
-            if parent_user:
-                candidates.append(parent_user)
-    except Exception:
-        pass
-    if folder_paths is not None:
-        for fn_name in ("get_user_directory", "get_output_directory", "get_temp_directory"):
-            fn = getattr(folder_paths, fn_name, None)
-            if callable(fn):
-                try:
-                    d = fn()
-                    if d:
-                        candidates.append(d)
-                except Exception:
-                    pass
-    comfy_base = os.path.abspath(os.path.join(_SUITE_ROOT, "..", ".."))
-    for sub in ("user", "output", "temp"):
-        candidates.append(os.path.join(comfy_base, sub))
-    return _dedupe_roots(candidates)
+    return _dedupe_roots([get_default_cache_root()])
 
 
 def _get_allowed_video_roots(cache_root: Optional[str] = None) -> List[str]:

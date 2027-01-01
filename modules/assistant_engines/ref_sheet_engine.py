@@ -672,11 +672,40 @@ class RefSheetHelper:
             else None
         )
         default_total = expected_total if expected_total is not None else 6
-        clean_folder = os.path.basename(str(folder or "").strip())
-        if not clean_folder:
+        raw_folder = str(folder or "").strip()
+        clean_folder = os.path.basename(raw_folder)
+        if (
+            not raw_folder
+            or not clean_folder
+            or clean_folder in (".", "..")
+            or "/" in raw_folder
+            or "\\" in raw_folder
+            or ".." in raw_folder
+            or "\x00" in raw_folder
+        ):
             return {
                 "ok": False, "waiting": False, "completed_angles": 0,
-                "total_angles": default_total, "error": "Missing ref sheet folder name.",
+                "total_angles": default_total, "error": "Invalid ref sheet folder name.",
+            }
+        ref_root_real = os.path.realpath(get_ref_sheets_root(create=False))
+        raw_src_dir = os.path.join(ref_root_real, clean_folder)
+        if os.path.islink(raw_src_dir):
+            return {
+                "ok": False, "waiting": False, "completed_angles": 0,
+                "total_angles": default_total, "error": "Invalid ref sheet folder path.",
+            }
+        src_dir = os.path.realpath(raw_src_dir)
+        try:
+            in_root = (
+                os.path.commonpath([os.path.normcase(ref_root_real), os.path.normcase(src_dir)])
+                == os.path.normcase(ref_root_real)
+            )
+        except ValueError:
+            in_root = False
+        if not in_root or os.path.normcase(src_dir) == os.path.normcase(ref_root_real):
+            return {
+                "ok": False, "waiting": False, "completed_angles": 0,
+                "total_angles": default_total, "error": "Ref sheet folder outside allowed root.",
             }
         if require_ready:
             cc_status = check_copycat_readiness(family_key=family_key, lane=lane)
@@ -701,7 +730,6 @@ class RefSheetHelper:
                     "status": f"Auto-Copycat skipped ({reason}).",
                     "error": reason,
                 }
-        src_dir = os.path.join(get_ref_sheets_root(create=False), clean_folder)
         if not os.path.isdir(src_dir):
             return {
                 "ok": False, "waiting": True, "folder": clean_folder,

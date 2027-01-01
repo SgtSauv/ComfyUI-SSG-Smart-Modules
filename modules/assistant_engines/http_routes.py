@@ -319,6 +319,8 @@ def bind_assistant_routes(
             return web.Response(body=audio_bytes, content_type=ctype.split(";")[0].strip())
         return web.json_response(meta, status=200 if ok else 502)
 
+    MAX_VOICE_STT_BYTES = 25 * 1024 * 1024  # 25 MB
+
     async def handle_voice_stt(request):
         cfg = get_assistant_supervisor().get_config()
         provider = str(cfg.get("voice_provider") or "browser").strip()
@@ -336,7 +338,23 @@ def bind_assistant_routes(
                 if part.name in ("file", "audio"):
                     filename = part.filename or filename
                     mime_type = part.headers.get("Content-Type") or mime_type
-                    audio_bytes = await part.read(decode=False)
+                    chunks = bytearray()
+                    while True:
+                        chunk = await part.read_chunk(1048576)
+                        if not chunk:
+                            break
+                        if len(chunks) + len(chunk) > MAX_VOICE_STT_BYTES:
+                            return web.json_response(
+                                {
+                                    "ok": False,
+                                    "text": "",
+                                    "provider": provider,
+                                    "error": "Uploaded audio exceeds maximum allowed size (25 MB).",
+                                },
+                                status=413,
+                            )
+                        chunks.extend(chunk)
+                    audio_bytes = bytes(chunks)
                 elif part.name == "voice_provider":
                     provider = (await part.text()).strip() or provider
                 elif part.name == "voice_server_url":
@@ -349,10 +367,31 @@ def bind_assistant_routes(
             body = body if isinstance(body, dict) else {}
             b64 = str(body.get("audio_b64") or "").strip()
             if b64:
+                max_b64_len = ((MAX_VOICE_STT_BYTES + 2) // 3) * 4 + 64
+                if len(b64) > max_b64_len:
+                    return web.json_response(
+                        {
+                            "ok": False,
+                            "text": "",
+                            "provider": provider,
+                            "error": "Uploaded audio exceeds maximum allowed size (25 MB).",
+                        },
+                        status=413,
+                    )
                 try:
                     audio_bytes = base64.b64decode(b64)
                 except Exception:
                     audio_bytes = b""
+                if len(audio_bytes) > MAX_VOICE_STT_BYTES:
+                    return web.json_response(
+                        {
+                            "ok": False,
+                            "text": "",
+                            "provider": provider,
+                            "error": "Uploaded audio exceeds maximum allowed size (25 MB).",
+                        },
+                        status=413,
+                    )
             filename = str(body.get("filename") or filename)
             mime_type = str(body.get("mime_type") or mime_type)
             provider = str(body.get("voice_provider") or provider)

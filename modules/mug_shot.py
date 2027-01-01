@@ -28,6 +28,7 @@ from aiohttp import web
 
 from ssg_prompt_core import (
     SSG_BACKEND_BUS,
+    get_user_ssg_dir,
     parse_bus_lane,
     update_bus_lane,
     unpack_image_batch,
@@ -50,6 +51,102 @@ except ImportError:
         save_weight_override,
         clear_weight_override,
     )
+
+def _is_within_allowed_roots(target_path: str, allowed_roots: list) -> bool:
+    """Returns True iff realpath(target_path) resides strictly inside one of allowed_roots."""
+    if not target_path or not allowed_roots:
+        return False
+    try:
+        real_target = os.path.normcase(os.path.realpath(target_path))
+    except OSError:
+        return False
+    for root in allowed_roots:
+        if not root:
+            continue
+        try:
+            real_root = os.path.normcase(os.path.realpath(root))
+            if os.path.commonpath([real_root, real_target]) == real_root:
+                return True
+        except (ValueError, OSError):
+            continue
+    return False
+
+
+def _get_mugshot_allowed_folder_roots() -> list:
+    roots = []
+    try:
+        inp = folder_paths.get_input_directory()
+        if inp:
+            roots.append(inp)
+    except Exception:
+        pass
+    try:
+        ssg_dir = get_user_ssg_dir()
+        if ssg_dir:
+            roots.append(ssg_dir)
+    except Exception:
+        pass
+    return roots
+
+
+def _resolve_jailed_folder_path(raw_folder: str):
+    """Resolves raw_folder strictly within ComfyUI input/ or user/ssg_suite/."""
+    clean = str(raw_folder or "").strip().strip('"').strip("'")
+    if not clean:
+        return None
+    allowed_roots = _get_mugshot_allowed_folder_roots()
+    if not allowed_roots:
+        return None
+    candidate = clean
+    if not os.path.isabs(candidate):
+        try:
+            candidate = os.path.join(folder_paths.get_input_directory(), candidate)
+        except Exception:
+            candidate = os.path.join(allowed_roots[0], candidate)
+    real_candidate = os.path.realpath(candidate)
+    if not _is_within_allowed_roots(real_candidate, allowed_roots):
+        print(f"[SSG Mugshot Security] Rejected folder_path outside allowed ComfyUI roots: {clean}")
+        return None
+    if not os.path.isdir(real_candidate):
+        return None
+    return real_candidate
+
+
+def _get_mugshot_allowed_image_roots() -> list:
+    roots = []
+    for getter_name in ("get_input_directory", "get_temp_directory", "get_output_directory"):
+        getter = getattr(folder_paths, getter_name, None)
+        if callable(getter):
+            try:
+                p = getter()
+                if p:
+                    roots.append(p)
+            except Exception:
+                pass
+    return roots
+
+
+def _resolve_jailed_image_path(image_name: str):
+    """Resolves a ComfyUI annotated image filepath and verifies it stays within [input, temp, output].
+    Returns (resolved_path_or_none, rejected_outside_roots_bool).
+    """
+    if not image_name or not isinstance(image_name, str):
+        return None, False
+    try:
+        resolved = folder_paths.get_annotated_filepath(image_name)
+    except Exception:
+        return None, False
+    if not resolved:
+        return None, False
+    real_resolved = os.path.realpath(resolved)
+    allowed_roots = _get_mugshot_allowed_image_roots()
+    if not _is_within_allowed_roots(real_resolved, allowed_roots):
+        print(f"[SSG Mugshot Security] Rejected image path outside allowed ComfyUI directories: {image_name}")
+        return None, True
+    if not os.path.isfile(real_resolved):
+        return None, False
+    return real_resolved, False
+
 
 # ==========================================================================
 # 1. STANDARDIZED SSG BUS SCHEMA CONTRACT
@@ -999,10 +1096,8 @@ class SSGMugshot:
 
         image_path = None
         if image and image != "None":
-            try:
-                image_path = folder_paths.get_annotated_filepath(image)
-            except Exception:
-                image_path = None
+            jailed_path, _ = _resolve_jailed_image_path(image)
+            image_path = jailed_path
         mtime = os.path.getmtime(image_path) if image_path and os.path.exists(image_path) else 0.0
         mask_len = len(custom_mask_data) if custom_mask_data else 0
         mask_hash = hash(custom_mask_data[:128] + custom_mask_data[-128:]) if mask_len > 256 else hash(custom_mask_data)
@@ -1230,18 +1325,21 @@ class SSGMugshot:
             pil_images = []
             comfy_input_dir = os.path.abspath(folder_paths.get_input_directory())
 
-            if ingest_mode == "folder" and folder_path and os.path.isdir(folder_path):
-                norm_folder_key = os.path.abspath(folder_path)
+            jailed_folder = _resolve_jailed_folder_path(folder_path) if (ingest_mode == "folder" and folder_path) else None
+            if ingest_mode == "folder" and jailed_folder:
+                norm_folder_key = os.path.abspath(jailed_folder)
 
                 if reset_requested or norm_folder_key not in self.node_cursors:
                     self.node_cursors[norm_folder_key] = max(0, int(cfg.get("current_cursor", 0)))
 
                 valid_exts = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.tiff')
                 discovered = []
-                for root, _, files in os.walk(folder_path):
+                for root, _, files in os.walk(jailed_folder):
                     for f in files:
                         if f.lower().endswith(valid_exts):
-                            discovered.append(os.path.join(root, f))
+                            cand_file = os.path.join(root, f)
+                            if _is_within_allowed_roots(cand_file, [jailed_folder]):
+                                discovered.append(cand_file)
                     if not cfg.get("recursive", False):
                         break
 
@@ -1271,11 +1369,11 @@ class SSGMugshot:
                                 break
 
                         abs_file = os.path.abspath(file_path)
-                        if abs_file.startswith(comfy_input_dir):
+                        if _is_within_allowed_roots(abs_file, [comfy_input_dir]):
                             rel_sub = os.path.relpath(os.path.dirname(abs_file), comfy_input_dir)
                             subfolder_val = "" if rel_sub == "." else rel_sub
                         else:
-                            subfolder_val = os.path.relpath(os.path.dirname(file_path), folder_path)
+                            subfolder_val = os.path.relpath(os.path.dirname(file_path), jailed_folder)
                             if subfolder_val == ".":
                                 subfolder_val = ""
 
@@ -1296,8 +1394,8 @@ class SSGMugshot:
                 self.node_cursors[norm_folder_key] = next_cursor
 
             else:
-                resolved_path = folder_paths.get_annotated_filepath(image)
-                if resolved_path and os.path.exists(resolved_path):
+                resolved_path, _rejected = _resolve_jailed_image_path(image)
+                if resolved_path and os.path.isfile(resolved_path):
                     img = Image.open(resolved_path)
                     for frame in ImageSequence.Iterator(img):
                         pil_images.append(frame.copy())
@@ -1540,7 +1638,8 @@ async def ssg_mugshot_sam_diagnostics(request):
         diag = check_sam2_diagnostics()
         return web.json_response({"success": True, **diag})
     except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
+        print(f"[SSG Mugshot Error] SAM diagnostics check failed: {e}")
+        return web.json_response({"success": False, "error": "Failed to read SAM diagnostics."}, status=500)
 
 
 @_mugshot_route("post", "/ssg/mugshot/auto_segment")
@@ -1569,9 +1668,11 @@ async def ssg_mugshot_auto_segment(request):
                 "message": "SAM 3 / SAM 2 is not fully ready (missing package or weights). Choose your engine."
             }, status=200)
 
-        resolved_path = folder_paths.get_annotated_filepath(image_name)
-        if not resolved_path or not os.path.exists(resolved_path):
-            return web.json_response({"success": False, "error": f"Image not found: {image_name}"}, status=404)
+        resolved_path, rejected = _resolve_jailed_image_path(image_name)
+        if rejected:
+            return web.json_response({"success": False, "error": "Image path is outside allowed ComfyUI directories."}, status=403)
+        if not resolved_path:
+            return web.json_response({"success": False, "error": "Image not found."}, status=404)
 
         pil_img = Image.open(resolved_path).convert("RGB")
         mask_tensor = run_zero_dep_segmentation(pil_img, target_mode)
@@ -1592,7 +1693,8 @@ async def ssg_mugshot_auto_segment(request):
             "active_sam_version": _SAM2_PREDICTOR_CACHE.get("sam_version") or sam_status.get("active_sam_version"),
         })
     except Exception as e:
-        return web.json_response({"success": False, "error": str(e)}, status=500)
+        print(f"[SSG Mugshot Error] Auto-segment failed: {e}")
+        return web.json_response({"success": False, "error": "Auto-segmentation failed."}, status=500)
 
 @_mugshot_route("post", "/ssg/mugshot/sam2_point")
 async def ssg_mugshot_sam2_point(request):
@@ -1628,9 +1730,11 @@ async def ssg_mugshot_sam2_point(request):
         if predictor is None:
             return web.json_response({"success": False, "error": "SAM 3 / SAM 2 engine failed to initialize."}, status=503)
 
-        resolved_path = folder_paths.get_annotated_filepath(image_name)
-        if not resolved_path or not os.path.exists(resolved_path):
-            return web.json_response({"success": False, "error": f"Image not found: {image_name}"}, status=404)
+        resolved_path, rejected = _resolve_jailed_image_path(image_name)
+        if rejected:
+            return web.json_response({"success": False, "error": "Image path is outside allowed ComfyUI directories."}, status=403)
+        if not resolved_path:
+            return web.json_response({"success": False, "error": "Image not found."}, status=404)
 
         pil_img = Image.open(resolved_path).convert("RGB")
         img_np = np.array(pil_img)
@@ -1665,7 +1769,7 @@ async def ssg_mugshot_sam2_point(request):
         })
     except Exception as e:
         print(f"[SSG Mugshot Error] Point-Snap failure: {e}")
-        return web.json_response({"success": False, "error": str(e)}, status=500)
+        return web.json_response({"success": False, "error": "Point-Snap segmentation failed."}, status=500)
 
 @_mugshot_route("post", "/ssg/mugshot/download_sam2_weights")
 async def ssg_mugshot_download_sam2_weights(request):
@@ -1690,7 +1794,7 @@ async def ssg_mugshot_download_sam2_weights(request):
         return web.json_response({"success": False, "error": "Streaming download failed."}, status=500)
     except Exception as e:
         print(f"[SSG Mugshot Error] Auto-download failed for SAM 2 weights: {e}")
-        return web.json_response({"success": False, "error": str(e)}, status=500)
+        return web.json_response({"success": False, "error": "Failed to download SAM 2 weights."}, status=500)
 
 NODE_CLASS_MAPPINGS = {
     "SSGMugshot": SSGMugshot

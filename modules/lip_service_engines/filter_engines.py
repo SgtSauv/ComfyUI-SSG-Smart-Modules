@@ -539,6 +539,35 @@ def _resolve_box_gender(box_data, default="female"):
     return default
 
 
+_NOTE_EXPLICIT_MALE_RE = re.compile(r"\b(?:1boy|2boys|3boys|4boys|male|boy|man|guy|gentleman|husbando)\b", re.IGNORECASE)
+_NOTE_EXPLICIT_FEMALE_RE = re.compile(r"\b(?:1girl|2girls|3girls|4girls|female|girl|woman|lady|waifu)\b", re.IGNORECASE)
+_NOTE_STRONG_MALE_RE = re.compile(r"\b(?:1boy|2boys|3boys|4boys)\b", re.IGNORECASE)
+_NOTE_STRONG_FEMALE_RE = re.compile(r"\b(?:1girl|2girls|3girls|4girls)\b", re.IGNORECASE)
+
+
+def _extract_gender_from_notes(notes_text):
+    """
+    Returns 'male' or 'female' when user notes contain an explicit, unambiguous
+    gender hint (e.g. 'male', '1boy', 'female', '1girl'), else None.
+    """
+    text = str(notes_text or "").strip()
+    if not text:
+        return None
+    strong_m = bool(_NOTE_STRONG_MALE_RE.search(text))
+    strong_f = bool(_NOTE_STRONG_FEMALE_RE.search(text))
+    if strong_m and not strong_f:
+        return "male"
+    if strong_f and not strong_m:
+        return "female"
+    has_m = bool(_NOTE_EXPLICIT_MALE_RE.search(text))
+    has_f = bool(_NOTE_EXPLICIT_FEMALE_RE.search(text))
+    if has_m and not has_f:
+        return "male"
+    if has_f and not has_m:
+        return "female"
+    return None
+
+
 def determine_actor_gender(actor_str, lora_payload=None, box_data=None, saved_dna_chars=None, dna_payload=None):
     """
     Deterministically extracts sex/gender from manual user selections:
@@ -578,8 +607,13 @@ def determine_actor_gender(actor_str, lora_payload=None, box_data=None, saved_dn
             if b_sex in ("male", "boy", "man"):
                 return "male"
 
-    # Ingest sex from Character LoRA provenance or triggers
+    # Ingest sex from Character LoRA user notes (highest priority), provenance, or triggers
     if lora_payload and isinstance(lora_payload, dict):
+        raw_j = lora_payload.get("raw_json") if isinstance(lora_payload.get("raw_json"), dict) else {}
+        user_notes = lora_payload.get("notes") or raw_j.get("notes") or ""
+        notes_g = _extract_gender_from_notes(user_notes)
+        if notes_g in ("female", "male"):
+            return notes_g
         prov_g = str(lora_payload.get("provenance", {}).get("gender", "")).strip().lower()
         if prov_g in ("female", "male"):
             return prov_g

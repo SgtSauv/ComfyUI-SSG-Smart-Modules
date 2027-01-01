@@ -939,7 +939,8 @@ async def _handle_save_omnibus_memory(request):
         save_pairing_record(model_name, clip1, clip2, vae, clip3=clip3, audio_vae=audio_vae)
         return web.json_response({"status": "success", "success": True, "model": model_name})
     except Exception as e:
-        return web.json_response({"status": "error", "success": False, "message": str(e)}, status=500)
+        print(f"[SSG Model Omnibus Error] Failed saving pairing memory: {e}")
+        return web.json_response({"status": "error", "success": False, "message": "Failed to save pairing memory."}, status=500)
 
 async def _handle_load_omnibus_memory(request):
     try:
@@ -978,7 +979,8 @@ async def _handle_load_omnibus_memory(request):
 
         return web.json_response({"status": "success", "pairings": data})
     except Exception as e:
-        return web.json_response({"status": "error", "message": str(e)}, status=500)
+        print(f"[SSG Model Omnibus Error] Failed loading pairing memory: {e}")
+        return web.json_response({"status": "error", "message": "Failed to load pairing memory."}, status=500)
 
 async def _handle_get_matrix_specs(request):
     try:
@@ -986,7 +988,8 @@ async def _handle_get_matrix_specs(request):
         specs = get_all_specs_dict()
         return web.json_response({"status": "success", "specs": specs})
     except Exception as e:
-        return web.json_response({"status": "error", "message": str(e)}, status=500)
+        print(f"[SSG Model Omnibus Error] Failed loading matrix specs: {e}")
+        return web.json_response({"status": "error", "message": "Failed to load matrix specs."}, status=500)
 
 def get_model_compatibility_warnings() -> dict:
     """
@@ -1065,7 +1068,8 @@ async def _handle_get_model_compatibility(request):
         warnings_map = await asyncio.to_thread(get_model_compatibility_warnings)
         return web.json_response({"status": "success", "warnings": warnings_map})
     except Exception as e:
-        return web.json_response({"status": "error", "message": str(e)}, status=500)
+        print(f"[SSG Model Omnibus Error] Failed checking model compatibility: {e}")
+        return web.json_response({"status": "error", "message": "Failed to check model compatibility."}, status=500)
 
 def _resolve_omnibus_asset_path(asset_name: str, kind: str = "model") -> str:
     """Resolves a Model, CLIP, VAE, Audio VAE, or ControlNet identifier to an absolute disk path (LoRA-Manager-aware)."""
@@ -1394,6 +1398,11 @@ def _build_omnibus_asset_metadata(asset_name: str, kind: str = "model") -> dict:
     }
 
 
+ALLOWED_PREVIEW_MEDIA_EXTS = frozenset({
+    ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".mp4", ".webm", ".mov",
+})
+
+
 async def _handle_get_omnibus_asset_metadata(request):
     try:
         asset_name = request.query.get("name", "")
@@ -1403,21 +1412,26 @@ async def _handle_get_omnibus_asset_metadata(request):
         payload = await asyncio.to_thread(_build_omnibus_asset_metadata, asset_name, kind)
         return web.json_response(payload)
     except Exception as e:
-        return web.json_response({"status": "error", "message": str(e)}, status=500)
+        print(f"[SSG Model Omnibus Error] Failed loading asset metadata: {e}")
+        return web.json_response({"status": "error", "message": "Failed to load asset metadata."}, status=500)
 
 
 async def _handle_serve_omnibus_preview(request):
     import urllib.parse
     raw_path = request.query.get("path", "")
-    if not raw_path:
+    if not raw_path or "\x00" in raw_path:
         return web.Response(status=404)
     unquoted = urllib.parse.unquote(raw_path)
+    if "\x00" in unquoted:
+        return web.Response(status=400)
     real_path = os.path.realpath(unquoted)
-    if not os.path.isfile(real_path):
-        return web.Response(status=404)
     allowed_roots = _get_allowed_omnibus_preview_roots()
     if not is_path_within_roots(real_path, allowed_roots):
         return web.Response(status=403)
+    if os.path.splitext(real_path)[1].lower() not in ALLOWED_PREVIEW_MEDIA_EXTS:
+        return web.Response(status=403)
+    if not os.path.isfile(real_path):
+        return web.Response(status=404)
     return web.FileResponse(real_path)
 
 
@@ -1634,7 +1648,7 @@ class SSGModelOmnibus:
             if "sd3" in clean_override:
                 return comfy.sd.CLIPType.SD3
             if "sdxl" in clean_override or "pony" in clean_override or "illustrious" in clean_override:
-                return comfy.sd.CLIPType.SDXL
+                return getattr(comfy.sd.CLIPType, "SDXL", comfy.sd.CLIPType.STABLE_DIFFUSION)
             if "sana" in clean_override:
                 return getattr(comfy.sd.CLIPType, "SANA", comfy.sd.CLIPType.STABLE_DIFFUSION)
             if "hunyuan" in clean_override:
@@ -1701,7 +1715,7 @@ class SSGModelOmnibus:
         if "sd3" in resolved_key:
             return comfy.sd.CLIPType.SD3
         if "sdxl" in resolved_key or "pony" in resolved_key or "illustrious" in resolved_key or "animatediff_sdxl" in resolved_key:
-            return comfy.sd.CLIPType.SDXL
+            return getattr(comfy.sd.CLIPType, "SDXL", comfy.sd.CLIPType.STABLE_DIFFUSION)
         if "sana" in resolved_key:
             return getattr(comfy.sd.CLIPType, "SANA", comfy.sd.CLIPType.STABLE_DIFFUSION)
         if "lumina" in resolved_key:

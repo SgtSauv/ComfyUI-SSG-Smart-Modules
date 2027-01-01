@@ -194,14 +194,11 @@ from .theme_roller import (
     _resolve_armed_pool_cards,
     _card_ratio_val,
     _extract_global_canvas_deck_cards,
-    _resolve_sequential_walk_setup,
-    _pre_roll_theme_environment,
     _filter_and_roll_framing,
     _filter_and_roll_shot_framing,
     _filter_and_roll_vantage_and_lens,
     _clamp_auto_cast_after_ratio,
     roll_procedural_theme_and_canvas,
-    _apply_theme_role_geometry,
     roll_theme_scene_and_wardrobe,
     apply_interactive_duo_aspect_guard,
 )
@@ -225,6 +222,11 @@ from .phase2b_filters import (
     extract_camera_bias_hints,
     matches_camera_bias_hint,
     pick_weighted_camera_card,
+)
+
+from .pass0_composer import (
+    compose_pass0_and_global_prompts,
+    compose_global_negative_and_dialect_prompts,
 )
 
 __all__ = [
@@ -407,14 +409,11 @@ __all__ = [
     "_resolve_armed_pool_cards",
     "_card_ratio_val",
     "_extract_global_canvas_deck_cards",
-    "_resolve_sequential_walk_setup",
-    "_pre_roll_theme_environment",
     "_filter_and_roll_framing",
     "_filter_and_roll_shot_framing",
     "_filter_and_roll_vantage_and_lens",
     "_clamp_auto_cast_after_ratio",
     "roll_procedural_theme_and_canvas",
-    "_apply_theme_role_geometry",
     "roll_theme_scene_and_wardrobe",
     "apply_interactive_duo_aspect_guard",
     "CAMERA_BIAS_WEIGHT",
@@ -435,4 +434,6 @@ __all__ = [
     "extract_camera_bias_hints",
     "matches_camera_bias_hint",
     "pick_weighted_camera_card",
+    "compose_pass0_and_global_prompts",
+    "compose_global_negative_and_dialect_prompts",
 ]
